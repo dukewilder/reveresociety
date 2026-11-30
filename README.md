@@ -82,12 +82,11 @@ The morning refresh changes the files in **data**. Claude copies that folder fro
 
 ## Members
 
-Each "New name on the roll" email shows the new member's name, email address, ZIP code, post, whether they want a partner and that they took the pledge. Keep every member in one spreadsheet, one row each, with the date they joined.
+Each "New name on the roll" email shows the new member's name, email address, ZIP code, post and that they took the pledge. Keep every member in one spreadsheet, one row each, with the date they joined.
 
-1. **Partners.** When two members with the same post and nearby ZIP codes have both asked for a partner, send one email to both of them with their first names and email addresses, introducing them.
-2. **Word to a post.** When a vote, a rule or an emergency touches a post, email the members who hold it, with their addresses in the BCC line.
-3. **The roll call.** On April 18, email every member and ask what their post saw that year. Gather the answers into an issue of The Midnight Ride.
-4. **Changes.** When a member writes to change a post or leave, update or delete their row.
+1. **Reports.** Members send what their post turns up through the tip form. When a report holds up, publish it in The Midnight Ride, and ask the member first whether they want their name on it.
+2. **The roll call.** On April 18, email every member and ask them to reply to renew the pledge for another year. Mark the date each one answers.
+3. **Changes.** When a member writes to change a post or leave, update or delete their row.
 
 ## The forms
 
