@@ -14,8 +14,12 @@ Every page opens without .html on the end. reveresociety.org/about shows about.h
 | /about | about.html | About the Society |
 | /why-revere | why-revere.html | Why Revere |
 | /newsletter | newsletter.html | The Midnight Ride |
-| /take-action | take-action.html | Keep the watch |
-| /emergencies | emergencies.html | Emergencies in force |
+| /take-action | take-action.html | Keep the watch, with all five tools |
+| /lock-it-down | lock-it-down.html | Tool I. Ten steps to protect your identity, money and privacy |
+| /have-your-say | have-your-say.html | Tool II. Federal rules open for public comment |
+| /emergencies | emergencies.html | Tool III. Emergencies in force |
+| /ask-for-the-record | ask-for-the-record.html | Tool IV. A public records letter builder |
+| /permission-slips | permission-slips.html | Tool V. Find the license your work needs |
 | /library | library.html | Read the originals |
 | /faq | faq.html | Questions and answers |
 | /press | press.html | Press. The logo files are in **img/logos/**. |
@@ -41,9 +45,39 @@ Every page is plain HTML. The styles are in **css/site.css** and the small scrip
 
 Put **reveresociety.org/links** in the bio on every platform. It opens a page made for phones, with one button for each part of the site.
 
-## Emergencies in force
+## The five tools
 
-The list on /emergencies comes from the Brennan Center's running list of national emergencies. The page shows the date the Brennan Center last updated it and the date it was last checked. When a president declares, renews or ends an emergency, ask Claude to "refresh the emergencies list". The ages on the page (47 years and so on) count up on their own.
+### What updates itself
+
+Have your say, its counts of laws and rules, and Emergencies in force update themselves. A GitHub Action named **Refresh the watch** runs every morning before 6 a.m. Central. It reads the Federal Register, GovInfo and Congress.gov, saves what it finds in the **data** folder and publishes the site again. New emergencies, renewals and ended emergencies are picked up from the Federal Register on their own.
+
+To see that it ran:
+
+1. Open this repository on GitHub and click the **Actions** tab.
+2. Each morning's run shows a green check. A red X means a government site was down. It tries again the next morning.
+3. If the runs stay red for a week, ask Claude to "fix the morning refresh".
+
+To run it right now:
+
+1. Click the **Actions** tab, then **Refresh the watch** on the left.
+2. Click **Run workflow**, then the green **Run workflow** button.
+3. Wait about two minutes for the green check, then refresh the site.
+
+### What gets checked by hand
+
+Lock it down's links and Ask for the record's state laws each show the date they were checked. Permission slips sends people to the Labor Department's License Finder, which the Labor Department keeps current. Every six months, ask Claude to "check the five tools". Once a year, ask Claude to "check the emergencies against the Brennan Center".
+
+### A Congress.gov key (optional)
+
+The count of laws works without a key. A free key makes it more reliable.
+
+1. Go to **api.congress.gov/sign-up**, fill in your name and email and submit. The key arrives by email.
+2. In this repository on GitHub, click **Settings**, then **Secrets and variables**, then **Actions**.
+3. Click **New repository secret**. Name it **CONGRESS_API_KEY**, paste the key and click **Add secret**.
+
+### Before Claude rebuilds the site
+
+The morning refresh changes the files in **data**. Claude copies that folder from this repository into the build before publishing, so a rebuild never rolls the data back.
 
 ## The forms
 

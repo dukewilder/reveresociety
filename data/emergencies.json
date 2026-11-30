@@ -1,0 +1,478 @@
+{
+ "source": "https://www.brennancenter.org/our-work/research-reports/declared-national-emergencies-under-national-emergencies-act",
+ "source_updated": "November 5, 2026",
+ "checked": "2026-11-30",
+ "declared_total": 92,
+ "emergencies": [
+  {
+   "order": "E.O. 12170",
+   "declared": "1979-11-14",
+   "president": "Jimmy Carter",
+   "title": "Blocking Iranian Government Property",
+   "renewed": "2026-11-03",
+   "link": "https://www.archives.gov/federal-register/codification/executive-order/12170.html"
+  },
+  {
+   "order": "E.O. 12938",
+   "declared": "1994-11-14",
+   "president": "Bill Clinton",
+   "title": "Proliferation of Weapons of Mass Destruction",
+   "renewed": "2026-11-03",
+   "link": "https://www.archives.gov/files/federal-register/executive-orders/pdf/12938.pdf"
+  },
+  {
+   "order": "E.O. 12957",
+   "declared": "1995-03-15",
+   "president": "Bill Clinton",
+   "title": "Prohibiting Certain Transactions with Respect to the Development of Iranian Petroleum Resources",
+   "renewed": "2026-03-02",
+   "link": "https://www.govinfo.gov/content/pkg/FR-1995-03-17/pdf/95-6849.pdf"
+  },
+  {
+   "order": "E.O. 12978",
+   "declared": "1995-10-21",
+   "president": "Bill Clinton",
+   "title": "Blocking Assets and Prohibiting Transactions with Significant Narcotics Traffickers",
+   "renewed": "2026-10-15",
+   "link": "https://www.govinfo.gov/content/pkg/FR-1995-10-24/pdf/95-26569.pdf"
+  },
+  {
+   "order": "Proclamation 6867",
+   "declared": "1996-03-01",
+   "president": "Bill Clinton",
+   "title": "Regulation of the Anchorage and Movement of Vessels with Respect to Cuba",
+   "renewed": "2026-02-13",
+   "link": "https://www.govinfo.gov/content/pkg/WCPD-1996-03-04/pdf/WCPD-1996-03-04-Pg394.pdf"
+  },
+  {
+   "order": "E.O. 13067",
+   "declared": "1997-11-03",
+   "president": "Bill Clinton",
+   "title": "Blocking Sudanese Government Property and Prohibiting Transactions with Sudan",
+   "renewed": "2026-10-15",
+   "link": "https://www.govinfo.gov/content/pkg/FR-1997-11-05/pdf/97-29464.pdf"
+  },
+  {
+   "order": "E.O. 13219",
+   "declared": "2001-06-26",
+   "president": "George W. Bush",
+   "title": "Blocking Property of Persons Who Threaten International Stabilization Efforts in the Western Balkans",
+   "renewed": "2026-06-22",
+   "link": "https://www.govinfo.gov/content/pkg/CFR-2002-title3-vol1/pdf/CFR-2002-title3-vol1-eo13219.pdf"
+  },
+  {
+   "order": "E.O. 13222",
+   "declared": "2001-08-17",
+   "president": "George W. Bush",
+   "title": "Continuation of Export Control Regulations",
+   "renewed": "2026-08-12",
+   "link": "https://www.govinfo.gov/content/pkg/CFR-2002-title3-vol1/pdf/CFR-2002-title3-vol1-eo13222.pdf"
+  },
+  {
+   "order": "Proclamation 7463",
+   "declared": "2001-09-14",
+   "president": "George W. Bush",
+   "title": "Declaration of National Emergency by Reason of Certain Terrorist Attacks",
+   "renewed": "2026-09-08",
+   "link": "https://www.govinfo.gov/content/pkg/WCPD-2001-09-17/pdf/WCPD-2001-09-17-Pg1310.pdf"
+  },
+  {
+   "order": "E.O. 13224",
+   "declared": "2001-09-23",
+   "president": "George W. Bush",
+   "title": "Blocking Property and Prohibiting Transactions With Persons Who Commit, Threaten To Commit, or Support Terrorism",
+   "renewed": "2026-09-11",
+   "link": "https://www.federalregister.gov/documents/2001/09/25/01-24205/blocking-property-and-prohibiting-transactions-with-persons-who-commit-threaten-to-commit-or-support"
+  },
+  {
+   "order": "E.O. 13303",
+   "declared": "2003-05-22",
+   "president": "George W. Bush",
+   "title": "Protecting the Development Fund for Iraq and Certain Other Property in Which Iraq has an Interest",
+   "renewed": "2026-05-04",
+   "link": "https://www.govinfo.gov/content/pkg/WCPD-2003-05-26/pdf/WCPD-2003-05-26-Pg646.pdf"
+  },
+  {
+   "order": "E.O. 13405",
+   "declared": "2006-06-16",
+   "president": "George W. Bush",
+   "title": "Blocking Property of Certain Persons Undermining Democratic Processes or Institutions in Belarus",
+   "renewed": "2026-05-21",
+   "link": "https://www.federalregister.gov/documents/2006/06/20/06-5592/blocking-property-of-certain-persons-undermining-democratic-processes-or-institutions-in-belarus"
+  },
+  {
+   "order": "E.O. 13413",
+   "declared": "2006-10-27",
+   "president": "George W. Bush",
+   "title": "Blocking Property of Certain Persons Contributing to the Conflict in the Democratic Republic of the Congo",
+   "renewed": "2026-10-15",
+   "link": "https://www.federalregister.gov/documents/2006/10/31/06-9020/blocking-property-of-certain-persons-contributing-to-the-conflict-in-the-democratic-republic-of-the"
+  },
+  {
+   "order": "E.O. 13441",
+   "declared": "2007-08-01",
+   "president": "George W. Bush",
+   "title": "Blocking Property of Persons Undermining the Sovereignty of Lebanon or Its Democratic Processes and Institutions",
+   "renewed": "2026-07-29",
+   "link": "https://www.federalregister.gov/documents/2007/08/03/07-3835/blocking-property-of-persons-undermining-the-sovereignty-of-lebanon-or-its-democratic-processes-and"
+  },
+  {
+   "order": "E.O. 13466",
+   "declared": "2008-06-26",
+   "president": "George W. Bush",
+   "title": "Continuing Certain Restrictions With Respect to North Korea and North Korean Nationals",
+   "renewed": "2026-06-22",
+   "link": "https://www.govinfo.gov/content/pkg/CFR-2009-title3-vol1/pdf/CFR-2009-title3-vol1-eo13466.pdf"
+  },
+  {
+   "order": "E.O. 13536",
+   "declared": "2010-04-12",
+   "president": "Barack Obama",
+   "title": "Blocking Property of Certain Persons Contributing to the Conflict in Somalia",
+   "renewed": "2026-04-08",
+   "link": "https://www.govinfo.gov/content/pkg/FR-2010-04-15/pdf/2010-8878.pdf"
+  },
+  {
+   "order": "E.O. 13566",
+   "declared": "2011-02-25",
+   "president": "Barack Obama",
+   "title": "Blocking Property and Prohibiting Certain Transactions Related to Libya",
+   "renewed": "2026-02-13",
+   "link": "https://www.federalregister.gov/documents/2011/03/02/2011-4753/blocking-property-and-prohibiting-certain-transactions-related-to-libya"
+  },
+  {
+   "order": "E.O. 13581",
+   "declared": "2011-07-24",
+   "president": "Barack Obama",
+   "title": "Blocking Property of Transnational Criminal Organizations",
+   "renewed": "2026-07-13",
+   "link": "https://www.federalregister.gov/documents/2011/07/27/2011-19156/blocking-property-of-transnational-criminal-organizations"
+  },
+  {
+   "order": "E.O. 13611",
+   "declared": "2012-05-16",
+   "president": "Barack Obama",
+   "title": "Blocking Property of Persons Threatening the Peace, Security, or Stability of Yemen",
+   "renewed": "2026-05-07",
+   "link": "https://www.federalregister.gov/documents/2012/05/18/2012-12225/blocking-property-of-persons-threatening-the-peace-security-or-stability-of-yemen"
+  },
+  {
+   "order": "E.O. 13660",
+   "declared": "2014-03-06",
+   "president": "Barack Obama",
+   "title": "Blocking Property of Certain Persons Contributing to the Situation in Ukraine",
+   "renewed": "2026-02-18",
+   "link": "https://www.federalregister.gov/documents/2014/03/10/2014-05323/blocking-property-of-certain-persons-contributing-to-the-situation-in-ukraine"
+  },
+  {
+   "order": "E.O. 13664",
+   "declared": "2014-04-03",
+   "president": "Barack Obama",
+   "title": "Blocking Property of Certain Persons With Respect to South Sudan",
+   "renewed": "2026-03-24",
+   "link": "https://www.federalregister.gov/documents/2014/04/07/2014-07895/blocking-property-of-certain-persons-with-respect-to-south-sudan"
+  },
+  {
+   "order": "E.O. 13667",
+   "declared": "2014-05-12",
+   "president": "Barack Obama",
+   "title": "Blocking Property of Certain Persons Contributing to the Conflict in the Central African Republic",
+   "renewed": "2026-05-04",
+   "link": "https://www.federalregister.gov/documents/2014/05/15/2014-11442/blocking-property-of-certain-persons-contributing-to-the-conflict-in-the-central-african-republic"
+  },
+  {
+   "order": "E.O. 13692",
+   "declared": "2015-03-08",
+   "president": "Barack Obama",
+   "title": "Blocking Property and Suspending Entry of Certain Persons Contributing to the Situation in Venezuela",
+   "renewed": "2026-02-18",
+   "link": "https://www.govinfo.gov/content/pkg/CFR-2016-title3-vol1/pdf/CFR-2016-title3-vol1-eo13692.pdf"
+  },
+  {
+   "order": "E.O. 13694",
+   "declared": "2015-04-01",
+   "president": "Barack Obama",
+   "title": "Blocking the Property of Certain Persons Engaging in Significant Malicious Cyber-Enabled Activities",
+   "renewed": "2026-03-24",
+   "link": "https://www.federalregister.gov/documents/2015/04/02/2015-07788/blocking-the-property-of-certain-persons-engaging-in-significant-malicious-cyber-enabled-activities"
+  },
+  {
+   "order": "E.O. 13818",
+   "declared": "2017-12-20",
+   "president": "Donald Trump",
+   "title": "Blocking the Property of Persons Involved in Serious Human Rights Abuse or Corruption",
+   "renewed": "2025-12-10",
+   "link": "https://www.federalregister.gov/documents/2017/12/26/2017-27925/blocking-the-property-of-persons-involved-in-serious-human-rights-abuse-or-corruption"
+  },
+  {
+   "order": "E.O. 13848",
+   "declared": "2018-09-12",
+   "president": "Donald Trump",
+   "title": "Imposing Certain Sanctions in the Event of Foreign Interference in a United States Election",
+   "renewed": "2026-08-31",
+   "link": "https://www.federalregister.gov/documents/2018/09/14/2018-20203/imposing-certain-sanctions-in-the-event-of-foreign-interference-in-a-united-states-election"
+  },
+  {
+   "order": "E.O. 13851",
+   "declared": "2018-11-27",
+   "president": "Donald Trump",
+   "title": "Blocking Property of Certain Persons Contributing to the Situation in Nicaragua",
+   "renewed": "2026-11-03",
+   "link": "https://www.federalregister.gov/documents/2018/11/29/2018-26156/blocking-property-of-certain-persons-contributing-to-the-situation-in-nicaragua"
+  },
+  {
+   "order": "E.O. 13873",
+   "declared": "2019-05-15",
+   "president": "Donald Trump",
+   "title": "Securing the Information and Communications Technology and Services Supply Chain",
+   "renewed": "2026-05-11",
+   "link": "https://www.federalregister.gov/documents/2019/05/17/2019-10538/securing-the-information-and-communications-technology-and-services-supply-chain"
+  },
+  {
+   "order": "E.O. 13882",
+   "declared": "2019-07-26",
+   "president": "Donald Trump",
+   "title": "Blocking Property and Suspending Entry of Certain Persons Contributing to the Situation in Mali",
+   "renewed": "2026-07-21",
+   "link": "https://www.federalregister.gov/documents/2019/07/30/2019-16383/blocking-property-and-suspending-entry-of-certain-persons-contributing-to-the-situation-in-mali"
+  },
+  {
+   "order": "E.O. 13894",
+   "declared": "2019-10-14",
+   "president": "Donald Trump",
+   "title": "Blocking Property and Suspending Entry of Certain Persons Contributing to the Situation in Syria",
+   "renewed": "2026-09-30",
+   "link": "https://www.federalregister.gov/documents/2019/10/17/2019-22849/blocking-property-and-suspending-entry-of-certain-persons-contributing-to-the-situation-in-syria"
+  },
+  {
+   "order": "E.O. 13959",
+   "declared": "2020-11-12",
+   "president": "Donald Trump",
+   "title": "Addressing the Threat From Securities Investments That Finance Communist Chinese Military Companies",
+   "renewed": "2026-11-03",
+   "link": "https://www.federalregister.gov/documents/2020/11/17/2020-25459/addressing-the-threat-from-securities-investments-that-finance-communist-chinese-military-companies"
+  },
+  {
+   "order": "E.O. 14014",
+   "declared": "2021-02-10",
+   "president": "Joe Biden",
+   "title": "Blocking Property With Respect to the Situation in Burma",
+   "renewed": "2026-02-03",
+   "link": "https://www.federalregister.gov/documents/2021/02/12/2021-03139/blocking-property-with-respect-to-the-situation-in-burma"
+  },
+  {
+   "order": "E.O. 14024",
+   "declared": "2021-04-15",
+   "president": "Joe Biden",
+   "title": "Blocking Property With Respect to Specified Harmful Foreign Activities of the Government of the Russian Federation",
+   "renewed": "2026-03-24",
+   "link": "https://www.federalregister.gov/documents/2021/04/19/2021-08098/blocking-property-with-respect-to-specified-harmful-foreign-activities-of-the-government-of-the"
+  },
+  {
+   "order": "E.O. 14059",
+   "declared": "2021-12-15",
+   "president": "Joe Biden",
+   "title": "Imposing Sanctions on Foreign Persons Involved in the Global Illicit Drug Trade",
+   "renewed": "2025-12-10",
+   "link": "https://www.federalregister.gov/documents/2021/12/17/2021-27505/imposing-sanctions-on-foreign-persons-involved-in-the-global-illicit-drug-trade"
+  },
+  {
+   "order": "E.O. 14064",
+   "declared": "2022-02-11",
+   "president": "Joe Biden",
+   "title": "Protecting Certain Property of Da Afghanistan Bank for the Benefit of the People of Afghanistan",
+   "renewed": "2026-01-20",
+   "link": "https://www.federalregister.gov/documents/2022/02/15/2022-03346/protecting-certain-property-of-da-afghanistan-bank-for-the-benefit-of-the-people-of-afghanistan"
+  },
+  {
+   "order": "Proclamation 10371",
+   "declared": "2022-04-21",
+   "president": "Joe Biden",
+   "title": "Declaration of National Emergency and Invocation of Emergency Authority Relating to the Regulation of the Anchorage and Movement of Russian-Affiliated Vessels to United States Ports",
+   "renewed": "2026-04-15",
+   "link": "https://www.federalregister.gov/documents/2022/04/22/2022-08872/declaration-of-national-emergency-and-invocation-of-emergency-authority-relating-to-the-regulation"
+  },
+  {
+   "order": "E.O. 14078",
+   "declared": "2022-07-19",
+   "president": "Joe Biden",
+   "title": "Bolstering Efforts To Bring Hostages and Wrongfully Detained United States Nationals Home",
+   "renewed": "2026-07-13",
+   "link": "https://www.federalregister.gov/documents/2022/07/21/2022-15743/bolstering-efforts-to-bring-hostages-and-wrongfully-detained-united-states-nationals-home"
+  },
+  {
+   "order": "E.O. 14105",
+   "declared": "2023-08-09",
+   "president": "Joe Biden",
+   "title": "Addressing United States Investments in Certain National Security Technologies and Products in Countries of Concern",
+   "renewed": "2026-08-03",
+   "link": "https://www.federalregister.gov/documents/2023/08/11/2023-17449/addressing-united-states-investments-in-certain-national-security-technologies-and-products-in"
+  },
+  {
+   "order": "E.O. 14144",
+   "declared": "2025-01-16",
+   "president": "Joe Biden",
+   "title": "Strengthening and Promoting Innovation in the Nation’s Cybersecurity",
+   "renewed": "2026-03-24",
+   "link": "https://www.federalregister.gov/documents/2025/01/17/2025-01470/strengthening-and-promoting-innovation-in-the-nations-cybersecurity"
+  },
+  {
+   "order": "E.O. 14156",
+   "declared": "2025-01-20",
+   "president": "Donald Trump",
+   "title": "Declaring a National Energy Emergency",
+   "renewed": "2026-01-12",
+   "link": "https://www.federalregister.gov/documents/2025/01/29/2025-02003/declaring-a-national-energy-emergency"
+  },
+  {
+   "order": "E.O. 14157",
+   "declared": "2025-01-20",
+   "president": "Donald Trump",
+   "title": "Designating Cartels and Other Organizations as Foreign Terrorist Organizations and Specially Designated Global Terrorists",
+   "renewed": "2026-01-12",
+   "link": "https://www.federalregister.gov/documents/2025/01/29/2025-02004/designating-cartels-and-other-organizations-as-foreign-terrorist-organizations-and-specially"
+  },
+  {
+   "order": "Proclamation 10886",
+   "declared": "2025-01-20",
+   "president": "Donald Trump",
+   "title": "Declaring a National Emergency at the Southern Border of the United States",
+   "renewed": "2026-01-12",
+   "link": "https://www.federalregister.gov/documents/2025/01/29/2025-01948/declaring-a-national-emergency-at-the-southern-border-of-the-united-states"
+  },
+  {
+   "order": "E.O. 14193",
+   "declared": "2025-02-01",
+   "president": "Donald Trump",
+   "title": "Imposing Duties To Address the Flow of Illicit Drugs Across Our Northern Border",
+   "renewed": "2026-01-12",
+   "link": "https://www.federalregister.gov/documents/2025/02/07/2025-02406/imposing-duties-to-address-the-flow-of-illicit-drugs-across-our-northern-border"
+  },
+  {
+   "order": "E.O. 14194",
+   "declared": "2025-02-01",
+   "president": "Donald Trump",
+   "title": "Imposing Duties To Address the Situation at Our Southern Border",
+   "renewed": "2026-01-12",
+   "link": "https://www.federalregister.gov/documents/2025/02/07/2025-02407/imposing-duties-to-address-the-situation-at-our-southern-border"
+  },
+  {
+   "order": "E.O. 14195",
+   "declared": "2025-02-01",
+   "president": "Donald Trump",
+   "title": "Imposing Duties To Address the Synthetic Opioid Supply Chain in the People's Republic of China",
+   "renewed": "2026-01-12",
+   "link": "https://www.federalregister.gov/documents/2025/02/07/2025-02408/imposing-duties-to-address-the-synthetic-opioid-supply-chain-in-the-peoples-republic-of-china"
+  },
+  {
+   "order": "E.O. 14203",
+   "declared": "2025-02-06",
+   "president": "Donald Trump",
+   "title": "Imposing Sanctions on the International Criminal Court",
+   "renewed": "2026-01-20",
+   "link": "https://www.federalregister.gov/documents/2025/02/12/2025-02612/imposing-sanctions-on-the-international-criminal-court"
+  },
+  {
+   "order": "E.O. 14257",
+   "declared": "2025-04-02",
+   "president": "Donald Trump",
+   "title": "Regulating Imports With a Reciprocal Tariff To Rectify Trade Practices That Contribute to Large and Persistent Annual United States Goods Trade Deficits",
+   "renewed": "2026-03-24",
+   "link": "https://www.federalregister.gov/documents/2025/04/07/2025-06063/regulating-imports-with-a-reciprocal-tariff-to-rectify-trade-practices-that-contribute-to-large-and"
+  },
+  {
+   "order": "E.O. 14323",
+   "declared": "2025-07-30",
+   "president": "Donald Trump",
+   "title": "Addressing Threats to the United States by the Government of Brazil",
+   "renewed": "2026-07-28",
+   "link": "https://www.federalregister.gov/documents/2025/08/05/2025-14896/addressing-threats-to-the-united-states-by-the-government-of-brazil"
+  },
+  {
+   "order": "E.O. 14373",
+   "declared": "2026-01-09",
+   "president": "Donald Trump",
+   "title": "Safeguarding Venezuelan Oil Revenue for the Good of the American and Venezuelan People",
+   "renewed": null,
+   "link": "https://www.federalregister.gov/documents/2026/01/15/2026-00831/safeguarding-venezuelan-oil-revenue-for-the-good-of-the-american-and-venezuelan-people"
+  },
+  {
+   "order": "E.O. 14380",
+   "declared": "2026-01-29",
+   "president": "Donald Trump",
+   "title": "Addressing Threats to the United States by the Government of Cuba",
+   "renewed": null,
+   "link": "https://www.federalregister.gov/documents/2026/02/03/2026-02250/addressing-threats-to-the-united-states-by-the-government-of-cuba"
+  },
+  {
+   "order": "E.O. 14421",
+   "declared": "2026-08-26",
+   "president": "Donald Trump",
+   "title": "Declaring a National Emergency to Secure the United States Bulk-Power System",
+   "renewed": null,
+   "link": "https://www.federalregister.gov/documents/2026/08/31/2026-17843/declaring-a-national-emergency-to-secure-the-united-states-bulk-power-system"
+  }
+ ],
+ "ended": [],
+ "latest": [
+  {
+   "doc": "2026-22685",
+   "kind": "renewed",
+   "date": "2026-11-03",
+   "title": "Continuation of the National Emergency With Respect to Iran",
+   "url": "https://www.federalregister.gov/documents/2026/11/05/2026-22685/continuation-of-the-national-emergency-with-respect-to-iran"
+  },
+  {
+   "doc": "2026-22686",
+   "kind": "renewed",
+   "date": "2026-11-03",
+   "title": "Continuation of the National Emergency With Respect to the Proliferation of Weapons of Mass Destruction",
+   "url": "https://www.federalregister.gov/documents/2026/11/05/2026-22686/continuation-of-the-national-emergency-with-respect-to-the-proliferation-of-weapons-of-mass"
+  },
+  {
+   "doc": "2026-22687",
+   "kind": "renewed",
+   "date": "2026-11-03",
+   "title": "Continuation of the National Emergency With Respect to the Situation in Nicaragua",
+   "url": "https://www.federalregister.gov/documents/2026/11/05/2026-22687/continuation-of-the-national-emergency-with-respect-to-the-situation-in-nicaragua"
+  },
+  {
+   "doc": "2026-22688",
+   "kind": "renewed",
+   "date": "2026-11-03",
+   "title": "Continuation of the National Emergency With Respect to the Threat From Securities Investments That Finance Certain Companies of the People's Republic of China",
+   "url": "https://www.federalregister.gov/documents/2026/11/05/2026-22688/continuation-of-the-national-emergency-with-respect-to-the-threat-from-securities-investments-that"
+  },
+  {
+   "doc": "2026-21430",
+   "kind": "renewed",
+   "date": "2026-10-15",
+   "title": "Continuation of the National Emergency With Respect to Significant Narcotics Traffickers Centered in Colombia",
+   "url": "https://www.federalregister.gov/documents/2026/10/19/2026-21430/continuation-of-the-national-emergency-with-respect-to-significant-narcotics-traffickers-centered-in"
+  },
+  {
+   "doc": "2026-21431",
+   "kind": "renewed",
+   "date": "2026-10-15",
+   "title": "Continuation of the National Emergency With Respect to Sudan",
+   "url": "https://www.federalregister.gov/documents/2026/10/19/2026-21431/continuation-of-the-national-emergency-with-respect-to-sudan"
+  },
+  {
+   "doc": "2026-21432",
+   "kind": "renewed",
+   "date": "2026-10-15",
+   "title": "Continuation of the National Emergency With Respect to the Democratic Republic of the Congo",
+   "url": "https://www.federalregister.gov/documents/2026/10/19/2026-21432/continuation-of-the-national-emergency-with-respect-to-the-democratic-republic-of-the-congo"
+  },
+  {
+   "doc": "2026-20322",
+   "kind": "renewed",
+   "date": "2026-09-30",
+   "title": "Continuation of the National Emergency With Respect to the Situation in and in Relation to Syria",
+   "url": "https://www.federalregister.gov/documents/2026/10/02/2026-20322/continuation-of-the-national-emergency-with-respect-to-the-situation-in-and-in-relation-to-syria"
+  }
+ ],
+ "renews_with": {
+  "E.O. 14144": "E.O. 13694"
+ }
+}
