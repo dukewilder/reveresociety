@@ -77,7 +77,7 @@
     b.setAttribute('data-label', b.textContent);
   });
 
-  // An email typed on the home page carries into the Add Your Name form. With scripts on it travels in
+  // An email typed on the home page carries into the join form. With scripts on it travels in
   // sessionStorage, so the address never appears in a web address; without them the form falls back to ?email=.
   var hero = document.querySelector('.hero-form');
   if (hero) {
