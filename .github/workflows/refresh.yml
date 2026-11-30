@@ -9,7 +9,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
 
 concurrency:
   group: refresh
@@ -34,9 +33,5 @@ jobs:
             echo "Nothing new today."
           else
             git commit -m "Refresh the watch data"
-            git push
-            # ask GitHub Pages to publish the new data right away
-            curl -fsS -X POST -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" \
-              "https://api.github.com/repos/${{ github.repository }}/pages/builds" >/dev/null \
-              || echo "Pages will publish from the push."
+            git push   # the push publishes the site again
           fi
