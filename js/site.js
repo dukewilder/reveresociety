@@ -21,7 +21,7 @@
   var live = /(^|\.)(reveresociety\.org|github\.io)$/.test(location.hostname);
   document.querySelectorAll('form[data-thanks]').forEach(function (f) {
     var k = f.querySelector('input[name="access_key"]');
-    if (k) { k.value = key; }
+    if (k && key) { k.value = key; }
     f.addEventListener('submit', function (e) {
       if (!live) { e.preventDefault(); location.href = f.getAttribute('data-thanks'); return; }
       var b = f.querySelector('button[type="submit"]');
@@ -38,15 +38,34 @@
     b.setAttribute('data-label', b.textContent);
   });
 
-  // An email typed on the home page carries into the Add Your Name form.
-  var params = new URLSearchParams(location.search);
-  var email = params.get('email');
+  // An email typed on the home page carries into the Add Your Name form. With scripts on it travels in
+  // sessionStorage, so the address never appears in a web address; without them the form falls back to ?email=.
+  var hero = document.querySelector('.hero-form');
+  if (hero) {
+    hero.addEventListener('submit', function (e) {
+      var v = hero.querySelector('input[type="email"]').value;
+      try { sessionStorage.setItem('revere-email', v); e.preventDefault(); location.href = hero.getAttribute('action'); } catch (err) {}
+    });
+  }
+  var email = new URLSearchParams(location.search).get('email');
+  try { email = email || sessionStorage.getItem('revere-email'); sessionStorage.removeItem('revere-email'); } catch (err) {}
   var field = document.querySelector('#join-email');
   if (email && field) {
     field.value = email;
     var first = document.querySelector('#join-first');
     if (first) { first.focus(); }
   }
+
+  // Ages on the emergencies page stay current between rebuilds of the site.
+  document.querySelectorAll('[data-since]').forEach(function (el) {
+    var p = el.getAttribute('data-since').split('-');
+    var d = new Date(+p[0], +p[1] - 1, +p[2]), now = new Date();
+    var m = (now.getFullYear() - d.getFullYear()) * 12 + now.getMonth() - d.getMonth() - (now.getDate() < d.getDate() ? 1 : 0);
+    if (m < 0) { return; }
+    var yrs = Math.floor(m / 12);
+    if (el.hasAttribute('data-bare')) { el.textContent = String(yrs); return; }
+    el.textContent = yrs >= 1 ? yrs + (yrs === 1 ? ' year' : ' years') : m + (m === 1 ? ' month' : ' months');
+  });
 
   var y = document.querySelector('[data-year]');
   if (y) { y.textContent = new Date().getFullYear(); }
