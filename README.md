@@ -23,7 +23,8 @@ Every page opens without .html on the end. reveresociety.org/about shows about.h
 | /library | library.html | Read the originals |
 | /faq | faq.html | Questions and answers |
 | /press | press.html | Press. The logo files are in **img/logos/**. |
-| /join | join.html | Add your name |
+| /join | join.html | Join the Society |
+| /posts | posts.html | The posts a member can take |
 | /tip | tip.html | Send a tip |
 | /contact | contact.html | Contact |
 | /privacy and /terms | privacy.html, terms.html | Privacy policy and terms of use |
@@ -78,6 +79,15 @@ The count of laws works without a key. A free key makes it more reliable.
 ### Before Claude rebuilds the site
 
 The morning refresh changes the files in **data**. Claude copies that folder from this repository into the build before publishing, so a rebuild never rolls the data back.
+
+## Members
+
+Each "New name on the roll" email shows the new member's name, email address, ZIP code, post, whether they want a partner and that they took the pledge. Keep every member in one spreadsheet, one row each, with the date they joined.
+
+1. **Partners.** When two members with the same post and nearby ZIP codes have both asked for a partner, send one email to both of them with their first names and email addresses, introducing them.
+2. **Word to a post.** When a vote, a rule or an emergency touches a post, email the members who hold it, with their addresses in the BCC line.
+3. **The roll call.** On April 18, email every member and ask what their post saw that year. Gather the answers into an issue of The Midnight Ride.
+4. **Changes.** When a member writes to change a post or leave, update or delete their row.
 
 ## The forms
 

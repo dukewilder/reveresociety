@@ -23,11 +23,32 @@
     var k = f.querySelector('input[name="access_key"]');
     if (k && key) { k.value = key; }
     f.addEventListener('submit', function (e) {
+      // A new member's post goes to the welcome page in sessionStorage, never in the address.
+      var post = f.querySelector('select[name="post"]');
+      if (post && post.selectedIndex > 0) {
+        try { sessionStorage.setItem('revere-post', post.options[post.selectedIndex].getAttribute('data-post')); } catch (err) {}
+      }
       if (!live) { e.preventDefault(); location.href = f.getAttribute('data-thanks'); return; }
       var b = f.querySelector('button[type="submit"]');
       if (b) { b.disabled = true; b.textContent = 'Sending'; }
     });
   });
+  // The welcome page names the post a new member chose and points the links at its part of the posts page.
+  var postLine = document.querySelector('[data-post-line]');
+  if (postLine) {
+    var postNames = { town: 'your city council or town board', county: 'your county government', school: 'your school board',
+                      state: 'your state legislators', congress: 'your members of Congress', agency: 'a federal agency' };
+    var pk = null;
+    try { pk = sessionStorage.getItem('revere-post'); } catch (err) {}
+    if (pk && postNames[pk]) {
+      postLine.textContent = 'You chose ';
+      var strong = document.createElement('strong');
+      strong.textContent = postNames[pk];
+      postLine.appendChild(strong);
+      postLine.appendChild(document.createTextNode(' as your post. Start there this week.'));
+      document.querySelectorAll('[data-post-link]').forEach(function (l) { l.setAttribute('href', '/posts#' + pk); });
+    }
+  }
   // A page restored from the back button gets its buttons back.
   window.addEventListener('pageshow', function () {
     document.querySelectorAll('form[data-thanks] button[type="submit"][disabled]').forEach(function (b) {

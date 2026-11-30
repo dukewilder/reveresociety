@@ -599,3 +599,11 @@ footer{border-top:1px solid var(--rule-soft);padding:64px 0 32px;margin-top:auto
   .btn{padding:0 18px;letter-spacing:.2em;text-indent:.2em}
   .zip .btn,.actions .btn,.link-list .btn{white-space:normal;height:auto;min-height:50px;padding:14px 18px;text-align:center;line-height:1.4}
 }
+
+/* membership: the pledge inside the join form */
+.pledge{border-top:1px solid var(--rule-soft);border-bottom:1px solid var(--rule-soft);padding:24px 0 22px}
+.pledge .kicker{margin-bottom:12px}
+.pledge-text{font-family:var(--display);font-size:21px;line-height:1.45;color:var(--parchment)}
+.join-roll .prose{margin-bottom:44px}
+.join-roll .prose h2{margin-top:0;text-align:left;background-position:left top}
+@media (max-width:760px){.pledge-text{font-size:19px}}
