@@ -1,7 +1,11 @@
 {
  "name": "The Revere Society",
  "short_name": "Revere",
+ "id": "/",
  "start_url": "/",
+ "scope": "/",
+ "lang": "en",
+ "description": "Five principles for free and self-governing people.",
  "display": "standalone",
  "background_color": "#0E1421",
  "theme_color": "#0E1421",
