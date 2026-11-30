@@ -84,7 +84,7 @@ select.field option{background:var(--midnight)}
 
 /* hero */
 .hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:var(--s4);min-height:600px;padding-top:var(--s4);padding-bottom:var(--s4)}
-.hero h1{font-size:clamp(50px,5.6vw,84px)}
+.hero h1{font-size:clamp(50px,5.6vw,80px)}
 .hero .lede{margin:28px 0 36px;max-width:32ch}
 .hero-form{display:flex;gap:10px;max-width:520px}
 .hero-form .field{flex:1}
