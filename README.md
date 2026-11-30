@@ -23,7 +23,8 @@ Every page opens without .html on the end. reveresociety.org/about shows about.h
 | /library | library.html | Read the originals |
 | /faq | faq.html | Questions and answers |
 | /press | press.html | Press. The logo files are in **img/logos/**. |
-| /join | join.html | Join the Society |
+| /join | join.html | Join The Revere Society |
+| /roll | roll.html | Answer the roll, open each April 18 for a week |
 | /posts | posts.html | The posts a member can take |
 | /tip | tip.html | Send a tip |
 | /contact | contact.html | Contact |
@@ -82,11 +83,9 @@ The morning refresh changes the files in **data**. Claude copies that folder fro
 
 ## Members
 
-Each "New name on the roll" email shows the new member's name, email address, ZIP code, post and that they took the pledge. Keep every member in one spreadsheet, one row each, with the date they joined.
+Nothing here needs you. Each new member arrives as a "New name on the roll" email with their name, email address, ZIP code, the things they chose to do and that they took the pledge. Each April 18 the roll opens on the site for a week by itself, and every answer arrives as an "Answered the roll" email.
 
-1. **Reports.** Members send what their post turns up through the tip form. When a report holds up, publish it in The Midnight Ride, and ask the member first whether they want their name on it.
-2. **The roll call.** On April 18, email every member and ask them to reply to renew the pledge for another year. Mark the date each one answers.
-3. **Changes.** When a member writes to change a post or leave, update or delete their row.
+The form service is free for 250 emails a month. If joins and answers to the roll ever pass that, Web3Forms stops taking new ones until the next month, and its paid plan takes thousands.
 
 ## The forms
 

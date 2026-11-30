@@ -23,31 +23,49 @@
     var k = f.querySelector('input[name="access_key"]');
     if (k && key) { k.value = key; }
     f.addEventListener('submit', function (e) {
-      // A new member's post goes to the welcome page in sessionStorage, never in the address.
-      var post = f.querySelector('select[name="post"]');
-      if (post && post.selectedIndex > 0) {
-        try { sessionStorage.setItem('revere-post', post.options[post.selectedIndex].getAttribute('data-post')); } catch (err) {}
+      // The join form needs at least one thing the member will do.
+      var group = f.querySelector('[data-need-one]');
+      if (group) {
+        var picked = [].map.call(group.querySelectorAll('input[data-choice]:checked'), function (c) { return c.getAttribute('data-choice'); });
+        var msg = group.querySelector('[data-need-one-msg]');
+        if (!picked.length) {
+          e.preventDefault();
+          if (msg) msg.hidden = false;
+          group.querySelector('input').focus();
+          return;
+        }
+        if (msg) msg.hidden = true;
+        // The choices go to the welcome page in sessionStorage, never in the address.
+        try { sessionStorage.setItem('revere-choices', JSON.stringify(picked)); } catch (err) {}
       }
       if (!live) { e.preventDefault(); location.href = f.getAttribute('data-thanks'); return; }
       var b = f.querySelector('button[type="submit"]');
       if (b) { b.disabled = true; b.textContent = 'Sending'; }
     });
   });
-  // The welcome page names the post a new member chose and points the links at its part of the posts page.
-  var postLine = document.querySelector('[data-post-line]');
-  if (postLine) {
-    var postNames = { town: 'your city council or town board', county: 'your county government', school: 'your school board',
-                      state: 'your state legislators', congress: 'your members of Congress', agency: 'a federal agency' };
-    var pk = null;
-    try { pk = sessionStorage.getItem('revere-post'); } catch (err) {}
-    if (pk && postNames[pk]) {
-      postLine.textContent = 'You chose ';
-      var strong = document.createElement('strong');
-      strong.textContent = postNames[pk];
-      postLine.appendChild(strong);
-      postLine.appendChild(document.createTextNode(' as your post. Start there this week.'));
-      document.querySelectorAll('[data-post-link]').forEach(function (l) { l.setAttribute('href', '/posts#' + pk); });
+  // The welcome page lists where to start on each thing the new member chose.
+  var starts = document.querySelector('[data-choices]');
+  if (starts) {
+    var chosen = [];
+    try { chosen = JSON.parse(sessionStorage.getItem('revere-choices') || '[]'); } catch (err) {}
+    var shown = 0;
+    chosen.forEach(function (k) {
+      var li = starts.querySelector('li[data-choice="' + k + '"]');
+      if (li) { li.hidden = false; shown++; }
+    });
+    if (shown) {
+      starts.hidden = false;
+      var generic = document.querySelector('[data-no-choices]');
+      if (generic) generic.hidden = true;
     }
+  }
+  // The roll is open for a week from April 18 by the reader's own calendar.
+  var rollOpen = document.querySelector('[data-roll-open]');
+  if (rollOpen) {
+    var now = new Date();
+    var open = now.getMonth() === 3 && now.getDate() >= 18 && now.getDate() <= 25;
+    rollOpen.hidden = !open;
+    document.querySelector('[data-roll-closed]').hidden = open;
   }
   // A page restored from the back button gets its buttons back.
   window.addEventListener('pageshow', function () {

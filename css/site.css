@@ -607,3 +607,24 @@ footer{border-top:1px solid var(--rule-soft);padding:64px 0 32px;margin-top:auto
 .join-roll .prose{margin-bottom:44px}
 .join-roll .prose h2{margin-top:0;text-align:left;background-position:left top}
 @media (max-width:760px){.pledge-text{font-size:19px}}
+
+/* membership: the list a new member chooses from */
+.choices{border:0;margin:0;padding:0;min-width:0}
+.choices legend{padding:0;margin-bottom:6px}
+.choices .fine{margin:0 0 14px}
+.choice-h{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--silver);margin:18px 0 10px}
+.choices .check{margin-bottom:12px}
+.need-one{color:var(--lantern);font-size:15px;margin-top:6px}
+/* welcome: where to start on each choice */
+.starts{list-style:none;margin:0 0 28px;padding:0}
+.starts li{padding:14px 0;border-top:1px solid var(--rule-soft)}
+.starts li:last-child{border-bottom:1px solid var(--rule-soft)}
+.starts a{display:block;font-family:var(--display);font-size:22px;line-height:1.25}
+.starts span{display:block;color:var(--text-soft);font-size:16px;margin-top:4px}
+/* the roll call */
+.roll-call{max-width:640px;margin:0 auto}
+.roll-closed{text-align:center}
+.roll-date{font-family:var(--display);font-size:30px;line-height:1.2;margin-bottom:28px}
+.roll-closed .actions{justify-content:center}
+.roll-closed .fine{margin-top:20px}
+.center-actions{justify-content:center}
