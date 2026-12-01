@@ -534,7 +534,7 @@ footer{border-top:1px solid var(--rule-soft);padding:64px 0 32px;margin-top:auto
   .card h3{margin:6px 0 6px}
   .card p:not(.kicker){max-width:none;font-size:16.5px}
   .card p:not(.kicker):not(.card-tool){margin-bottom:0}
-  .card-tool{flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:4px 12px;border-top:0;padding-top:12px;margin:0}
+  .card-tool{align-items:flex-start;gap:6px;border-top:0;padding-top:12px;margin:0}
   .card-tool .kicker{text-indent:0}
   .card-tool a{text-indent:0;letter-spacing:.16em;font-size:12.5px}
   .after-grid{text-align:left;margin-top:32px}
