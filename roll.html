@@ -31,7 +31,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/LibreCaslonDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/LibreCaslonText-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=c7f302e0">
+<link rel="stylesheet" href="/css/site.css?v=f923fe0a">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://reveresociety.org/#org", "name": "The Revere Society", "url": "https://reveresociety.org/", "logo": "https://reveresociety.org/img/seal-512.png", "email": "contact@reveresociety.org", "slogan": "Eternal Vigilance", "description": "The Revere Society reads the record on whoever holds power, sends free people what it finds, and gives them the tools to keep watch where they live.", "sameAs": ["https://x.com/reveresoc", "https://www.instagram.com/reveresoc", "https://www.facebook.com/reveresoc", "https://substack.com/@reveresoc"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://reveresociety.org/"}, {"@type": "ListItem", "position": 2, "name": "Answer the roll", "item": "https://reveresociety.org/roll"}]}]}</script>
 </head>
 <body>
@@ -52,7 +52,7 @@
 <p>Revere’s watch kept its turns through the winter of 1774 and was ready when the soldiers marched on the night of April 18, 1775. The roll stays open on this page for a week from that date. Answer with your name, and tell us what you kept watch on this year if you like.</p>
 </div></article>
 <section class="wrap pb"><div class="roll-call">
-<div data-roll-open><div class="framed form-card"><div class="inner"><form action="https://api.web3forms.com/submit" method="POST" data-thanks="/roll-answered">
+<div data-roll-open><div class="framed form-card"><div class="inner"><form data-roll="roll" action="https://api.web3forms.com/submit" method="POST" data-thanks="/roll-answered">
 <input type="hidden" name="access_key" value="d61fc8e5-20a8-4da2-b646-47473bc7dfe4">
 <input type="hidden" name="form" value="roll">
 <input type="hidden" name="subject" value="Answered the roll">
@@ -66,7 +66,8 @@
 <div class="full"><label class="label" for="roll-year">What did you keep watch on this year? <span class="opt">(optional)</span></label><textarea class="field" id="roll-year" name="this_year" rows="4"></textarea></div>
 <div class="full pledge"><p class="kicker">The pledge</p><p class="pledge-text">I hold the five principles of The Revere Society as my own. I will keep the watch I have chosen, read the record before I judge it, and raise the alarm when I see power taken that was never given.</p></div>
 <label class="check full"><input type="checkbox" id="roll-pledge" name="pledge" value="renewed" required><span>I renew the pledge.</span></label>
-<div class="full"><button class="btn" type="submit">Answer the roll</button></div>
+<div class="full"><p class="need-one" data-roll-missing role="alert" hidden>That email is not on the roll. Use the address you joined with, or <a href="/join">join The Revere Society</a>.</p>
+<button class="btn" type="submit">Answer the roll</button></div>
 </div>
 </form></div></div></div>
 <div data-roll-closed hidden class="roll-closed"><p class="roll-date">The roll opens on April 18.</p>
@@ -81,7 +82,7 @@
 <p class="motto"><img src="/img/motto-parchment.svg" alt="Eternal Vigilance" width="290" height="13"></p>
 <p class="legal"><span>&copy; <span data-year>2026</span> The Revere Society</span><a href="mailto:contact@reveresociety.org">contact@reveresociety.org</a><a href="/press">Press</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></p>
 </div></footer>
-<script src="/js/config.js?v=c506ef04" defer></script>
-<script src="/js/site.js?v=bcb53989" defer></script>
+<script src="/js/config.js?v=d16886e4" defer></script>
+<script src="/js/site.js?v=50d54458" defer></script>
 </body>
 </html>

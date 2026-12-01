@@ -19,6 +19,41 @@
   // they go straight to the thank-you page so every page can be tried without sending anything.
   var key = window.REVERE_FORMS_KEY || '';
   var live = /(^|\.)(reveresociety\.org|github\.io)$/.test(location.hostname);
+  var rollUrl = window.REVERE_ROLL_URL || '';
+  var save = function (k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (err) {} };
+  var load = function (k, store) { try { return JSON.parse((store || sessionStorage).getItem(k) || 'null'); } catch (err) { return null; } };
+
+  // The roll is a Google Sheet behind a small script. It numbers each new member and records each renewal.
+  // One retry covers a slow first answer; after that the form falls back to Web3Forms so no name is lost.
+  var toRoll = function (data) {
+    var once = function () {
+      var ctl = window.AbortController ? new AbortController() : null;
+      var t = setTimeout(function () { if (ctl) { ctl.abort(); } }, 20000);
+      return fetch(rollUrl, { method: 'POST', body: JSON.stringify(data), signal: ctl ? ctl.signal : undefined })
+        .then(function (r) { clearTimeout(t); return r.json(); })
+        .then(function (j) { if (!j || !j.ok) { throw new Error('roll'); } return j; });
+    };
+    return once().catch(function () { return new Promise(function (ok) { setTimeout(ok, 1500); }).then(once); });
+  };
+  var val = function (f, name) { var el = f.querySelector('[name="' + name + '"]'); return el ? el.value.trim() : ''; };
+  var rollData = function (f, kind) {
+    var d = { type: kind, first_name: val(f, 'first_name'), last_name: val(f, 'last_name'), email: val(f, 'email') };
+    var bot = f.querySelector('input[name="botcheck"]');
+    if (bot && bot.checked) { d.botcheck = 'on'; }
+    if (kind === 'join') {
+      var picked = function (g) {
+        return [].map.call(f.querySelectorAll('input[data-group="' + g + '"]:checked'), function (c) { return c.value; });
+      };
+      d.zip = val(f, 'zip'); d.watch = picked('watch'); d.also = picked('do');
+      var ride = f.querySelector('input[name="midnight_ride"]');
+      d.midnight_ride = !!(ride && ride.checked);
+      d.pledge = f.querySelector('input[name="pledge"]:checked') ? 'taken' : '';
+    } else {
+      d.this_year = val(f, 'this_year');
+      d.pledge = f.querySelector('input[name="pledge"]:checked') ? 'renewed' : '';
+    }
+    return d;
+  };
   document.querySelectorAll('form[data-thanks]').forEach(function (f) {
     var k = f.querySelector('input[name="access_key"]');
     if (k && key) { k.value = key; }
@@ -48,6 +83,26 @@
       }
       var b = f.querySelector('button[type="submit"]');
       if (b) { b.disabled = true; b.textContent = 'Sending'; }
+      var kind = f.getAttribute('data-roll');
+      if (!kind || !rollUrl) { return; }
+      e.preventDefault();
+      var data = rollData(f, kind);
+      var missing = f.querySelector('[data-roll-missing]');
+      if (missing) { missing.hidden = true; }
+      toRoll(data).then(function (res) {
+        if (kind === 'roll' && res.found === false) {
+          if (missing) { missing.hidden = false; }
+          if (b) { b.disabled = false; b.textContent = b.getAttribute('data-label') || 'Answer the roll'; }
+          return;
+        }
+        save('revere-member', res);
+        location.href = f.getAttribute('data-thanks');
+      }).catch(function () {
+        // The roll could not be reached. Web3Forms emails the submission instead, and the welcome page tries the roll again.
+        try { localStorage.setItem('revere-pending', JSON.stringify(data)); } catch (err) {}
+        save('revere-member', { queued: true });
+        HTMLFormElement.prototype.submit.call(f);
+      });
     });
   });
   // The welcome page lists where to start on each thing the new member chose.
@@ -65,6 +120,90 @@
       var generic = document.querySelector('[data-no-choices]');
       if (generic) generic.hidden = true;
     }
+  }
+  // The welcome page shows the new member's number and card. A join that fell back to Web3Forms is sent to the roll again here.
+  var note = document.querySelector('[data-member]');
+  if (note) {
+    var show = function (m) {
+      if (m && m.k) {
+        note.querySelector('[data-member-key]').textContent = m.k;
+        note.querySelector('[data-member-card]').href = '/card#' + m.k;
+        note.hidden = false;
+        document.querySelector('[data-member-queued]').hidden = true;
+      } else if (m && m.existing) {
+        document.querySelector('[data-member-existing]').hidden = false;
+      } else if (m && m.queued) {
+        document.querySelector('[data-member-queued]').hidden = false;
+      }
+    };
+    var member = load('revere-member');
+    show(member);
+    var pending = load('revere-pending', localStorage);
+    if (pending && rollUrl) {
+      toRoll(pending).then(function (res) {
+        try { localStorage.removeItem('revere-pending'); } catch (err) {}
+        save('revere-member', res);
+        show(res);
+      }).catch(function () {});
+    }
+  }
+  var renewed = document.querySelector('[data-renewed]');
+  if (renewed) { var rm = load('revere-member'); renewed.hidden = !(rm && rm.found); }
+  // The member card. The address carries the member's key after the #, so it never reaches a server log.
+  // The card asks the live roll for the name, so a card for someone no longer on the roll stops opening.
+  var card = document.querySelector('[data-card]');
+  if (card) {
+    window.addEventListener('hashchange', function () { location.reload(); });
+    document.addEventListener('DOMContentLoaded', function () {
+      var q = function (sel) { return document.querySelector(sel); };
+      var status = q('[data-card-status]');
+      var key = decodeURIComponent(location.hash.replace(/^#/, '')).toUpperCase().replace(/[^0-9A-Z]/g, '');
+      var missing = function () { status.hidden = true; q('[data-card-missing]').hidden = false; };
+      if (key.length !== 8 || !rollUrl) { missing(); return; }
+      var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      var ORD = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth',
+                 'thirteenth', 'fourteenth', 'fifteenth', 'sixteenth', 'seventeenth', 'eighteenth', 'nineteenth', 'twentieth'];
+      var dayWord = function (d) { return d <= 20 ? ORD[d - 1] : (d < 30 ? 'twenty-' + ORD[d - 21] : (d === 30 ? 'thirtieth' : 'thirty-first')); };
+      fetch(rollUrl + '?a=card&k=' + encodeURIComponent(key))
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (!d || !d.ok) { missing(); return; }
+          var p = d.joined.split('-');
+          q('[data-card-name]').textContent = d.first + ' ' + d.last;
+          q('[data-card-joined]').textContent = 'this ' + dayWord(+p[2]) + ' day of ' + MONTHS[+p[1] - 1] + ',\u00a0' + p[0];
+          q('[data-card-key]').textContent = d.k;
+          var years = d.renewed || [];
+          var yl = q('[data-card-years]');
+          yl.textContent = years.length ? 'Answered the roll in ' + years.join(', ') : '';
+          yl.hidden = !years.length;
+          if (window.qrcode) {
+            var qr = window.qrcode(0, 'M');
+            qr.addData(location.origin + '/card#' + d.k);
+            qr.make();
+            q('[data-card-qr]').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true, alt: 'Code that opens this card on the live roll' })
+              .replace(/fill="black"/g, 'fill="#0E1421"').replace(/fill="white"/g, 'fill="none"');
+          }
+          var now = new Date();
+          status.textContent = 'On the roll. Checked against the live roll on ' + MONTHS[now.getMonth()] + ' ' + now.getDate() + ', ' + now.getFullYear() + '.';
+          document.title = d.first + ' ' + d.last + ' | The Revere Society';
+          card.hidden = false;
+          q('[data-card-actions]').hidden = false;
+          // A long name steps down in size until it fits on one line, never below the 28 px the brand book sets
+          // for Libre Caslon Display; past that it wraps.
+          var name = q('[data-card-name]'), size = 72, unit = card.clientWidth / 850;
+          var floor = Math.max(40, Math.ceil(28 / unit));
+          name.style.setProperty('--fs', size);
+          while (name.scrollWidth > name.clientWidth + 1 && size - 2 >= floor) { size -= 2; name.style.setProperty('--fs', size); }
+          if (name.scrollWidth > name.clientWidth + 1) { name.classList.add('wrap'); }
+        })
+        .catch(function () { status.textContent = 'The roll could not be reached just now. Try again in a minute.'; });
+      q('[data-print]').addEventListener('click', function () { window.print(); });
+      q('[data-copy]').addEventListener('click', function (e) {
+        var b = e.currentTarget;
+        var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy the link'; }, 2000); };
+        if (navigator.clipboard) { navigator.clipboard.writeText(location.href).then(done, function () {}); }
+      });
+    });
   }
   // The roll is open for a week from April 18 by the reader's own calendar.
   var rollOpen = document.querySelector('[data-roll-open]');
