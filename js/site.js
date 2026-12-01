@@ -252,6 +252,26 @@
     el.textContent = yrs >= 1 ? yrs + (yrs === 1 ? ' year' : ' years') : m + (m === 1 ? ' month' : ' months');
   });
 
+  // Where the five principles come from stays folded on the Principles page until a link points to it.
+  // The old address of the section, #where-they-come-from, still opens it.
+  var origins = document.querySelector('[data-origins]');
+  if (origins) {
+    var openOrigins = function () {
+      var h = location.hash;
+      if (h === '#where-they-come-from') {
+        h = '#' + origins.parentNode.parentNode.id;
+        try { history.replaceState(null, '', h); } catch (e) {}
+      }
+      if (h && h.slice(1) === origins.parentNode.parentNode.id) {
+        origins.open = true;
+        origins.parentNode.parentNode.scrollIntoView();
+      }
+    };
+    openOrigins();
+    window.addEventListener('hashchange', openOrigins);
+    window.addEventListener('beforeprint', function () { origins.open = true; });
+  }
+
   var y = document.querySelector('[data-year]');
   if (y) { y.textContent = new Date().getFullYear(); }
 })();
