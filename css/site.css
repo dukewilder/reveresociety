@@ -80,7 +80,7 @@ strong{font-weight:700}
 .kicker{font-family:var(--text);font-size:var(--fs-kicker);line-height:1.4;letter-spacing:.32em;text-transform:uppercase;color:var(--silver)}
 .is-centered .kicker,.kicker.is-centered{text-indent:.32em}
 .lede{font-size:var(--fs-lede);line-height:1.55;color:var(--text-soft)}
-.fine{font-size:14px;color:var(--silver);margin-top:14px}
+.fine{font-size:14px;color:var(--silver);margin-top:14px;text-wrap:balance}
 .fine a{color:var(--silver)}
 .text-link{display:inline-block;font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--parchment);text-decoration:underline;text-decoration-color:var(--lantern);text-decoration-thickness:1px;text-underline-offset:7px;line-height:1.9}
 .text-link:hover{color:var(--lantern-ink)}
@@ -142,6 +142,9 @@ select.field option{background:var(--midnight)}
 .m-emblem{height:140px}
 .m-seal{height:104px}
 .m-lanterns{height:128px}
+/* over The Midnight Ride's wordmark the lanterns close up into the lockup, as in the logo */
+.mark.m-lockup{margin-bottom:0}
+.page-head .m-lockup+h1{margin-top:0}
 .m-rider{height:76px}
 .m-row{display:flex;justify-content:center;gap:6px;margin:0 auto 26px}
 .m-row img{height:84px;width:84px}
@@ -207,8 +210,6 @@ select.field option{background:var(--midnight)}
 @media (hover:hover){.origins-more summary:hover h2{text-decoration:underline;text-decoration-color:var(--lantern);text-underline-offset:6px;text-decoration-thickness:1px}}
 @media (max-width:860px){.origins-more summary{justify-content:space-between}}
 @media (max-width:860px){.origins h3.o-h{gap:10px;margin-top:44px}.o-h img{width:48px;height:48px;margin-left:-6px}}
-.grid-foot{text-align:center;margin:48px 0 0}
-@media (max-width:860px){.grid-foot{text-align:left;margin-top:28px}}
 .grid-pair{display:grid;grid-template-columns:1fr 1fr;align-items:center;max-width:900px;margin:60px auto 0;text-align:center}
 .grid-pair>div{padding:8px 32px}
 .grid-pair>div+div{border-left:1px solid var(--rule)}
@@ -259,6 +260,7 @@ select.field option{background:var(--midnight)}
 .letter{text-align:center}
 .letter .kicker{text-indent:.32em}
 .letter .mark{margin-bottom:24px}
+.letter .mark.m-lockup{margin-bottom:0}
 .ride-name{margin:4px 0 0}
 .ride-name img,.page-head h1 img{height:clamp(62px,6.6vw,96px);width:auto;margin:0 auto}
 .letter .lede{max-width:38ch;margin:20px auto 32px}
@@ -271,7 +273,6 @@ select.field option{background:var(--midnight)}
 .prose h2:first-child{margin-top:0}
 .prose ul{margin:0 0 22px 1.1em}
 .prose li{margin-bottom:10px;font-size:var(--fs-prose)}
-.prose .closing{text-align:center;font-family:var(--display);font-size:clamp(28px,2.6vw,34px);line-height:1.2;margin-top:64px}
 .prose .actions{margin-top:40px;justify-content:center}
 .prose .after{margin:8px 0 0}
 .prose.lead-in{padding-bottom:44px}
@@ -300,9 +301,7 @@ select.field option{background:var(--midnight)}
 .prose .src-list a:not(.btn):not(.text-link){color:var(--silver);text-decoration-color:var(--rule);text-underline-offset:4px}
 .prose .src-list a:not(.btn):not(.text-link):hover{color:var(--parchment);text-decoration-color:var(--lantern)}
 .principle-foot{padding-bottom:var(--sec)}
-.principle-cta{max-width:var(--measure);margin:0 auto;text-align:center;padding-top:72px}
 main:has(> .solo:last-child)+footer{border-top:1px solid var(--rule-soft)}
-.principle-cta p{font-family:var(--display);font-size:clamp(26px,2.5vw,32px);line-height:1.2;margin-bottom:24px}
 .pager{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:88px auto 0;max-width:var(--list)}
 .pager a{display:flex;align-items:center;gap:18px;padding:20px 26px 20px 18px;border:1px solid var(--rule);text-decoration:none;transition:border-color .15s}
 .pager a>img{width:60px;height:60px;flex:none}
@@ -310,7 +309,6 @@ main:has(> .solo:last-child)+footer{border-top:1px solid var(--rule-soft)}
 .pager .next{text-align:right;flex-direction:row-reverse;padding:20px 18px 20px 26px}
 /* the close of a page in Midnight after its parchment reading */
 .paper+.principle-foot{padding-top:var(--sec)}
-.paper+.principle-foot .principle-cta{border-top:0;padding-top:0}
 /* a long essay opens on a drop capital and ends on the lozenge from the seal */
 .essay>p:first-of-type::first-letter{-webkit-initial-letter:3;initial-letter:3;font-family:var(--display);margin-right:.12em}
 @supports not ((initial-letter:3) or (-webkit-initial-letter:3)){
@@ -324,8 +322,6 @@ main:has(> .solo:last-child)+footer{border-top:1px solid var(--rule-soft)}
 /* ruled lists: the principles, the steps, the library and the questions share one pattern */
 .rlist{list-style:none;max-width:var(--list);margin:0 auto}
 .ritem{display:grid;grid-template-columns:150px 1fr;gap:40px;padding:var(--item-pad) 0;scroll-margin-top:96px}
-.rlist-single{max-width:var(--measure)}
-.rlist-single .ritem{grid-template-columns:1fr}
 .ri-side{padding-top:6px}
 .ri-side img{width:120px;height:120px;margin-top:-14px}
 .ri-side .ri-plate{display:block;width:150px;height:200px;margin:0 0 18px;object-fit:cover}
@@ -549,9 +545,6 @@ legend.label{padding:0}
 .steps2,.pushback{margin-top:64px}
 .pushback{border:1px solid var(--rule);padding:32px 36px}
 /* tool callouts on principle pages and the take action tiles */
-.tool-call{border:1px solid var(--rule);padding:24px 28px}
-.tool-call .tool-name{font-family:var(--display);font-size:clamp(24px,2.2vw,30px);line-height:1.15;color:var(--parchment);text-decoration:underline;text-decoration-color:var(--lantern);text-underline-offset:6px;text-decoration-thickness:1px}
-.tool-call p{margin:10px 0 0!important;font-size:var(--fs-body)!important;color:var(--text-soft)}
 .tools-row{max-width:var(--max);padding-bottom:calc(var(--sec) * .8)}
 .tools-row .lg-h{margin-top:0}
 .tgrid{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:24px}
@@ -590,6 +583,152 @@ footer{padding:64px 0 32px;margin-top:auto}
 .legal a{color:var(--silver);text-decoration:none}
 .legal a:hover{color:var(--parchment);text-decoration:underline;text-decoration-color:var(--lantern);text-underline-offset:3px}
 
+/* ---------------------------------------------------------------- design pass, December 2026 */
+/* the close of a reading page: one line and the button inside the double frame of the cards */
+.closer{padding-bottom:var(--sec)}
+.prose.ends{padding-bottom:88px}
+.closer-box{max-width:var(--list);margin:0 auto;border:1.5px solid var(--rule);padding:10px}
+.closer-in{border:1px solid var(--rule);padding:56px 40px 60px;text-align:center}
+.closer-in p{font-family:var(--display);font-size:clamp(28px,2.6vw,36px);line-height:1.2;max-width:24ch;margin:0 auto;text-wrap:balance}
+.closer-in .actions{justify-content:center;margin-top:30px}
+.closer-box+.pager{margin-top:24px}
+
+/* pictures: a landscape plate in a reading column spreads wider than the text on a wide screen and runs edge to edge on a phone;
+   a portrait plate in an essay hangs into the margin with the text running beside it */
+@media (min-width:1100px){
+  .prose>.plate:not(.plate-narrow){width:940px;max-width:none;margin-left:-120px;margin-right:-120px;clear:both}
+  .prose>.plate:not(.plate-narrow) figcaption{max-width:700px;margin-left:120px}
+  .essay>.plate-narrow{float:left;width:330px;margin:8px 44px 18px -150px}
+  .essay>.plate-narrow:nth-of-type(even){float:right;margin:8px -150px 18px 44px}
+}
+
+/* Why Revere: the night of April 18 falls on Midnight in the middle of the essay */
+.essay{display:flow-root}
+.prose.to-night{padding-bottom:96px}
+.night{padding:112px 0 112px}
+.night .prose{padding-bottom:0}
+.night-mark{display:block;width:104px;height:104px;margin:0 auto 40px}
+.paper.after-night{padding-top:104px}
+
+/* About: what the Society stands for, set on Midnight over the five emblems */
+.stand{padding:112px 0 104px;text-align:center}
+.stand-line{font-family:var(--display);font-size:clamp(28px,3vw,42px);line-height:1.24;max-width:28ch;margin:0 auto 56px;text-wrap:balance}
+.stand .p-strip{max-width:880px;margin:0 auto}
+.paper.after-stand{padding-top:96px}
+
+/* headings that hang in the margin beside the text, as in a printed book */
+.hang{position:relative}
+.prose .hang h2{text-align:left}
+@media (min-width:1240px){
+  .prose .hang>h2{position:absolute;right:calc(100% + 52px);top:2px;width:200px;margin:0;text-align:right;font-size:clamp(26px,2.2vw,30px);line-height:1.15}
+  .prose .hang>h2::after{content:"";display:block;width:36px;height:1px;background:var(--lantern);margin:18px 0 0 auto}
+  .prose .hang+.hang{margin-top:72px}
+}
+@media (max-width:1239px){.prose .hang>h2{margin:64px 0 22px}}
+
+/* The posts: an index of the six beside the Old South, then each post with its numeral and name beside the reading */
+.posts-top{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:72px;max-width:1040px;margin:0 auto;align-items:start}
+.posts-top .plate{margin:0}
+.posts-intro{font-size:var(--fs-prose);line-height:1.7;margin:0 0 40px}
+.post-index{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:32px;border-top:1px solid var(--rule)}
+.post-index li{border-bottom:1px solid var(--rule)}
+.post-index a{display:grid;grid-template-columns:40px 1fr;align-items:baseline;padding:15px 0;text-decoration:none}
+.post-index .n{font-family:var(--display);font-size:16px;letter-spacing:.06em;color:var(--silver)}
+.post-index .t{font-family:var(--display);font-size:21px;line-height:1.25;text-decoration:underline;text-decoration-color:var(--lantern);text-underline-offset:5px;text-decoration-thickness:1px}
+.post-index a:hover .t{text-decoration-thickness:2px}
+.post-list{max-width:1040px;margin:104px auto 0}
+.post{display:grid;grid-template-columns:280px minmax(0,1fr);gap:64px;padding:60px 0 64px;border-top:1px solid var(--rule);scroll-margin-top:84px}
+.post:last-child{border-bottom:1px solid var(--rule)}
+.post-h{position:sticky;top:116px;align-self:start}
+.post-h .n{display:block;font-family:var(--display);font-size:60px;line-height:1;color:var(--lantern-ink)}
+.post-h h2{font-size:var(--fs-item);line-height:1.15;margin:18px 0 0;text-align:left}
+.post-b>p{font-size:var(--fs-prose);line-height:1.7;margin:0}
+.watch{margin-top:30px;padding:26px 30px 28px;background:var(--tint);border-left:2px solid var(--lantern)}
+.watch .kicker{margin:0 0 10px}
+.watch p:not(.kicker){font-size:var(--fs-body);line-height:1.7;margin:0;color:var(--text-soft)}
+.watch p+p:not(.kicker){margin-top:14px}
+.post-list+.closer{padding-top:96px}
+@media (max-width:980px){.posts-top{grid-template-columns:1fr 280px;gap:44px}.post{grid-template-columns:220px minmax(0,1fr);gap:40px}}
+@media (max-width:860px){
+  .posts-top{grid-template-columns:1fr;gap:36px}
+  .posts-top .plate{max-width:none}
+  .post-index{grid-template-columns:1fr}
+  .post-list{margin-top:64px}
+  .post{grid-template-columns:1fr;gap:18px;padding:40px 0 44px}
+  .post-h{position:static;display:flex;align-items:baseline;gap:16px}
+  .post-h .n{font-size:36px}
+  .post-h h2{margin:0}
+  .watch{padding:20px 20px 22px}
+  .post-list+.closer{padding-top:56px}
+}
+
+/* Take Action: the four habits as numbered columns under Faneuil Hall */
+.habits-sec{max-width:1040px;margin:0 auto}
+.habits-sec>h2{font-size:var(--fs-h2-prose);text-align:center;margin:0 0 44px;scroll-margin-top:96px}
+.habits-sec>.plate{max-width:940px;margin:0 auto 72px}
+.habits-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:64px 72px}
+.habits-grid li{border-top:1px solid var(--rule);padding-top:28px;scroll-margin-top:96px}
+.habits-grid .n{display:block;font-family:var(--display);font-size:56px;line-height:1;color:var(--lantern-ink)}
+.habits-grid h3{font-size:var(--fs-item);line-height:1.15;margin:18px 0 14px}
+.habits-grid p{font-size:var(--fs-body);line-height:1.7;color:var(--text-soft)}
+.habits-sec+.closer{padding-top:104px}
+.closer-note{font-family:var(--text)!important;font-size:var(--fs-body)!important;line-height:1.65!important;color:var(--text-soft);max-width:46ch!important;margin:18px auto 0!important}
+.closer-note a{color:var(--parchment);text-decoration:underline;text-decoration-color:var(--lantern);text-underline-offset:3px;text-decoration-thickness:1px}
+@media (max-width:860px){.habits-sec>h2{text-align:left;margin-bottom:28px}.habits-sec>.plate{margin-bottom:44px}.habits-grid{grid-template-columns:1fr;gap:44px}.habits-grid .n{font-size:42px}.habits-sec+.closer{padding-top:56px}}
+
+/* principle pages: the essay on Parchment, the wrong it answers on Midnight, then the tool, the call to join, and the pages either side */
+.origin-band{padding:104px 0 112px}
+.origin-band .prose{padding-bottom:0}
+.origin-band .principle-prose h2.label-h{margin-top:0}
+.origin-band .band-link{margin:36px 0 0}
+.paper.after-band{padding-top:104px}
+.in-hands{max-width:var(--measure);margin:0 auto;padding-bottom:96px;text-align:center}
+.in-hands h2.label-h{font-family:var(--text);font-size:var(--fs-kicker);line-height:1.4;letter-spacing:.32em;text-indent:.32em;text-transform:uppercase;color:var(--silver);margin:0 0 20px}
+.in-hands .tool-name{font-family:var(--display);font-size:clamp(32px,3.4vw,46px);line-height:1.1;text-decoration:underline;text-decoration-color:var(--lantern);text-underline-offset:9px;text-decoration-thickness:1px}
+.in-hands .tool-name:hover{text-decoration-thickness:2px}
+.in-hands .tool-line{font-size:var(--fs-prose);line-height:1.6;color:var(--text-soft);max-width:34ch;margin:22px auto 0;text-wrap:balance}
+.principle-foot .closer-box{margin-top:0}
+@media (max-width:860px){.origin-band{padding:64px 0 68px}.paper.after-band{padding-top:60px}.in-hands{text-align:left;padding-bottom:56px}.in-hands h2.label-h{text-indent:0}.in-hands .tool-line{margin-left:0}}
+
+/* tool pages: the principle each tool serves sits above its title, and every tool page closes on all five tools */
+.page-head .kicker a{color:var(--parchment);text-decoration:underline;text-decoration-color:var(--lantern);text-underline-offset:5px;text-decoration-thickness:1px}
+.page-head .kicker a:hover{text-decoration-thickness:2px}
+.tool+.tools-end{margin-top:calc(-1 * var(--sec) + 24px)}
+.tools-end{max-width:var(--list);margin:0 auto;padding:56px 0 var(--sec);border-top:1px solid var(--rule)}
+.tools-end .lg-h{text-align:center;margin:0 0 30px}
+.tools-end a[aria-current] .t{text-decoration:none;color:var(--silver)}
+.tools-end a[aria-current] img{opacity:.45}
+@media (max-width:860px){.tools-end{padding-top:40px}.tools-end .lg-h{text-align:left}}
+
+/* the Library runs down a thin line in order of publication, each year in Lantern Deep */
+@media (min-width:1100px){
+  .lib-list{position:relative}
+  .lib-list::before{content:"";position:absolute;left:-44px;top:calc(var(--item-pad) + 4px);bottom:calc(var(--item-pad) + 60px);width:1px;background:var(--rule)}
+  .lib-list .ritem{position:relative}
+  .lib-list .ritem::before{content:"";position:absolute;left:-48px;top:calc(var(--item-pad) + 222px);width:9px;height:9px;border-radius:50%;background:#EFE7D6;border:1px solid var(--line-hover)}
+}
+.lib-list .ri-year{font-size:30px;color:var(--lantern-ink)}
+.lib-closer{padding-top:88px}
+@media (max-width:860px){.lib-closer{padding-top:48px}}
+
+/* phones: a landscape plate in a reading column runs edge to edge, and the close sits in a tighter frame with full-width buttons */
+@media (max-width:860px){
+  .prose>.plate:not(.plate-narrow),.habits-sec>.plate{margin-left:calc(-1 * var(--gutter));margin-right:calc(-1 * var(--gutter))}
+  .prose>.plate:not(.plate-narrow) figcaption,.habits-sec>.plate figcaption{padding:0 var(--gutter)}
+  .closer-box{padding:7px}
+  .closer-in{padding:38px 20px 40px}
+  .closer-in p{font-size:27px}
+  .closer-in .actions{flex-direction:column;align-items:stretch;margin-top:26px}
+  .closer-note{font-size:16.5px!important}
+  .prose.ends{padding-bottom:52px}
+  .prose.to-night{padding-bottom:64px}
+  .night{padding:72px 0 76px}
+  .night-mark{width:84px;height:84px;margin-bottom:28px}
+  .paper.after-night,.paper.after-stand{padding-top:64px}
+  .stand{padding:72px 0 64px}
+  .stand-line{margin-bottom:40px}
+}
+
 /* ---------------------------------------------------------------- tablet */
 @media (max-width:1140px){
   .nav .wrap{height:72px}
@@ -619,6 +758,7 @@ footer{padding:64px 0 32px;margin-top:auto}
   .btn{height:50px;font-size:13px}
   .actions .btn{flex:1 1 100%}
   .inline-form,.hero-form{flex-direction:column;max-width:none}
+  .inline-form .field,.hero-form .field{text-align:center}
   .inline-form .field,.hero-form .field{flex:none}
 
   .hero .wrap{grid-template-columns:1fr;min-height:0;padding-top:24px;padding-bottom:var(--sec);gap:8px}
@@ -671,7 +811,6 @@ footer{padding:64px 0 32px;margin-top:auto}
   .quote{text-align:left;border-left:1px solid var(--rule);padding-left:20px;margin-bottom:36px}
   .quote .quote-note{margin-left:0!important}
   .revere-note{text-align:left;padding:22px 22px}
-  .principle-cta{text-align:left;padding-top:52px}
   .pager{grid-template-columns:1fr;margin-top:56px;gap:12px}
   .pager .next{text-align:left;order:-1;flex-direction:row;padding:18px 22px 18px 14px}
   .pager a{padding:18px 22px 18px 14px;gap:14px}
@@ -815,7 +954,13 @@ footer{padding:64px 0 32px;margin-top:auto}
 @media print{
   :root{--parchment:#000;--text-soft:#222;--silver:#555;--rule:#bbb;--rule-soft:#ddd}
   html,.paper{background:#fff;color:#000}
-  .nav,footer,.skip,form,.head-form,.actions,.pager,.principle-foot,.band,.letter,.tools-row,.zip{display:none!important}
+  .nav,footer,.skip,form,.head-form,.actions,.pager,.principle-foot,.band,.letter,.tools-row,.zip,.closer,.tools-end,.in-hands,.night-mark,.post-index{display:none!important}
+  .night,.stand,.origin-band{background:#fff;color:#000;padding:16px 0}
+  .stand .p-strip img{filter:invert(1)}
+  .post-h{position:static}
+  .watch{background:none;border-left:1px solid #999}
+  .prose>.plate:not(.plate-narrow){width:auto;margin-left:0;margin-right:0}
+  .essay>.plate-narrow{float:none;margin:24px auto}
   .page-head{padding:0 0 24px}
   .page-head .mark{display:none}
   .paper:not(.section){padding-top:0}
