@@ -130,7 +130,7 @@ select.field option{background:var(--midnight)}
 .nav a.link{text-decoration:none;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--silver);padding:8px 0;border-bottom:1px solid transparent;white-space:nowrap}
 .nav a.link:hover,.nav a.link[aria-current="page"]{color:var(--parchment);border-bottom-color:var(--rule)}
 .nav .btn{height:42px;padding:0 18px;font-size:12px;letter-spacing:.2em;text-indent:.2em}
-.nav .nav-more{display:none}
+.nav .nav-more,.nav .nav-social{display:none}
 .menu-btn{display:none;background:none;border:1px solid var(--field);color:var(--parchment);height:40px;padding:0 16px;font-family:var(--text);font-size:12px;letter-spacing:.28em;text-indent:.28em;text-transform:uppercase;cursor:pointer}
 
 /* page head: mark, kicker, title, lede. Every inside page opens this way. */
@@ -743,6 +743,10 @@ footer{padding:64px 0 32px;margin-top:auto}
   .nav ul li.nav-cta{border:0;padding-top:20px}
   .nav a.link{display:block;padding:17px 0;font-size:13.5px;letter-spacing:.24em;border:0}
   .nav ul .btn{width:100%;height:52px;font-size:13px}
+  /* the accounts close the menu, side by side under a rule */
+  .nav ul li.nav-social{display:flex;flex-wrap:wrap;justify-content:center;gap:0 28px;border:0;border-top:1px solid var(--rule-soft);margin-top:30px;padding-top:12px}
+  .nav-social a{font-size:15.5px;line-height:20px;padding:12px 0;color:var(--text-soft);text-decoration:none}
+  .nav-social a:hover{color:var(--parchment);text-decoration:underline;text-decoration-color:var(--lantern);text-underline-offset:4px}
 }
 @media (max-width:980px){
   .grid{grid-template-columns:1fr 1fr}
