@@ -185,7 +185,8 @@ select.field option{background:var(--midnight)}
 
 /* statement band */
 .band{padding:var(--sec) 0;text-align:center}
-.band blockquote{font-family:var(--display);font-size:var(--fs-band);line-height:1.12;max-width:20ch;margin:0 auto;text-wrap:balance}
+.band .divider{width:200px;margin:0 auto}
+.band blockquote{font-family:var(--display);font-size:var(--fs-band);line-height:1.12;max-width:20ch;margin:28px auto 0;text-wrap:balance}
 .band .btn{margin-top:40px}
 
 /* split sections */
