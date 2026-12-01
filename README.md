@@ -89,9 +89,9 @@ The form service is free for 250 emails a month. If joins and answers to the rol
 
 ## The forms
 
-Web3Forms emails every submission to the Society's inbox, from the join form, the roll, The Midnight Ride signup, Send a tip, and Write to us. The access key is in **js/config.js**. Web3Forms marks it as safe to show in a public page. To send the forms somewhere else, make a new key at web3forms.com and paste it between the quote marks in that file.
+Web3Forms emails every submission to the Society's inbox, from the join form, the roll, Send a tip, and Write to us. The access key is in **js/config.js**. Web3Forms marks it as safe to show in a public page. To send the forms somewhere else, make a new key at web3forms.com and paste it between the quote marks in that file.
 
-The Midnight Ride's signup moves to Substack once the publication exists (see below).
+The Midnight Ride's signup forms on the home page and the newsletter page post straight to Substack (see below). When someone joins with the newsletter box ticked, the site sends their address to Substack as well.
 
 ## The domain
 
@@ -108,26 +108,30 @@ contact@reveresociety.org is live. The footer, the press page, the contact page,
 
 ## The Midnight Ride on Substack
 
-Every image Substack asks for is ready, at the size Substack wants. They are on the press page (reveresociety.org/press, under The Midnight Ride) and in **img/logos/**. Download each one to your computer first: open it from the press page, then right-click the picture and choose **Save Image As**.
+The Midnight Ride lives at **midnightride.reveresociety.org**, a Substack publication on the Society's own domain. Substack sends each issue, keeps the subscriber list, and sends every new subscriber a confirmation email. Its dashboard is at reveresoc.substack.com/publish.
 
-| File | Where it goes in Substack |
+Everything is set up and ready for the first issue:
+
+- **Name and description.** The publication is named The Midnight Ride and filed under U.S. Politics and History. Its short description and introduction come from the brand book.
+- **The site.** It runs Substack's Letter theme on Midnight. It has Lantern buttons and links, Libre Baskerville type, the Parchment wordmark, the two-lantern logo, square capital buttons, drop caps, and links to the previous and next issue.
+- **Navigation.** Home, The Revere Society (a link to reveresociety.org), Archive, and About. The Notes tab is hidden until there are notes to show. The homepage links to Join The Revere Society, The Five Principles, Take Action, and Why Revere.
+- **Pages.** The About page is written, the welcome page is on Midnight with the seal, and the privacy policy points to this site's.
+- **Email.** Issues come from The Midnight Ride with the navy banner on top and a footer that carries the sign-off and the links to join and follow. Welcome emails for new and imported subscribers and the page people see when they unsubscribe are written. Replies and reader email go to contact@reveresociety.org.
+- **Community.** Comments are on under posted rules. Readers must confirm their address, the subscriber count stays hidden, and AI tools may read the posts.
+
+Still yours to do, whenever you like:
+
+1. The **"How I make this" statement** (Settings, Details) is blank. Substack shows it when someone checks a post for AI text.
+2. The **mailing address** (Settings, Details) is Substack's own in San Francisco. Every email prints it at the bottom until you put in yours or a PO box.
+3. Substack's emails draw buttons and quote bars in Substack's own orange. The site's colors do not reach email and Substack's settings have no control for them, so the banner carries the brand, and plain links read better in an issue than Substack's buttons.
+4. When an issue has no picture of its own, add **ride-social.png** as its social preview in the post's settings before you publish.
+
+| File | Where it is in Substack |
 | --- | --- |
-| ride-logo.png | Publication logo. Substack also uses it as the browser tab icon. |
-| ride-wordmark-navy.png | Wordmark. It replaces the plain name at the top of the Substack site. Use ride-wordmark-parchment.png instead if you pick a dark theme. |
-| ride-email-banner.png | Email banner, at the top of every issue. ride-email-banner-light.png is the same on a clear ground if you would rather have it light. |
-| ride-cover.png | Cover photo, on the welcome page new readers see first. |
-| ride-social.png | An issue's social preview image when the issue has no picture of its own. Add it in the post's settings before you publish. |
+| ride-logo.png | Publication logo. Substack also uses it as the browser tab icon and the link preview. |
+| ride-wordmark-parchment.png | Wordmark at the top of the site. ride-wordmark-navy.png is for a light theme. |
+| ride-email-banner.png | Email banner, at the top of every issue. ride-email-banner-light.png is the same on a clear ground. |
+| ride-cover.png | Cover photo, the seal at the top of the welcome page new readers see first. |
+| ride-social.png | An issue's social preview image when the issue has no picture of its own. |
 
-Once the email records have finished and you can sign up:
-
-1. Go to **substack.com**, click **Start writing**, and sign up with contact@reveresociety.org.
-2. Name the publication **The Midnight Ride**. For the address, try **reveresoc**, so it reads reveresoc.substack.com, the same handle as everywhere else.
-3. For the short description, paste: A letter from The Revere Society on who holds power, what they are doing with it, and what free people can do about it.
-4. Open the **Dashboard**, then **Settings**. Upload **ride-logo.png** where it says **Publication logo**.
-5. Still in Settings, find **Wordmark** and **Cover photo**. They sit under **Branding**, or behind the button that opens the website theme editor. Upload **ride-wordmark-navy.png** and **ride-cover.png**. If you cannot find a setting, type its name into the search box at the top of Settings.
-6. In the same place, set the accent color to **#0E1421**.
-7. Click **Emails** in the left menu of Settings and upload **ride-email-banner.png** as the banner.
-8. Set the sender name to **The Revere Society**.
-9. Send yourself a test post and check the banner on your phone.
-
-Then tell Claude the Substack address. Claude points the site's newsletter forms at it, so new subscribers land in Substack and nothing goes through your inbox. Anyone who signed up on the site before then arrived as a "New Midnight Ride subscriber" email. Ask Claude to turn those into a list, and import it in the Substack dashboard under **Subscribers** (type **Import** into the search box at the top of Settings if the button is not there).
+Every image is on the press page (reveresociety.org/press, under The Midnight Ride) and in **img/logos/**.

@@ -39,6 +39,13 @@
         try { sessionStorage.setItem('revere-choices', JSON.stringify(picked)); } catch (err) {}
       }
       if (!live) { e.preventDefault(); location.href = f.getAttribute('data-thanks'); return; }
+      // A new member who ticks the newsletter box is also signed up to The Midnight Ride on Substack,
+      // which sends its own confirmation. The beacon survives the page moving on to the thank-you page.
+      var ride = f.querySelector('input[name="midnight_ride"]');
+      var mail = f.querySelector('input[type="email"]');
+      if (ride && ride.checked && mail && mail.value && navigator.sendBeacon) {
+        try { navigator.sendBeacon('https://midnightride.reveresociety.org/api/v1/free?nojs=true', new URLSearchParams({ email: mail.value, source: 'embed' })); } catch (err) {}
+      }
       var b = f.querySelector('button[type="submit"]');
       if (b) { b.disabled = true; b.textContent = 'Sending'; }
     });
