@@ -579,8 +579,8 @@ footer{padding:64px 0 32px;margin-top:auto}
 .foot-cols a:hover{color:var(--parchment);text-decoration:underline;text-decoration-color:var(--lantern);text-underline-offset:4px}
 /* the platforms' marks, in the color of the text around them */
 .soc-i{display:block;width:22px;height:22px;fill:currentColor}
-/* the icons run down the column on the same rows as the links beside them */
-.foot-social a{display:flex;align-items:center;font-size:inherit;height:1.35em;width:max-content;transition:color .15s}
+.foot-social{display:flex;margin:-11px 0 0 -11px}
+.foot-social a{flex:0 1 46px;min-width:34px;height:44px;display:flex;align-items:center;justify-content:center;transition:color .15s}
 .motto{text-align:center;margin-top:56px}
 .motto img{display:block;height:13px;width:auto;margin:0 auto}
 .legal{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 28px;font-size:13px;color:var(--silver);letter-spacing:.05em;margin-top:20px}
