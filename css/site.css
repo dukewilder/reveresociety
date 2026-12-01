@@ -185,8 +185,7 @@ select.field option{background:var(--midnight)}
 
 /* statement band */
 .band{padding:var(--sec) 0;text-align:center}
-.band .divider{width:200px;margin:0 auto}
-.band blockquote{font-family:var(--display);font-size:var(--fs-band);line-height:1.12;max-width:20ch;margin:28px auto 0;text-wrap:balance}
+.band blockquote{font-family:var(--display);font-size:var(--fs-band);line-height:1.12;max-width:20ch;margin:0 auto;text-wrap:balance}
 .band .btn{margin-top:40px}
 
 /* split sections */
@@ -546,11 +545,7 @@ footer{border-top:1px solid var(--rule-soft);padding:64px 0 32px;margin-top:auto
   .split h2{margin:14px 0 18px}
   .mini-steps a{font-size:23px}
 
-  .letter{text-align:left}
-  .letter .kicker{text-indent:0}
-  .letter .mark{margin-left:0}
-  .letter .ride-name img{margin-left:0}
-  .letter .lede{margin:16px 0 26px}
+  .letter .lede{margin:16px auto 26px}
 
   .page-head .lede{max-width:30ch}
   .mark{margin-bottom:24px}
