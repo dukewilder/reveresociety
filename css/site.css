@@ -294,7 +294,6 @@ select.field option{background:var(--midnight)}
 .quote figcaption a{color:inherit;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:5px}
 .quote figcaption a:hover{color:var(--parchment);text-decoration-color:var(--lantern)}
 .quote cite{font-style:italic}
-@media (min-width:1100px){.prose>.quote{margin-left:-100px;margin-right:-100px}}
 .quote .quote-note{font-size:var(--fs-small)!important;line-height:1.6!important;color:var(--text-soft);margin:10px auto 0!important;max-width:34em}
 .revere-note{border:1px solid var(--rule);padding:28px 32px;text-align:center}
 .sources{margin-top:40px!important;font-size:var(--fs-small)!important;line-height:1.7!important;color:var(--silver);display:flex;flex-wrap:wrap;gap:2px 22px;align-items:baseline}
@@ -600,24 +599,9 @@ footer{padding:64px 0 32px;margin-top:auto}
 .closer-in .actions{justify-content:center;margin-top:30px}
 .closer-box+.pager{margin-top:24px}
 
-/* pictures stretch past their text: wider than the column on a wide screen, edge to edge on a phone.
-   A portrait in an essay hangs into the margin with the text beside it; elsewhere it takes its caption beside it. */
-@media (min-width:1100px){
-  .prose>.plate:not(.plate-narrow),.prose>details>.plate:not(.plate-narrow){--w:min(1040px,calc(100vw - 2 * var(--gutter)));width:var(--w);max-width:none;margin-left:calc((100% - var(--w)) / 2);margin-right:0;clear:both}
-  .prose>.plate:not(.plate-narrow) figcaption,.prose>details>.plate:not(.plate-narrow) figcaption{max-width:var(--measure);margin-left:calc((var(--w) - var(--measure)) / 2)}
-  .essay>.plate-narrow{float:left;width:340px;margin:8px 48px 18px -170px}
-  .essay>.plate-narrow:nth-of-type(even){float:right;margin:8px -170px 18px 48px}
-  .tool>.plate{--w:min(1040px,calc(100vw - 2 * var(--gutter)));width:var(--w);max-width:none;margin-left:calc((100% - var(--w)) / 2);margin-right:0}
-  .tool>.plate:not(.plate-narrow) figcaption{max-width:var(--list);margin-left:calc((var(--w) - var(--list)) / 2)}
-  .tool>.plate-narrow{display:grid;grid-template-columns:420px minmax(0,1fr);column-gap:44px;align-items:end}
-  .tool>.plate-narrow figcaption{margin:0 0 4px;max-width:34ch}
-  .habits-sec>.plate{--w:min(1136px,calc(100vw - 2 * var(--gutter)));width:var(--w);max-width:none;margin-left:calc((100% - var(--w)) / 2)}
-  .habits-sec>.plate figcaption{max-width:1040px;margin-left:calc((var(--w) - 1040px) / 2)}
-}
-@media (max-width:860px){
-  figure.plate,figure.home-plate{margin-left:calc(-1 * var(--gutter))!important;margin-right:calc(-1 * var(--gutter))!important;max-width:none!important;width:auto!important}
-  figure.plate figcaption,figure.home-plate figcaption{padding:0 var(--gutter)}
-}
+/* pictures sit inside the text: a landscape plate at the width of its column, a portrait centered at up to 420 px,
+   and on a phone the same margins as the text */
+.habits-sec>.plate{max-width:var(--measure);margin-left:auto;margin-right:auto}
 
 /* Why Revere: the night of April 18 falls on Midnight in the middle of the essay */
 .essay{display:flow-root}
@@ -982,8 +966,6 @@ html.menu-open{overflow:hidden}
   .stand .p-strip img{filter:invert(1)}
   .post-h{position:static}
   .watch{background:none;border-left:1px solid #999}
-  .prose>.plate:not(.plate-narrow){width:auto;margin-left:0;margin-right:0}
-  .essay>.plate-narrow{float:none;margin:24px auto}
   .page-head{padding:0 0 24px}
   .page-head .mark{display:none}
   .paper:not(.section){padding-top:0}
