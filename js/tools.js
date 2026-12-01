@@ -40,6 +40,36 @@
   var clist = $('[data-clist]');
   if (clist) {
     var all = [], shown = 20, q = $('#c-q'), sig = $('#c-sig'), more = $('[data-more]');
+    var FRD = 'https://www.federalregister.gov/documents/search?conditions%5Bdocket_id%5D=';
+    var docketLinks = function (r) {
+      if (!r.d) { return ''; }
+      var d = encodeURIComponent(r.d);
+      return (r.r ? '<a class="c-link" href="https://www.regulations.gov/docket/' + d + '" target="_blank" rel="noopener">Docket</a>' : '') +
+        '<a class="c-link" href="' + FRD + d + '" target="_blank" rel="noopener">Follow this rule</a>';
+    };
+    var closedAll = [], closedList = $('[data-closed]');
+    var closedRow = function (r) {
+      var status = r.f ? '<a href="' + esc(r.f.url) + '" target="_blank" rel="noopener">Final rule published ' + longDate(r.f.date) + '</a>' : 'Awaiting the final rule';
+      return '<li class="closed-row"><p class="c-close">Closed ' + longDate(r.c) + '</p>' +
+        '<p class="closed-t"><a href="' + esc(r.u) + '" target="_blank" rel="noopener">' + esc(r.t) + '</a></p>' +
+        '<p class="c-meta">' + esc(r.a) + (r.n ? ' · ' + r.n.toLocaleString() + (r.n === 1 ? ' comment' : ' comments') : '') + '</p>' +
+        '<p class="closed-s">' + status + docketLinks(r) + '</p></li>';
+    };
+    var renderClosed = function (term) {
+      if (!closedList || !closedAll.length) { return; }
+      var cl = closedAll.filter(function (r) { return !term || (r.t + ' ' + r.a).toLowerCase().indexOf(term) >= 0; });
+      closedList.innerHTML = cl.map(closedRow).join('') || '<li class="closed-row empty-row"><p>No closed rules match.</p></li>';
+    };
+    var alertBox = $('[data-alert]');
+    var alerts = function (term) {
+      if (!alertBox) { return; }
+      alertBox.hidden = !term;
+      if (!term) { return; }
+      var q = 'conditions%5Bterm%5D=' + encodeURIComponent(term) + '&conditions%5Btype%5D%5B%5D=PRORULE';
+      $('[data-alert-term]').textContent = '\u201C' + term + '\u201D';
+      $('[data-alert-email]').href = 'https://www.federalregister.gov/documents/search?' + q;
+      $('[data-alert-rss]').href = 'https://www.federalregister.gov/api/v1/documents.rss?' + q;
+    };
     var row = function (r) {
       var act = r.k ? '<a class="btn btn-ghost btn-sm" href="' + esc(r.k) + '" target="_blank" rel="noopener">Comment</a>'
                     : '<a class="btn btn-ghost btn-sm" href="' + esc(r.u) + '" target="_blank" rel="noopener">How to comment</a>';
@@ -47,7 +77,7 @@
         '<h3><a href="' + esc(r.u) + '" target="_blank" rel="noopener">' + esc(r.t) + '</a></h3>' +
         '<p class="c-meta">' + esc(r.a) + (r.n ? ' · ' + r.n.toLocaleString() + (r.n === 1 ? ' comment' : ' comments') : '') + ' ' + (r.s ? '<span class="tag-sig">Significant</span>' : '') + '</p>' +
         (r.x ? '<details><summary>What it does</summary><p>' + esc(r.x) + '</p></details>' : '') +
-        '<p class="c-act">' + act + '</p></li>';
+        '<p class="c-act">' + act + docketLinks(r) + '</p></li>';
     };
     var render = function () {
       var term = (q.value || '').trim().toLowerCase();
@@ -58,6 +88,8 @@
       $('[data-listcount]').textContent = term ? list.length + (list.length === 1 ? ' rule matches.' : ' rules match.')
         : sig.checked ? list.length + ' rated significant, of ' + all.length + ' open for comment.' : all.length + ' rules open for comment.';
       more.hidden = list.length <= shown;
+      alerts((q.value || '').trim());
+      renderClosed(term);
     };
     getJSON('/data/comments.json').then(function (d) {
       var now; try { now = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' }); } catch (e) { now = new Date().toISOString().slice(0, 10); }
@@ -66,8 +98,9 @@
       $('[data-filters]').hidden = false;
       render();
     }).catch(function () { $('[data-filters]').hidden = true; });
+    getJSON('/data/closed.json').then(function (d) { closedAll = d.rules || []; renderClosed((q.value || '').trim().toLowerCase()); }).catch(function () {});
     getJSON('/data/counts.json').then(function (c) {
-      ['laws', 'rules', 'significant'].forEach(function (k) { var el = $('[data-count="' + k + '"]'); if (el && c[k]) { el.textContent = c[k].toLocaleString(); } });
+      ['laws', 'rules', 'significant'].forEach(function (k) { $$('[data-count="' + k + '"]').forEach(function (el) { if (c[k]) { el.textContent = c[k].toLocaleString(); } }); });
     }).catch(function () {});
     q.addEventListener('input', function () { shown = 20; render(); });
     sig.addEventListener('change', function () { shown = 20; render(); });
@@ -81,7 +114,27 @@
       ['1993-01-20', 'Bill Clinton', '1993–2001'], ['2001-01-20', 'George W. Bush', '2001–2009'], ['2009-01-20', 'Barack Obama', '2009–2017'],
       ['2017-01-20', 'Donald Trump', '2017–2021'], ['2021-01-20', 'Joe Biden', '2021–2025'], ['2025-01-20', 'Donald Trump', 'Since 2025']];
     var KIND = { renewed: 'Renewed', declared: 'Declared', ended: 'Ended' };
-    getJSON('/data/emergencies.json').then(function (d) {
+    var FRS = 'https://www.federalregister.gov/documents/search?conditions%5Bterm%5D=', CGS = 'https://www.congress.gov/search?q=';
+    var powers = function (P, order) {
+      var p = P && P[order]; if (!p) { return ''; }
+      var n = p.cites;
+      var cite = n == null ? 'Count unavailable' : n + (n === 1 ? ' document cites' : ' documents cite') + ' it in the past year';
+      var votes = (p.votes || []).map(function (v) {
+        return '<li><a href="' + esc(v.url) + '" target="_blank" rel="noopener">' + esc(v.bill) + '</a>, ' + longDate(v.date) + '. ' + esc(v.result) + '.</li>';
+      }).join('');
+      var cq = encodeURIComponent(JSON.stringify({ source: 'legislation', search: '"' + p.term + '" national emergency' }));
+      return '<details class="e-more"><summary>Powers and record</summary><dl class="e-dl">' +
+        '<dt>Laws it invokes</dt><dd><p>' + esc(p.acts.join('; ')) + '</p></dd>' +
+        '<dt>What it does</dt><dd><p>' + esc(p.effect) + '</p></dd>' +
+        '<dt>In the Federal Register</dt><dd><p>' + cite + '. <a href="' + FRS + encodeURIComponent('"' + p.term + '"').replace(/%20/g, '+') + '" target="_blank" rel="noopener">See them</a></p></dd>' +
+        '<dt>In Congress</dt><dd>' + (votes ? '<ul class="e-votes">' + votes + '</ul>' : '<p>No vote on ending it in the 119th Congress.</p>') +
+        '<p><a href="' + CGS + cq + '" target="_blank" rel="noopener">Search resolutions on Congress.gov</a></p></dd>' +
+        (p.court ? '<dt>Courts</dt><dd><p>' + esc(p.court.text) + ' <a href="' + esc(p.court.url) + '" target="_blank" rel="noopener">Read the opinion</a></p></dd>' : '') +
+        '</dl></details>';
+    };
+    Promise.all([getJSON('/data/emergencies.json'), getJSON('/data/emergency_powers.json').catch(function () { return {}; })]).then(function (res) {
+      var d = res[0], P = res[1].powers;
+      var open = {}; $$('.e-more[open]', ledger).forEach(function (x) { open[x.closest('.erow').id] = 1; });
       var groups = [];
       d.emergencies.forEach(function (e) {
         var t = PRES.filter(function (p) { return e.declared >= p[0]; }).pop();
@@ -94,11 +147,13 @@
             var p = e.declared.split('-');
             var renew = e.renewed ? 'Renewed <time datetime="' + e.renewed + '">' + longDate(e.renewed) + '</time>'
                                   : 'First renewal due ' + longDate((+p[0] + 1) + '-' + p[1] + '-' + p[2]);
-            return '<li class="erow"><p class="e-date"><time datetime="' + e.declared + '">' + longDate(e.declared) + '</time></p>' +
+            var rid = e.order.toLowerCase().replace('e.o. ', 'eo-').replace('proclamation ', 'proclamation-');
+            return '<li class="erow" id="' + rid + '"><p class="e-date"><time datetime="' + e.declared + '">' + longDate(e.declared) + '</time></p>' +
               '<p class="e-main"><a class="e-title" href="' + esc(e.link) + '" target="_blank" rel="noopener">' + esc(e.title) + '</a>' +
-              '<span class="e-order">' + esc(e.order) + '</span></p><p class="e-renew"><span>In force <span data-since="' + e.declared + '"></span></span><span>' + renew + '</span></p></li>';
+              '<span class="e-order">' + esc(e.order) + '</span></p><p class="e-renew"><span>In force <span data-since="' + e.declared + '"></span></span><span>' + renew + '</span></p>' + powers(P, e.order) + '</li>';
           }).join('') + '</ol></section>';
       }).join('');
+      Object.keys(open).forEach(function (id) { var r = document.getElementById(id); var m = r && $('.e-more', r); if (m) { m.open = true; } });
       var set = function (k, v) { var el = $('[data-em="' + k + '"]'); if (el) { el.textContent = v; } };
       set('count', d.emergencies.length);
       set('total', d.declared_total);

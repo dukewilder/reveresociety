@@ -4,7 +4,9 @@ Runs every night on GitHub (see .github/workflows/refresh.yml) and before every 
 Writes, relative to the site root:
   data/comments.json     proposed federal rules open for public comment, closing soonest first
   data/counts.json       laws passed and final rules published since the current Congress began
+  data/closed.json       significant proposed rules whose comment period closed in the last year, with any final rule
   data/emergencies.json  updates renewal dates, adds new declarations, drops explicit terminations
+  data/emergency_powers.json  refreshes how many Federal Register documents cited each emergency order in the past year
 
 Usage: python3 refresh.py [site_root]"""
 import json, os, re, sys, time, urllib.parse, urllib.request
@@ -53,10 +55,74 @@ def save(name, obj):
     print("saved", name)
 
 
+def docket_of(d):
+    """The rule's docket. "d" is the id; "r" is 1 when the docket lives on Regulations.gov."""
+    m = re.search(r"regulations\.gov/(?:commenton|comment|document)/([A-Za-z0-9_.-]+)", d.get("comment_url") or "")
+    if m:
+        return {"d": re.sub(r"-\d{4,}$", "", m.group(1)), "r": 1}
+    for x in d.get("docket_ids") or []:
+        m = re.search(r"\b([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-\d{4}-\d{3,})\b", x)
+        if m:
+            return {"d": m.group(1), "r": 0}
+    return {}
+
+
+def closed(days=365):
+    """Significant proposed rules whose comment period closed lately, and the final rule if one has come out."""
+    today = date.today()
+    fields = ["title", "agencies", "comments_close_on", "html_url", "comment_url", "regulations_dot_gov_info", "docket_ids"]
+    docs = fr_all({"conditions[type][]": "PRORULE", "conditions[significant]": "1", "fields[]": fields,
+                   "conditions[comment_date][gte]": (today - timedelta(days=days)).isoformat(),
+                   "conditions[comment_date][lte]": (today - timedelta(days=1)).isoformat()})
+    rules = []
+    for d in docs:
+        if not d.get("comments_close_on"):
+            continue
+        ags = d.get("agencies") or []
+        child = [a for a in ags if a.get("parent_id")]
+        agency = (child or ags or [{"name": ""}])[0].get("name") or ""
+        info = d.get("regulations_dot_gov_info") or {}
+        r = {"t": d["title"].strip(), "a": agency, "c": d["comments_close_on"], "u": d["html_url"],
+             "n": info.get("comments_count"), **docket_of(d)}
+        if r.get("d"):
+            try:
+                fin = get(FR, {"conditions[type][]": "RULE", "conditions[docket_id]": r["d"], "order": "oldest", "per_page": 5,
+                               "conditions[publication_date][gte]": r["c"], "fields[]": ["publication_date", "html_url"]})
+                if fin.get("results"):
+                    f = fin["results"][0]
+                    r["f"] = {"date": f["publication_date"], "url": f["html_url"]}
+            except Exception as e:
+                print("final rule lookup failed:", r["d"], e)
+        rules.append(r)
+    rules.sort(key=lambda r: (r["c"], r["t"]), reverse=True)
+    save("closed.json", {"updated": datetime.now(timezone.utc).isoformat(timespec="minutes"), "days": days, "rules": rules})
+    return len(rules)
+
+
+def powers():
+    """How many Federal Register documents cited each emergency order in the past year."""
+    path = os.path.join(DATA, "emergency_powers.json")
+    if not os.path.exists(path):
+        return 0
+    data = json.load(open(path))
+    since = (date.today() - timedelta(days=data.get("since_days", 365))).isoformat()
+    for order, p in data["powers"].items():
+        try:
+            res = get(FR, {"conditions[term]": f'"{p["term"]}"', "conditions[publication_date][gte]": since, "per_page": 1,
+                           "fields[]": "document_number"})
+            p["cites"] = res.get("count")
+        except Exception as e:
+            print("cite count failed:", order, e)
+        time.sleep(0.3)
+    data["checked"] = date.today().isoformat()
+    save("emergency_powers.json", data)
+    return len(data["powers"])
+
+
 def comments():
     today = date.today().isoformat()
     fields = ["title", "agencies", "comments_close_on", "html_url", "comment_url", "significant", "abstract",
-              "publication_date", "document_number", "regulations_dot_gov_info"]
+              "publication_date", "document_number", "regulations_dot_gov_info", "docket_ids"]
     docs = fr_all({"conditions[type][]": "PRORULE", "conditions[comment_date][gte]": today, "fields[]": fields,
                    "order": "oldest"})
     rules = []
@@ -72,7 +138,7 @@ def comments():
         info = d.get("regulations_dot_gov_info") or {}
         rules.append({"t": d["title"].strip(), "a": agency, "c": d["comments_close_on"], "s": 1 if d.get("significant") else 0,
                       "u": d["html_url"], "k": (d.get("comment_url") or "").replace("http://", "https://"),
-                      "x": abstract, "n": info.get("comments_count"), "p": d.get("publication_date")})
+                      "x": abstract, "n": info.get("comments_count"), "p": d.get("publication_date"), **docket_of(d)})
     rules.sort(key=lambda r: (r["c"], r["t"]))
     save("comments.json", {"updated": datetime.now(timezone.utc).isoformat(timespec="minutes"), "count": len(rules),
                            "rules": rules})
@@ -180,7 +246,8 @@ def emergencies(days=None):
 
 if __name__ == "__main__":
     days = int(os.environ["LOOKBACK_DAYS"]) if os.environ.get("LOOKBACK_DAYS") else None
-    for name, fn in (("comments", comments), ("counts", counts), ("emergencies", lambda: emergencies(days))):
+    for name, fn in (("comments", comments), ("closed", closed), ("counts", counts), ("emergencies", lambda: emergencies(days)),
+                     ("powers", powers)):
         try:
             print(name, fn())
         except Exception as e:

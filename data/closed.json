@@ -1,0 +1,1221 @@
+{
+ "updated": "2026-12-01T06:41+00:00",
+ "days": 365,
+ "rules": [
+  {
+   "t": "International Traffic in Arms Regulations (ITAR): Review of the U.S. Munitions List and Related Definitions and License Exemptions",
+   "a": "State Department",
+   "c": "2026-11-30",
+   "u": "https://www.federalregister.gov/documents/2026/10/01/2026-20079/international-traffic-in-arms-regulations-itar-review-of-the-us-munitions-list-and-related",
+   "n": 30
+  },
+  {
+   "t": "Federal Motor Vehicle Safety Standards; Modernization of FMVSS No. 108 To Accommodate ADS-Equipped Vehicles",
+   "a": "National Highway Traffic Safety Administration",
+   "c": "2026-11-25",
+   "u": "https://www.federalregister.gov/documents/2026/10/26/2026-21794/federal-motor-vehicle-safety-standards-modernization-of-fmvss-no-108-to-accommodate-ads-equipped",
+   "n": 66,
+   "d": "NHTSA-2026-1519",
+   "r": 0
+  },
+  {
+   "t": "Amendments To Import Requirements for Highly Pathogenic Avian Influenza",
+   "a": "Animal and Plant Health Inspection Service",
+   "c": "2026-11-23",
+   "u": "https://www.federalregister.gov/documents/2026/09/24/2026-19532/amendments-to-import-requirements-for-highly-pathogenic-avian-influenza",
+   "n": 16,
+   "d": "APHIS-2023-0069",
+   "r": 0
+  },
+  {
+   "t": "Rescission of Rule 14a-8's Federal Regulation of Shareholder Proposals and Amendments to Rule 14a-4",
+   "a": "Securities and Exchange Commission",
+   "c": "2026-11-20",
+   "u": "https://www.federalregister.gov/documents/2026/09/21/2026-19260/rescission-of-rule-14a-8s-federal-regulation-of-shareholder-proposals-and-amendments-to-rule-14a-4",
+   "n": 0
+  },
+  {
+   "t": "Employment in the Excepted Service",
+   "a": "Personnel Management Office",
+   "c": "2026-11-17",
+   "u": "https://www.federalregister.gov/documents/2026/09/18/2026-19222/employment-in-the-excepted-service",
+   "n": 27,
+   "d": "OPM-2026-0166",
+   "r": 0
+  },
+  {
+   "t": "Transfer Agent Rules",
+   "a": "Securities and Exchange Commission",
+   "c": "2026-11-03",
+   "u": "https://www.federalregister.gov/documents/2026/09/04/2026-18190/transfer-agent-rules",
+   "n": 0
+  },
+  {
+   "t": "Passports: Expanding Online Passport Renewal Overseas",
+   "a": "State Department",
+   "c": "2026-10-27",
+   "u": "https://www.federalregister.gov/documents/2026/08/28/2026-17655/passports-expanding-online-passport-renewal-overseas",
+   "n": 24
+  },
+  {
+   "t": "Regulation Crypto Assets",
+   "a": "Securities and Exchange Commission",
+   "c": "2026-10-20",
+   "u": "https://www.federalregister.gov/documents/2026/08/21/2026-17183/regulation-crypto-assets",
+   "n": 0
+  },
+  {
+   "t": "Updated Definition of “Waters of the United States”",
+   "a": "Engineers Corps",
+   "c": "2026-10-09",
+   "u": "https://www.federalregister.gov/documents/2026/09/09/2026-18317/updated-definition-of-waters-of-the-united-states",
+   "n": 123372,
+   "d": "EPA-HQ-OW-2025-0322",
+   "r": 0
+  },
+  {
+   "t": "HUD's Implementation of the Fair Housing Act's Disparate Impact Standard; Amendments to HUD's Title VI Regulations",
+   "a": "Housing and Urban Development Department",
+   "c": "2026-10-09",
+   "u": "https://www.federalregister.gov/documents/2026/08/10/2026-16228/huds-implementation-of-the-fair-housing-acts-disparate-impact-standard-amendments-to-huds-title-vi",
+   "n": 130
+  },
+  {
+   "t": "Special Areas; Roadless Area Conservation",
+   "a": "Forest Service",
+   "c": "2026-10-06",
+   "u": "https://www.federalregister.gov/documents/2026/09/11/2026-18648/special-areas-roadless-area-conservation",
+   "n": 19826
+  },
+  {
+   "t": "Privacy Act Regulations",
+   "a": "Commodity Futures Trading Commission",
+   "c": "2026-10-01",
+   "u": "https://www.federalregister.gov/documents/2026/09/21/2026-19290/privacy-act-regulations",
+   "n": 3
+  },
+  {
+   "t": "Ventilation Plan Approval Criteria",
+   "a": "Mine Safety and Health Administration",
+   "c": "2026-09-30",
+   "u": "https://www.federalregister.gov/documents/2026/08/03/2026-15717/ventilation-plan-approval-criteria",
+   "n": 8,
+   "d": "MSHA-2025-0084",
+   "r": 0
+  },
+  {
+   "t": "Roof Control Plan Approval Criteria",
+   "a": "Mine Safety and Health Administration",
+   "c": "2026-09-30",
+   "u": "https://www.federalregister.gov/documents/2026/08/03/2026-15670/roof-control-plan-approval-criteria",
+   "n": 4,
+   "d": "MSHA-2025-0072",
+   "r": 0
+  },
+  {
+   "t": "Civil Money Penalty for Actions in Contempt of an Immigration Judge's Proper Exercise of Authority",
+   "a": "Executive Office for Immigration Review",
+   "c": "2026-09-28",
+   "u": "https://www.federalregister.gov/documents/2026/07/30/2026-15458/civil-money-penalty-for-actions-in-contempt-of-an-immigration-judges-proper-exercise-of-authority",
+   "n": 56
+  },
+  {
+   "t": "Black Lung Benefits Act: Authorization of Self-Insurers",
+   "a": "Workers' Compensation Programs Office",
+   "c": "2026-09-28",
+   "u": "https://www.federalregister.gov/documents/2026/07/30/2026-15325/black-lung-benefits-act-authorization-of-self-insurers",
+   "n": 9
+  },
+  {
+   "t": "Education Department General Administrative Regulations",
+   "a": "Education Department",
+   "c": "2026-09-23",
+   "u": "https://www.federalregister.gov/documents/2026/08/24/2026-17239/education-department-general-administrative-regulations",
+   "n": 5510
+  },
+  {
+   "t": "Special Areas; Roadless Area Conservation",
+   "a": "Forest Service",
+   "c": "2026-09-21",
+   "u": "https://www.federalregister.gov/documents/2026/08/20/2026-16965/special-areas-roadless-area-conservation",
+   "n": 371682
+  },
+  {
+   "t": "First Responder Fair RETIRE Act",
+   "a": "Personnel Management Office",
+   "c": "2026-09-21",
+   "u": "https://www.federalregister.gov/documents/2026/07/22/2026-14751/first-responder-fair-retire-act",
+   "n": 67,
+   "d": "OPM-2024-0014",
+   "r": 0
+  },
+  {
+   "t": "Electronic Disclosure by Group Health Plans Under ERISA",
+   "a": "Employee Benefits Security Administration",
+   "c": "2026-09-21",
+   "u": "https://www.federalregister.gov/documents/2026/07/23/2026-14917/electronic-disclosure-by-group-health-plans-under-erisa",
+   "n": 83465
+  },
+  {
+   "t": "Establishment Registration and Product Listing for Tobacco Products",
+   "a": "Food and Drug Administration",
+   "c": "2026-09-14",
+   "u": "https://www.federalregister.gov/documents/2026/06/29/2026-13047/establishment-registration-and-product-listing-for-tobacco-products",
+   "n": 250
+  },
+  {
+   "t": "Drug Establishment Registration and Drug Listing Requirements for Establishments Engaged in Distributed Manufacturing and Certain Foreign Establishments",
+   "a": "Food and Drug Administration",
+   "c": "2026-09-11",
+   "u": "https://www.federalregister.gov/documents/2026/07/13/2026-14073/drug-establishment-registration-and-drug-listing-requirements-for-establishments-engaged-in",
+   "n": 33
+  },
+  {
+   "t": "Rescission of Floodplain Management and Protection of Wetlands; Minimum Property Standards for Flood Hazard Exposure; Building to the Federal Flood Risk Management Standard",
+   "a": "Housing and Urban Development Department",
+   "c": "2026-09-08",
+   "u": "https://www.federalregister.gov/documents/2026/07/10/2026-13939/rescission-of-floodplain-management-and-protection-of-wetlands-minimum-property-standards-for-flood",
+   "n": 317
+  },
+  {
+   "t": "Pipeline Safety: Repair Criteria for Hazardous Liquid and Gas Transmission Pipelines",
+   "a": "Pipeline and Hazardous Materials Safety Administration",
+   "c": "2026-09-08",
+   "u": "https://www.federalregister.gov/documents/2026/07/08/2026-13805/pipeline-safety-repair-criteria-for-hazardous-liquid-and-gas-transmission-pipelines",
+   "n": 37,
+   "d": "PHMSA-2025-0019",
+   "r": 0
+  },
+  {
+   "t": "EB-5 Reform and Integrity Act of 2022; Ensuring the Integrity of the EB-5 Program; Automatic Revocation of Petitions for Immigrant Classification",
+   "a": "Homeland Security Department",
+   "c": "2026-08-31",
+   "u": "https://www.federalregister.gov/documents/2026/07/02/2026-13392/eb-5-reform-and-integrity-act-of-2022-ensuring-the-integrity-of-the-eb-5-program-automatic",
+   "n": 463,
+   "d": "USCIS-2026-0100",
+   "r": 0
+  },
+  {
+   "t": "Royalty for Oil and Gas Lost From Onshore Federal and Indian Leases",
+   "a": "Land Management Bureau",
+   "c": "2026-08-24",
+   "u": "https://www.federalregister.gov/documents/2026/06/24/2026-12738/royalty-for-oil-and-gas-lost-from-onshore-federal-and-indian-leases",
+   "n": 169
+  },
+  {
+   "t": "Oil and Gas Leasing",
+   "a": "Land Management Bureau",
+   "c": "2026-08-24",
+   "u": "https://www.federalregister.gov/documents/2026/06/24/2026-12734/oil-and-gas-leasing",
+   "n": 122209,
+   "d": "BLM-2025-0037",
+   "r": 0
+  },
+  {
+   "t": "Minor New Source Review Program Air Permitting Public Participation Requirements for State Implementation Plans",
+   "a": "Environmental Protection Agency",
+   "c": "2026-08-21",
+   "u": "https://www.federalregister.gov/documents/2026/07/07/2026-13667/minor-new-source-review-program-air-permitting-public-participation-requirements-for-state",
+   "n": 64144,
+   "d": "EPA-HQ-OAR-2025-1212",
+   "r": 0
+  },
+  {
+   "t": "Implementation of the National Environmental Policy Act",
+   "a": "Nuclear Regulatory Commission",
+   "c": "2026-08-21",
+   "u": "https://www.federalregister.gov/documents/2026/07/07/2026-13687/implementation-of-the-national-environmental-policy-act",
+   "n": 1078,
+   "d": "NRC-2025-0478",
+   "r": 0
+  },
+  {
+   "t": "Enhancing Flexibility of Air Fare Price Advertising",
+   "a": "Transportation Department",
+   "c": "2026-08-21",
+   "u": "https://www.federalregister.gov/documents/2026/07/31/2026-15529/enhancing-flexibility-of-air-fare-price-advertising",
+   "n": 0,
+   "d": "DOT-OST-2025-0831",
+   "r": 0
+  },
+  {
+   "t": "Energy Conservation Program: Procedures, Interpretations, and Policies for Consideration of New or Revised Energy Conservation Standards and Test Procedures for Consumer Products and Certain Commercial/Industrial Equipment; Extension of Public Comment Period",
+   "a": "Energy Department",
+   "c": "2026-08-21",
+   "u": "https://www.federalregister.gov/documents/2026/07/28/2026-15211/energy-conservation-program-procedures-interpretations-and-policies-for-consideration-of-new-or",
+   "n": 48
+  },
+  {
+   "t": "The Trade-Through Rule and Locked and Crossed Markets Provisions of Regulation NMS",
+   "a": "Securities and Exchange Commission",
+   "c": "2026-08-17",
+   "u": "https://www.federalregister.gov/documents/2026/06/17/2026-12163/the-trade-through-rule-and-locked-and-crossed-markets-provisions-of-regulation-nms",
+   "n": 0
+  },
+  {
+   "t": "Enabling Supersonic Overland Flight",
+   "a": "Federal Aviation Administration",
+   "c": "2026-08-17",
+   "u": "https://www.federalregister.gov/documents/2026/07/02/2026-13440/enabling-supersonic-overland-flight",
+   "n": 488,
+   "d": "FAA-2026-6935",
+   "r": 0
+  },
+  {
+   "t": "Suspended Counterparty Program",
+   "a": "Federal Housing Finance Agency",
+   "c": "2026-08-12",
+   "u": "https://www.federalregister.gov/documents/2026/07/13/2026-14036/suspended-counterparty-program",
+   "n": 0
+  },
+  {
+   "t": "Federal Home Loan Bank New Business Activities",
+   "a": "Federal Housing Finance Agency",
+   "c": "2026-08-12",
+   "u": "https://www.federalregister.gov/documents/2026/07/13/2026-14035/federal-home-loan-bank-new-business-activities",
+   "n": 0
+  },
+  {
+   "t": "Employment and Training Services for Noncustodial Parents in the Child Support Program; Rescission",
+   "a": "Children and Families Administration",
+   "c": "2026-08-10",
+   "u": "https://www.federalregister.gov/documents/2026/06/09/2026-11530/employment-and-training-services-for-noncustodial-parents-in-the-child-support-program-rescission",
+   "n": 25
+  },
+  {
+   "t": "Energy Conservation Program: Procedures, Interpretations, and Policies for Consideration of New or Revised Energy Conservation Standards and Test Procedures for Consumer Products and Certain Commercial/Industrial Equipment",
+   "a": "Energy Department",
+   "c": "2026-08-06",
+   "u": "https://www.federalregister.gov/documents/2026/07/07/2026-13674/energy-conservation-program-procedures-interpretations-and-policies-for-consideration-of-new-or",
+   "n": 127
+  },
+  {
+   "t": "Designation-Restrict the Operation of Unmanned Aircraft in Close Proximity to a Fixed Site Facility; Extension of Comment Period",
+   "a": "Federal Aviation Administration",
+   "c": "2026-08-05",
+   "u": "https://www.federalregister.gov/documents/2026/06/30/2026-13126/designation-restrict-the-operation-of-unmanned-aircraft-in-close-proximity-to-a-fixed-site-facility",
+   "n": 0,
+   "d": "FAA-2026-4558",
+   "r": 0
+  },
+  {
+   "t": "Clarification of Discretionary Employment Authorization for Certain Aliens",
+   "a": "Homeland Security Department",
+   "c": "2026-08-04",
+   "u": "https://www.federalregister.gov/documents/2026/06/05/2026-11285/clarification-of-discretionary-employment-authorization-for-certain-aliens",
+   "n": 4804,
+   "d": "USCIS-2026-0067",
+   "r": 0
+  },
+  {
+   "t": "Promoting Employee Accountability",
+   "a": "Personnel Management Office",
+   "c": "2026-08-03",
+   "u": "https://www.federalregister.gov/documents/2026/07/02/2026-13445/promoting-employee-accountability",
+   "n": 719
+  },
+  {
+   "t": "Personnel Management in Agencies: Strategic Human Capital Management",
+   "a": "Personnel Management Office",
+   "c": "2026-08-03",
+   "u": "https://www.federalregister.gov/documents/2026/07/02/2026-13441/personnel-management-in-agencies-strategic-human-capital-management",
+   "n": 9,
+   "d": "OPM-2026-0368",
+   "r": 0,
+   "f": {
+    "date": "2026-10-29",
+    "url": "https://www.federalregister.gov/documents/2026/10/29/2026-22093/personnel-management-in-agencies-strategic-human-capital-management"
+   }
+  },
+  {
+   "t": "Revisions To Establish the Sixth Unregulated Contaminant Monitoring Rule (UCMR 6) for Public Water Systems",
+   "a": "Environmental Protection Agency",
+   "c": "2026-07-31",
+   "u": "https://www.federalregister.gov/documents/2026/07/01/2026-13263/revisions-to-establish-the-sixth-unregulated-contaminant-monitoring-rule-ucmr-6-for-public-water",
+   "n": 26959,
+   "d": "EPA-HQ-OW-2023-0469",
+   "r": 0
+  },
+  {
+   "t": "Enhancing Flexibility of Air Fare Price Advertising",
+   "a": "Transportation Department",
+   "c": "2026-07-31",
+   "u": "https://www.federalregister.gov/documents/2026/07/01/2026-13294/enhancing-flexibility-of-air-fare-price-advertising",
+   "n": 1357,
+   "d": "DOT-OST-2025-0831",
+   "r": 0
+  },
+  {
+   "t": "Registered Offering Reform",
+   "a": "Securities and Exchange Commission",
+   "c": "2026-07-27",
+   "u": "https://www.federalregister.gov/documents/2026/05/26/2026-10373/registered-offering-reform",
+   "n": 0
+  },
+  {
+   "t": "Process for Authorizing Seasonal Migratory Game Bird Hunting",
+   "a": "Fish and Wildlife Service",
+   "c": "2026-07-27",
+   "u": "https://www.federalregister.gov/documents/2026/06/26/2026-12955/process-for-authorizing-seasonal-migratory-game-bird-hunting",
+   "n": 28,
+   "d": "FWS-HQ-MB-2024-0206",
+   "r": 0,
+   "f": {
+    "date": "2026-08-31",
+    "url": "https://www.federalregister.gov/documents/2026/08/31/2026-17733/process-for-authorizing-seasonal-migratory-game-bird-hunting"
+   }
+  },
+  {
+   "t": "Medicaid Program; Medicaid Managed Care State Directed Payments and Medicaid Fee-for-Service Targeted Medicaid Practitioner Payments",
+   "a": "Centers for Medicare & Medicaid Services",
+   "c": "2026-07-21",
+   "u": "https://www.federalregister.gov/documents/2026/05/22/2026-10292/medicaid-program-medicaid-managed-care-state-directed-payments-and-medicaid-fee-for-service-targeted",
+   "n": 6344
+  },
+  {
+   "t": "Revision of Applications for Manufacturing and Procurement Quotas",
+   "a": "Drug Enforcement Administration",
+   "c": "2026-07-20",
+   "u": "https://www.federalregister.gov/documents/2026/05/20/2026-10128/revision-of-applications-for-manufacturing-and-procurement-quotas",
+   "n": 48
+  },
+  {
+   "t": "Rescission of Regulatory Determinations and Removal of Related Provisions for Four PFAS Substances (PFHxS, PFNA, HFPO-DA (GenX), and the Mixture of These Three PFAS Plus PFBS)",
+   "a": "Environmental Protection Agency",
+   "c": "2026-07-20",
+   "u": "https://www.federalregister.gov/documents/2026/05/20/2026-10085/rescission-of-regulatory-determinations-and-removal-of-related-provisions-for-four-pfas-substances",
+   "n": 138739,
+   "d": "EPA-HQ-OW-2025-0654",
+   "r": 0
+  },
+  {
+   "t": "Extending the Compliance Deadline for the PFOA and PFOS Maximum Contaminant Levels",
+   "a": "Environmental Protection Agency",
+   "c": "2026-07-20",
+   "u": "https://www.federalregister.gov/documents/2026/05/20/2026-10086/extending-the-compliance-deadline-for-the-pfoa-and-pfos-maximum-contaminant-levels",
+   "n": 96663,
+   "d": "EPA-HQ-OW-2025-1742",
+   "r": 0
+  },
+  {
+   "t": "Enhancement of Emerging Growth Company Accommodations and Simplification of Filer Status for Reporting Companies",
+   "a": "Securities and Exchange Commission",
+   "c": "2026-07-20",
+   "u": "https://www.federalregister.gov/documents/2026/05/21/2026-10222/enhancement-of-emerging-growth-company-accommodations-and-simplification-of-filer-status-for",
+   "n": 0
+  },
+  {
+   "t": "Revision of Regulations for Grazing Administration, Exclusive of Alaska",
+   "a": "Land Management Bureau",
+   "c": "2026-07-13",
+   "u": "https://www.federalregister.gov/documents/2026/05/12/2026-09387/revision-of-regulations-for-grazing-administration-exclusive-of-alaska",
+   "n": 116848,
+   "d": "BLM-2026-0001",
+   "r": 0
+  },
+  {
+   "t": "Fee Adjustment for U.S. Immigration and Customs Enforcement Form I-246, Application for a Stay of Deportation or Removal",
+   "a": "Homeland Security Department",
+   "c": "2026-07-06",
+   "u": "https://www.federalregister.gov/documents/2026/05/07/2026-09007/fee-adjustment-for-us-immigration-and-customs-enforcement-form-i-246-application-for-a-stay-of",
+   "n": 104,
+   "d": "ICEB-2020-0005",
+   "r": 0
+  },
+  {
+   "t": "Designation-Restrict the Operation of Unmanned Aircraft in Close Proximity to a Fixed Site Facility",
+   "a": "Federal Aviation Administration",
+   "c": "2026-07-06",
+   "u": "https://www.federalregister.gov/documents/2026/05/06/2026-08943/designation-restrict-the-operation-of-unmanned-aircraft-in-close-proximity-to-a-fixed-site-facility",
+   "n": 901744,
+   "d": "FAA-2026-4558",
+   "r": 0
+  },
+  {
+   "t": "Defense Federal Acquisition Regulation Supplement: Mitigating Risks Related to Foreign Ownership, Control, or Influence (DFARS Case 2021-D011)",
+   "a": "Defense Acquisition Regulations System",
+   "c": "2026-07-06",
+   "u": "https://www.federalregister.gov/documents/2026/05/07/2026-09067/defense-federal-acquisition-regulation-supplement-mitigating-risks-related-to-foreign-ownership",
+   "n": 37,
+   "d": "DARS-2026-0133",
+   "r": 0
+  },
+  {
+   "t": "Amending the Medical Evaluation Requirements in the Respiratory Protection Standard for Certain Types of Respirators",
+   "a": "Occupational Safety and Health Administration",
+   "c": "2026-07-06",
+   "u": "https://www.federalregister.gov/documents/2026/06/03/2026-11093/amending-the-medical-evaluation-requirements-in-the-respiratory-protection-standard-for-certain",
+   "n": 10,
+   "d": "OSHA-2025-0006",
+   "r": 0
+  },
+  {
+   "t": "Zero-Based Regulating",
+   "a": "Energy Department",
+   "c": "2026-06-29",
+   "u": "https://www.federalregister.gov/documents/2026/05/29/2026-10729/zero-based-regulating",
+   "n": 54,
+   "d": "DOE-HQ-2025-0603",
+   "r": 0,
+   "f": {
+    "date": "2026-07-09",
+    "url": "https://www.federalregister.gov/documents/2026/07/09/2026-13875/zero-based-regulating"
+   }
+  },
+  {
+   "t": "Hazardous and Solid Waste Management System: Disposal of Coal Combustion Residuals From Electric Utilities; Legacy/CCRMU Amendments; Extension of Comment Period",
+   "a": "Environmental Protection Agency",
+   "c": "2026-06-29",
+   "u": "https://www.federalregister.gov/documents/2026/06/12/2026-11885/hazardous-and-solid-waste-management-system-disposal-of-coal-combustion-residuals-from-electric",
+   "n": 0,
+   "d": "EPA-HQ-OLEM-2020-0107",
+   "r": 0
+  },
+  {
+   "t": "Hazardous and Solid Waste Management System: Disposal of Coal Combustion Residuals From Electric Utilities; Federal CCR Permit Program; Reopening of Comment Period",
+   "a": "Environmental Protection Agency",
+   "c": "2026-06-29",
+   "u": "https://www.federalregister.gov/documents/2026/05/28/2026-10641/hazardous-and-solid-waste-management-system-disposal-of-coal-combustion-residuals-from-electric",
+   "n": 38254,
+   "d": "EPA-HQ-OLEM-2019-0361",
+   "r": 0
+  },
+  {
+   "t": "Equal Access to Housing in HUD Programs Revisions",
+   "a": "Housing and Urban Development Department",
+   "c": "2026-06-29",
+   "u": "https://www.federalregister.gov/documents/2026/04/28/2026-08244/equal-access-to-housing-in-hud-programs-revisions",
+   "n": 23372
+  },
+  {
+   "t": "Begin Actual Construction in the New Source Review (NSR) Preconstruction Permitting Program",
+   "a": "Environmental Protection Agency",
+   "c": "2026-06-29",
+   "u": "https://www.federalregister.gov/documents/2026/05/13/2026-09524/begin-actual-construction-in-the-new-source-review-nsr-preconstruction-permitting-program",
+   "n": 83763,
+   "d": "EPA-HQ-OAR-2025-0618",
+   "r": 0
+  },
+  {
+   "t": "Shipping Safety Fairways Along the Atlantic Coast",
+   "a": "Coast Guard",
+   "c": "2026-06-22",
+   "u": "https://www.federalregister.gov/documents/2026/05/05/2026-08699/shipping-safety-fairways-along-the-atlantic-coast",
+   "n": 10,
+   "d": "USCG-2019-0279",
+   "r": 0
+  },
+  {
+   "t": "Revising Central Nonprofit Agencies' Requirements To Charge Fees and Clarifying the Permissibility of Subcontracting Within the AbilityOne Program; Extension of Comment Period",
+   "a": "Committee for Purchase From People Who Are Blind or Severely Disabled",
+   "c": "2026-06-22",
+   "u": "https://www.federalregister.gov/documents/2026/05/28/2026-10585/revising-central-nonprofit-agencies-requirements-to-charge-fees-and-clarifying-the-permissibility-of",
+   "n": null
+  },
+  {
+   "t": "Joint Employer Status Under the Fair Labor Standards Act, Family and Medical Leave Act, and Migrant and Seasonal Agricultural Worker Protection Act",
+   "a": "Wage and Hour Division",
+   "c": "2026-06-22",
+   "u": "https://www.federalregister.gov/documents/2026/04/23/2026-07959/joint-employer-status-under-the-fair-labor-standards-act-family-and-medical-leave-act-and-migrant",
+   "n": 263,
+   "d": "WHD-2026-0067",
+   "r": 0
+  },
+  {
+   "t": "Endangered and Threatened Wildlife and Plants; Designation of Critical Habitat for 22 Species in the Commonwealth of the Northern Mariana Islands and the Territory of Guam",
+   "a": "Fish and Wildlife Service",
+   "c": "2026-06-22",
+   "u": "https://www.federalregister.gov/documents/2026/03/24/2026-05678/endangered-and-threatened-wildlife-and-plants-designation-of-critical-habitat-for-22-species-in-the",
+   "n": 9122,
+   "d": "FWS-R1-ES-2024-0194",
+   "r": 0
+  },
+  {
+   "t": "Concept Release on Consolidated Audit Trail and Other Audit Trails and Data Sources",
+   "a": "Securities and Exchange Commission",
+   "c": "2026-06-22",
+   "u": "https://www.federalregister.gov/documents/2026/04/20/2026-07651/concept-release-on-consolidated-audit-trail-and-other-audit-trails-and-data-sources",
+   "n": 0
+  },
+  {
+   "t": "Regulatory Capital Rule: Category I and II Banking Organizations, Banking Organizations With Significant Trading Activity, and Optional Adoption for Other Banking Organizations",
+   "a": "Comptroller of the Currency",
+   "c": "2026-06-18",
+   "u": "https://www.federalregister.gov/documents/2026/03/27/2026-05959/regulatory-capital-rule-category-i-and-ii-banking-organizations-banking-organizations-with",
+   "n": 284,
+   "d": "OCC-2026-0265",
+   "r": 0
+  },
+  {
+   "t": "Effluent Limitations Guidelines and Standards for the Steam Electric Power Generating Point Source Category-Unmanaged Combustion Residual Leachate",
+   "a": "Environmental Protection Agency",
+   "c": "2026-06-17",
+   "u": "https://www.federalregister.gov/documents/2026/05/18/2026-09895/effluent-limitations-guidelines-and-standards-for-the-steam-electric-power-generating-point-source",
+   "n": 4968,
+   "d": "EPA-HQ-OW-2009-0819",
+   "r": 0
+  },
+  {
+   "t": "Medicare and Medicaid Programs; Patient Protection and Affordable Care Act; Interoperability Standards and Prior Authorization for Drugs for Medicare Advantage Organizations, Medicaid Managed Care Plans, State Medicaid Agencies, Children's Health Insurance Program (CHIP) Agencies and CHIP Managed Care Entities, and Issuers of Qualified Health Plans on the Federally-Facilitated Exchanges",
+   "a": "Centers for Medicare & Medicaid Services",
+   "c": "2026-06-15",
+   "u": "https://www.federalregister.gov/documents/2026/04/14/2026-07205/medicare-and-medicaid-programs-patient-protection-and-affordable-care-act-interoperability-standards",
+   "n": 739
+  },
+  {
+   "t": "Differential Pay for Prescribed Wildland Fire Activities",
+   "a": "Personnel Management Office",
+   "c": "2026-06-15",
+   "u": "https://www.federalregister.gov/documents/2026/04/14/2026-07198/differential-pay-for-prescribed-wildland-fire-activities",
+   "n": 92,
+   "d": "OPM-2026-0199",
+   "r": 0,
+   "f": {
+    "date": "2026-08-14",
+    "url": "https://www.federalregister.gov/documents/2026/08/14/2026-16687/differential-pay-for-prescribed-wildland-fire-activities"
+   }
+  },
+  {
+   "t": "Hazardous and Solid Waste Management System: Disposal of Coal Combustion Residuals From Electric Utilities; Legacy/CCRMU Amendments",
+   "a": "Environmental Protection Agency",
+   "c": "2026-06-12",
+   "u": "https://www.federalregister.gov/documents/2026/04/13/2026-07061/hazardous-and-solid-waste-management-system-disposal-of-coal-combustion-residuals-from-electric",
+   "n": 54559,
+   "d": "EPA-HQ-OLEM-2020-0107",
+   "r": 0
+  },
+  {
+   "t": "Restoring Flexibility To Support Head Start Program Access",
+   "a": "Children and Families Administration",
+   "c": "2026-06-11",
+   "u": "https://www.federalregister.gov/documents/2026/05/12/2026-09383/restoring-flexibility-to-support-head-start-program-access",
+   "n": 11743
+  },
+  {
+   "t": "Single Family Housing Guaranteed Loan Program-Income Producing Accessory Dwelling Unit (ADU) Provisions",
+   "a": "Rural Housing Service",
+   "c": "2026-06-01",
+   "u": "https://www.federalregister.gov/documents/2026/03/31/2026-06173/single-family-housing-guaranteed-loan-program-income-producing-accessory-dwelling-unit-adu",
+   "n": 65
+  },
+  {
+   "t": "Revising Central Nonprofit Agencies' Requirements To Charge Fees and Clarifying the Permissibility of Subcontracting Within the AbilityOne Program",
+   "a": "Committee for Purchase From People Who Are Blind or Severely Disabled",
+   "c": "2026-06-01",
+   "u": "https://www.federalregister.gov/documents/2026/04/30/2026-08392/revising-central-nonprofit-agencies-requirements-to-charge-fees-and-clarifying-the-permissibility-of",
+   "n": 2833
+  },
+  {
+   "t": "HOME Investment Partnerships Program: Further Program Updates and Streamlining",
+   "a": "Housing and Urban Development Department",
+   "c": "2026-06-01",
+   "u": "https://www.federalregister.gov/documents/2026/04/30/2026-08406/home-investment-partnerships-program-further-program-updates-and-streamlining",
+   "n": 45
+  },
+  {
+   "t": "Streamlining Regulations Concerning Public Welfare Investments, Open Market Collateralized Loan Obligations, and Federal Savings Association Nondiscrimination Requirements",
+   "a": "Comptroller of the Currency",
+   "c": "2026-05-27",
+   "u": "https://www.federalregister.gov/documents/2026/04/27/2026-08143/streamlining-regulations-concerning-public-welfare-investments-open-market-collateralized-loan",
+   "n": 11,
+   "d": "OCC-2025-0075",
+   "r": 0
+  },
+  {
+   "t": "Sabine Pass Safety Fairway Anchorages",
+   "a": "Coast Guard",
+   "c": "2026-05-18",
+   "u": "https://www.federalregister.gov/documents/2026/02/17/2026-03044/sabine-pass-safety-fairway-anchorages",
+   "n": 5,
+   "d": "USCG-2024-0893",
+   "r": 0
+  },
+  {
+   "t": "National Emission Standards for Hazardous Air Pollutants: Ethylene Oxide Emissions Standards for Sterilization Facilities Residual Risk and Technology Review Reconsideration; Extension of Comment Period",
+   "a": "Environmental Protection Agency",
+   "c": "2026-05-15",
+   "u": "https://www.federalregister.gov/documents/2026/05/01/2026-08518/national-emission-standards-for-hazardous-air-pollutants-ethylene-oxide-emissions-standards-for",
+   "n": 0,
+   "d": "EPA-HQ-OAR-2019-0178",
+   "r": 0
+  },
+  {
+   "t": "Accidental Release Prevention Requirements: Risk Management Programs Under the Clean Air Act; Common Sense Approach to Chemical Accident Prevention; Extension of Comment Period",
+   "a": "Environmental Protection Agency",
+   "c": "2026-05-11",
+   "u": "https://www.federalregister.gov/documents/2026/04/02/2026-06444/accidental-release-prevention-requirements-risk-management-programs-under-the-clean-air-act-common",
+   "n": 0,
+   "d": "EPA-HQ-OLEM-2025-0313",
+   "r": 0
+  },
+  {
+   "t": "Risk Management and Financial Assurance for OCS Lease and Grant Obligations",
+   "a": "Ocean Energy Management Bureau",
+   "c": "2026-05-08",
+   "u": "https://www.federalregister.gov/documents/2026/03/09/2026-04517/risk-management-and-financial-assurance-for-ocs-lease-and-grant-obligations",
+   "n": 691,
+   "d": "BOEM-2025-0042",
+   "r": 0
+  },
+  {
+   "t": "Work Participation Rate Calculation Changes: Recalibration of the Caseload Reduction Credit and Prohibition of Small Checks in Work Participation Rate Calculation",
+   "a": "Children and Families Administration",
+   "c": "2026-05-06",
+   "u": "https://www.federalregister.gov/documents/2026/04/06/2026-06632/work-participation-rate-calculation-changes-recalibration-of-the-caseload-reduction-credit-and",
+   "n": 4
+  },
+  {
+   "t": "Reduction in Force",
+   "a": "Personnel Management Office",
+   "c": "2026-05-04",
+   "u": "https://www.federalregister.gov/documents/2026/03/05/2026-04377/reduction-in-force",
+   "n": 823,
+   "d": "OPM-2025-0107",
+   "r": 0,
+   "f": {
+    "date": "2026-08-03",
+    "url": "https://www.federalregister.gov/documents/2026/08/03/2026-15665/reduction-in-force"
+   }
+  },
+  {
+   "t": "National Emission Standards for Hazardous Air Pollutants: Ethylene Oxide Emissions Standards for Sterilization Facilities Residual Risk and Technology Review Reconsideration",
+   "a": "Environmental Protection Agency",
+   "c": "2026-05-01",
+   "u": "https://www.federalregister.gov/documents/2026/03/17/2026-05167/national-emission-standards-for-hazardous-air-pollutants-ethylene-oxide-emissions-standards-for",
+   "n": 34122,
+   "d": "EPA-HQ-OAR-2019-0178",
+   "r": 0
+  },
+  {
+   "t": "Establishing Flexibility for Implementation of Work Requirements and Term Limits",
+   "a": "Housing and Urban Development Department",
+   "c": "2026-05-01",
+   "u": "https://www.federalregister.gov/documents/2026/03/02/2026-04095/establishing-flexibility-for-implementation-of-work-requirements-and-term-limits",
+   "n": 1999
+  },
+  {
+   "t": "Employee or Independent Contractor Status Under the Fair Labor Standards Act, Family and Medical Leave Act, and Migrant and Seasonal Agricultural Worker Protection Act",
+   "a": "Wage and Hour Division",
+   "c": "2026-04-28",
+   "u": "https://www.federalregister.gov/documents/2026/02/27/2026-03962/employee-or-independent-contractor-status-under-the-fair-labor-standards-act-family-and-medical",
+   "n": 16522,
+   "d": "WHD-2026-0001",
+   "r": 0,
+   "f": {
+    "date": "2026-11-23",
+    "url": "https://www.federalregister.gov/documents/2026/11/23/2026-23777/employee-or-independent-contractor-status-under-the-fair-labor-standards-act-family-and-medical"
+   }
+  },
+  {
+   "t": "Requirement To Provide Paper Statements in Certain Cases-Amendments to Electronic Disclosure Safe Harbors",
+   "a": "Employee Benefits Security Administration",
+   "c": "2026-04-27",
+   "u": "https://www.federalregister.gov/documents/2026/02/25/2026-03723/requirement-to-provide-paper-statements-in-certain-cases-amendments-to-electronic-disclosure-safe",
+   "n": 22
+  },
+  {
+   "t": "Employment Authorization Reform for Asylum Applicants",
+   "a": "Homeland Security Department",
+   "c": "2026-04-24",
+   "u": "https://www.federalregister.gov/documents/2026/02/23/2026-03595/employment-authorization-reform-for-asylum-applicants",
+   "n": 7109,
+   "d": "USCIS-2025-0370",
+   "r": 0
+  },
+  {
+   "t": "Alaska; Hunting and Trapping in National Preserves; Extension of Comment Period",
+   "a": "National Park Service",
+   "c": "2026-04-24",
+   "u": "https://www.federalregister.gov/documents/2026/04/10/2026-07006/alaska-hunting-and-trapping-in-national-preserves-extension-of-comment-period",
+   "n": 23,
+   "d": "NPS-2026-0034",
+   "r": 0,
+   "f": {
+    "date": "2026-10-28",
+    "url": "https://www.federalregister.gov/documents/2026/10/28/2026-21965/alaska-wildlife-harvest-and-access-correction"
+   }
+  },
+  {
+   "t": "Locatable Minerals",
+   "a": "Forest Service",
+   "c": "2026-04-21",
+   "u": "https://www.federalregister.gov/documents/2026/02/20/2026-03364/locatable-minerals",
+   "n": 766
+  },
+  {
+   "t": "Housing and Community Development Act of 1980: Verification of Eligible Status",
+   "a": "Housing and Urban Development Department",
+   "c": "2026-04-21",
+   "u": "https://www.federalregister.gov/documents/2026/02/20/2026-03405/housing-and-community-development-act-of-1980-verification-of-eligible-status",
+   "n": 16238
+  },
+  {
+   "t": "Maximum Line Speed Under the New Swine Slaughter Inspection System (NSIS)",
+   "a": "Food Safety and Inspection Service",
+   "c": "2026-04-20",
+   "u": "https://www.federalregister.gov/documents/2026/02/19/2026-03228/maximum-line-speed-under-the-new-swine-slaughter-inspection-system-nsis",
+   "n": 61170
+  },
+  {
+   "t": "Maximum Line Speed Rates for Young Chicken and Turkey Establishments Operating Under the New Poultry Inspection System",
+   "a": "Food Safety and Inspection Service",
+   "c": "2026-04-20",
+   "u": "https://www.federalregister.gov/documents/2026/02/19/2026-03227/maximum-line-speed-rates-for-young-chicken-and-turkey-establishments-operating-under-the-new-poultry",
+   "n": 79383,
+   "d": "FSIS-2025-0012",
+   "r": 0
+  },
+  {
+   "t": "Federal Acquisition Regulation: Prohibition on Certain Semiconductor Products and Services",
+   "a": "Federal Procurement Policy Office",
+   "c": "2026-04-20",
+   "u": "https://www.federalregister.gov/documents/2026/02/17/2026-03065/federal-acquisition-regulation-prohibition-on-certain-semiconductor-products-and-services",
+   "n": 42
+  },
+  {
+   "t": "Improving Transparency Into Pharmacy Benefit Manager Fee Disclosure; Extension of Comment Period",
+   "a": "Employee Benefits Security Administration",
+   "c": "2026-04-15",
+   "u": "https://www.federalregister.gov/documents/2026/03/02/2026-04084/improving-transparency-into-pharmacy-benefit-manager-fee-disclosure-extension-of-comment-period",
+   "n": 0
+  },
+  {
+   "t": "Federal Motor Vehicle Safety Standards; Modernization of FMVSS No. 103 and FMVSS No. 104 To Accommodate ADS-Equipped Vehicles; Incorporation by Reference",
+   "a": "National Highway Traffic Safety Administration",
+   "c": "2026-04-15",
+   "u": "https://www.federalregister.gov/documents/2026/03/16/2026-05023/federal-motor-vehicle-safety-standards-modernization-of-fmvss-no-103-and-fmvss-no-104-to-accommodate",
+   "n": 14,
+   "d": "NHTSA-2026-0629",
+   "r": 0
+  },
+  {
+   "t": "Federal Motor Vehicle Safety Standards; Modernization of FMVSS No. 102 To Accommodate ADS-Equipped Vehicles",
+   "a": "National Highway Traffic Safety Administration",
+   "c": "2026-04-15",
+   "u": "https://www.federalregister.gov/documents/2026/03/16/2026-05024/federal-motor-vehicle-safety-standards-modernization-of-fmvss-no-102-to-accommodate-ads-equipped",
+   "n": 11,
+   "d": "NHTSA-2026-0628",
+   "r": 0
+  },
+  {
+   "t": "Electronic Bond Transmission",
+   "a": "U.S. Customs and Border Protection",
+   "c": "2026-04-14",
+   "u": "https://www.federalregister.gov/documents/2026/02/13/2026-02961/electronic-bond-transmission",
+   "n": 4,
+   "d": "USCBP-2026-0199",
+   "r": 0
+  },
+  {
+   "t": "Fee Schedules; Fee Recovery for Fiscal Year 2026",
+   "a": "Nuclear Regulatory Commission",
+   "c": "2026-04-13",
+   "u": "https://www.federalregister.gov/documents/2026/03/12/2026-04823/fee-schedules-fee-recovery-for-fiscal-year-2026",
+   "n": 10,
+   "d": "NRC-2023-0212",
+   "r": 0,
+   "f": {
+    "date": "2026-06-16",
+    "url": "https://www.federalregister.gov/documents/2026/06/16/2026-12067/fee-schedules-fee-recovery-for-fiscal-year-2026"
+   }
+  },
+  {
+   "t": "Electronic Export Manifest for Vessel Cargo",
+   "a": "U.S. Customs and Border Protection",
+   "c": "2026-04-13",
+   "u": "https://www.federalregister.gov/documents/2026/02/10/2026-02662/electronic-export-manifest-for-vessel-cargo",
+   "n": 30,
+   "d": "USCBP-2025-0911",
+   "r": 0
+  },
+  {
+   "t": "Accidental Release Prevention Requirements: Risk Management Programs Under the Clean Air Act; Common Sense Approach to Chemical Accident Prevention",
+   "a": "Environmental Protection Agency",
+   "c": "2026-04-10",
+   "u": "https://www.federalregister.gov/documents/2026/02/24/2026-03633/accidental-release-prevention-requirements-risk-management-programs-under-the-clean-air-act-common",
+   "n": 30833,
+   "d": "EPA-HQ-OLEM-2025-0313",
+   "r": 0
+  },
+  {
+   "t": "Alaska; Hunting and Trapping in National Preserves",
+   "a": "National Park Service",
+   "c": "2026-04-09",
+   "u": "https://www.federalregister.gov/documents/2026/03/10/2026-04606/alaska-hunting-and-trapping-in-national-preserves",
+   "n": 53801
+  },
+  {
+   "t": "Medicare and Medicaid Programs; Organ Procurement Organizations Conditions for Coverage: Revisions to the Conditions for Coverage",
+   "a": "Centers for Medicare & Medicaid Services",
+   "c": "2026-03-31",
+   "u": "https://www.federalregister.gov/documents/2026/01/30/2026-01833/medicare-and-medicaid-programs-organ-procurement-organizations-conditions-for-coverage-revisions-to",
+   "n": 129
+  },
+  {
+   "t": "Improving Transparency Into Pharmacy Benefit Manager Fee Disclosure",
+   "a": "Employee Benefits Security Administration",
+   "c": "2026-03-31",
+   "u": "https://www.federalregister.gov/documents/2026/01/30/2026-01907/improving-transparency-into-pharmacy-benefit-manager-fee-disclosure",
+   "n": 564
+  },
+  {
+   "t": "Medicare Program; Ensuring Safety Through Domestic Security With Made in America Personal Protective Equipment (PPE) and Essential Medicine Procurement by Medicare Participating Hospitals",
+   "a": "Centers for Medicare & Medicaid Services",
+   "c": "2026-03-30",
+   "u": "https://www.federalregister.gov/documents/2026/01/29/2026-01730/medicare-program-ensuring-safety-through-domestic-security-with-made-in-america-personal-protective",
+   "n": 155
+  },
+  {
+   "t": "Managing Senior Professional Performance",
+   "a": "Personnel Management Office",
+   "c": "2026-03-26",
+   "u": "https://www.federalregister.gov/documents/2026/02/24/2026-03610/managing-senior-professional-performance",
+   "n": 12,
+   "d": "OPM-2025-0011",
+   "r": 0,
+   "f": {
+    "date": "2026-10-19",
+    "url": "https://www.federalregister.gov/documents/2026/10/19/2026-21316/managing-senior-professional-performance"
+   }
+  },
+  {
+   "t": "Patient Protection and Affordable Care Act, HHS Notice of Benefit and Payment Parameters for 2027; and Basic Health Program",
+   "a": "Centers for Medicare & Medicaid Services",
+   "c": "2026-03-13",
+   "u": "https://www.federalregister.gov/documents/2026/02/11/2026-02769/patient-protection-and-affordable-care-act-hhs-notice-of-benefit-and-payment-parameters-for-2027-and",
+   "n": 2857
+  },
+  {
+   "t": "Reduction in Force Appeals",
+   "a": "Personnel Management Office",
+   "c": "2026-03-12",
+   "u": "https://www.federalregister.gov/documents/2026/02/10/2026-02576/reduction-in-force-appeals",
+   "n": 1254
+  },
+  {
+   "t": "US Ecology Nevada, Inc. High Mercury Subcategory Wastes Land Disposal Restrictions Variance",
+   "a": "Environmental Protection Agency",
+   "c": "2026-03-09",
+   "u": "https://www.federalregister.gov/documents/2026/02/06/2026-02346/us-ecology-nevada-inc-high-mercury-subcategory-wastes-land-disposal-restrictions-variance",
+   "n": 14,
+   "d": "EPA-HQ-OLEM-2025-2038",
+   "r": 0,
+   "f": {
+    "date": "2026-06-26",
+    "url": "https://www.federalregister.gov/documents/2026/06/26/2026-12927/us-ecology-nevada-inc-high-mercury-subcategory-wastes-land-disposal-restrictions-variance"
+   }
+  },
+  {
+   "t": "Suitability Action Appeals",
+   "a": "Personnel Management Office",
+   "c": "2026-03-09",
+   "u": "https://www.federalregister.gov/documents/2026/02/06/2026-02449/suitability-action-appeals",
+   "n": 346
+  },
+  {
+   "t": "Risk Management and Financial Assurance for OCS Lease and Grant Obligations; Extension of Public Comment Period",
+   "a": "Ocean Energy Management Bureau",
+   "c": "2026-03-09",
+   "u": "https://www.federalregister.gov/documents/2026/05/08/2026-09208/risk-management-and-financial-assurance-for-ocs-lease-and-grant-obligations-extension-of-public",
+   "n": 0,
+   "d": "BOEM-2025-0042",
+   "r": 0
+  },
+  {
+   "t": "National Primary Drinking Water Regulation for Perchlorate",
+   "a": "Environmental Protection Agency",
+   "c": "2026-03-09",
+   "u": "https://www.federalregister.gov/documents/2026/01/06/2026-00021/national-primary-drinking-water-regulation-for-perchlorate",
+   "n": 28231,
+   "d": "EPA-HQ-OW-2024-0592",
+   "r": 0
+  },
+  {
+   "t": "Civil Service Retirement System and Federal Employees' Retirement System: Secondary Position Definitions",
+   "a": "Personnel Management Office",
+   "c": "2026-03-06",
+   "u": "https://www.federalregister.gov/documents/2026/02/04/2026-02233/civil-service-retirement-system-and-federal-employees-retirement-system-secondary-position",
+   "n": 17,
+   "d": "OPM-2024-0020",
+   "r": 0
+  },
+  {
+   "t": "Private Health Insurance; Transparency in Coverage; Extension of Comment Period",
+   "a": "Internal Revenue Service",
+   "c": "2026-03-02",
+   "u": "https://www.federalregister.gov/documents/2026/02/25/2026-03798/private-health-insurance-transparency-in-coverage-extension-of-comment-period",
+   "n": 3
+  },
+  {
+   "t": "Interstate Transport Plan Review for the 2015 Ozone NAAQS",
+   "a": "Environmental Protection Agency",
+   "c": "2026-03-02",
+   "u": "https://www.federalregister.gov/documents/2026/01/30/2026-01844/interstate-transport-plan-review-for-the-2015-ozone-naaqs",
+   "n": 18627,
+   "d": "EPA-HQ-OAR-2025-0192",
+   "r": 0
+  },
+  {
+   "t": "Health Data, Technology, and Interoperability: ASTP/ONC Deregulatory Actions To Unleash Prosperity",
+   "a": "Health and Human Services Department",
+   "c": "2026-02-27",
+   "u": "https://www.federalregister.gov/documents/2025/12/29/2025-23896/health-data-technology-and-interoperability-astponc-deregulatory-actions-to-unleash-prosperity",
+   "n": 6459
+  },
+  {
+   "t": "Transparency in Coverage",
+   "a": "Internal Revenue Service",
+   "c": "2026-02-23",
+   "u": "https://www.federalregister.gov/documents/2025/12/23/2025-23693/transparency-in-coverage",
+   "n": 137
+  },
+  {
+   "t": "Global Benchmark for Efficient Drug Pricing (GLOBE) Model",
+   "a": "Centers for Medicare & Medicaid Services",
+   "c": "2026-02-23",
+   "u": "https://www.federalregister.gov/documents/2025/12/23/2025-23702/global-benchmark-for-efficient-drug-pricing-globe-model",
+   "n": 20168
+  },
+  {
+   "t": "Ensuring Consistent and Rigorous Standards for Senior Executive Service Candidate Development Programs",
+   "a": "Personnel Management Office",
+   "c": "2026-02-17",
+   "u": "https://www.federalregister.gov/documents/2025/12/18/2025-23289/ensuring-consistent-and-rigorous-standards-for-senior-executive-service-candidate-development",
+   "n": 10,
+   "d": "OPM-2025-0014",
+   "r": 0,
+   "f": {
+    "date": "2026-06-25",
+    "url": "https://www.federalregister.gov/documents/2026/06/25/2026-12811/ensuring-consistent-and-rigorous-standards-for-the-senior-executive-service-candidate-development"
+   }
+  },
+  {
+   "t": "Implementation of the Administrative False Claims Act",
+   "a": "National Aeronautics and Space Administration",
+   "c": "2026-02-13",
+   "u": "https://www.federalregister.gov/documents/2025/12/30/2025-23963/implementation-of-the-administrative-false-claims-act",
+   "n": 8,
+   "d": "NASA-2025-0069",
+   "r": 0
+  },
+  {
+   "t": "HUD's Implementation of the Fair Housing Act's Disparate Impact Standard",
+   "a": "Housing and Urban Development Department",
+   "c": "2026-02-13",
+   "u": "https://www.federalregister.gov/documents/2026/01/14/2026-00590/huds-implementation-of-the-fair-housing-acts-disparate-impact-standard",
+   "n": 1109
+  },
+  {
+   "t": "Normalizing Unmanned Aircraft Systems Beyond Visual Line of Sight Operations; Reopening of Comment Period",
+   "a": "Federal Aviation Administration",
+   "c": "2026-02-11",
+   "u": "https://www.federalregister.gov/documents/2026/01/28/2026-01644/normalizing-unmanned-aircraft-systems-beyond-visual-line-of-sight-operations-reopening-of-comment",
+   "n": 900842,
+   "d": "FAA-FAA-2025-1908",
+   "r": 0
+  },
+  {
+   "t": "Medicare Program; Alternative Payment Model Updates and the Increasing Organ Transplant Access (IOTA) Model",
+   "a": "Centers for Medicare & Medicaid Services",
+   "c": "2026-02-09",
+   "u": "https://www.federalregister.gov/documents/2025/12/11/2025-22543/medicare-program-alternative-payment-model-updates-and-the-increasing-organ-transplant-access-iota",
+   "n": 121
+  },
+  {
+   "t": "Restoring Flexibility in the Child Care and Development Fund (CCDF)",
+   "a": "Health and Human Services Department",
+   "c": "2026-02-04",
+   "u": "https://www.federalregister.gov/documents/2026/01/05/2025-24272/restoring-flexibility-in-the-child-care-and-development-fund-ccdf",
+   "n": 12369
+  },
+  {
+   "t": "Medicare Program; Contract Year 2027 Policy and Technical Changes to the Medicare Advantage Program, Medicare Prescription Drug Benefit Program, and Medicare Cost Plan Program",
+   "a": "Centers for Medicare & Medicaid Services",
+   "c": "2026-01-26",
+   "u": "https://www.federalregister.gov/documents/2025/11/28/2025-21456/medicare-program-contract-year-2027-policy-and-technical-changes-to-the-medicare-advantage-program",
+   "n": 46153
+  },
+  {
+   "t": "The Safer Affordable Fuel-Efficient (SAFE) Vehicles Rule III for Model Years 2022 to 2031 Passenger Cars and Light Trucks",
+   "a": "National Highway Traffic Safety Administration",
+   "c": "2026-01-20",
+   "u": "https://www.federalregister.gov/documents/2025/12/05/2025-22014/the-safer-affordable-fuel-efficient-safe-vehicles-rule-iii-for-model-years-2022-to-2031-passenger",
+   "n": 29452,
+   "d": "NHTSA-2025-0491",
+   "r": 0,
+   "f": {
+    "date": "2026-09-30",
+    "url": "https://www.federalregister.gov/documents/2026/09/30/2026-19964/the-safer-affordable-fuel-efficient-safe-vehicles-rule-iii-for-model-years-2022-to-2031-passenger"
+   }
+  },
+  {
+   "t": "Updated Definition of “Waters of the United States”",
+   "a": "Engineers Corps",
+   "c": "2026-01-05",
+   "u": "https://www.federalregister.gov/documents/2025/11/20/2025-20402/updated-definition-of-waters-of-the-united-states",
+   "n": 223364,
+   "d": "EPA-HQ-OW-2025-0322",
+   "r": 0
+  },
+  {
+   "t": "The Sunset Rule",
+   "a": "Nuclear Regulatory Commission",
+   "c": "2026-01-02",
+   "u": "https://www.federalregister.gov/documents/2025/12/03/2025-21785/the-sunset-rule",
+   "n": 16,
+   "d": "NRC-2025-0479",
+   "r": 0,
+   "f": {
+    "date": "2026-01-08",
+    "url": "https://www.federalregister.gov/documents/2026/01/08/2026-00175/the-sunset-rule"
+   }
+  },
+  {
+   "t": "Collection and Use of Biometrics by U.S. Citizenship and Immigration Services",
+   "a": "Homeland Security Department",
+   "c": "2026-01-02",
+   "u": "https://www.federalregister.gov/documents/2025/11/03/2025-19747/collection-and-use-of-biometrics-by-us-citizenship-and-immigration-services",
+   "n": 6661,
+   "d": "USCIS-2025-0205",
+   "r": 0
+  },
+  {
+   "t": "Perfluoroalkyl and Polyfluoroalkyl Substances (PFAS) Data Reporting and Recordkeeping Under the Toxic Substances Control Act (TSCA); Revision to Regulation",
+   "a": "Environmental Protection Agency",
+   "c": "2025-12-29",
+   "u": "https://www.federalregister.gov/documents/2025/11/13/2025-19882/perfluoroalkyl-and-polyfluoroalkyl-substances-pfas-data-reporting-and-recordkeeping-under-the-toxic",
+   "n": 9186,
+   "d": "EPA-HQ-OPPT-2020-0549",
+   "r": 0,
+   "f": {
+    "date": "2026-04-13",
+    "url": "https://www.federalregister.gov/documents/2026/04/13/2026-07062/modification-to-the-start-of-the-submission-period-for-perfluoroalkyl-and-polyfluoroalkyl-substances"
+   }
+  },
+  {
+   "t": "National Emission Standards for Hazardous Air Pollutants From Hazardous Waste Combustors: Residual Risk and Technology Review; Withdrawal of Proposed Revisions to Standards for Periods of Malfunction",
+   "a": "Environmental Protection Agency",
+   "c": "2025-12-26",
+   "u": "https://www.federalregister.gov/documents/2025/11/10/2025-19815/national-emission-standards-for-hazardous-air-pollutants-from-hazardous-waste-combustors-residual",
+   "n": 349,
+   "d": "EPA-HQ-OAR-2004-0022",
+   "r": 0,
+   "f": {
+    "date": "2026-06-03",
+    "url": "https://www.federalregister.gov/documents/2026/06/03/2026-11047/national-emission-standards-for-hazardous-air-pollutants-from-hazardous-waste-combustors-residual"
+   }
+  },
+  {
+   "t": "U.S. Citizenship and Immigration Services Employment-Based Immigrant Visa, Fifth Preference (EB-5) Fee Rule",
+   "a": "Homeland Security Department",
+   "c": "2025-12-22",
+   "u": "https://www.federalregister.gov/documents/2025/10/23/2025-19642/us-citizenship-and-immigration-services-employment-based-immigrant-visa-fifth-preference-eb-5-fee",
+   "n": 28,
+   "d": "USCIS-2025-0139",
+   "r": 0,
+   "f": {
+    "date": "2026-09-30",
+    "url": "https://www.federalregister.gov/documents/2026/09/30/2026-20016/us-citizenship-and-immigration-services-employment-based-immigrant-visa-fifth-preference-eb-5-fee"
+   }
+  },
+  {
+   "t": "Endangered and Threatened Wildlife and Plants; Regulations for Designating Critical Habitat",
+   "a": "Fish and Wildlife Service",
+   "c": "2025-12-22",
+   "u": "https://www.federalregister.gov/documents/2025/11/21/2025-20550/endangered-and-threatened-wildlife-and-plants-regulations-for-designating-critical-habitat",
+   "n": 306628,
+   "d": "FWS-HQ-ES-2025-0048",
+   "r": 0,
+   "f": {
+    "date": "2026-07-21",
+    "url": "https://www.federalregister.gov/documents/2026/07/21/2026-14629/endangered-and-threatened-wildlife-and-plants-regulations-for-designating-critical-habitat"
+   }
+  },
+  {
+   "t": "Endangered and Threatened Wildlife and Plants; Regulations Pertaining to Endangered and Threatened Wildlife and Plants",
+   "a": "Fish and Wildlife Service",
+   "c": "2025-12-22",
+   "u": "https://www.federalregister.gov/documents/2025/11/21/2025-20552/endangered-and-threatened-wildlife-and-plants-regulations-pertaining-to-endangered-and-threatened",
+   "n": 343767,
+   "d": "FWS-HQ-ES-2025-0029",
+   "r": 0,
+   "f": {
+    "date": "2026-07-21",
+    "url": "https://www.federalregister.gov/documents/2026/07/21/2026-14633/endangered-and-threatened-wildlife-and-plants-regulations-pertaining-to-endangered-and-threatened"
+   }
+  },
+  {
+   "t": "Endangered and Threatened Wildlife and Plants; Listing Endangered and Threatened Species and Designating Critical Habitat",
+   "a": "Fish and Wildlife Service",
+   "c": "2025-12-22",
+   "u": "https://www.federalregister.gov/documents/2025/11/21/2025-20549/endangered-and-threatened-wildlife-and-plants-listing-endangered-and-threatened-species-and",
+   "n": 349358,
+   "d": "FWS-HQ-ES-2025-0039",
+   "r": 0
+  },
+  {
+   "t": "Endangered and Threatened Wildlife and Plants; Interagency Cooperation Regulations",
+   "a": "Fish and Wildlife Service",
+   "c": "2025-12-22",
+   "u": "https://www.federalregister.gov/documents/2025/11/21/2025-20551/endangered-and-threatened-wildlife-and-plants-interagency-cooperation-regulations",
+   "n": 316849,
+   "d": "FWS-HQ-ES-2025-0044",
+   "r": 0
+  },
+  {
+   "t": "Small Business Lending Under the Equal Credit Opportunity Act (Regulation B)",
+   "a": "Consumer Financial Protection Bureau",
+   "c": "2025-12-15",
+   "u": "https://www.federalregister.gov/documents/2025/11/13/2025-19865/small-business-lending-under-the-equal-credit-opportunity-act-regulation-b",
+   "n": 412,
+   "d": "CFPB-2025-0040",
+   "r": 0,
+   "f": {
+    "date": "2026-05-01",
+    "url": "https://www.federalregister.gov/documents/2026/05/01/2026-08494/small-business-lending-under-the-equal-credit-opportunity-act-regulation-b"
+   }
+  },
+  {
+   "t": "Equal Credit Opportunity Act (Regulation B)",
+   "a": "Consumer Financial Protection Bureau",
+   "c": "2025-12-15",
+   "u": "https://www.federalregister.gov/documents/2025/11/13/2025-19864/equal-credit-opportunity-act-regulation-b",
+   "n": 64518,
+   "d": "CFPB-2025-0039",
+   "r": 0,
+   "f": {
+    "date": "2026-04-22",
+    "url": "https://www.federalregister.gov/documents/2026/04/22/2026-07804/equal-credit-opportunity-act-regulation-b"
+   }
+  },
+  {
+   "t": "The Safer Affordable Fuel-Efficient (SAFE) Vehicles Rule III for Model Years 2022 to 2031 Passenger Cars and Light Trucks",
+   "a": "National Highway Traffic Safety Administration",
+   "c": "2025-12-05",
+   "u": "https://www.federalregister.gov/documents/2026/01/14/2026-00537/the-safer-affordable-fuel-efficient-safe-vehicles-rule-iii-for-model-years-2022-to-2031-passenger",
+   "n": 38841,
+   "d": "NHTSA-2025-0491",
+   "r": 0,
+   "f": {
+    "date": "2026-09-30",
+    "url": "https://www.federalregister.gov/documents/2026/09/30/2026-19964/the-safer-affordable-fuel-efficient-safe-vehicles-rule-iii-for-model-years-2022-to-2031-passenger"
+   }
+  },
+  {
+   "t": "Visibility Protection: Regional Haze State Plan Requirements Rule Revision",
+   "a": "Environmental Protection Agency",
+   "c": "2025-12-01",
+   "u": "https://www.federalregister.gov/documents/2025/10/02/2025-19280/visibility-protection-regional-haze-state-plan-requirements-rule-revision",
+   "n": 245,
+   "d": "EPA-HQ-OAR-2025-1477",
+   "r": 0
+  },
+  {
+   "t": "Concept Release on Residential Mortgage-Backed Securities Disclosures and Enhancements to Asset-Backed Securities Registration",
+   "a": "Securities and Exchange Commission",
+   "c": "2025-12-01",
+   "u": "https://www.federalregister.gov/documents/2025/10/01/2025-19152/concept-release-on-residential-mortgage-backed-securities-disclosures-and-enhancements-to",
+   "n": 0
+  }
+ ]
+}

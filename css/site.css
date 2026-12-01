@@ -365,6 +365,18 @@ main:has(> .solo:last-child)+footer{border-top:1px solid var(--rule-soft)}
 .e-order{display:block;margin-top:5px;font-size:13px;letter-spacing:.08em;color:var(--silver)}
 .e-renew{font-size:var(--fs-small);line-height:1.55;color:var(--silver);text-align:right}
 .e-renew>span{display:block;white-space:nowrap}
+.ledger-how p{margin-top:14px;font-size:var(--fs-body);line-height:1.65;color:var(--text-soft);max-width:var(--measure)}
+.ledger-how a{color:var(--text);text-decoration-color:var(--lantern);text-underline-offset:3px}
+.e-more{grid-column:1/-1;margin-top:-6px}
+.e-more summary{cursor:pointer;width:max-content;font-size:var(--fs-small);letter-spacing:.04em;color:var(--text-soft)}
+.e-more summary:focus-visible{outline:2px solid var(--lantern);outline-offset:3px}
+.e-dl{display:grid;grid-template-columns:188px 1fr;gap:12px 28px;margin-top:14px;padding:20px 22px;background:var(--tint)}
+.e-dl dt{font-size:var(--fs-kicker);letter-spacing:.2em;text-transform:uppercase;color:var(--silver);padding-top:3px}
+.e-dl dd p,.e-votes li{font-size:15.5px;line-height:1.6;color:var(--text-soft)}
+.e-dl dd p+p{margin-top:6px}
+.e-dl a{color:var(--text);text-decoration:underline;text-decoration-color:var(--lantern);text-underline-offset:3px}
+.e-votes{list-style:none;margin:0 0 6px;padding:0}
+.e-votes li+li{margin-top:4px}
 .ledger-foot{max-width:var(--list);margin:56px auto 0;font-size:var(--fs-small);line-height:1.75;color:var(--silver)}
 .ledger-foot .kicker{display:block;margin-bottom:6px}
 .ledger-foot a{color:var(--silver);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
@@ -387,7 +399,7 @@ main:has(> .solo:last-child)+footer{border-top:1px solid var(--rule-soft)}
 .radio input:focus-visible{outline:2px solid var(--parchment);outline-offset:3px}
 fieldset{border:0}
 legend.label{padding:0}
-.tally-note{max-width:var(--list);margin:14px auto 0;text-align:center;font-size:var(--fs-small);line-height:1.6;color:var(--silver)}
+.tally-note{max-width:var(--measure);margin:22px auto 0;font-size:16px;line-height:1.65;color:var(--text-soft)}
 .callout{border:1px solid var(--rule);padding:32px 36px;margin-top:56px}
 .callout h2,.howto h2,.steps2 h2,.pushback h2{font-size:clamp(24px,2.2vw,30px);line-height:1.15;margin-bottom:14px}
 .callout p,.pushback p:not(.b-hint){font-size:var(--fs-body);line-height:1.65;color:var(--text-soft)}
@@ -424,7 +436,24 @@ legend.label{padding:0}
 .crow details{margin-top:10px}
 .crow summary{cursor:pointer;font-size:var(--fs-small);color:var(--text-soft);width:max-content}
 .crow details p{margin-top:8px;font-size:16px;line-height:1.6;color:var(--text-soft);max-width:var(--measure)}
+[hidden]{display:none!important}
 .c-act{margin-top:14px}
+.c-act{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
+.c-link{font-size:var(--fs-small);color:var(--text-soft);text-decoration:underline;text-decoration-color:var(--lantern);text-underline-offset:4px}
+.c-link:hover{color:var(--text)}
+.c-alert{margin-top:16px;font-size:var(--fs-small);line-height:1.6;color:var(--text-soft);display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
+.c-alert a{color:var(--text);text-decoration:underline;text-decoration-color:var(--lantern);text-underline-offset:4px}
+.closed-drop{margin-top:56px}
+.closed-intro{margin-top:14px;font-size:16px;line-height:1.6;color:var(--text-soft);max-width:var(--measure)}
+.closed-intro a{color:var(--text);text-decoration-color:var(--lantern);text-underline-offset:3px}
+.closed-list{list-style:none;margin:8px 0 0;padding:0}
+.closed-row{padding:18px 0;border-bottom:1px solid var(--rule-soft)}
+.closed-t{margin-top:4px;font-size:17px;line-height:1.45}
+.closed-t a{text-decoration:none}
+.closed-t a:hover{text-decoration:underline;text-decoration-color:var(--lantern);text-underline-offset:4px}
+.closed-s{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:var(--fs-small);color:var(--text-soft)}
+.closed-s>a:first-child{color:var(--text);text-decoration:underline;text-decoration-color:var(--lantern);text-underline-offset:4px}
+
 .more-wrap{text-align:center;margin-top:28px}
 .howto{border:1px solid var(--rule);padding:32px 36px;margin-top:56px}
 .howto ol{margin-left:1.2em}
@@ -595,6 +624,9 @@ footer{padding:64px 0 32px;margin-top:auto}
   .lgroup{margin-top:56px}
   .lgroup-head{padding-bottom:14px}
   .erow{grid-template-columns:1fr;gap:6px;padding:16px 0}
+  .e-more{margin-top:4px}
+  .e-dl{grid-template-columns:1fr;gap:4px;padding:16px}
+  .e-dl dd+dt{margin-top:10px}
   .e-title{font-size:16.5px}
   .e-renew{text-align:left}
   .e-renew>span{display:inline;white-space:normal}

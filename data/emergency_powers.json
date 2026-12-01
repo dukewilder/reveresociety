@@ -1,0 +1,625 @@
+{
+ "since_days": 365,
+ "checked": "2026-12-01",
+ "powers": {
+  "E.O. 12170": {
+   "acts": [
+    "International Emergency Economic Powers Act",
+    "National Emergencies Act"
+   ],
+   "effect": "Froze Iranian government property in 1979. It stays in force to carry out the 1981 Algiers Accords that ended the hostage crisis and set up the claims tribunal at The Hague.",
+   "cites": 2,
+   "term": "Executive Order 12170",
+   "votes": []
+  },
+  "E.O. 12938": {
+   "acts": [
+    "International Emergency Economic Powers Act",
+    "National Emergencies Act",
+    "Arms Export Control Act"
+   ],
+   "effect": "Restricts trade with foreign persons who help spread nuclear, chemical, or biological weapons and the missiles to carry them, and freezes the property of those named.",
+   "cites": 1,
+   "term": "Executive Order 12938",
+   "votes": []
+  },
+  "E.O. 12957": {
+   "acts": [
+    "International Emergency Economic Powers Act",
+    "National Emergencies Act"
+   ],
+   "effect": "Bars Americans from financing or managing the development of Iran's oil. The wider Iran embargo was built on it.",
+   "cites": 3,
+   "term": "Executive Order 12957",
+   "votes": []
+  },
+  "E.O. 12978": {
+   "acts": [
+    "International Emergency Economic Powers Act",
+    "National Emergencies Act"
+   ],
+   "effect": "Freezes the U.S. property of foreign drug traffickers centered in Colombia and bars Americans from dealing with them.",
+   "cites": 1,
+   "term": "Executive Order 12978",
+   "votes": []
+  },
+  "Proclamation 6867": {
+   "acts": [
+    "National Emergencies Act",
+    "Magnuson Act (50 U.S.C. 191)"
+   ],
+   "effect": "Lets the Coast Guard control the anchorage and movement of vessels in American waters to stop unauthorized voyages to Cuba.",
+   "cites": 1,
+   "term": "Proclamation 6867",
+   "votes": []
+  },
+  "E.O. 13067": {
+   "acts": [
+    "International Emergency Economic Powers Act",
+    "National Emergencies Act"
+   ],
+   "effect": "Imposed the Sudan embargo, which was lifted in 2017. The emergency remains for the sanctions over Darfur.",
+   "cites": 1,
+   "term": "Executive Order 13067",
+   "votes": []
+  },
+  "E.O. 13219": {
+   "acts": [
+    "International Emergency Economic Powers Act",
+    "National Emergencies Act"
+   ],
+   "effect": "Freezes the U.S. property of those it names and bars Americans from dealing with them for undermining the peace settlements in the former Yugoslavia.",
+   "cites": 1,
+   "term": "Executive Order 13219",
+   "votes": []
+  },
+  "E.O. 13222": {
+   "acts": [
+    "International Emergency Economic Powers Act"
+   ],
+   "effect": "Kept federal export controls running after the Export Administration Act lapsed in 2001. Congress passed a permanent export law in 2018, and the emergency is still renewed every year.",
+   "cites": 2,
+   "term": "Executive Order 13222",
+   "votes": []
+  },
+  "Proclamation 7463": {
+   "acts": [
+    "National Emergencies Act",
+    "10 U.S.C. 123, 123a, 527, 2201(c), 12006, and 12302"
+   ],
+   "effect": "Lets the Pentagon call up the reserves and set aside limits on officer numbers, promotions, and retirements.",
+   "cites": 1,
+   "term": "Proclamation 7463",
+   "votes": []
+  },
+  "E.O. 13224": {
+   "acts": [
+    "International Emergency Economic Powers Act",
+    "National Emergencies Act",
+    "United Nations Participation Act, sec. 5"
+   ],
+   "effect": "Freezes the U.S. property of those it names for terrorism and bars Americans from dealing with them. The Treasury's terrorist list rests on it.",
+   "cites": 48,
+   "term": "Executive Order 13224",
+   "votes": []
+  },
+  "E.O. 13303": {
+   "acts": [
+    "International Emergency Economic Powers Act",
+    "National Emergencies Act",
+    "United Nations Participation Act, sec. 5"
+   ],
+   "effect": "Shields Iraqi oil revenue and the Development Fund for Iraq from seizure in American courts.",
+   "cites": 1,
+   "term": "Executive Order 13303",
+   "votes": []
+  },
+  "E.O. 13405": {
+   "acts": [
+    "International Emergency Economic Powers Act",
+    "National Emergencies Act"
+   ],
+   "effect": "Freezes the U.S. property of those it names and bars Americans from dealing with them for undermining elections and institutions in Belarus.",
+   "cites": 1,
+   "term": "Executive Order 13405",
+   "votes": []
+  },
+  "E.O. 13413": {
+   "acts": [
+    "International Emergency Economic Powers Act",
+    "National Emergencies Act",
+    "United Nations Participation Act, sec. 5"
+   ],
+   "effect": "Freezes the U.S. property of those it names and bars Americans from dealing with them for fueling the conflict in the Democratic Republic of the Congo.",
+   "cites": 3,
+   "term": "Executive Order 13413",
+   "votes": []
+  },
+  "E.O. 13441": {
+   "acts": [
+    "International Emergency Economic Powers Act",
+    "National Emergencies Act"
+   ],
+   "effect": "Freezes the U.S. property of those it names and bars Americans from dealing with them for undermining Lebanon's sovereignty.",
+   "cites": 1,
+   "term": "Executive Order 13441",
+   "votes": []
+  },
+  "E.O. 13466": {
+   "acts": [
+    "International Emergency Economic Powers Act",
+    "National Emergencies Act"
+   ],
+   "effect": "Kept trade restrictions on North Korea in place when it came off the Trading with the Enemy Act. The North Korea sanctions program rests on it.",
+   "cites": 1,
+   "term": "Executive Order 13466",
+   "votes": []
+  },
+  "E.O. 13536": {
+   "acts": [
+    "International Emergency Economic Powers Act",
+    "National Emergencies Act",
+    "United Nations Participation Act, sec. 5"
+   ],
+   "effect": "Freezes the U.S. property of those it names and bars Americans from dealing with them for fueling the conflict in Somalia.",
+   "cites": 2,
+   "term": "Executive Order 13536",
+   "votes": []
+  },
+  "E.O. 13566": {
+   "acts": [
+    "International Emergency Economic Powers Act",
+    "National Emergencies Act"
+   ],
+   "effect": "Freezes the U.S. property of those it names and bars Americans from dealing with them for threatening Libya's peace or stealing its public funds.",
+   "cites": 1,
+   "term": "Executive Order 13566",
+   "votes": []
+  },
+  "E.O. 13581": {
+   "acts": [
+    "International Emergency Economic Powers Act",
+    "National Emergencies Act"
+   ],
+   "effect": "Freezes the U.S. property of those it names and bars Americans from dealing with them as transnational criminal organizations.",
+   "cites": 6,
+   "term": "Executive Order 13581",
+   "votes": []
+  },
+  "E.O. 13611": {
+   "acts": [
+    "International Emergency Economic Powers Act",
+    "National Emergencies Act"
+   ],
+   "effect": "Freezes the U.S. property of those it names and bars Americans from dealing with them for threatening the peace of Yemen.",
+   "cites": 1,
+   "term": "Executive Order 13611",
+   "votes": []
+  },
+  "E.O. 13660": {
+   "acts": [
+    "International Emergency Economic Powers Act",
+    "National Emergencies Act",
+    "Immigration and Nationality Act, sec. 212(f)"
+   ],
+   "effect": "Freezes the U.S. property of those it names and bars Americans from dealing with them, and keeps them out of the country, over Russia's seizure of Crimea.",
+   "cites": 1,
+   "term": "Executive Order 13660",
+   "votes": []
+  },
+  "E.O. 13664": {
+   "acts": [
+    "International Emergency Economic Powers Act",
+    "National Emergencies Act",
+    "Immigration and Nationality Act, sec. 212(f)"
+   ],
+   "effect": "Freezes the U.S. property of those it names and bars Americans from dealing with them, and keeps them out of the country, over the war in South Sudan.",
+   "cites": 1,
+   "term": "Executive Order 13664",
+   "votes": []
+  },
+  "E.O. 13667": {
+   "acts": [
+    "International Emergency Economic Powers Act",
+    "National Emergencies Act",
+    "United Nations Participation Act, sec. 5",
+    "Immigration and Nationality Act, sec. 212(f)"
+   ],
+   "effect": "Freezes the U.S. property of those it names and bars Americans from dealing with them, and keeps them out of the country, over the conflict in the Central African Republic.",
+   "cites": 1,
+   "term": "Executive Order 13667",
+   "votes": []
+  },
+  "E.O. 13692": {
+   "acts": [
+    "International Emergency Economic Powers Act",
+    "National Emergencies Act",
+    "Venezuela Defense of Human Rights and Civil Society Act of 2014",
+    "Immigration and Nationality Act, sec. 212(f)"
+   ],
+   "effect": "Freezes the U.S. property of those it names and bars Americans from dealing with them, and keeps them out of the country, over repression in Venezuela.",
+   "cites": 2,
+   "term": "Executive Order 13692",
+   "votes": []
+  },
+  "E.O. 13694": {
+   "acts": [
+    "International Emergency Economic Powers Act",
+    "National Emergencies Act",
+    "Immigration and Nationality Act, sec. 212(f)"
+   ],
+   "effect": "Freezes the U.S. property of those it names and bars Americans from dealing with them, and keeps them out of the country, for serious hacking against American targets.",
+   "cites": 6,
+   "term": "Executive Order 13694",
+   "votes": []
+  },
+  "E.O. 13818": {
+   "acts": [
+    "International Emergency Economic Powers Act",
+    "National Emergencies Act",
+    "Global Magnitsky Human Rights Accountability Act",
+    "Immigration and Nationality Act, sec. 212(f)"
+   ],
+   "effect": "Freezes the U.S. property of those it names and bars Americans from dealing with them, and keeps them out of the country, for serious human rights abuse or corruption anywhere in the world.",
+   "cites": 2,
+   "term": "Executive Order 13818",
+   "votes": []
+  },
+  "E.O. 13848": {
+   "acts": [
+    "International Emergency Economic Powers Act",
+    "National Emergencies Act",
+    "Immigration and Nationality Act, sec. 212(f)"
+   ],
+   "effect": "Requires a report after every federal election on foreign interference and allows sanctions on anyone found to have interfered.",
+   "cites": 1,
+   "term": "Executive Order 13848",
+   "votes": []
+  },
+  "E.O. 13851": {
+   "acts": [
+    "International Emergency Economic Powers Act",
+    "National Emergencies Act",
+    "Immigration and Nationality Act, sec. 212(f)"
+   ],
+   "effect": "Freezes the U.S. property of those it names and bars Americans from dealing with them, and keeps them out of the country, over repression in Nicaragua.",
+   "cites": 3,
+   "term": "Executive Order 13851",
+   "votes": []
+  },
+  "E.O. 13873": {
+   "acts": [
+    "International Emergency Economic Powers Act",
+    "National Emergencies Act"
+   ],
+   "effect": "Lets the Commerce Department block or unwind purchases of communications technology from foreign adversaries.",
+   "cites": 4,
+   "term": "Executive Order 13873",
+   "votes": []
+  },
+  "E.O. 13882": {
+   "acts": [
+    "International Emergency Economic Powers Act",
+    "National Emergencies Act",
+    "United Nations Participation Act, sec. 5",
+    "Immigration and Nationality Act, sec. 212(f)"
+   ],
+   "effect": "Freezes the U.S. property of those it names and bars Americans from dealing with them, and keeps them out of the country, over the conflict in Mali.",
+   "cites": 1,
+   "term": "Executive Order 13882",
+   "votes": []
+  },
+  "E.O. 13894": {
+   "acts": [
+    "International Emergency Economic Powers Act",
+    "National Emergencies Act",
+    "Immigration and Nationality Act, sec. 212(f)"
+   ],
+   "effect": "Freezes the U.S. property of those it names and bars Americans from dealing with them, and keeps them out of the country, over the conflict in Syria.",
+   "cites": 1,
+   "term": "Executive Order 13894",
+   "votes": []
+  },
+  "E.O. 13959": {
+   "acts": [
+    "International Emergency Economic Powers Act",
+    "National Emergencies Act"
+   ],
+   "effect": "Bars Americans from buying securities of companies tied to the Chinese military.",
+   "cites": 1,
+   "term": "Executive Order 13959",
+   "votes": []
+  },
+  "E.O. 14014": {
+   "acts": [
+    "International Emergency Economic Powers Act",
+    "National Emergencies Act",
+    "Immigration and Nationality Act, sec. 212(f)"
+   ],
+   "effect": "Freezes the U.S. property of those it names and bars Americans from dealing with them, and keeps them out of the country, over the military coup in Burma.",
+   "cites": 2,
+   "term": "Executive Order 14014",
+   "votes": []
+  },
+  "E.O. 14024": {
+   "acts": [
+    "International Emergency Economic Powers Act",
+    "National Emergencies Act",
+    "Immigration and Nationality Act, sec. 212(f)"
+   ],
+   "effect": "Freezes the U.S. property of those it names and bars Americans from dealing with them, and keeps them out of the country, for harmful foreign activity by the Russian government.",
+   "cites": 17,
+   "term": "Executive Order 14024",
+   "votes": []
+  },
+  "E.O. 14059": {
+   "acts": [
+    "International Emergency Economic Powers Act",
+    "National Emergencies Act",
+    "Fentanyl Sanctions Act",
+    "Immigration and Nationality Act, secs. 212(f) and 215(a)"
+   ],
+   "effect": "Freezes the U.S. property of those it names and bars Americans from dealing with them, and keeps them out of the country, for trafficking illicit drugs.",
+   "cites": 15,
+   "term": "Executive Order 14059",
+   "votes": []
+  },
+  "E.O. 14064": {
+   "acts": [
+    "International Emergency Economic Powers Act",
+    "National Emergencies Act"
+   ],
+   "effect": "Holds the Afghan central bank's assets in the United States and keeps them from seizure while claims against them are settled.",
+   "cites": 1,
+   "term": "Executive Order 14064",
+   "votes": []
+  },
+  "Proclamation 10371": {
+   "acts": [
+    "National Emergencies Act",
+    "Magnuson Act (46 U.S.C. 70051)"
+   ],
+   "effect": "Closes American ports to vessels flagged, owned, or operated by Russia or Russians.",
+   "cites": 1,
+   "term": "Proclamation 10371",
+   "votes": []
+  },
+  "E.O. 14078": {
+   "acts": [
+    "Robert Levinson Hostage Recovery and Hostage-taking Accountability Act",
+    "International Emergency Economic Powers Act",
+    "National Emergencies Act",
+    "Immigration and Nationality Act, sec. 212(f)"
+   ],
+   "effect": "Freezes the U.S. property of those it names and bars Americans from dealing with them, and keeps them out of the country, for taking Americans hostage or holding them wrongfully.",
+   "cites": 2,
+   "term": "Executive Order 14078",
+   "votes": []
+  },
+  "E.O. 14105": {
+   "acts": [
+    "International Emergency Economic Powers Act",
+    "National Emergencies Act"
+   ],
+   "effect": "Bars or requires notice of American investment in Chinese companies working on advanced chips, quantum computing, and artificial intelligence.",
+   "cites": 3,
+   "term": "Executive Order 14105",
+   "votes": []
+  },
+  "E.O. 14144": {
+   "acts": [
+    "International Emergency Economic Powers Act",
+    "National Emergencies Act",
+    "Immigration and Nationality Act, sec. 212(f)"
+   ],
+   "effect": "Sets cybersecurity requirements for federal systems and widens the sanctions on foreign hackers.",
+   "cites": 5,
+   "term": "Executive Order 14144",
+   "votes": []
+  },
+  "E.O. 14156": {
+   "acts": [
+    "National Emergencies Act",
+    "10 U.S.C. 2808 and other emergency authorities named in the order"
+   ],
+   "effect": "Directs agencies to use emergency powers to speed energy projects, including emergency permits, faster environmental reviews, and military construction authority.",
+   "cites": 30,
+   "term": "Executive Order 14156",
+   "votes": [
+    {
+     "bill": "S.J.Res. 10",
+     "url": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/10",
+     "result": "Senate rejected it, 47 to 52",
+     "date": "2025-02-26"
+    },
+    {
+     "bill": "S.J.Res. 71",
+     "url": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/71",
+     "result": "Senate rejected it, 47 to 51",
+     "date": "2025-10-08"
+    }
+   ]
+  },
+  "E.O. 14157": {
+   "acts": [
+    "International Emergency Economic Powers Act",
+    "National Emergencies Act",
+    "Immigration and Nationality Act"
+   ],
+   "effect": "Designates drug cartels as terrorist organizations. They and anyone who helps them face terrorism sanctions.",
+   "cites": 2,
+   "term": "Executive Order 14157",
+   "votes": []
+  },
+  "Proclamation 10886": {
+   "acts": [
+    "National Emergencies Act",
+    "10 U.S.C. 12302",
+    "10 U.S.C. 2808"
+   ],
+   "effect": "Sends troops and military resources to the southern border, calls up reserves, and opens military construction money for a border wall.",
+   "cites": 6,
+   "term": "Proclamation 10886",
+   "votes": []
+  },
+  "E.O. 14193": {
+   "acts": [
+    "International Emergency Economic Powers Act",
+    "National Emergencies Act",
+    "Trade Act of 1974, sec. 604"
+   ],
+   "effect": "Imposed tariffs on imports from Canada.",
+   "cites": 13,
+   "term": "Executive Order 14193",
+   "votes": [
+    {
+     "bill": "S.J.Res. 37",
+     "url": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/37",
+     "result": "Senate passed it, 51 to 48",
+     "date": "2025-04-02"
+    },
+    {
+     "bill": "S.J.Res. 77",
+     "url": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/77",
+     "result": "Senate passed it, 50 to 46",
+     "date": "2025-10-29"
+    },
+    {
+     "bill": "H.J.Res. 72",
+     "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/72",
+     "result": "House passed it, 219 to 211",
+     "date": "2026-02-11"
+    }
+   ],
+   "court": {
+    "text": "On February 20, 2026, the Supreme Court held in Learning Resources v. Trump that the emergency powers law does not authorize tariffs.",
+    "url": "https://www.supremecourt.gov/opinions/25pdf/24-1287_4gcj.pdf"
+   }
+  },
+  "E.O. 14194": {
+   "acts": [
+    "International Emergency Economic Powers Act",
+    "National Emergencies Act",
+    "Trade Act of 1974, sec. 604"
+   ],
+   "effect": "Imposed tariffs on imports from Mexico.",
+   "cites": 13,
+   "term": "Executive Order 14194",
+   "votes": [],
+   "court": {
+    "text": "On February 20, 2026, the Supreme Court held in Learning Resources v. Trump that the emergency powers law does not authorize tariffs.",
+    "url": "https://www.supremecourt.gov/opinions/25pdf/24-1287_4gcj.pdf"
+   }
+  },
+  "E.O. 14195": {
+   "acts": [
+    "International Emergency Economic Powers Act",
+    "National Emergencies Act",
+    "Trade Act of 1974, sec. 604"
+   ],
+   "effect": "Imposed tariffs on imports from China.",
+   "cites": 11,
+   "term": "Executive Order 14195",
+   "votes": [],
+   "court": {
+    "text": "On February 20, 2026, the Supreme Court held in Learning Resources v. Trump that the emergency powers law does not authorize tariffs.",
+    "url": "https://www.supremecourt.gov/opinions/25pdf/24-1287_4gcj.pdf"
+   }
+  },
+  "E.O. 14203": {
+   "acts": [
+    "International Emergency Economic Powers Act",
+    "National Emergencies Act",
+    "Immigration and Nationality Act, sec. 212(f)"
+   ],
+   "effect": "Freezes the U.S. property of those it names and bars Americans from dealing with them, and keeps them out of the country, for International Criminal Court work against Americans or their allies.",
+   "cites": 2,
+   "term": "Executive Order 14203",
+   "votes": []
+  },
+  "E.O. 14257": {
+   "acts": [
+    "International Emergency Economic Powers Act",
+    "National Emergencies Act",
+    "Trade Act of 1974, sec. 604"
+   ],
+   "effect": "Imposed a tariff on imports from nearly every country, with higher rates for many.",
+   "cites": 14,
+   "term": "Executive Order 14257",
+   "votes": [
+    {
+     "bill": "S.J.Res. 49",
+     "url": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/49",
+     "result": "Senate rejected it on a 49 to 49 tie",
+     "date": "2025-04-30"
+    },
+    {
+     "bill": "S.J.Res. 88",
+     "url": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/88",
+     "result": "Senate passed it, 51 to 47",
+     "date": "2025-10-30"
+    }
+   ],
+   "court": {
+    "text": "On February 20, 2026, the Supreme Court held in Learning Resources v. Trump that the emergency powers law does not authorize tariffs.",
+    "url": "https://www.supremecourt.gov/opinions/25pdf/24-1287_4gcj.pdf"
+   }
+  },
+  "E.O. 14323": {
+   "acts": [
+    "International Emergency Economic Powers Act",
+    "National Emergencies Act",
+    "Trade Act of 1974, sec. 604"
+   ],
+   "effect": "Imposed tariffs on imports from Brazil.",
+   "cites": 3,
+   "term": "Executive Order 14323",
+   "votes": [
+    {
+     "bill": "S.J.Res. 81",
+     "url": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/81",
+     "result": "Senate passed it, 52 to 48",
+     "date": "2025-10-28"
+    }
+   ],
+   "court": {
+    "text": "On February 20, 2026, the Supreme Court held in Learning Resources v. Trump that the emergency powers law does not authorize tariffs.",
+    "url": "https://www.supremecourt.gov/opinions/25pdf/24-1287_4gcj.pdf"
+   }
+  },
+  "E.O. 14373": {
+   "acts": [
+    "International Emergency Economic Powers Act",
+    "National Emergencies Act"
+   ],
+   "effect": "Shields Venezuelan oil revenue held in U.S. Treasury accounts from seizure by creditors in American courts.",
+   "cites": 9,
+   "term": "Executive Order 14373",
+   "votes": []
+  },
+  "E.O. 14380": {
+   "acts": [
+    "International Emergency Economic Powers Act",
+    "National Emergencies Act"
+   ],
+   "effect": "Authorizes tariffs on goods from any country that sells or supplies oil to Cuba.",
+   "cites": 5,
+   "term": "Executive Order 14380",
+   "votes": [],
+   "court": {
+    "text": "On February 20, 2026, the Supreme Court held in Learning Resources v. Trump that the emergency powers law does not authorize tariffs.",
+    "url": "https://www.supremecourt.gov/opinions/25pdf/24-1287_4gcj.pdf"
+   }
+  },
+  "E.O. 14421": {
+   "acts": [
+    "International Emergency Economic Powers Act",
+    "National Emergencies Act"
+   ],
+   "effect": "Bars buying or installing foreign-made power-grid equipment where the Energy Department finds a risk, and lets it order such equipment replaced.",
+   "cites": 2,
+   "term": "Executive Order 14421",
+   "votes": []
+  }
+ }
+}
