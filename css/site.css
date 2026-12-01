@@ -561,9 +561,10 @@ legend.label{padding:0}
 .links-page .tag{font-family:var(--display);font-size:30px;line-height:1.15;margin:22px 0 32px}
 .link-list{list-style:none;display:grid;gap:12px}
 .link-list .btn{width:100%}
-.links-social{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 24px;margin-top:32px;font-size:15px}
-.links-social a{color:var(--text-soft);text-decoration:none}
-.links-social a:hover{color:var(--parchment);text-decoration:underline;text-decoration-color:var(--lantern);text-underline-offset:4px}
+.links-social{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 14px;margin-top:26px}
+.links-social a{display:flex;align-items:center;justify-content:center;width:48px;height:48px;color:var(--text-soft);transition:color .15s}
+.links-social a:hover{color:var(--parchment)}
+.links-social .soc-i{width:24px;height:24px}
 .links-page .motto{margin-top:40px;border:0;padding:0}
 
 /* footer */
@@ -576,6 +577,10 @@ footer{padding:64px 0 32px;margin-top:auto}
 .foot-cols li{margin-bottom:10px;line-height:1.35}
 .foot-cols a{font-size:16px;color:var(--text-soft);text-decoration:none}
 .foot-cols a:hover{color:var(--parchment);text-decoration:underline;text-decoration-color:var(--lantern);text-underline-offset:4px}
+/* the platforms' marks, in the color of the text around them */
+.soc-i{display:block;width:22px;height:22px;fill:currentColor}
+.foot-social{display:flex;margin:-11px 0 0 -11px}
+.foot-social a{flex:0 1 46px;min-width:34px;height:44px;display:flex;align-items:center;justify-content:center;transition:color .15s}
 .motto{text-align:center;margin-top:56px}
 .motto img{display:block;height:13px;width:auto;margin:0 auto}
 .legal{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 28px;font-size:13px;color:var(--silver);letter-spacing:.05em;margin-top:20px}
@@ -744,9 +749,10 @@ footer{padding:64px 0 32px;margin-top:auto}
   .nav a.link{display:block;padding:17px 0;font-size:13.5px;letter-spacing:.24em;border:0}
   .nav ul .btn{width:100%;height:52px;font-size:13px}
   /* the accounts close the menu, side by side under a rule */
-  .nav ul li.nav-social{display:flex;flex-wrap:wrap;justify-content:center;gap:0 28px;border:0;border-top:1px solid var(--rule-soft);margin-top:30px;padding-top:12px}
-  .nav-social a{font-size:15.5px;line-height:20px;padding:12px 0;color:var(--text-soft);text-decoration:none}
-  .nav-social a:hover{color:var(--parchment);text-decoration:underline;text-decoration-color:var(--lantern);text-underline-offset:4px}
+  .nav ul li.nav-social{display:flex;flex-wrap:wrap;justify-content:center;gap:0 20px;border:0;border-top:1px solid var(--rule-soft);margin-top:30px;padding-top:12px}
+  .nav-social a{display:flex;align-items:center;justify-content:center;width:48px;height:48px;color:var(--silver);transition:color .15s}
+  .nav-social a:hover{color:var(--parchment)}
+  .nav-social .soc-i{width:24px;height:24px}
 }
 @media (max-width:980px){
   .grid{grid-template-columns:1fr 1fr}
