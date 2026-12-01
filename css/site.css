@@ -209,7 +209,6 @@ select.field option{background:var(--midnight)}
 .ride-name img,.page-head h1 img{height:clamp(62px,6.6vw,96px);width:auto;margin:0 auto}
 .letter .lede{max-width:38ch;margin:20px auto 32px}
 .letter .inline-form{margin:0 auto}
-.section:not(.paper)+.letter{border-top:1px solid var(--rule-soft)}
 
 /* long-form */
 .prose{max-width:var(--measure);margin:0 auto;padding-bottom:var(--sec)}
