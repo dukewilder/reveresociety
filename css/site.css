@@ -638,6 +638,8 @@ footer{border-top:1px solid var(--rule-soft);padding:64px 0 32px;margin-top:auto
   .motto{margin-top:44px}
   .motto img{height:11px}
 }
+/* narrow phones: the full name wraps in the footer, so its neighbor keeps two lines and the links stay level */
+@media (max-width:480px){.foot-cols>div:nth-child(-n+2) .foot-h{min-height:3.2em}}
 @media (max-width:400px){
   .nav .brand img{height:13px}
   .menu-btn{padding:0 12px;letter-spacing:.2em;text-indent:.2em}
