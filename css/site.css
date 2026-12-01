@@ -130,6 +130,7 @@ select.field option{background:var(--midnight)}
 .nav a.link{text-decoration:none;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--silver);padding:8px 0;border-bottom:1px solid transparent;white-space:nowrap}
 .nav a.link:hover,.nav a.link[aria-current="page"]{color:var(--parchment);border-bottom-color:var(--rule)}
 .nav .btn{height:42px;padding:0 18px;font-size:12px;letter-spacing:.2em;text-indent:.2em}
+.nav .nav-more{display:none}
 .menu-btn{display:none;background:none;border:1px solid var(--field);color:var(--parchment);height:40px;padding:0 16px;font-family:var(--text);font-size:12px;letter-spacing:.28em;text-indent:.28em;text-transform:uppercase;cursor:pointer}
 
 /* page head: mark, kicker, title, lede. Every inside page opens this way. */
@@ -497,6 +498,7 @@ footer{padding:64px 0 32px;margin-top:auto}
   .menu-btn{display:block}
   .nav ul{display:none;position:absolute;left:0;right:0;top:72px;flex-direction:column;align-items:stretch;gap:0;background:var(--midnight);border-bottom:1px solid var(--rule-soft);padding:6px var(--gutter) 24px}
   .nav.open ul{display:flex}
+  .nav .nav-more{display:list-item}
   .nav ul li{border-bottom:1px solid var(--rule-soft)}
   .nav ul li.nav-cta{border:0;padding-top:20px}
   .nav a.link{display:block;padding:17px 0;font-size:13.5px;letter-spacing:.24em;border:0}
