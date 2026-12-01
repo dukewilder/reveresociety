@@ -258,6 +258,8 @@ select.field option{background:var(--midnight)}
 
 /* newsletter block */
 .letter{text-align:center}
+.section.letter{padding-top:104px}
+@media (max-width:860px){.section.letter{padding-top:52px}}
 .letter .kicker{text-indent:.32em}
 .letter .mark{margin-bottom:24px}
 .letter .mark.m-lockup{margin-bottom:0}
@@ -283,11 +285,16 @@ select.field option{background:var(--midnight)}
 .principle-text{font-family:var(--display);font-size:var(--fs-statement);line-height:1.4;max-width:26em;margin:0 auto 56px;text-align:center;text-wrap:balance}
 .principle-prose{padding-top:56px;padding-bottom:var(--sec)}
 .principle-prose h2.label-h{font-family:var(--text);font-size:var(--fs-kicker);line-height:1.4;letter-spacing:.32em;text-indent:.32em;text-transform:uppercase;color:var(--silver);margin:72px 0 26px}
-.quote{margin:0 0 44px;text-align:center}
-.quote blockquote p{font-family:var(--display);font-size:var(--fs-quote);line-height:1.42;margin:0}
-.quote figcaption{margin-top:14px;font-size:var(--fs-small);line-height:1.5;color:var(--silver)}
-.quote figcaption a{color:inherit;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px}
+/* quotations: a pull quote under a Lantern Ink quotation mark, wider than the text on a wide screen, its source in spaced capitals over a short rule */
+.quote{margin:80px 0 84px;text-align:center}
+.quote::before{content:"\201C";display:block;height:46px;font-family:var(--display);font-size:112px;line-height:.86;color:var(--lantern-ink);margin-bottom:22px}
+.quote blockquote p{font-family:var(--display);font-size:clamp(27px,2.75vw,36px);line-height:1.32;margin:0;color:var(--parchment);text-wrap:balance}
+.quote figcaption{margin-top:30px;font-size:12px;line-height:1.85;letter-spacing:.2em;text-indent:.2em;text-transform:uppercase;color:var(--silver);text-wrap:balance}
+.quote figcaption::before{content:"";display:block;width:44px;height:1px;background:var(--lantern);margin:0 auto 20px}
+.quote figcaption a{color:inherit;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:5px}
 .quote figcaption a:hover{color:var(--parchment);text-decoration-color:var(--lantern)}
+.quote cite{font-style:italic}
+@media (min-width:1100px){.prose>.quote{margin-left:-100px;margin-right:-100px}}
 .quote .quote-note{font-size:var(--fs-small)!important;line-height:1.6!important;color:var(--text-soft);margin:10px auto 0!important;max-width:34em}
 .revere-note{border:1px solid var(--rule);padding:28px 32px;text-align:center}
 .sources{margin-top:40px!important;font-size:var(--fs-small)!important;line-height:1.7!important;color:var(--silver);display:flex;flex-wrap:wrap;gap:2px 22px;align-items:baseline}
@@ -593,13 +600,23 @@ footer{padding:64px 0 32px;margin-top:auto}
 .closer-in .actions{justify-content:center;margin-top:30px}
 .closer-box+.pager{margin-top:24px}
 
-/* pictures: a landscape plate in a reading column spreads wider than the text on a wide screen and runs edge to edge on a phone;
-   a portrait plate in an essay hangs into the margin with the text running beside it */
+/* pictures stretch past their text: wider than the column on a wide screen, edge to edge on a phone.
+   A portrait in an essay hangs into the margin with the text beside it; elsewhere it takes its caption beside it. */
 @media (min-width:1100px){
-  .prose>.plate:not(.plate-narrow){width:940px;max-width:none;margin-left:-120px;margin-right:-120px;clear:both}
-  .prose>.plate:not(.plate-narrow) figcaption{max-width:700px;margin-left:120px}
-  .essay>.plate-narrow{float:left;width:330px;margin:8px 44px 18px -150px}
-  .essay>.plate-narrow:nth-of-type(even){float:right;margin:8px -150px 18px 44px}
+  .prose>.plate:not(.plate-narrow),.prose>details>.plate:not(.plate-narrow){--w:min(1040px,calc(100vw - 2 * var(--gutter)));width:var(--w);max-width:none;margin-left:calc((100% - var(--w)) / 2);margin-right:0;clear:both}
+  .prose>.plate:not(.plate-narrow) figcaption,.prose>details>.plate:not(.plate-narrow) figcaption{max-width:var(--measure);margin-left:calc((var(--w) - var(--measure)) / 2)}
+  .essay>.plate-narrow{float:left;width:340px;margin:8px 48px 18px -170px}
+  .essay>.plate-narrow:nth-of-type(even){float:right;margin:8px -170px 18px 48px}
+  .tool>.plate{--w:min(1040px,calc(100vw - 2 * var(--gutter)));width:var(--w);max-width:none;margin-left:calc((100% - var(--w)) / 2);margin-right:0}
+  .tool>.plate:not(.plate-narrow) figcaption{max-width:var(--list);margin-left:calc((var(--w) - var(--list)) / 2)}
+  .tool>.plate-narrow{display:grid;grid-template-columns:420px minmax(0,1fr);column-gap:44px;align-items:end}
+  .tool>.plate-narrow figcaption{margin:0 0 4px;max-width:34ch}
+  .habits-sec>.plate{--w:min(1136px,calc(100vw - 2 * var(--gutter)));width:var(--w);max-width:none;margin-left:calc((100% - var(--w)) / 2)}
+  .habits-sec>.plate figcaption{max-width:1040px;margin-left:calc((var(--w) - 1040px) / 2)}
+}
+@media (max-width:860px){
+  figure.plate,figure.home-plate{margin-left:calc(-1 * var(--gutter))!important;margin-right:calc(-1 * var(--gutter))!important;max-width:none!important;width:auto!important}
+  figure.plate figcaption,figure.home-plate figcaption{padding:0 var(--gutter)}
 }
 
 /* Why Revere: the night of April 18 falls on Midnight in the middle of the essay */
@@ -613,7 +630,9 @@ footer{padding:64px 0 32px;margin-top:auto}
 /* About: what the Society stands for, set on Midnight over the five emblems */
 .stand{padding:112px 0 104px;text-align:center}
 .stand-line{font-family:var(--display);font-size:clamp(28px,3vw,42px);line-height:1.24;max-width:28ch;margin:0 auto 56px;text-wrap:balance}
-.stand .p-strip{max-width:880px;margin:0 auto}
+.stand .p-strip{max-width:920px;margin:0 auto}
+.stand .p-strip img{width:76px;height:76px;margin-bottom:6px}
+@media (max-width:640px){.stand .p-strip img{width:52px;height:52px;margin:0}}
 .paper.after-stand{padding-top:96px}
 
 /* headings that hang in the margin beside the text, as in a printed book */
@@ -665,7 +684,7 @@ footer{padding:64px 0 32px;margin-top:auto}
 /* Take Action: the four habits as numbered columns under Faneuil Hall */
 .habits-sec{max-width:1040px;margin:0 auto}
 .habits-sec>h2{font-size:var(--fs-h2-prose);text-align:center;margin:0 0 44px;scroll-margin-top:96px}
-.habits-sec>.plate{max-width:940px;margin:0 auto 72px}
+.habits-sec>.plate{margin-bottom:72px}
 .habits-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:64px 72px}
 .habits-grid li{border-top:1px solid var(--rule);padding-top:28px;scroll-margin-top:96px}
 .habits-grid .n{display:block;font-family:var(--display);font-size:56px;line-height:1;color:var(--lantern-ink)}
@@ -713,8 +732,6 @@ footer{padding:64px 0 32px;margin-top:auto}
 
 /* phones: a landscape plate in a reading column runs edge to edge, and the close sits in a tighter frame with full-width buttons */
 @media (max-width:860px){
-  .prose>.plate:not(.plate-narrow),.habits-sec>.plate{margin-left:calc(-1 * var(--gutter));margin-right:calc(-1 * var(--gutter))}
-  .prose>.plate:not(.plate-narrow) figcaption,.habits-sec>.plate figcaption{padding:0 var(--gutter)}
   .closer-box{padding:7px}
   .closer-in{padding:38px 20px 40px}
   .closer-in p{font-size:27px}
@@ -732,8 +749,9 @@ footer{padding:64px 0 32px;margin-top:auto}
 /* ---------------------------------------------------------------- tablet */
 @media (max-width:1140px){
   .nav .wrap{height:72px}
-  .menu-btn{display:block}
-  .nav ul{display:none;position:absolute;left:0;right:0;top:72px;flex-direction:column;align-items:stretch;gap:0;background:var(--midnight);border-bottom:1px solid var(--rule-soft);padding:6px var(--gutter) 24px}
+  .menu-btn{display:block;order:2}
+  .nav .wrap>nav{order:1}
+  .nav ul{display:none;position:absolute;left:0;right:0;top:72px;height:calc(100vh - 72px);height:calc(100dvh - 72px);overflow-y:auto;overscroll-behavior:contain;flex-direction:column;align-items:stretch;gap:0;background:var(--midnight);padding:6px var(--gutter) 40px}
   .nav.open ul{display:flex}
   .nav .nav-more{display:list-item}
   .nav ul li{border-bottom:1px solid var(--rule-soft)}
@@ -754,7 +772,7 @@ footer{padding:64px 0 32px;margin-top:auto}
 @media (max-width:860px){
   .nav .wrap{height:64px;gap:16px}
   .nav .brand img{height:14px}
-  .nav ul{top:64px}
+  .nav ul{top:64px;height:calc(100vh - 64px);height:calc(100dvh - 64px)}
   .btn{height:50px;font-size:13px}
   .actions .btn{flex:1 1 100%}
   .inline-form,.hero-form{flex-direction:column;max-width:none}
@@ -808,7 +826,10 @@ footer{padding:64px 0 32px;margin-top:auto}
   .principle-text{text-align:left;margin-bottom:40px;line-height:1.42}
   .principle-prose{padding-top:40px}
   .principle-prose h2.label-h{text-align:left;text-indent:0;margin:56px 0 22px}
-  .quote{text-align:left;border-left:1px solid var(--rule);padding-left:20px;margin-bottom:36px}
+  .quote{text-align:left;margin:56px 0 60px}
+  .quote::before{height:36px;font-size:88px;margin-bottom:16px}
+  .quote figcaption{text-indent:0;letter-spacing:.16em}
+  .quote figcaption::before{margin-left:0}
   .quote .quote-note{margin-left:0!important}
   .revere-note{text-align:left;padding:22px 22px}
   .pager{grid-template-columns:1fr;margin-top:56px;gap:12px}
@@ -949,6 +970,8 @@ footer{padding:64px 0 32px;margin-top:auto}
 .roll-closed .actions{justify-content:center}
 .roll-closed .fine{margin-top:20px}
 .center-actions{justify-content:center}
+
+html.menu-open{overflow:hidden}
 
 /* print: the reading prints as a clean page, black on white, with its sources */
 @media print{

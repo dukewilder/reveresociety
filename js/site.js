@@ -5,6 +5,7 @@
   if (nav && btn) {
     var setOpen = function (open) {
       nav.classList.toggle('open', open);
+      document.documentElement.classList.toggle('menu-open', open);
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       btn.textContent = open ? 'Close' : 'Menu';
     };
