@@ -157,7 +157,6 @@ select.field option{background:var(--midnight)}
 .hero .lede{margin:26px 0 34px;max-width:32ch}
 .hero-form{display:flex;gap:10px;max-width:520px}
 .hero-form .field{flex:1}
-.hero .text-link{margin-top:24px}
 
 /* section heads */
 .section-head{text-align:center;margin-bottom:64px}
@@ -523,7 +522,6 @@ footer{border-top:1px solid var(--rule-soft);padding:64px 0 32px;margin-top:auto
   .hero .art{order:-1;max-width:280px;margin:0 auto}
   .hero h1{font-size:var(--fs-hero)}
   .hero .lede{margin:18px 0 26px}
-  .hero .text-link{margin-top:22px}
 
   .section-head{margin-bottom:36px;text-align:left}
   .section-head .kicker{text-indent:0}
