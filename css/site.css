@@ -193,6 +193,12 @@ select.field option{background:var(--midnight)}
 @media (max-width:860px){.chain-sec{padding-top:20px}.prose .chain li:not(:last-child){min-height:0}.chain-sec h2{text-align:left;margin-bottom:32px}.prose .chain li{grid-template-columns:46px 1fr;column-gap:18px;padding-bottom:30px}.chain-num{width:46px;height:46px;font-size:18px}.chain li:not(:last-child)::before{left:23px;top:55px}.chain li:not(:last-child)::after{left:19px}.prose .chain a.chain-name:not(.btn){font-size:21px;margin-top:2px}.prose .chain p{font-size:16.5px}}
 .grid-foot{text-align:center;margin:48px 0 0}
 @media (max-width:860px){.grid-foot{text-align:left;margin-top:28px}}
+.grid-pair{display:grid;grid-template-columns:1fr 1fr;max-width:900px;margin:64px auto 0;text-align:center}
+.grid-pair>div{padding:4px 32px 6px}
+.grid-pair>div+div{border-left:1px solid var(--rule)}
+.grid-pair .kicker{font-size:12px;margin:0 0 10px;text-indent:.32em}
+.grid-pair .text-link{line-height:1.7}
+@media (max-width:860px){.grid-pair{grid-template-columns:1fr;text-align:left;margin-top:36px}.grid-pair>div{padding:0}.grid-pair>div+div{border-left:0;border-top:1px solid var(--rule-soft);margin-top:24px;padding-top:24px}.grid-pair .kicker{text-indent:0}}
 @media print{.origins-more summary{border:0;padding:0}.origins-more summary::after{content:none}}
 
 /* principle cards */
