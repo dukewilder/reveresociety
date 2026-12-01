@@ -255,6 +255,13 @@ select.field option{background:var(--midnight)}
 .sources{margin-top:40px!important;font-size:var(--fs-small)!important;line-height:1.7!important;color:var(--silver);display:flex;flex-wrap:wrap;gap:2px 22px;align-items:baseline}
 .sources .kicker{font-size:12px;flex-basis:100%;margin-bottom:4px}
 .prose .sources a{color:var(--silver);text-decoration-color:var(--rule)}
+.src-list{margin:0 0 28px;color:var(--silver)}
+.plate+.src-list{margin-top:-12px}
+.prose .src-list .kicker{font-size:12px;margin:0 0 6px}
+.prose .src-list ul{list-style:none;margin:0;padding:0}
+.prose .src-list li{font-size:var(--fs-small);line-height:1.55;margin:0 0 7px}
+.prose .src-list a:not(.btn):not(.text-link){color:var(--silver);text-decoration-color:var(--rule);text-underline-offset:4px}
+.prose .src-list a:not(.btn):not(.text-link):hover{color:var(--parchment);text-decoration-color:var(--lantern)}
 .principle-foot{padding-bottom:var(--sec)}
 .principle-cta{max-width:var(--measure);margin:0 auto;text-align:center;padding-top:72px}
 main:has(> .solo:last-child)+footer{border-top:1px solid var(--rule-soft)}
@@ -766,6 +773,7 @@ footer{padding:64px 0 32px;margin-top:auto}
   .prose a{color:#000;text-decoration:underline}
   .prose h2{background:none;padding-top:0;margin-top:32px}
   .page-head h1 img{filter:invert(1)}
+  .prose .src-list a::after{content:" " attr(href);word-break:break-all}
 }
 
 /* The welcome page's member key */
