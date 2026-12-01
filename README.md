@@ -15,7 +15,7 @@ Every page opens without .html on the end. reveresociety.org/about shows about.h
 | /why-revere | why-revere.html | Why Revere |
 | /newsletter | newsletter.html | The Midnight Ride |
 | /take-action | take-action.html | Take Action, with all five tools |
-| /lock-it-down | lock-it-down.html | Tool I. Ten steps to protect your identity, money and privacy |
+| /lock-it-down | lock-it-down.html | Tool I. Ten steps to protect your identity, money, and privacy |
 | /have-your-say | have-your-say.html | Tool II. Federal rules open for public comment |
 | /emergencies | emergencies.html | Tool III. Emergencies in force |
 | /ask-for-the-record | ask-for-the-record.html | Tool IV. A public records letter builder |
@@ -38,7 +38,7 @@ principles.html only forwards old links to /principles/. Leave it in place.
 ## Changing a page
 
 1. Open the page's file in this repository on GitHub (for example **about.html**).
-2. Click the pencil icon, make the change and click **Commit changes**.
+2. Click the pencil icon, make the change, and click **Commit changes**.
 3. Wait a minute or two and refresh the site.
 
 Every page is plain HTML. The styles are in **css/site.css** and the small script is in **js/site.js**. For anything bigger than a word or two, ask Claude to make the change, since the pages are built from one set of templates.
@@ -51,7 +51,7 @@ Put **reveresociety.org/links** in the bio on every platform. It opens a page ma
 
 ### What updates itself
 
-Have your say, its counts of laws and rules, and Emergencies in force update themselves. A GitHub Action named **Refresh the watch** runs every morning before 6 a.m. Central. It reads the Federal Register, GovInfo and Congress.gov, saves what it finds in the **data** folder and publishes the site again. New emergencies, renewals and ended emergencies are picked up from the Federal Register on their own.
+Have your say, its counts of laws and rules, and Emergencies in force update themselves. A GitHub Action named **Refresh the watch** runs every morning before 6 a.m. Central. It reads the Federal Register, GovInfo, and Congress.gov, saves what it finds in the **data** folder, and publishes the site again. New emergencies, renewals, and ended emergencies are picked up from the Federal Register on their own.
 
 To see that it ran:
 
@@ -73,9 +73,9 @@ Lock it down's links and Ask for the record's state laws each show the date they
 
 The count of laws works without a key. A free key makes it more reliable.
 
-1. Go to **api.congress.gov/sign-up**, fill in your name and email and submit. The key arrives by email.
+1. Go to **api.congress.gov/sign-up**, fill in your name and email, and submit. The key arrives by email.
 2. In this repository on GitHub, click **Settings**, then **Secrets and variables**, then **Actions**.
-3. Click **New repository secret**. Name it **CONGRESS_API_KEY**, paste the key and click **Add secret**.
+3. Click **New repository secret**. Name it **CONGRESS_API_KEY**, paste the key, and click **Add secret**.
 
 ### Before Claude rebuilds the site
 
@@ -83,13 +83,13 @@ The morning refresh changes the files in **data**. Claude copies that folder fro
 
 ## Members
 
-Nothing here needs you. Each new member arrives as a "New name on the roll" email with their name, email address, ZIP code, the things they chose to do and that they took the pledge. Each April 18 the roll opens on the site for a week by itself, and every answer arrives as an "Answered the roll" email.
+Nothing here needs you. Each new member arrives as a "New name on the roll" email with their name, email address, ZIP code, the things they chose to do, and that they took the pledge. Each April 18 the roll opens on the site for a week by itself, and every answer arrives as an "Answered the roll" email.
 
 The form service is free for 250 emails a month. If joins and answers to the roll ever pass that, Web3Forms stops taking new ones until the next month, and its paid plan takes thousands.
 
 ## The forms
 
-Web3Forms emails every submission to the Society's inbox, from the join form, the roll, The Midnight Ride signup, Send a tip and Write to us. The access key is in **js/config.js**. Web3Forms marks it as safe to show in a public page. To send the forms somewhere else, make a new key at web3forms.com and paste it between the quote marks in that file.
+Web3Forms emails every submission to the Society's inbox, from the join form, the roll, The Midnight Ride signup, Send a tip, and Write to us. The access key is in **js/config.js**. Web3Forms marks it as safe to show in a public page. To send the forms somewhere else, make a new key at web3forms.com and paste it between the quote marks in that file.
 
 The Midnight Ride's signup moves to Substack once the publication exists (see below).
 
@@ -104,7 +104,7 @@ The **CNAME** file in this repository tells GitHub the site's address. Keep it, 
 
 ## The email address
 
-contact@reveresociety.org is live. The footer, the press page, the contact page and the policies all list it.
+contact@reveresociety.org is live. The footer, the press page, the contact page, and the policies all list it.
 
 ## The Midnight Ride on Substack
 
@@ -120,9 +120,9 @@ Every image Substack asks for is ready, at the size Substack wants. They are on 
 
 Once the email records have finished and you can sign up:
 
-1. Go to **substack.com**, click **Start writing** and sign up with contact@reveresociety.org.
+1. Go to **substack.com**, click **Start writing**, and sign up with contact@reveresociety.org.
 2. Name the publication **The Midnight Ride**. For the address, try **reveresoc**, so it reads reveresoc.substack.com, the same handle as everywhere else.
-3. For the short description, paste: A letter from The Revere Society on who holds power, what they are doing with it and what free people can do about it.
+3. For the short description, paste: A letter from The Revere Society on who holds power, what they are doing with it, and what free people can do about it.
 4. Open the **Dashboard**, then **Settings**. Upload **ride-logo.png** where it says **Publication logo**.
 5. Still in Settings, find **Wordmark** and **Cover photo**. They sit under **Branding**, or behind the button that opens the website theme editor. Upload **ride-wordmark-navy.png** and **ride-cover.png**. If you cannot find a setting, type its name into the search box at the top of Settings.
 6. In the same place, set the accent color to **#0E1421**.
