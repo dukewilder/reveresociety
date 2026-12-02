@@ -729,11 +729,15 @@ footer{padding:64px 0 32px;margin-top:auto}
 .page-head .kicker a{color:var(--parchment);text-decoration:underline;text-decoration-color:var(--lantern);text-underline-offset:5px;text-decoration-thickness:1px}
 .page-head .kicker a:hover{text-decoration-thickness:2px}
 .tool+.tools-end{margin-top:calc(-1 * var(--sec) + 24px)}
-.tools-end{max-width:var(--list);margin:0 auto;padding:56px 0 var(--sec);border-top:1px solid var(--rule)}
+.tools-end{max-width:var(--list);margin:0 auto;padding-top:56px;padding-bottom:var(--sec);position:relative}
+.tools-end::before{content:"";position:absolute;top:0;left:var(--gutter);right:var(--gutter);border-top:1px solid var(--rule)}
 .tools-end .lg-h{text-align:center;margin:0 0 30px}
 .tools-end a[aria-current] .t{text-decoration:none;color:var(--silver)}
 .tools-end a[aria-current] img{opacity:.45}
-@media (max-width:860px){.tools-end{padding-top:40px}.tools-end .lg-h{text-align:left}}
+@media (max-width:860px){.tools-end{padding-top:40px}}
+.tools-end .p-strip .t{margin-top:0}
+.tools-end .p-strip .n{margin-top:8px}
+@media (max-width:640px){.tools-end .p-strip{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}.tools-end .p-strip .t{align-self:end}.tools-end .p-strip .n{align-self:start;margin-top:6px}}
 
 /* the Library runs down a thin line in order of publication, each year in Lantern Deep */
 @media (min-width:1100px){
