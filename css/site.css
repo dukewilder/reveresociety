@@ -7,7 +7,7 @@
 @font-face{font-family:'Libre Caslon Text';font-weight:700;src:url(/fonts/LibreCaslonText-Bold.woff2) format('woff2');font-display:swap}
 
 :root{
-  --midnight:#0E1421; --parchment:#EFE7D6; --silver:#A9ACB0; --lantern:#C9952F; --lantern-hover:#D7A443; --ink-muted:#4A4F5A;
+  --midnight:#0E1421; --parchment:#EFE7D6; --silver:#A9ACB0; --lantern:#C9952F; --lantern-deep:#A9781F; --lantern-hover:#D7A443; --ink-muted:#4A4F5A;
   --text-soft:rgba(239,231,214,.88);
   --lantern-ink:#C9952F; --line-hover:rgba(169,172,176,.7); --tint:rgba(239,231,214,.06);
   --btn-bg:#C9952F; --btn-fg:#0E1421; --btn-hover:#D7A443;
@@ -568,7 +568,7 @@ legend.label{padding:0}
 .links-page .motto{margin-top:40px;border:0;padding:0}
 
 /* footer */
-footer{padding:64px 0 32px;margin-top:auto}
+footer{padding:64px 0 32px;margin-top:auto;border-top:1px solid var(--lantern-deep)}
 .foot-top{display:grid;grid-template-columns:150px 1fr;gap:64px;align-items:start}
 .foot-seal img{width:120px}
 .foot-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
