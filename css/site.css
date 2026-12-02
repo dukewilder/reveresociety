@@ -382,6 +382,11 @@ main:has(> .solo:last-child)+footer{border-top:1px solid var(--rule-soft)}
 .signoff{margin-top:64px;text-align:center}
 .signoff .kicker{text-indent:.32em}
 .signoff .sig{font-family:var(--display);font-size:clamp(26px,2.4vw,32px);line-height:1.3;margin-top:16px}
+.sig-mark{--s:96px;display:flex;align-items:center;justify-content:center;gap:calc(var(--s)*.21);margin:28px 0 0}
+.sig-mark img{display:block;width:auto;height:var(--s)}
+.sig-mark img+.sig-rule+img{height:calc(var(--s)*.996);position:relative;top:calc(var(--s)*-.035)}
+.sig-rule{width:1px;height:calc(var(--s)*.62);background:currentColor;opacity:.55}
+@media (max-width:600px){.sig-mark{--s:76px}}
 
 /* press: every mark on both grounds, with its files */
 .press-marks{max-width:1240px;padding-bottom:var(--sec)}
