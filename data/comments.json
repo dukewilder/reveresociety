@@ -1,46 +1,7 @@
 {
- "updated": "2026-12-01T06:40+00:00",
- "count": 190,
+ "updated": "2026-12-02T02:43+00:00",
+ "count": 187,
  "rules": [
-  {
-   "t": "Big Cypress National Preserve; Off-Road Motor Vehicles",
-   "a": "National Park Service",
-   "c": "2026-12-01",
-   "s": 0,
-   "u": "https://www.federalregister.gov/documents/2026/10/02/2026-20251/big-cypress-national-preserve-off-road-motor-vehicles",
-   "k": "https://www.regulations.gov/commenton/NPS-2026-0199-0001",
-   "x": "The National Park Service proposes to amend special regulations for Big Cypress National Preserve that regulate the use of motorized vehicles off roads. The current regulations refer to a map that identifies areas within the National Preserve where motorized vehicles can be used unless closed by the Superintendent.…",
-   "n": 268,
-   "p": "2026-10-02",
-   "d": "NPS-2026-0199",
-   "r": 1
-  },
-  {
-   "t": "Federal Scholarship Tax Credit",
-   "a": "Internal Revenue Service",
-   "c": "2026-12-01",
-   "s": 0,
-   "u": "https://www.federalregister.gov/documents/2026/10/02/2026-20277/federal-scholarship-tax-credit",
-   "k": "https://www.regulations.gov/commenton/IRS-2026-1354-0001",
-   "x": "This document contains proposed regulations regarding the nonrefundable Federal tax credit for qualified contributions to scholarship granting organizations to fund qualified elementary and secondary school education scholarships. The proposed regulations would affect taxpayers who make such qualified contributions,…",
-   "n": 33734,
-   "p": "2026-10-02",
-   "d": "IRS-2026-1354",
-   "r": 1
-  },
-  {
-   "t": "Heightened Import Disclosures for Supply Chain Visibility",
-   "a": "U.S. Customs and Border Protection",
-   "c": "2026-12-01",
-   "s": 0,
-   "u": "https://www.federalregister.gov/documents/2026/09/02/2026-17926/heightened-import-disclosures-for-supply-chain-visibility",
-   "k": "https://www.regulations.gov/commenton/USCBP-2026-1058-0001",
-   "x": "U.S. Customs and Border Protection (CBP) is considering amending its regulations to give CBP greater visibility into the supply chains of goods imported into the United States. CBP is seeking comments on new requirements enhancing visibility into the parties involved in the importation of goods; integrating innovative…",
-   "n": 129,
-   "p": "2026-09-02",
-   "d": "USCBP-2026-1058",
-   "r": 1
-  },
   {
    "t": "Significant New Use Rules on Certain Chemical Substances (26-7)",
    "a": "Environmental Protection Agency",
@@ -1499,11 +1460,11 @@
    "c": "2026-12-30",
    "s": 0,
    "u": "https://www.federalregister.gov/documents/2026/11/30/2026-24239/further-reducing-bureaucracy-and-burden-in-part-1370",
-   "k": "https://www.regulations.gov/commenton/ACF_FRDOC_0001-0176",
+   "k": "https://www.regulations.gov/commenton/ACF-2026-0793-0001",
    "x": "The Department of Health and Human Services, Administration for Children and Families proposes to further remove and replace the Family Violence Prevention and Services Program regulations to streamline, reduce duplication with statutory language, and establish a regulatory process for de-designating organizations…",
    "n": 1,
    "p": "2026-11-30",
-   "d": "ACF_FRDOC_0001",
+   "d": "ACF-2026-0793",
    "r": 1
   },
   {
@@ -1551,10 +1512,12 @@
    "c": "2026-12-31",
    "s": 0,
    "u": "https://www.federalregister.gov/documents/2026/12/01/2026-24348/coastal-zone-management-act-regulations-governing-the-review-of-state-coastal-zone-management",
-   "k": "",
+   "k": "https://www.regulations.gov/commenton/NOAA-NOS-2026-1718-0001",
    "x": "NOAA proposes to amend its regulations governing its review of state coastal zone management programs and National Estuarine Research Reserves and its regulations governing the Federal consistency requirement of the Coastal Zone Management Act. Regarding review, the proposed amendments would remove certain regulatory…",
-   "n": null,
-   "p": "2026-12-01"
+   "n": 0,
+   "p": "2026-12-01",
+   "d": "NOAA-NOS-2026-1718",
+   "r": 1
   },
   {
    "t": "Safety Zone; Charleston Captain of the Port Zone, Charleston, SC",
@@ -1562,12 +1525,12 @@
    "c": "2026-12-31",
    "s": 0,
    "u": "https://www.federalregister.gov/documents/2026/12/01/2026-24354/safety-zone-charleston-captain-of-the-port-zone-charleston-sc",
-   "k": "",
+   "k": "https://www.regulations.gov/commenton/USCG-2026-1261-0001",
    "x": "The Coast Guard is proposing to establish a safety zone during certain conditions for certain navigable waters of the Cooper and Wando River and Charleston Harbor. The safety zone is needed to protect personnel, vessels, and the marine environment from potential hazards during all dead ship movement maneuvers in the…",
-   "n": null,
+   "n": 0,
    "p": "2026-12-01",
    "d": "USCG-2026-1261",
-   "r": 0
+   "r": 1
   },
   {
    "t": "Airworthiness Directives; ATR-GIE Avions de Transport Régional Airplanes",
@@ -2406,12 +2369,12 @@
    "c": "2027-03-01",
    "s": 0,
    "u": "https://www.federalregister.gov/documents/2026/12/01/2026-24349/firearms-license-processes-when-changing-control",
-   "k": "",
+   "k": "https://www.regulations.gov/commenton/ATF_FRDOC_0001-0099",
    "x": "The Bureau of Alcohol, Tobacco, Firearms, and Explosives (\"ATF\") is proposing to amend Department of Justice (\"Department\") regulations to clarify the circumstances in which changing control of a licensed business entity affects its license status and whether it may renew its license.",
-   "n": null,
+   "n": 0,
    "p": "2026-12-01",
-   "d": "ATF-2026-0430",
-   "r": 0
+   "d": "ATF_FRDOC_0001",
+   "r": 1
   },
   {
    "t": "Infant Formula Nutrient Requirements",

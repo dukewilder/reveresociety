@@ -1,6 +1,6 @@
 {
  "since_days": 365,
- "checked": "2026-12-01",
+ "checked": "2026-12-02",
  "powers": {
   "E.O. 12170": {
    "acts": [
@@ -99,7 +99,7 @@
     "United Nations Participation Act, sec. 5"
    ],
    "effect": "Freezes the U.S. property of those it names for terrorism and bars Americans from dealing with them. The Treasury's terrorist list rests on it.",
-   "cites": 48,
+   "cites": 47,
    "term": "Executive Order 13224",
    "votes": []
   },
@@ -458,7 +458,7 @@
     "10 U.S.C. 2808"
    ],
    "effect": "Sends troops and military resources to the southern border, calls up reserves, and opens military construction money for a border wall.",
-   "cites": 6,
+   "cites": 5,
    "term": "Proclamation 10886",
    "votes": []
   },
@@ -469,7 +469,7 @@
     "Trade Act of 1974, sec. 604"
    ],
    "effect": "Imposed tariffs on imports from Canada.",
-   "cites": 13,
+   "cites": 12,
    "term": "Executive Order 14193",
    "votes": [
     {
@@ -503,7 +503,7 @@
     "Trade Act of 1974, sec. 604"
    ],
    "effect": "Imposed tariffs on imports from Mexico.",
-   "cites": 13,
+   "cites": 12,
    "term": "Executive Order 14194",
    "votes": [],
    "court": {
@@ -518,7 +518,7 @@
     "Trade Act of 1974, sec. 604"
    ],
    "effect": "Imposed tariffs on imports from China.",
-   "cites": 11,
+   "cites": 10,
    "term": "Executive Order 14195",
    "votes": [],
    "court": {
@@ -544,7 +544,7 @@
     "Trade Act of 1974, sec. 604"
    ],
    "effect": "Imposed a tariff on imports from nearly every country, with higher rates for many.",
-   "cites": 14,
+   "cites": 13,
    "term": "Executive Order 14257",
    "votes": [
     {

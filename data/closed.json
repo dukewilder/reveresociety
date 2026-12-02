@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T06:41+00:00",
+ "updated": "2026-12-02T02:44+00:00",
  "days": 365,
  "rules": [
   {
@@ -1200,22 +1200,6 @@
     "date": "2026-09-30",
     "url": "https://www.federalregister.gov/documents/2026/09/30/2026-19964/the-safer-affordable-fuel-efficient-safe-vehicles-rule-iii-for-model-years-2022-to-2031-passenger"
    }
-  },
-  {
-   "t": "Visibility Protection: Regional Haze State Plan Requirements Rule Revision",
-   "a": "Environmental Protection Agency",
-   "c": "2025-12-01",
-   "u": "https://www.federalregister.gov/documents/2025/10/02/2025-19280/visibility-protection-regional-haze-state-plan-requirements-rule-revision",
-   "n": 245,
-   "d": "EPA-HQ-OAR-2025-1477",
-   "r": 0
-  },
-  {
-   "t": "Concept Release on Residential Mortgage-Backed Securities Disclosures and Enhancements to Asset-Backed Securities Registration",
-   "a": "Securities and Exchange Commission",
-   "c": "2025-12-01",
-   "u": "https://www.federalregister.gov/documents/2025/10/01/2025-19152/concept-release-on-residential-mortgage-backed-securities-disclosures-and-enhancements-to",
-   "n": 0
   }
  ]
 }
