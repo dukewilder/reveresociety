@@ -55,6 +55,27 @@
     }
     return d;
   };
+  // Joining and answering the roll wait on the pledge. The button stays greyed out until the box is ticked;
+  // without the script the box is still required, so the form never goes through without it.
+  document.querySelectorAll('form').forEach(function (f) {
+    var pledge = f.querySelector('input[name="pledge"][required]');
+    var b = f.querySelector('button[type="submit"]');
+    if (!pledge || !b) { return; }
+    var hint = document.createElement('span');
+    hint.className = 'visually-hidden';
+    hint.id = (pledge.id || 'pledge') + '-first';
+    hint.textContent = 'Tick the pledge box first.';
+    b.parentNode.insertBefore(hint, b.nextSibling);
+    var sync = function () {
+      var waiting = !pledge.checked;
+      b.disabled = waiting;
+      b.classList.toggle('needs-pledge', waiting);
+      if (waiting) { b.setAttribute('aria-describedby', hint.id); } else { b.removeAttribute('aria-describedby'); }
+    };
+    pledge.addEventListener('change', sync);
+    window.addEventListener('pageshow', sync);
+    sync();
+  });
   document.querySelectorAll('form[data-thanks]').forEach(function (f) {
     var k = f.querySelector('input[name="access_key"]');
     if (k && key) { k.value = key; }
@@ -177,13 +198,6 @@
           var yl = q('[data-card-years]');
           yl.textContent = years.length ? 'Answered the roll in ' + years.join(', ') : '';
           yl.hidden = !years.length;
-          if (window.qrcode) {
-            var qr = window.qrcode(0, 'M');
-            qr.addData(location.origin + '/card#' + d.k);
-            qr.make();
-            q('[data-card-qr]').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true, alt: 'Code that opens this card on the live roll' })
-              .replace(/fill="black"/g, 'fill="#0E1421"').replace(/fill="white"/g, 'fill="none"');
-          }
           var now = new Date();
           status.textContent = 'On the roll. Checked against the live roll on ' + MONTHS[now.getMonth()] + ' ' + now.getDate() + ', ' + now.getFullYear() + '.';
           document.title = d.first + ' ' + d.last + ' | The Revere Society';
@@ -214,10 +228,11 @@
     rollOpen.hidden = !open;
     document.querySelector('[data-roll-closed]').hidden = open;
   }
-  // A page restored from the back button gets its buttons back.
+  // A page restored from the back button gets its buttons back, except a button still waiting on the pledge.
   window.addEventListener('pageshow', function () {
     document.querySelectorAll('form[data-thanks] button[type="submit"][disabled]').forEach(function (b) {
-      b.disabled = false; b.textContent = b.getAttribute('data-label') || b.textContent;
+      b.textContent = b.getAttribute('data-label') || b.textContent;
+      if (!b.classList.contains('needs-pledge')) { b.disabled = false; }
     });
   });
   document.querySelectorAll('form[data-thanks] button[type="submit"]').forEach(function (b) {
