@@ -270,7 +270,7 @@ select.field option{background:var(--midnight)}
 .first-letter{margin:0 0 64px}
 .first-letter .inner{padding:38px 32px 34px;text-align:center}
 .prose .first-letter .kicker{margin:0 auto 14px;font-size:var(--fs-kicker);line-height:1.4;text-indent:.32em}
-.prose .first-letter h2{margin:0 0 16px}
+.prose .first-letter h2{margin:0 0 16px;text-align:center}
 .prose .first-letter p{max-width:34em;margin:0 auto 24px}
 .prose .first-letter .fl-go{margin:0}
 /* how the Society reports, under the tip form */
@@ -307,8 +307,10 @@ select.field option{background:var(--midnight)}
 .quote figcaption::before{content:"";display:block;width:44px;height:1px;background:var(--lantern);margin:0 auto 20px}
 .quote figcaption a{color:inherit;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:5px}
 .quote figcaption a:hover{color:var(--parchment);text-decoration-color:var(--lantern)}
-.quote cite{font-style:italic}
-.quote .quote-note{font-size:var(--fs-small)!important;line-height:1.6!important;color:var(--text-soft);margin:10px auto 0!important;max-width:34em}
+.quote cite{font-style:normal}
+.prose .quote figcaption a:not(.btn):not(.text-link){color:inherit;text-decoration-color:var(--rule);text-underline-offset:5px}
+.prose .quote figcaption a:not(.btn):not(.text-link):hover{color:var(--parchment);text-decoration-color:var(--lantern)}
+.quote .quote-note{font-size:14px!important;font-style:italic;line-height:1.6!important;color:var(--silver);margin:14px auto 0!important;max-width:34em}
 .revere-note{border:1px solid var(--rule);padding:28px 32px;text-align:center}
 .sources{margin-top:40px!important;font-size:var(--fs-small)!important;line-height:1.7!important;color:var(--silver);display:flex;flex-wrap:wrap;gap:2px 22px;align-items:baseline}
 .sources .kicker{font-size:12px;flex-basis:100%;margin-bottom:4px}
@@ -337,16 +339,17 @@ main:has(> .solo:last-child)+footer{border-top:1px solid var(--rule-soft)}
 .ri-side{padding-top:6px}
 .ri-side img{width:120px;height:120px;margin-top:-14px}
 .ri-side .ri-plate{display:block;width:150px;height:200px;margin:0 0 18px;object-fit:cover}
-.plates-credit{max-width:var(--list);margin:32px auto 0;color:var(--silver)}
+.plates-credit{max-width:34em;margin:40px auto 0;font-size:13.5px;font-style:italic;line-height:1.6;text-align:center;color:var(--silver);text-wrap:balance}
 .plate{margin:44px 0}
 .plate img{display:block;width:100%;height:auto}
-.plate figcaption{margin-top:12px;font-size:var(--fs-small);line-height:1.55;color:var(--text-soft)}
+.plate figcaption,.home-plate figcaption{margin-top:12px;font-size:13.5px;line-height:1.55;color:var(--silver);text-wrap:pretty}
+.credit{display:block;margin-top:6px;font-size:10.5px;line-height:1.5;letter-spacing:.18em;text-transform:uppercase}
 .plate-narrow{max-width:420px;margin-left:auto;margin-right:auto}
 .tool .plate{margin:56px 0 0}
 .tool .plate-narrow{margin-left:auto;margin-right:auto}
 .home-plate{max-width:380px;margin:0 auto}
 .home-plate img{display:block;width:100%;height:auto}
-.home-plate figcaption{margin-top:12px;font-size:var(--fs-small);line-height:1.55;color:var(--silver)}
+
 .ri-year{font-family:var(--display);font-size:26px;line-height:1.2;color:var(--silver)}
 .ritem h2,.ritem h3{font-size:var(--fs-item);line-height:1.15;margin-bottom:14px}
 .ritem h2 a,.ritem h3 a{text-decoration:none}
@@ -744,6 +747,7 @@ footer{padding:64px 0 32px;margin-top:auto}
   .closer-in{padding:38px 20px 40px}
   .closer-in p{font-size:27px}
   .closer-in .actions{flex-direction:column;align-items:stretch;margin-top:26px}
+  .closer-in .actions .btn{flex:none;min-height:54px;padding-left:16px;padding-right:16px}
   .closer-note{font-size:16.5px!important}
   .prose.ends{padding-bottom:52px}
   .prose.to-night{padding-bottom:64px}
