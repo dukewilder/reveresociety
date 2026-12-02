@@ -496,7 +496,7 @@ legend.label{padding:0}
 .lsteps{list-style:none}
 .lstep{display:grid;grid-template-columns:56px 1fr auto;gap:24px;padding:26px 0;border-bottom:1px solid var(--rule-soft);scroll-margin-top:96px}
 .ls-n{font-family:var(--display);font-size:26px;line-height:1.2;color:var(--silver)}
-.ls-body h3{font-size:var(--fs-card);line-height:1.15;margin-bottom:10px}
+.ls-body h3{margin-bottom:8px}
 .ls-body p{font-size:var(--fs-body);line-height:1.65;color:var(--text-soft)}
 .ls-body .ls-links{margin-top:10px;color:var(--silver)}
 .ls-meta{margin-top:6px;font-size:var(--fs-small)!important;color:var(--silver)!important}
@@ -678,7 +678,7 @@ footer{padding:64px 0 32px;margin-top:auto}
   .post{grid-template-columns:1fr;gap:18px;padding:40px 0 44px}
   .post-h{position:static;display:flex;align-items:baseline;gap:16px}
   .post-h .n{font-size:36px}
-  .post-h h2{margin:0}
+  .post-h h2{margin:0;font-size:28px}
   .watch{padding:20px 20px 22px}
   .post-list+.closer{padding-top:56px}
 }
@@ -690,7 +690,10 @@ footer{padding:64px 0 32px;margin-top:auto}
 .habits-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:64px 72px}
 .habits-grid li{border-top:1px solid var(--rule);padding-top:28px;scroll-margin-top:96px}
 .habits-grid .n{display:block;font-family:var(--display);font-size:56px;line-height:1;color:var(--lantern-ink)}
-.habits-grid h3{font-size:var(--fs-item);line-height:1.15;margin:18px 0 14px}
+.habits-grid h3{margin:18px 0 10px}
+/* the title of each item in a numbered list is a bold run of Caslon Text, so it reads apart from the body under it */
+.ls-body h3,.habits-grid h3{font-family:var(--text);font-weight:700;font-size:20px;line-height:1.35;letter-spacing:0;color:var(--parchment);text-wrap:balance}
+@media (max-width:600px){.ls-body h3,.habits-grid h3{font-size:19px}}
 .habits-grid p{font-size:var(--fs-body);line-height:1.7;color:var(--text-soft)}
 .habits-sec+.closer{padding-top:104px}
 .closer-note{font-family:var(--text)!important;font-size:var(--fs-body)!important;line-height:1.65!important;color:var(--text-soft);max-width:46ch!important;margin:18px auto 0!important}
