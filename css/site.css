@@ -274,6 +274,10 @@ select.field option{background:var(--midnight)}
 .prose .first-letter p{max-width:34em;margin:0 auto 24px}
 .prose .first-letter .fl-go{margin:0}
 /* how the Society reports, under the tip form */
+.tip-anon{margin-top:72px;scroll-margin-top:96px}
+.tip-whistle{margin-top:64px}
+.tip-whistle p{font-size:var(--fs-body);line-height:1.65;color:var(--text-soft);margin-top:14px}
+.tip-whistle a,.tip-anon .ls-body a{color:inherit;text-decoration:underline;text-decoration-color:var(--lantern);text-underline-offset:3px;text-decoration-thickness:1px}
 .tip-standards{margin-top:56px}
 .tip-standards .lg-h{margin:0}
 .tip-standards p{margin-top:14px;font-size:var(--fs-body);line-height:1.65;color:var(--text-soft)}
@@ -474,7 +478,7 @@ fieldset{border:0}
 legend.label{padding:0}
 .tally-note{max-width:var(--measure);margin:22px auto 0;font-size:16px;line-height:1.65;color:var(--text-soft)}
 .callout{border:1px solid var(--rule);padding:32px 36px;margin-top:56px}
-.callout h2,.howto h2,.steps2 h2,.pushback h2{font-size:clamp(24px,2.2vw,30px);line-height:1.15;margin-bottom:14px}
+.callout h2,.howto h2,.steps2 h2,.pushback h2,.tip-whistle h2{font-size:clamp(24px,2.2vw,30px);line-height:1.15;margin-bottom:14px}
 .callout p,.pushback p:not(.b-hint){font-size:var(--fs-body);line-height:1.65;color:var(--text-soft)}
 .callout .actions,.pushback .actions{margin-top:22px}
 /* lock it down */
