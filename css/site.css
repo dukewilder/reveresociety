@@ -125,8 +125,11 @@ select.field option{background:var(--midnight)}
 /* navigation */
 .nav{position:sticky;top:0;z-index:20;background:#0E1421;border-bottom:1px solid var(--rule-soft)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:32px;height:84px;max-width:1280px}
-.nav .brand{flex:none}
+.nav .brand{flex:none;display:flex;align-items:center;gap:16px;text-decoration:none}
 .nav .brand img{height:17px;width:auto}
+/* the seal leads the wordmark, joined by a silver hairline as in the horizontal lockup */
+.nav .brand .brand-seal{height:44px;width:44px}
+.nav .brand-rule{flex:none;width:1px;height:26px;background:var(--rule)}
 .nav ul{display:flex;gap:28px;list-style:none;align-items:center}
 .nav a.link{text-decoration:none;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--silver);padding:8px 0;border-bottom:1px solid transparent;white-space:nowrap}
 .nav a.link:hover,.nav a.link[aria-current="page"]{color:var(--parchment);border-bottom-color:var(--rule)}
@@ -768,6 +771,9 @@ footer{padding:64px 0 32px;margin-top:auto}
 @media (max-width:860px){
   .nav .wrap{height:64px;gap:16px}
   .nav .brand img{height:14px}
+  .nav .brand{gap:12px}
+  .nav .brand .brand-seal{height:34px;width:34px}
+  .nav .brand-rule{height:20px}
   .nav ul{top:64px;height:calc(100vh - 64px);height:calc(100dvh - 64px)}
   .btn{height:50px;font-size:13px}
   .actions .btn{flex:1 1 100%}
@@ -900,6 +906,9 @@ footer{padding:64px 0 32px;margin-top:auto}
 @media (max-width:480px){.foot-cols>div:nth-child(-n+2) .foot-h{min-height:3.2em}}
 @media (max-width:400px){
   .nav .brand img{height:13px}
+  .nav .brand{gap:10px}
+  .nav .brand .brand-seal{height:30px;width:30px}
+  .nav .brand-rule{display:none}
   .menu-btn{padding:0 12px;letter-spacing:.2em;text-indent:.2em}
   .btn{padding:0 18px;letter-spacing:.2em;text-indent:.2em}
   .zip .btn,.actions .btn,.link-list .btn,.form-card .btn{white-space:normal;height:auto;min-height:50px;padding:14px 18px;text-align:center;line-height:1.4}
@@ -1041,3 +1050,6 @@ html.menu-open{overflow:hidden}
   .card-status,.card-missing{display:none!important}
   .mcard{width:7.7in}
 }
+
+/* the narrowest phones keep the seal and the wordmark beside the Menu button */
+@media (max-width:350px){.nav .brand img{height:12px}.nav .brand .brand-seal{height:27px;width:27px}.nav .brand{gap:9px}}
