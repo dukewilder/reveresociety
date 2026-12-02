@@ -85,6 +85,7 @@ strong{font-weight:700}
 .text-link{display:inline-block;font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--parchment);text-decoration:underline;text-decoration-color:var(--lantern);text-decoration-thickness:1px;text-underline-offset:7px;line-height:1.9}
 .text-link:hover{color:var(--lantern-ink)}
 .inline a,.lede a,.prose a:not(.btn):not(.text-link){color:var(--parchment);text-decoration:underline;text-decoration-color:var(--lantern);text-underline-offset:3px;text-decoration-thickness:1px}
+:where(main p) a:where(:not([class])){text-decoration:underline;text-decoration-color:var(--lantern);text-underline-offset:3px;text-decoration-thickness:1px}
 .inline a:hover,.lede a:hover,.prose a:not(.btn):not(.text-link):hover{color:var(--lantern-ink)}
 
 /* buttons */
@@ -231,7 +232,7 @@ select.field option{background:var(--midnight)}
 .card-link::after{content:'';position:absolute;inset:0}
 .card:hover h3 a{text-decoration-thickness:2px}
 .card-tool{position:relative;z-index:1;margin-top:auto;padding-top:20px;width:100%;display:flex;flex-direction:column;align-items:center;gap:6px}
-.card-tool .kicker{font-size:11.5px;text-indent:.32em}
+.card-tool .kicker{font-size:12px;text-indent:.32em}
 .card-tool a{font-size:13px;letter-spacing:.2em;text-indent:.2em;text-transform:uppercase;color:var(--parchment);text-decoration:underline;text-decoration-color:var(--lantern);text-underline-offset:6px;text-decoration-thickness:1px}
 .card-tool a:hover{color:var(--lantern-ink)}
 .card p:not(.kicker):not(.card-tool){margin-bottom:22px}
@@ -317,7 +318,7 @@ select.field option{background:var(--midnight)}
 .prose .sources a{color:var(--silver);text-decoration-color:var(--rule)}
 .src-list{margin:0 0 28px;color:var(--silver)}
 .plate+.src-list{margin-top:-12px}
-.prose .src-list .kicker{font-size:12px;margin:0 0 6px}
+.prose .src-list .kicker{font-size:var(--fs-kicker);margin:0 0 6px}
 .prose .src-list ul{list-style:none;margin:0;padding:0}
 .prose .src-list li{font-size:var(--fs-small);line-height:1.55;margin:0 0 7px}
 .prose .src-list a:not(.btn):not(.text-link){color:var(--silver);text-decoration-color:var(--rule);text-underline-offset:4px}
@@ -571,7 +572,7 @@ legend.label{padding:0}
 .tile{display:flex;flex-direction:column;height:100%;padding:24px 20px;border:1px solid var(--rule);text-decoration:none;transition:border-color .15s}
 .tile:hover{border-color:var(--line-hover)}
 .tile img{width:56px;height:56px;margin-bottom:14px}
-.t-k{font-size:11.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--silver)}
+.t-k{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--silver)}
 .t-name{font-family:var(--display);font-size:24px;line-height:1.15;margin-top:6px}
 .t-line{font-size:15px;line-height:1.55;color:var(--text-soft);margin-top:8px}
 
@@ -661,7 +662,7 @@ footer{padding:64px 0 32px;margin-top:auto}
 .post{display:grid;grid-template-columns:280px minmax(0,1fr);gap:64px;padding:60px 0 64px;border-top:1px solid var(--rule);scroll-margin-top:84px}
 .post:last-child{border-bottom:1px solid var(--rule)}
 .post-h{position:sticky;top:116px;align-self:start}
-.post-h .n{display:block;font-family:var(--display);font-size:60px;line-height:1;color:var(--lantern-ink)}
+.post-h .n{display:block;font-family:var(--display);font-size:56px;line-height:1;color:var(--lantern-ink)}
 .post-h h2{font-size:var(--fs-item);line-height:1.15;margin:18px 0 0;text-align:left}
 .post-b>p{font-size:var(--fs-prose);line-height:1.7;margin:0}
 .watch{margin-top:30px;padding:26px 30px 28px;background:var(--tint);border-left:2px solid var(--lantern)}
@@ -677,7 +678,7 @@ footer{padding:64px 0 32px;margin-top:auto}
   .post-list{margin-top:64px}
   .post{grid-template-columns:1fr;gap:18px;padding:40px 0 44px}
   .post-h{position:static;display:flex;align-items:baseline;gap:16px}
-  .post-h .n{font-size:36px}
+  .post-h .n{font-size:40px}
   .post-h h2{margin:0;font-size:28px}
   .watch{padding:20px 20px 22px}
   .post-list+.closer{padding-top:56px}
@@ -698,7 +699,7 @@ footer{padding:64px 0 32px;margin-top:auto}
 .habits-sec+.closer{padding-top:104px}
 .closer-note{font-family:var(--text)!important;font-size:var(--fs-body)!important;line-height:1.65!important;color:var(--text-soft);max-width:46ch!important;margin:18px auto 0!important}
 .closer-note a{color:var(--parchment);text-decoration:underline;text-decoration-color:var(--lantern);text-underline-offset:3px;text-decoration-thickness:1px}
-@media (max-width:860px){.habits-sec>h2{text-align:left;margin-bottom:28px}.habits-sec>.plate{margin-bottom:44px}.habits-grid{grid-template-columns:1fr;gap:44px}.habits-grid .n{font-size:42px}.habits-sec+.closer{padding-top:56px}}
+@media (max-width:860px){.habits-sec>h2{text-align:left;margin-bottom:28px}.habits-sec>.plate{margin-bottom:44px}.habits-grid{grid-template-columns:1fr;gap:44px}.habits-grid .n{font-size:40px}.habits-sec+.closer{padding-top:56px}}
 
 /* principle pages: the essay on Parchment, the wrong it answers on Midnight, then the tool, the call to join, and the pages either side */
 .origin-band{padding:104px 0 112px}
@@ -975,7 +976,7 @@ footer{padding:64px 0 32px;margin-top:auto}
 .p-strip{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:2px 0 28px;padding:0}
 .p-strip a{display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;padding:6px 2px}
 .p-strip img{width:56px;height:56px;margin-bottom:8px}
-.p-strip .n{font-size:11px;letter-spacing:.28em;text-indent:.28em;text-transform:uppercase;color:var(--silver)}
+.p-strip .n{font-size:12px;letter-spacing:.28em;text-indent:.28em;text-transform:uppercase;color:var(--silver)}
 .p-strip .t{font-family:var(--display);font-size:18px;line-height:1.2;margin-top:4px;text-wrap:balance;text-decoration:underline;text-decoration-color:var(--lantern);text-decoration-thickness:1px;text-underline-offset:4px}
 .p-strip a:hover .t{text-decoration-thickness:2px}
 @media (max-width:640px){.p-strip{grid-template-columns:1fr;gap:0;margin-top:-6px}.p-strip a{display:grid;grid-template-columns:48px 1fr;column-gap:16px;align-items:center;text-align:left;padding:6px 0}.p-strip img{grid-row:1 / 3;width:48px;height:48px;margin:0}.p-strip .n{text-indent:0;align-self:end}.p-strip .t{margin-top:2px;font-size:19px;align-self:start}}
