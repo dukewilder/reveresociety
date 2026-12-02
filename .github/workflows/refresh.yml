@@ -1,4 +1,4 @@
-# Every morning: pull the open comment periods, the rule and law counts and the national emergencies
+# Twice a day: pull the open comment periods, the rule and law counts and the national emergencies
 # from the Federal Register and Congress.gov, and publish any change to the site.
 name: Refresh the watch
 
