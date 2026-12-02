@@ -1,5 +1,5 @@
-// The Revere Society. The five tools: Lock it down, Have your say, Emergencies in force,
-// Ask for the record and Permission slips. Each block runs only on its own page.
+// The Revere Society. The five tools: Lock It Down, Have Your Say, Emergencies in Force,
+// Ask for the Record and Permission Slips. Each block runs only on its own page.
 (function () {
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   function longDate(iso) { var p = iso.slice(0, 10).split('-'); return MONTHS[+p[1] - 1] + ' ' + (+p[2]) + ', ' + p[0]; }
@@ -17,7 +17,7 @@
   }
   function ages() { $$('[data-since]').forEach(function (el) { el.textContent = age(el.getAttribute('data-since'), el.hasAttribute('data-bare')); }); }
 
-  // ------------------------------------------------------------ Lock it down
+  // ------------------------------------------------------------ Lock It Down
   var boxes = $$('[data-step]');
   if (boxes.length) {
     var saved = store('revere-lock') || {};
@@ -36,7 +36,7 @@
     update();
   }
 
-  // ------------------------------------------------------------ Have your say
+  // ------------------------------------------------------------ Have Your Say
   var clist = $('[data-clist]');
   if (clist) {
     var all = [], shown = 20, q = $('#c-q'), sig = $('#c-sig'), more = $('[data-more]');
@@ -107,7 +107,7 @@
     more.addEventListener('click', function () { shown += 20; render(); });
   }
 
-  // ------------------------------------------------------------ Emergencies in force
+  // ------------------------------------------------------------ Emergencies in Force
   var ledger = $('[data-ledger]');
   if (ledger) {
     var PRES = [['1977-01-20', 'Jimmy Carter', '1977–1981'], ['1981-01-20', 'Ronald Reagan', '1981–1989'], ['1989-01-20', 'George H. W. Bush', '1989–1993'],
@@ -170,7 +170,7 @@
     }).catch(function () {});
   }
 
-  // ------------------------------------------------------------ Ask for the record
+  // ------------------------------------------------------------ Ask for the Record
   var builder = $('[data-builder]');
   if (builder) {
     var rec = JSON.parse($('#records-data').textContent);
@@ -229,7 +229,7 @@
     build();
   }
 
-  // ------------------------------------------------------------ Permission slips
+  // ------------------------------------------------------------ Permission Slips
   var finder = $('[data-finder]');
   if (finder) {
     $$('[data-job]').forEach(function (b) {
