@@ -1,5 +1,22 @@
 // The Revere Society. Small behaviors only: the phone menu, the forms and the year in the footer.
 (function () {
+  // The home page's video. The play card links to YouTube; pressing it swaps in YouTube's player from the
+  // nocookie address, so nothing loads from Google until someone chooses to watch.
+  document.querySelectorAll('[data-yt]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button > 0) return;
+      e.preventDefault();
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + a.getAttribute('data-yt') + '?autoplay=1&rel=0&playsinline=1';
+      f.title = a.getAttribute('data-title') || 'Video';
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      f.setAttribute('allowfullscreen', '');
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      a.replaceWith(f);
+      f.focus();
+    });
+  });
+
   var nav = document.querySelector('.nav');
   var btn = document.querySelector('.menu-btn');
   if (nav && btn) {
