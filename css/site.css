@@ -1088,38 +1088,30 @@ html.menu-open{overflow:hidden}
 /* the narrowest phones keep the seal and the wordmark beside the Menu button */
 @media (max-width:350px){.nav .brand img{height:12px}.nav .brand .brand-seal{height:27px;width:27px}.nav .brand{gap:9px}}
 
-/* the home page's video: the trailer in a hairline frame on Midnight, with Revere's 1768 Long Wharf on the left and
-   Lexington Green on the right, moonlit and fading toward the frame as on the channel headers */
-.trailer-sec{overflow-x:clip}
-.trailer{text-align:center}
-.trailer-h{position:relative;z-index:1;font-size:var(--fs-h2);text-wrap:balance;margin:0 auto 64px;max-width:18ch}
-.video{margin:0 auto;max-width:904px}
-.video-stage{position:relative}
-.wings{position:absolute;top:-56px;bottom:-96px;left:calc(50% - 50vw);width:100vw;pointer-events:none}
-.wing{position:absolute;top:0;height:100%;width:50%;object-fit:cover}
-.wing-l{left:0;object-position:left center;-webkit-mask-image:linear-gradient(90deg,#000 max(0px, calc(50vw - 640px)),transparent max(calc(50vw - 420px), 40%));mask-image:linear-gradient(90deg,#000 max(0px, calc(50vw - 640px)),transparent max(calc(50vw - 420px), 40%))}
-.wing-r{right:0;object-position:right center;-webkit-mask-image:linear-gradient(270deg,#000 max(0px, calc(50vw - 640px)),transparent max(calc(50vw - 420px), 40%));mask-image:linear-gradient(270deg,#000 max(0px, calc(50vw - 640px)),transparent max(calc(50vw - 420px), 40%))}
-.wings::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--midnight),rgba(14,20,33,0) 26%,rgba(14,20,33,0) 74%,var(--midnight))}
-.video-frame{position:relative;z-index:1;padding:12px;border:1px solid var(--rule);background:var(--midnight)}
+/* the home page's video: its own band between the principles (Parchment) and Why Revere (Midnight). Revere's 1768
+   Long Wharf and Lexington Green in 1775 fill it edge to edge, moonlit, so it reads as a picture rather than a third
+   ground, and the trailer sits in a hairline frame in the middle */
+.trailer-band{position:relative;overflow:hidden;background:var(--midnight);padding:88px 0;border-bottom:1px solid var(--rule-soft)}
+.band-plates{position:absolute;inset:0;pointer-events:none}
+.bp{position:absolute;top:0;height:100%;width:56%;object-fit:cover}
+.bp-l{left:0;object-position:left center;-webkit-mask-image:linear-gradient(90deg,#000 78%,transparent);mask-image:linear-gradient(90deg,#000 78%,transparent)}
+.bp-r{right:0;object-position:right center;-webkit-mask-image:linear-gradient(270deg,#000 78%,transparent);mask-image:linear-gradient(270deg,#000 78%,transparent)}
+.band-plates::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 46% 70% at 50% 50%,rgba(14,20,33,.55),rgba(14,20,33,0) 100%)}
+.trailer-band .wrap{position:relative}
+.video-frame{position:relative;max-width:664px;margin:0 auto;padding:12px;border:1px solid rgba(169,172,176,.55);background:var(--midnight);box-shadow:0 18px 48px rgba(5,8,14,.55)}
 .video-play,.video-frame iframe{display:block;position:relative;width:100%;aspect-ratio:16/9;border:0;background:#0A0F19}
 .video-play img{display:block;width:100%;height:100%;object-fit:cover}
-.play-btn{position:absolute;left:50%;top:73%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--lantern);box-shadow:0 0 0 10px rgba(201,149,47,.18);transition:transform .2s ease,background-color .2s ease,box-shadow .2s ease}
-.play-btn::after{content:"";position:absolute;left:34px;top:27px;border-style:solid;border-width:15px 0 15px 24px;border-color:transparent transparent transparent var(--midnight)}
-.play-len{position:absolute;right:14px;bottom:12px;padding:3px 8px;font-size:13px;letter-spacing:.12em;color:var(--parchment);background:rgba(14,20,33,.82)}
-.video-play:hover .play-btn{background:var(--lantern-hover);transform:scale(1.06);box-shadow:0 0 0 14px rgba(201,149,47,.2)}
+.play-btn{position:absolute;left:50%;top:73%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--lantern);box-shadow:0 0 0 8px rgba(201,149,47,.18);transition:transform .2s ease,background-color .2s ease,box-shadow .2s ease}
+.play-btn::after{content:"";position:absolute;left:26px;top:20px;border-style:solid;border-width:12px 0 12px 19px;border-color:transparent transparent transparent var(--midnight)}
+.play-len{position:absolute;right:12px;bottom:10px;padding:3px 8px;font-size:12.5px;letter-spacing:.12em;color:var(--parchment);background:rgba(14,20,33,.82)}
+.video-play:hover .play-btn{background:var(--lantern-hover);transform:scale(1.06);box-shadow:0 0 0 12px rgba(201,149,47,.2)}
 .video-play:focus-visible{outline:2px solid var(--parchment);outline-offset:4px}
-.video figcaption{position:relative;z-index:1;margin-top:26px;font-size:13.5px;color:var(--silver)}
-.video figcaption a{color:var(--silver);text-decoration:underline;text-decoration-color:var(--lantern);text-underline-offset:4px;text-decoration-thickness:1px}
-.video figcaption a:hover{color:var(--parchment)}
-.trailer-why{margin-top:var(--sec);padding-top:var(--sec);border-top:1px solid var(--rule-soft)}
 @media (max-width:860px){
-  .trailer-h{margin-bottom:40px}
-  .wings{top:-36px;bottom:-56px}
-  .wing-l{-webkit-mask-image:linear-gradient(90deg,#000 0,transparent 78%);mask-image:linear-gradient(90deg,#000 0,transparent 78%)}
-  .wing-r{-webkit-mask-image:linear-gradient(270deg,#000 0,transparent 78%);mask-image:linear-gradient(270deg,#000 0,transparent 78%)}
-  .video-frame{padding:8px}
+  .trailer-band{padding:48px 0}
+  .bp{width:60%}
+  .video-frame{padding:8px;max-width:88%}
   .play-btn{width:52px;height:52px;margin:-26px 0 0 -26px;box-shadow:0 0 0 6px rgba(201,149,47,.18)}
   .play-btn::after{left:21px;top:16px;border-width:10px 0 10px 16px}
-  .play-len{right:10px;bottom:9px;font-size:12px}
+  .play-len{right:9px;bottom:8px;font-size:12px}
 }
 @media (prefers-reduced-motion:reduce){.play-btn{transition:none}}
