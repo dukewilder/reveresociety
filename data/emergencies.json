@@ -1,7 +1,7 @@
 {
  "source": "https://www.brennancenter.org/our-work/research-reports/declared-national-emergencies-under-national-emergencies-act",
  "source_updated": "November 5, 2026",
- "checked": "2026-12-02",
+ "checked": "2026-12-03",
  "declared_total": 92,
  "emergencies": [
   {
@@ -201,7 +201,7 @@
    "declared": "2017-12-20",
    "president": "Donald Trump",
    "title": "Blocking the Property of Persons Involved in Serious Human Rights Abuse or Corruption",
-   "renewed": "2025-12-10",
+   "renewed": "2026-11-30",
    "link": "https://www.federalregister.gov/documents/2017/12/26/2017-27925/blocking-the-property-of-persons-involved-in-serious-human-rights-abuse-or-corruption"
   },
   {
@@ -273,7 +273,7 @@
    "declared": "2021-12-15",
    "president": "Joe Biden",
    "title": "Imposing Sanctions on Foreign Persons Involved in the Global Illicit Drug Trade",
-   "renewed": "2025-12-10",
+   "renewed": "2026-11-30",
    "link": "https://www.federalregister.gov/documents/2021/12/17/2021-27505/imposing-sanctions-on-foreign-persons-involved-in-the-global-illicit-drug-trade"
   },
   {
@@ -416,6 +416,20 @@
  "ended": [],
  "latest": [
   {
+   "doc": "2026-24614",
+   "kind": "renewed",
+   "date": "2026-11-30",
+   "title": "Continuation of the National Emergency With Respect to Serious Human Rights Abuse and Corruption",
+   "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24614/continuation-of-the-national-emergency-with-respect-to-serious-human-rights-abuse-and-corruption"
+  },
+  {
+   "doc": "2026-24615",
+   "kind": "renewed",
+   "date": "2026-11-30",
+   "title": "Continuation of the National Emergency With Respect to the Global Illicit Drug Trade",
+   "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24615/continuation-of-the-national-emergency-with-respect-to-the-global-illicit-drug-trade"
+  },
+  {
    "doc": "2026-22685",
    "kind": "renewed",
    "date": "2026-11-03",
@@ -456,20 +470,6 @@
    "date": "2026-10-15",
    "title": "Continuation of the National Emergency With Respect to Sudan",
    "url": "https://www.federalregister.gov/documents/2026/10/19/2026-21431/continuation-of-the-national-emergency-with-respect-to-sudan"
-  },
-  {
-   "doc": "2026-21432",
-   "kind": "renewed",
-   "date": "2026-10-15",
-   "title": "Continuation of the National Emergency With Respect to the Democratic Republic of the Congo",
-   "url": "https://www.federalregister.gov/documents/2026/10/19/2026-21432/continuation-of-the-national-emergency-with-respect-to-the-democratic-republic-of-the-congo"
-  },
-  {
-   "doc": "2026-20322",
-   "kind": "renewed",
-   "date": "2026-09-30",
-   "title": "Continuation of the National Emergency With Respect to the Situation in and in Relation to Syria",
-   "url": "https://www.federalregister.gov/documents/2026/10/02/2026-20322/continuation-of-the-national-emergency-with-respect-to-the-situation-in-and-in-relation-to-syria"
   }
  ],
  "renews_with": {

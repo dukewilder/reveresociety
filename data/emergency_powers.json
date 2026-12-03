@@ -1,6 +1,6 @@
 {
  "since_days": 365,
- "checked": "2026-12-02",
+ "checked": "2026-12-03",
  "powers": {
   "E.O. 12170": {
    "acts": [
@@ -99,7 +99,7 @@
     "United Nations Participation Act, sec. 5"
    ],
    "effect": "Freezes the U.S. property of those it names for terrorism and bars Americans from dealing with them. The Treasury's terrorist list rests on it.",
-   "cites": 47,
+   "cites": 48,
    "term": "Executive Order 13224",
    "votes": []
   },
@@ -261,7 +261,7 @@
     "Immigration and Nationality Act, sec. 212(f)"
    ],
    "effect": "Freezes the U.S. property of those it names and bars Americans from dealing with them, and keeps them out of the country, for serious human rights abuse or corruption anywhere in the world.",
-   "cites": 2,
+   "cites": 3,
    "term": "Executive Order 13818",
    "votes": []
   },
@@ -360,7 +360,7 @@
     "Immigration and Nationality Act, secs. 212(f) and 215(a)"
    ],
    "effect": "Freezes the U.S. property of those it names and bars Americans from dealing with them, and keeps them out of the country, for trafficking illicit drugs.",
-   "cites": 15,
+   "cites": 16,
    "term": "Executive Order 14059",
    "votes": []
   },
