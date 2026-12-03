@@ -1,5 +1,5 @@
-"""Refreshes the data behind Have your say and Emergencies in force from the Federal Register and Congress.gov.
-Runs every night on GitHub (see .github/workflows/refresh.yml) and before every build. Standard library only.
+"""Refreshes the data behind Have Your Say and Emergencies in Force from the Federal Register, GovInfo, and Congress.gov.
+Runs twice a day on GitHub (see .github/workflows/refresh.yml). Standard library only.
 
 Writes, relative to the site root:
   data/comments.json     proposed federal rules open for public comment, closing soonest first
