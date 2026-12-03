@@ -17,7 +17,7 @@ Every page opens without .html on the end. reveresociety.org/about shows about.h
 | /take-action | take-action.html | Take Action, with all five tools |
 | /lock-it-down | lock-it-down.html | Tool I. Ten steps to protect your identity, money, and privacy |
 | /have-your-say | have-your-say.html | Tool II. Federal rules open for public comment |
-| /emergencies | emergencies.html | Tool III. Emergencies in force |
+| /emergencies | emergencies.html | Tool III. Emergencies in Force |
 | /ask-for-the-record | ask-for-the-record.html | Tool IV. A public records letter builder |
 | /permission-slips | permission-slips.html | Tool V. Find the license your work needs |
 | /library | library.html | The Library |
@@ -25,8 +25,8 @@ Every page opens without .html on the end. reveresociety.org/about shows about.h
 | /press | press.html | Press, with every logo and The Midnight Ride's Substack images. The files are in **img/logos/**. |
 | /join | join.html | Join The Revere Society |
 | /roll | roll.html | Answer the roll, open each April 18 for a week |
-| /posts | posts.html | The posts a member can take |
-| /tip | tip.html | Send a tip |
+| /posts | posts.html | The Posts |
+| /tip | tip.html | Send a Tip |
 | /contact | contact.html | Write to us |
 | /privacy and /terms | privacy.html, terms.html | Privacy policy and terms of use |
 | /links | links.html | The page for every social bio |
@@ -51,7 +51,7 @@ Put **reveresociety.org/links** in the bio on every platform. It opens a page ma
 
 ### What updates itself
 
-Have your say, its counts of laws and rules, and Emergencies in force update themselves. A GitHub Action named **Refresh the watch** runs every morning before 6 a.m. Central. It reads the Federal Register, GovInfo, and Congress.gov, saves what it finds in the **data** folder, and publishes the site again. New emergencies, renewals, and ended emergencies are picked up from the Federal Register on their own.
+Have Your Say, its counts of laws and rules, and Emergencies in Force update themselves. A GitHub Action named **Refresh the watch** runs twice a day, at 10:41 and 22:41 UTC. GitHub sometimes skips scheduled runs, so a scheduled check at 5:13 a.m. Central starts it whenever it has not run successfully in the past 14 hours. It reads the Federal Register, GovInfo, and Congress.gov, saves what it finds in the **data** folder, and publishes the site again. New emergencies, renewals, and ended emergencies are picked up from the Federal Register on their own.
 
 To see that it ran:
 
@@ -67,7 +67,7 @@ To run it right now:
 
 ### What gets checked by hand
 
-Lock it down's links and Ask for the record's state laws each show the date they were checked. Permission slips sends people to the Labor Department's License Finder, which the Labor Department keeps current. Every six months, ask Claude to "check the five tools". Once a year, ask Claude to "check the emergencies against the Brennan Center".
+Lock It Down's links and Ask for the Record's state laws each show the date they were checked. Permission Slips sends people to the Labor Department's License Finder, which the Labor Department keeps current. Every six months, ask Claude to "check the five tools". Once a year, ask Claude to "check the emergencies against the Brennan Center".
 
 ### A Congress.gov key (optional)
 
@@ -89,7 +89,7 @@ The form service is free for 250 emails a month. If joins and answers to the rol
 
 ## The forms
 
-Web3Forms emails every submission to the Society's inbox, from the join form, the roll, Send a tip, and Write to us. The access key is in **js/config.js**. Web3Forms marks it as safe to show in a public page. To send the forms somewhere else, make a new key at web3forms.com and paste it between the quote marks in that file.
+Web3Forms emails every submission to the Society's inbox, from the join form, the roll, Send a Tip, and Write to us. The access key is in **js/config.js**. Web3Forms marks it as safe to show in a public page. To send the forms somewhere else, make a new key at web3forms.com and paste it between the quote marks in that file.
 
 The Midnight Ride's signup forms on the home page and the newsletter page post straight to Substack (see below). When someone joins with the newsletter box ticked, the site sends their address to Substack as well.
 
