@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T11:15+00:00",
+ "updated": "2026-12-04T19:25+00:00",
  "count": 202,
  "rules": [
   {
@@ -1501,12 +1501,12 @@
    "c": "2027-01-04",
    "s": 0,
    "u": "https://www.federalregister.gov/documents/2026/12/04/2026-24692/air-plan-approval-district-of-columbia-enhanced-vehicle-emission-inspection-and-maintenance-im",
-   "k": "",
+   "k": "https://www.regulations.gov/commenton/EPA_FRDOC_0001-33318",
    "x": "On November 5, 2026, the U.S. Environmental Protection Agency (EPA) published a proposed rule in the Federal Register proposing to approve a revision to the District of Columbia's (DC) State Implementation Plan (SIP) relating to motor vehicle inspection and maintenance (I/M) requirements. In that document, the EPA…",
-   "n": null,
+   "n": 0,
    "p": "2026-12-04",
-   "d": "EPA-R03-OAR-2026-1024",
-   "r": 0
+   "d": "EPA_FRDOC_0001",
+   "r": 1
   },
   {
    "t": "Air Plan Approval; Illinois; Redesignation of the Illinois Portion of the St. Louis, MO-IL Area to Attainment of the 2015 Ozone Standards",
@@ -1514,12 +1514,12 @@
    "c": "2027-01-04",
    "s": 0,
    "u": "https://www.federalregister.gov/documents/2026/12/04/2026-24690/air-plan-approval-illinois-redesignation-of-the-illinois-portion-of-the-st-louis-mo-il-area-to",
-   "k": "",
+   "k": "https://www.regulations.gov/commenton/EPA-R05-OAR-2025-4182-0001",
    "x": "The U.S. Environmental Protection Agency (EPA) is proposing to approve the Illinois Environmental Protection Agency's (Illinois EPA's) request to redesignate the Illinois portion of the St. Louis, MO-IL area to attainment for the 2015 ozone National Ambient Air Quality Standards (NAAQS). The EPA is also proposing to…",
-   "n": null,
+   "n": 0,
    "p": "2026-12-04",
    "d": "EPA-R05-OAR-2025-4182",
-   "r": 0
+   "r": 1
   },
   {
    "t": "Air Plan Approval; Missouri; Redesignation of the Missouri portion of the St. Louis, MO-IL Area to Attainment of the 2015 Ozone Standards",
@@ -1527,12 +1527,12 @@
    "c": "2027-01-04",
    "s": 0,
    "u": "https://www.federalregister.gov/documents/2026/12/04/2026-24689/air-plan-approval-missouri-redesignation-of-the-missouri-portion-of-the-st-louis-mo-il-area-to",
-   "k": "",
+   "k": "https://www.regulations.gov/commenton/EPA-R07-OAR-2026-8054-0001",
    "x": "The U.S. Environmental Protection Agency (EPA) is proposing to approve the Missouri Department of Natural Resources' (MoDNR's) February 5, 2026, request to redesignate the Missouri portion of the St. Louis, MO-IL bi-state nonattainment area to attainment for the 2015 ozone National Ambient Air Quality Standards…",
-   "n": null,
+   "n": 0,
    "p": "2026-12-04",
    "d": "EPA-R07-OAR-2026-8054",
-   "r": 0
+   "r": 1
   },
   {
    "t": "Air Quality Plan; California; Mojave Desert Air Quality Management District; Graphic Arts and Paper, Film, Foil, and Fabric Coatings",
@@ -1540,12 +1540,12 @@
    "c": "2027-01-04",
    "s": 0,
    "u": "https://www.federalregister.gov/documents/2026/12/04/2026-24691/air-quality-plan-california-mojave-desert-air-quality-management-district-graphic-arts-and-paper",
-   "k": "",
+   "k": "https://www.regulations.gov/commenton/EPA_FRDOC_0001-33323",
    "x": "The U.S. Environmental Protection Agency (EPA) is proposing to approve a revision to the Mojave Desert Air Quality Management District (MDAQMD or \"District\") portion of the California State Implementation Plan (SIP). This revision concerns emissions of volatile organic compounds (VOC) from graphic arts printing…",
-   "n": null,
+   "n": 0,
    "p": "2026-12-04",
-   "d": "EPA-R09-OAR-2025-2928",
-   "r": 0
+   "d": "EPA_FRDOC_0001",
+   "r": 1
   },
   {
    "t": "Airworthiness Directives; ATR-GIE Avions de Transport Régional Airplanes",
@@ -1657,10 +1657,12 @@
    "c": "2027-01-04",
    "s": 0,
    "u": "https://www.federalregister.gov/documents/2026/12/04/2026-24660/federal-sector-labor-arbitration",
-   "k": "",
+   "k": "https://www.regulations.gov/commenton/FMCS-2026-0232-0001",
    "x": "The Federal Mediation and Conciliation Service (FMCS) proposes to amend its arbitration services regulations to establish and administer a Roster of Federal Arbitrators for Federal sector labor disputes; create a Federal Arbitrator Review Board; revise qualification, listing, fee, suspension, and removal standards;…",
-   "n": null,
-   "p": "2026-12-04"
+   "n": 0,
+   "p": "2026-12-04",
+   "d": "FMCS-2026-0232",
+   "r": 1
   },
   {
    "t": "Fisheries of the Exclusive Economic Zone Off Alaska; Bering Sea and Aleutian Islands; 2027 and 2028 Harvest Specifications for Groundfish",
@@ -1731,10 +1733,12 @@
    "c": "2027-01-04",
    "s": 0,
    "u": "https://www.federalregister.gov/documents/2026/12/04/2026-24633/proposal-of-special-measure-regarding-united-bank-limited-uae-as-a-financial-institution-operating",
-   "k": "",
+   "k": "https://www.regulations.gov/commenton/FINCEN-2026-0331-0001",
    "x": "FinCEN is issuing a notice of proposed rulemaking (NPRM), pursuant to section 311 of the USA PATRIOT Act, that finds the United Arab Emirates-based branches of United Bank Limited (collectively, United Bank Limited UAE) to be a financial institution operating outside the United States of primary money laundering…",
-   "n": null,
-   "p": "2026-12-04"
+   "n": 0,
+   "p": "2026-12-04",
+   "d": "FINCEN-2026-0331",
+   "r": 1
   },
   {
    "t": "Proposed Rule: Child Nutrition Programs: Aligning Program Requirements With the 2025-2030 Dietary Guidelines for Americans",
@@ -1742,12 +1746,12 @@
    "c": "2027-01-04",
    "s": 1,
    "u": "https://www.federalregister.gov/documents/2026/12/04/2026-24643/proposed-rule-child-nutrition-programs-aligning-program-requirements-with-the-2025-2030-dietary",
-   "k": "",
+   "k": "https://www.regulations.gov/commenton/FNA-2026-0859-0001",
    "x": "This rulemaking proposes changes to align Child Nutrition Program requirements with the goals of the Dietary Guidelines for Americans, 2025-2030. Several provisions emphasize providing more whole foods, promoting protein foods, limiting highly processed foods, and simplifying Program requirements in the National…",
-   "n": null,
+   "n": 0,
    "p": "2026-12-04",
    "d": "FNA-2026-0859",
-   "r": 0
+   "r": 1
   },
   {
    "t": "Removing Gender Ideology From National Standards To Prevent, Detect, and Respond to Prison Rape",
@@ -2100,12 +2104,12 @@
    "c": "2027-01-19",
    "s": 0,
    "u": "https://www.federalregister.gov/documents/2026/12/04/2026-24613/airworthiness-directives-airbus-sas-airplanes",
-   "k": "",
+   "k": "https://www.regulations.gov/commenton/FAA-2026-15291-0001",
    "x": "The FAA proposes to supersede Airworthiness Directive (AD) 2022-25-03, which applies to certain Airbus SAS Model A300 B4-603, B4- 622, B4-605R, and B4-622R airplanes; and Model A310-203, -222, -304, - 322, -324, and -325 airplanes. AD 2022-25-03 requires repetitive high frequency eddy current (HFEC) inspections around…",
-   "n": null,
+   "n": 0,
    "p": "2026-12-04",
    "d": "FAA-2026-15291",
-   "r": 0
+   "r": 1
   },
   {
    "t": "Airworthiness Directives; MHI RJ Aviation ULC (Type Certificate Previously Held by Bombardier, Inc.) Airplanes",
@@ -2523,10 +2527,12 @@
    "c": "2027-02-02",
    "s": 1,
    "u": "https://www.federalregister.gov/documents/2026/12/04/2026-24659/administrative-detention-of-tobacco-products",
-   "k": "",
+   "k": "https://www.regulations.gov/commenton/FDA-2026-N-3565-0001",
    "x": "The Food and Drug Administration is proposing to establish requirements for the administrative detention of tobacco products believed to be adulterated or misbranded under the Federal Food, Drug, and Cosmetic Act. This action, if finalized, will allow FDA to detain such products if encountered during inspections of…",
-   "n": null,
-   "p": "2026-12-04"
+   "n": 0,
+   "p": "2026-12-04",
+   "d": "FDA-2026-N-3565",
+   "r": 1
   },
   {
    "t": "Onions Grown in South Texas; Revised Reporting Requirements and New Information Collection",
@@ -2534,10 +2540,12 @@
    "c": "2027-02-02",
    "s": 0,
    "u": "https://www.federalregister.gov/documents/2026/12/04/2026-24635/onions-grown-in-south-texas-revised-reporting-requirements-and-new-information-collection",
-   "k": "",
+   "k": "https://www.regulations.gov/commenton/AMS_FRDOC_0001-2781",
    "x": "This proposed rule would implement a recommendation from the South Texas Onion Committee (Committee) to revise the reporting requirements for onions grown in South Texas. The Committee's proposal would require all onion handlers to annually provide contact information to the Committee by July 15 for all producers…",
-   "n": null,
-   "p": "2026-12-04"
+   "n": 0,
+   "p": "2026-12-04",
+   "d": "AMS_FRDOC_0001",
+   "r": 1
   },
   {
    "t": "Large-Bank Deposit Insurance Determination Modernization; Extension of Comment Period",
