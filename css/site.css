@@ -1089,8 +1089,8 @@ html.menu-open{overflow:hidden}
 @media (max-width:350px){.nav .brand img{height:12px}.nav .brand .brand-seal{height:27px;width:27px}.nav .brand{gap:9px}}
 
 /* the home page's video: its own band between the principles (Parchment) and Why Revere (Midnight). Revere's view of
-   the troops landing at Long Wharf in 1768 fills it edge to edge, moonlit, so it reads as a picture rather than a third
-   ground, and the trailer sits in a hairline frame in the middle */
+   the troops landing at Long Wharf in 1768 fills it edge to edge at 14 percent, the same faint plate as the profile
+   headers (tools/plate_wings.py web_band), and the trailer sits in a hairline frame in the middle */
 .trailer-band{position:relative;overflow:hidden;background:var(--midnight);padding:72px 0 88px;border-bottom:1px solid var(--rule-soft)}
 .band-plates{position:absolute;inset:0;pointer-events:none}
 .bp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
