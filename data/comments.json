@@ -1,53 +1,7 @@
 {
- "updated": "2026-12-04T19:25+00:00",
- "count": 202,
+ "updated": "2026-12-05T03:49+00:00",
+ "count": 198,
  "rules": [
-  {
-   "t": "Basin Regulations; Water Code",
-   "a": "Delaware River Basin Commission",
-   "c": "2026-12-04",
-   "s": 0,
-   "u": "https://www.federalregister.gov/documents/2026/10/06/2026-20480/basin-regulations-water-code",
-   "k": "",
-   "x": "The Commission proposes to amend its Water Code and Comprehensive Plan to require water supply systems serving the public (purveyors) to report water use by their largest customers.",
-   "n": 0,
-   "p": "2026-10-06"
-  },
-  {
-   "t": "Interval Fund Modernization; Expansion of Multiple Share Class to Registered Closed-End Management Investment Companies and Business Development Companies",
-   "a": "Securities and Exchange Commission",
-   "c": "2026-12-04",
-   "s": 0,
-   "u": "https://www.federalregister.gov/documents/2026/10/05/2026-20360/interval-fund-modernization-expansion-of-multiple-share-class-to-registered-closed-end-management",
-   "k": "",
-   "x": "The Securities and Exchange Commission (the \"Commission\") is proposing to amend the rule under the Investment Company Act of 1940 that allows registered closed-end management investment companies and business development companies (collectively, \"regulated closed-end funds\") to make repurchase offers to shareholders…",
-   "n": 0,
-   "p": "2026-10-05"
-  },
-  {
-   "t": "Interval Fund Modernization; Expansion of Multiple Share Class to Registered Closed-End Management Investment Companies and Business Development Companies",
-   "a": "Securities and Exchange Commission",
-   "c": "2026-12-04",
-   "s": 0,
-   "u": "https://www.federalregister.gov/documents/2026/10/20/C1-2026-20360/interval-fund-modernization-expansion-of-multiple-share-class-to-registered-closed-end-management",
-   "k": "",
-   "x": "",
-   "n": 0,
-   "p": "2026-10-20"
-  },
-  {
-   "t": "Renewable Fuel Standard (RFS) Program: Reallocation of Additional 2025 Small Refinery Exemptions",
-   "a": "Environmental Protection Agency",
-   "c": "2026-12-04",
-   "s": 0,
-   "u": "https://www.federalregister.gov/documents/2026/10/16/2026-21155/renewable-fuel-standard-rfs-program-reallocation-of-additional-2025-small-refinery-exemptions",
-   "k": "https://www.regulations.gov/commenton/EPA-HQ-OAR-2024-0505-0951",
-   "x": "The U.S. Environmental Protection Agency (EPA) is co-proposing two approaches to revising the existing 2026 and 2027 small refinery exemption (SRE) reallocation volumes under the Renewable Fuel Standard (RFS) program in response to a higher volume of 2025 SREs than previously projected when the Agency set the…",
-   "n": 483,
-   "p": "2026-10-16",
-   "d": "EPA-HQ-OAR-2024-0505",
-   "r": 1
-  },
   {
    "t": "Adviser and Regulated Fund Custody Rules; Crypto Custody Rules",
    "a": "Securities and Exchange Commission",
@@ -1540,11 +1494,11 @@
    "c": "2027-01-04",
    "s": 0,
    "u": "https://www.federalregister.gov/documents/2026/12/04/2026-24691/air-quality-plan-california-mojave-desert-air-quality-management-district-graphic-arts-and-paper",
-   "k": "https://www.regulations.gov/commenton/EPA_FRDOC_0001-33323",
+   "k": "https://www.regulations.gov/commenton/EPA-R09-OAR-2025-2928-0001",
    "x": "The U.S. Environmental Protection Agency (EPA) is proposing to approve a revision to the Mojave Desert Air Quality Management District (MDAQMD or \"District\") portion of the California State Implementation Plan (SIP). This revision concerns emissions of volatile organic compounds (VOC) from graphic arts printing…",
    "n": 0,
    "p": "2026-12-04",
-   "d": "EPA_FRDOC_0001",
+   "d": "EPA-R09-OAR-2025-2928",
    "r": 1
   },
   {

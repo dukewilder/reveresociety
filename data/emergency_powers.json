@@ -1,6 +1,6 @@
 {
  "since_days": 365,
- "checked": "2026-12-04",
+ "checked": "2026-12-05",
  "powers": {
   "E.O. 12170": {
    "acts": [
@@ -544,7 +544,7 @@
     "Trade Act of 1974, sec. 604"
    ],
    "effect": "Imposed a tariff on imports from nearly every country, with higher rates for many.",
-   "cites": 13,
+   "cites": 12,
    "term": "Executive Order 14257",
    "votes": [
     {
