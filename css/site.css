@@ -372,6 +372,10 @@ main:has(> .solo:last-child)+footer{border-top:1px solid var(--rule-soft)}
 .roll .t{font-family:var(--display);font-size:24px;line-height:1.15;text-decoration:underline;text-decoration-color:var(--lantern);text-decoration-thickness:1px;text-underline-offset:5px}
 .roll .t:hover{text-decoration-thickness:2px}
 .join-roll .text-link{margin-top:26px}
+.join-card{margin-top:64px;max-width:400px}
+.join-card picture,.join-card img{display:block;width:100%;height:auto}
+.join-card picture{margin:16px 0 20px}
+.join-card p:not(.kicker){font-size:var(--fs-small);line-height:1.55;color:var(--text-soft)}
 
 /* three columns */
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
