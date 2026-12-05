@@ -491,7 +491,7 @@ fieldset{border:0}
 legend.label{padding:0}
 .tally-note{max-width:var(--measure);margin:22px auto 0;font-size:16px;line-height:1.65;color:var(--text-soft)}
 .callout{border:1px solid var(--rule);padding:32px 36px;margin-top:56px}
-.callout h2,.howto h2,.steps2 h2,.pushback h2,.tip-whistle h2{font-size:clamp(24px,2.2vw,30px);line-height:1.15;margin-bottom:14px}
+.callout h2,.howto h2,.steps2 h2,.pushback h2,.ins h2,.tip-whistle h2{font-size:clamp(24px,2.2vw,30px);line-height:1.15;margin-bottom:14px}
 .callout p,.pushback p:not(.b-hint){font-size:var(--fs-body);line-height:1.65;color:var(--text-soft)}
 .callout .actions,.pushback .actions{margin-top:22px}
 /* lock it down */
@@ -573,6 +573,39 @@ legend.label{padding:0}
 .tool-form .finder>.b-hint{text-align:center}
 .chips-hint{margin-top:0}
 .steps2,.pushback{margin-top:64px}
+/* the insurance the law makes you carry: a state picker over six cards, the state's own cards filled from /data/insurance.json */
+.ins{margin-top:72px;scroll-margin-top:96px}
+.ins-lede{font-size:var(--fs-body);line-height:1.65;color:var(--text-soft);max-width:var(--measure)}
+.ins-pick{max-width:340px;margin-top:28px}
+.ins-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:32px}
+.ins-card{border:1px solid var(--rule);padding:30px 32px 32px}
+.ins-card h3{font-size:clamp(22px,1.9vw,26px);line-height:1.2;margin-bottom:14px}
+.ins-card p{font-size:16.5px;line-height:1.65;color:var(--text-soft)}
+.ins-card p+p,.ins-card>div+p,.ins-card>p+div{margin-top:12px}
+.ins-card b{font-weight:600;color:var(--parchment)}
+.ins-card a{text-decoration-color:var(--lantern);text-underline-offset:3px}
+.ins-wide{grid-column:1/-1}
+.ins-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 40px}
+.ins-cols2{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px 56px}
+.ins-cols>div>p+p{margin-top:12px}
+.ins-cols-h{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.ins-cols>div>p+.ins-sub{margin-top:22px}
+.ins-cols-h .ins-sub+p{margin-top:8px}
+.ins-solo{max-width:560px}
+.ins-cols2 .ins-sub:first-child,.ins-cols2>div>.ins-note:first-child{margin-top:0}
+.ins-empty{color:var(--silver)!important}
+.ins-sub{font-size:12px!important;line-height:1.5!important;letter-spacing:.28em;text-transform:uppercase;color:var(--silver)!important;margin-top:22px}
+.ins-sub:first-child{margin-top:0}
+.ins-table{width:100%;border-collapse:collapse;margin-top:8px}
+.ins-table th,.ins-table td{padding:12px 0;border-bottom:1px solid var(--rule-soft);vertical-align:baseline}
+.ins-table th{text-align:left;font-weight:400;font-size:16.5px;color:var(--text-soft)}
+.ins-table td{text-align:right;font-family:var(--display);font-size:26px;line-height:1.1;white-space:nowrap;padding-left:16px}
+.ins-list{list-style:none;margin-top:6px}
+.ins-list li{position:relative;padding:7px 0 7px 18px;font-size:16.5px;line-height:1.55;color:var(--text-soft)}
+.ins-list li::before{content:'';position:absolute;left:0;top:18px;width:8px;height:1px;background:var(--silver)}
+.ins-note{margin-top:16px;font-size:var(--fs-small)!important;line-height:1.6!important;color:var(--silver)!important}
+.ins-checked{margin-top:18px}
+@media (max-width:860px){.ins-grid,.ins-cols,.ins-cols2,.ins-cols-h{grid-template-columns:1fr}.ins-cols-h{gap:22px}.ins-cols2>div+div{margin-top:10px}.ins-card{padding:24px 22px 26px}.ins-table td{font-size:22px}}
 .pushback{border:1px solid var(--rule);padding:32px 36px}
 /* tool callouts on principle pages and the take action tiles */
 .tools-row{max-width:var(--max);padding-bottom:calc(var(--sec) * .8)}

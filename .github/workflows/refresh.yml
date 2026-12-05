@@ -1,5 +1,5 @@
 # Twice a day: pull the open comment periods, the rule and law counts and the national emergencies
-# from the Federal Register and Congress.gov, and publish any change to the site.
+# from the Federal Register and Congress.gov, check the insurance minimums, and publish any change to the site.
 name: Refresh the watch
 
 on:
@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  issues: write   # the insurance watch opens an issue when a person needs to check something
 
 concurrency:
   group: refresh
@@ -24,6 +25,7 @@ jobs:
       - name: Refresh the data
         env:
           CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 .github/scripts/refresh.py .
       - name: Publish any change
         run: |

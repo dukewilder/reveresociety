@@ -7,6 +7,7 @@ Writes, relative to the site root:
   data/closed.json       significant proposed rules whose comment period closed in the last year, with any final rule
   data/emergencies.json  updates renewal dates, adds new declarations, drops explicit terminations
   data/emergency_powers.json  refreshes how many Federal Register documents cited each emergency order in the past year
+  data/insurance.json    the insurance section of Permission Slips, kept current by insurance_watch.py
 
 Usage: python3 refresh.py [site_root]"""
 import json, os, re, sys, time, urllib.parse, urllib.request
@@ -245,9 +246,10 @@ def emergencies(days=None):
 
 
 if __name__ == "__main__":
+    import insurance_watch
     days = int(os.environ["LOOKBACK_DAYS"]) if os.environ.get("LOOKBACK_DAYS") else None
     for name, fn in (("comments", comments), ("closed", closed), ("counts", counts), ("emergencies", lambda: emergencies(days)),
-                     ("powers", powers)):
+                     ("powers", powers), ("insurance", lambda: insurance_watch.run(DATA))):
         try:
             print(name, fn())
         except Exception as e:

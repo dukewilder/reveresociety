@@ -236,4 +236,42 @@
       b.addEventListener('click', function () { $('#p-job').value = b.getAttribute('data-job'); $('#p-state').focus(); });
     });
   }
+
+  // the insurance the law makes you carry, read from /data/insurance.json, which the refresh workflow keeps current
+  var insPick = $('[data-ins-state]');
+  if (insPick) {
+    var ins = null;
+    var money = function (n) { return '$' + Number(n).toLocaleString('en-US'); };
+    var list = function (head, items) { return items.length ? '<p class="ins-sub">' + head + '</p><ul class="ins-list">' + items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : ''; };
+    var part = function (k, h) { var el = $('[data-ins-part="' + k + '"]'); if (el) { el.innerHTML = h; } };
+    var show = function () {
+      var code = insPick.value, st = ins && ins.states[code];
+      if (!st) { return; }
+      var a = st.auto, rows = [];
+      if (a.bi) { rows.push(['Injuries to one person', money(a.bi[0])], ['All injuries in one crash', money(a.bi[1])]); }
+      rows.push(['Damage to property', money(a.pd)]);
+      var left = '<p class="ins-sub">Liability minimums</p>' +
+        '<table class="ins-table"><caption class="visually-hidden">Liability minimums in ' + esc(st.name) + '</caption><tbody>' +
+        rows.map(function (r) { return '<tr><th scope="row">' + r[0] + '</th><td>' + r[1] + '</td></tr>'; }).join('') + '</tbody></table>' +
+        (a.changed ? '<p class="ins-note">These minimums changed on ' + longDate(a.changed) + '.</p>' : '');
+      var right = list('Also required', a.req) + list('On the policy unless you turn it down in writing', a.unless) +
+        (a.note ? '<p class="ins-note">' + esc(a.note) + '</p>' : '');
+      part('drive', right ? '<div class="ins-cols ins-cols2"><div>' + left + '</div><div>' + right + '</div></div>' : '<div class="ins-solo">' + left + '</div>');
+      part('hire', '<p class="ins-sub">Workers\u2019 comp</p><p>' + esc(st.wc) + (st.fund ? ' Only the state fund sells it.' : '') + '</p>' +
+        (st.tdi ? '<p class="ins-sub">Disability insurance</p><p>' + esc(st.tdi) + '</p>' : ''));
+      part('health', '<p>' + esc(st.health) + '</p>');
+      part('sell', '<p>A license to sell in ' + esc(st.name) + ' comes from its insurance department. <a href="' + esc(st.doi) + '" target="_blank" rel="noopener">Go to the ' + esc(st.name) + ' insurance department</a></p>');
+    };
+    getJSON('/data/insurance.json').then(function (d) {
+      ins = d;
+      var c = $('[data-ins-checked]');
+      if (c && d.checked) { c.textContent = 'Checked against published state tables on ' + longDate(d.checked) + '.'; }
+      show();
+    }).catch(function () {
+      part('drive', '<p class="ins-empty">The minimums didn\u2019t load. Reload the page to try again.</p>');
+    });
+    insPick.addEventListener('change', show);
+    var ps = $('#p-state');
+    if (ps) { ps.addEventListener('change', function () { if (!insPick.value && ps.value) { insPick.value = ps.value; show(); } }); }
+  }
 })();
