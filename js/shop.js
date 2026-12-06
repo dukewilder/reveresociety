@@ -39,11 +39,13 @@
   // ------------------------------------------------------------ the products
   function load() {
     var bySlug = {};
-    var list = api('/collections/all/products', null).then(function (j) { return j.results || []; }).catch(function () { return []; });
+    var fails = 0;
+    var list = api('/collections/all/products', null).then(function (j) { return j.results || []; }).catch(function () { fails++; return []; });
     var named = Promise.all((S.order || []).map(function (s) {
-      return api('/products/' + s).catch(function () { return null; });
+      return api('/products/' + s).catch(function () { fails++; return null; });
     }));
     return Promise.all([list, named]).then(function (r) {
+      if (fails > (S.order || []).length) { throw new Error('offline'); }
       r[1].concat(r[0]).forEach(function (p) { if (p && !bySlug[p.slug]) { bySlug[p.slug] = p; } });
       var order = (S.order || []).concat(r[0].map(function (p) { return p.slug; }));
       var seen = {};
@@ -184,6 +186,7 @@
   }
 
   document.addEventListener('click', function (e) {
+    if (e.target.closest('[data-shop-retry]')) { location.reload(); return; }
     if (e.target.closest('[data-cart-open]')) { e.preventDefault(); openCart(); return; }
     var o = e.target.closest('[data-open]');
     if (o) { openProduct(+o.getAttribute('data-open')); }
@@ -203,7 +206,7 @@
   });
 
   load().then(render).catch(function () {
-    note.textContent = 'The shop could not load just now. Try again in a moment.';
+    note.innerHTML = 'The shop could not load just now. <button type="button" class="link" data-shop-retry>Try again</button>';
     note.hidden = false;
   }).then(fetchCart).then(paintCount);
 })();
