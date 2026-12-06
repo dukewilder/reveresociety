@@ -46,7 +46,8 @@
     }));
     return Promise.all([list, named]).then(function (r) {
       if (fails > (S.order || []).length) { throw new Error('offline'); }
-      r[1].concat(r[0]).forEach(function (p) { if (p && !bySlug[p.slug]) { bySlug[p.slug] = p; } });
+      // the collection lists only public products and refreshes sooner than a product looked up by its address
+      r[0].concat(r[1]).forEach(function (p) { if (p && !bySlug[p.slug]) { bySlug[p.slug] = p; } });
       var order = (S.order || []).concat(r[0].map(function (p) { return p.slug; }));
       var seen = {};
       products = order.filter(function (s) { if (seen[s] || !bySlug[s]) { return false; } seen[s] = 1; return true; })
