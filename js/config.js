@@ -14,6 +14,6 @@ window.REVERE_SHOP = {
   api: "https://storefront-api.fourthwall.com/v1",
   checkout: "https://the-revere-society-shop.fourthwall.com",
   currency: "USD",
-  order: ["the-revere-society-tee", "the-revere-society-polo-2", "the-revere-society-cap",
+  order: ["the-revere-society-tee-2", "the-revere-society-polo-2", "the-revere-society-cap",
           "the-revere-society-business-cards", "the-revere-society-flyers"]
 };
