@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T18:55+00:00",
+ "updated": "2026-12-06T01:19+00:00",
  "days": 365,
  "rules": [
   {
@@ -1186,19 +1186,6 @@
    "f": {
     "date": "2026-04-22",
     "url": "https://www.federalregister.gov/documents/2026/04/22/2026-07804/equal-credit-opportunity-act-regulation-b"
-   }
-  },
-  {
-   "t": "The Safer Affordable Fuel-Efficient (SAFE) Vehicles Rule III for Model Years 2022 to 2031 Passenger Cars and Light Trucks",
-   "a": "National Highway Traffic Safety Administration",
-   "c": "2025-12-05",
-   "u": "https://www.federalregister.gov/documents/2026/01/14/2026-00537/the-safer-affordable-fuel-efficient-safe-vehicles-rule-iii-for-model-years-2022-to-2031-passenger",
-   "n": 38841,
-   "d": "NHTSA-2025-0491",
-   "r": 0,
-   "f": {
-    "date": "2026-09-30",
-    "url": "https://www.federalregister.gov/documents/2026/09/30/2026-19964/the-safer-affordable-fuel-efficient-safe-vehicles-rule-iii-for-model-years-2022-to-2031-passenger"
    }
   }
  ]
