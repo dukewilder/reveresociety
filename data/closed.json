@@ -1,7 +1,14 @@
 {
- "updated": "2026-12-08T00:00+00:00",
+ "updated": "2026-12-08T07:52+00:00",
  "days": 365,
  "rules": [
+  {
+   "t": "Adviser and Regulated Fund Custody Rules; Crypto Custody Rules",
+   "a": "Securities and Exchange Commission",
+   "c": "2026-12-07",
+   "u": "https://www.federalregister.gov/documents/2026/10/06/2026-20466/adviser-and-regulated-fund-custody-rules-crypto-custody-rules",
+   "n": 0
+  },
   {
    "t": "International Traffic in Arms Regulations (ITAR): Review of the U.S. Munitions List and Related Definitions and License Exemptions",
    "a": "State Department",
@@ -69,7 +76,7 @@
    "a": "Engineers Corps",
    "c": "2026-10-09",
    "u": "https://www.federalregister.gov/documents/2026/09/09/2026-18317/updated-definition-of-waters-of-the-united-states",
-   "n": 123372,
+   "n": 123373,
    "d": "EPA-HQ-OW-2025-0322",
    "r": 0
   },
