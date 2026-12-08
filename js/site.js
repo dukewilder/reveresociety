@@ -53,6 +53,19 @@
     };
     return once().catch(function () { return new Promise(function (ok) { setTimeout(ok, 1500); }).then(once); });
   };
+  // The Midnight Ride takes a free signup posted from the reader's own browser (Substack refuses the same
+  // request from a server). No cookies go with it, so a reader signed in to Substack is never mixed up with
+  // the address typed here. keepalive lets it finish while the page moves on.
+  var RIDE = 'https://midnightride.reveresociety.org';
+  var rideSignup = function (email) {
+    var here = location.href, from = document.referrer || '';
+    var body = new URLSearchParams({ email: email, source: 'embed', first_url: here, first_referrer: from,
+                                     current_url: here, current_referrer: from, first_session_url: here, first_session_referrer: from });
+    try {
+      return fetch(RIDE + '/api/v1/free', { method: 'POST', mode: 'no-cors', credentials: 'omit', keepalive: true,
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() });
+    } catch (err) { return Promise.reject(err); }
+  };
   var val = function (f, name) { var el = f.querySelector('[name="' + name + '"]'); return el ? el.value.trim() : ''; };
   var rollData = function (f, kind) {
     var d = { type: kind, first_name: val(f, 'first_name'), last_name: val(f, 'last_name'), email: val(f, 'email') };
@@ -113,10 +126,12 @@
         try { sessionStorage.setItem('revere-choices', JSON.stringify(picked)); } catch (err) {}
       }
       if (!live) { e.preventDefault(); location.href = f.getAttribute('data-thanks'); return; }
-      // Substack only takes a subscription from its own form, which runs a captcha, so a member who ticks the
-      // newsletter box confirms it on the welcome page. The flag travels in sessionStorage, never in the address.
+      // A member who ticks the newsletter box is signed up to The Midnight Ride in the same step.
       var ride = f.querySelector('input[name="midnight_ride"]');
-      if (ride) { try { sessionStorage.setItem('revere-ride', ride.checked ? '1' : '0'); } catch (err) {} }
+      var bot = f.querySelector('input[name="botcheck"]');
+      var rideOn = !!(ride && ride.checked && val(f, 'email')) && !(bot && bot.checked);
+      if (rideOn) { rideSignup(val(f, 'email')).catch(function () {}); }
+      if (ride) { try { sessionStorage.setItem('revere-ride', rideOn ? '1' : '0'); } catch (err) {} }
       var b = f.querySelector('button[type="submit"]');
       if (b) { b.disabled = true; b.textContent = 'Sending'; }
       var kind = f.getAttribute('data-roll');
@@ -141,17 +156,25 @@
       });
     });
   });
-  // The welcome page shows Substack's own subscribe form to a member who ticked the newsletter box.
-  var rideBox = document.querySelector('[data-ride-confirm]');
-  if (rideBox) {
+  // The welcome page tells a member who ticked the newsletter box that The Midnight Ride is on its way.
+  var rideYes = document.querySelector('[data-ride-yes]');
+  if (rideYes) {
     var wantsRide = null;
     try { wantsRide = sessionStorage.getItem('revere-ride'); } catch (err) {}
-    if (wantsRide === '1') {
-      var frame = rideBox.querySelector('iframe[data-src]');
-      if (frame) frame.src = frame.getAttribute('data-src');
-      rideBox.hidden = false;
-    }
+    if (wantsRide === '1') rideYes.hidden = false;
   }
+  // The newsletter boxes on the home page and the newsletter page sign up in the background and land on
+  // /subscribed. Without the script, or if the request cannot be sent, the form posts to Substack itself.
+  document.querySelectorAll('form[data-ride]').forEach(function (f) {
+    f.addEventListener('submit', function (e) {
+      var mail = f.querySelector('input[type="email"]');
+      if (!mail || !mail.value.trim() || (f.checkValidity && !f.checkValidity())) return;
+      e.preventDefault();
+      var b = f.querySelector('button[type="submit"]');
+      if (b) { b.disabled = true; b.textContent = 'Sending'; }
+      rideSignup(mail.value.trim()).then(function () { location.href = '/subscribed'; }, function () { f.submit(); });
+    });
+  });
   // The welcome page lists where to start on each thing the new member chose.
   var starts = document.querySelector('[data-choices]');
   if (starts) {
