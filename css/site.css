@@ -1236,11 +1236,7 @@ html.menu-open{overflow:hidden}
 }
 @media (max-width:400px){.nav ul li.nav-social a{width:40px}.nav ul li.nav-social{gap:0}}
 
-/* Section titles carry a short Lantern rule beneath them, as the About page's margin headings do (Dylan, December 8, 2026).
-   Card, list, policy and form headings keep none. */
-.section-head h2::after,.flow-h::after,.figure h2::after,.split h2::after,.habits-sec>h2::after,.posts-sec>h2::after,.prose h2::after{content:"";display:block;width:48px;height:2px;background:var(--lantern);margin:22px auto 0}
-.split h2::after,.figure h2::after,.join-roll .prose h2::after{margin-left:0}
-.principle-prose h2.label-h::after{content:none}
-@media (max-width:860px){.section-head h2::after,.flow-h::after,.habits-sec>h2::after,.posts-sec>h2::after,.prose h2::after{margin-left:0}}
-.prose .first-letter h2::after,.prose .letters h2::after,.policy h2::after,.post-h h2::after,.ritem h2::after,.three h2::after,.callout h2::after,.howto h2::after,.steps2 h2::after,.pushback h2::after,.ins h2::after,.tip-whistle h2::after,.lgroup-head h2::after{content:none}
-@media (max-width:1239px){.prose .hang h2::after{width:48px;height:2px;margin:22px 0 0}}
+/* Section titles are set in Caslon's italic, the printers' flourish of the 1770s, so they stand apart from page titles and the text (Dylan, December 8, 2026).
+   Item titles (cards, the Library, the posts, the FAQ, steps, the ledger's groups) and the small-capital labels stay roman. */
+.section-head h2,.flow-h,.figure h2,.split h2,.habits-sec>h2,.posts-sec>h2,.prose h2,.hang>h2,.policy h2,.howto h2,.steps2 h2,.ins h2,.pushback h2,.callout h2,.tip-whistle h2,.mark-group h3,.trailer-h{font-family:var(--text);font-style:italic;letter-spacing:-.005em}
+.prose .first-letter h2,.prose .letters h2,.post-h h2,.ritem h2,.three h2,.lgroup-head h2,.principle-prose h2.label-h,.closer-in h2,.card-missing h2{font-family:var(--display);font-style:normal;letter-spacing:0}
