@@ -274,6 +274,18 @@ select.field option{background:var(--midnight)}
 .prose .first-letter h2{margin:0 0 16px;text-align:center}
 .prose .first-letter p{max-width:34em;margin:0 auto 24px}
 .prose .first-letter .fl-go{margin:0}
+/* The newsletter page's letters, side by side, each under its cover picture */
+.letters{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:0 0 64px}
+.letters .first-letter{margin:0;display:flex}
+.letters .first-letter .inner{padding:0;display:flex;flex-direction:column;width:100%}
+.letters .lt-pic{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.letters .lt-text{padding:24px 20px 26px;display:flex;flex-direction:column;flex:1}
+.prose .letters h2{font-size:var(--fs-card);line-height:1.15;margin:0 0 12px}
+.prose .letters h2 a{color:inherit;text-decoration:none}
+.prose .letters p{font-size:17px;line-height:1.55;margin:0 auto 18px}
+.prose .letters .fl-go{margin:auto 0 0}
+@media (max-width:640px){.letters{grid-template-columns:1fr;gap:20px}}
+
 /* how the Society reports, under the tip form */
 .tip-anon{margin-top:72px;scroll-margin-top:96px}
 .tip-whistle{margin-top:64px}
