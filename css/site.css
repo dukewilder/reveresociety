@@ -274,6 +274,7 @@ select.field option{background:var(--midnight)}
 .prose .first-letter h2{margin:0 0 16px;text-align:center}
 .prose .first-letter p{max-width:34em;margin:0 auto 24px}
 .prose .first-letter .fl-go{margin:0}
+.ride-confirm iframe{display:block;width:100%;max-width:480px;height:320px;margin:0 auto;border:0;background:#fff}
 /* how the Society reports, under the tip form */
 .tip-anon{margin-top:72px;scroll-margin-top:96px}
 .tip-whistle{margin-top:64px}

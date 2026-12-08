@@ -113,13 +113,10 @@
         try { sessionStorage.setItem('revere-choices', JSON.stringify(picked)); } catch (err) {}
       }
       if (!live) { e.preventDefault(); location.href = f.getAttribute('data-thanks'); return; }
-      // A new member who ticks the newsletter box is also signed up to The Midnight Ride on Substack,
-      // which sends its own confirmation. The beacon survives the page moving on to the thank-you page.
+      // Substack only takes a subscription from its own form, which runs a captcha, so a member who ticks the
+      // newsletter box confirms it on the welcome page. The flag travels in sessionStorage, never in the address.
       var ride = f.querySelector('input[name="midnight_ride"]');
-      var mail = f.querySelector('input[type="email"]');
-      if (ride && ride.checked && mail && mail.value && navigator.sendBeacon) {
-        try { navigator.sendBeacon('https://midnightride.reveresociety.org/api/v1/free?nojs=true', new URLSearchParams({ email: mail.value, source: 'embed' })); } catch (err) {}
-      }
+      if (ride) { try { sessionStorage.setItem('revere-ride', ride.checked ? '1' : '0'); } catch (err) {} }
       var b = f.querySelector('button[type="submit"]');
       if (b) { b.disabled = true; b.textContent = 'Sending'; }
       var kind = f.getAttribute('data-roll');
@@ -144,6 +141,17 @@
       });
     });
   });
+  // The welcome page shows Substack's own subscribe form to a member who ticked the newsletter box.
+  var rideBox = document.querySelector('[data-ride-confirm]');
+  if (rideBox) {
+    var wantsRide = null;
+    try { wantsRide = sessionStorage.getItem('revere-ride'); } catch (err) {}
+    if (wantsRide === '1') {
+      var frame = rideBox.querySelector('iframe[data-src]');
+      if (frame) frame.src = frame.getAttribute('data-src');
+      rideBox.hidden = false;
+    }
+  }
   // The welcome page lists where to start on each thing the new member chose.
   var starts = document.querySelector('[data-choices]');
   if (starts) {
