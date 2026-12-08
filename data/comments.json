@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T22:03+00:00",
+ "updated": "2026-12-08T07:51+00:00",
  "count": 191,
  "rules": [
   {
@@ -1676,12 +1676,10 @@
    "c": "2027-01-07",
    "s": 0,
    "u": "https://www.federalregister.gov/documents/2026/12/08/2026-24858/fisheries-of-the-exclusive-economic-zone-off-alaska-amendment-128-to-the-fmp-for-groundfish-of-the",
-   "k": "https://www.regulations.gov/commenton/NOAA-NMFS-2026-2542-0008",
+   "k": "",
    "x": "NMFS proposes regulations to implement amendment 128 to the Fishery Management Plan (FMP) for the Groundfish of the Bering Sea and Aleutian Islands Management Area (BSAI) and amendment 116 to the FMP for the Groundfish fisheries of the Gulf of Alaska (GOA). This proposed rule would allow vessels fishing for sablefish…",
-   "n": 0,
-   "p": "2026-12-08",
-   "d": "NOAA-NMFS-2026-2542",
-   "r": 1
+   "n": null,
+   "p": "2026-12-08"
   },
   {
    "t": "Ground Safety Requirements Exception for Commercial Sites Located on Federal Launch or Reentry Sites",
@@ -1689,12 +1687,12 @@
    "c": "2027-01-07",
    "s": 0,
    "u": "https://www.federalregister.gov/documents/2026/12/08/2026-24883/ground-safety-requirements-exception-for-commercial-sites-located-on-federal-launch-or-reentry-sites",
-   "k": "https://www.regulations.gov/commenton/FAA-2026-9938-0001",
+   "k": "",
    "x": "FAA proposes to amend its commercial space launch and reentry licensing regulations to streamline the licensing process and reduce regulatory burden for license applicants. Specifically, FAA proposes adding an exception to FAA ground safety requirements for license applicants conducting licensed activities from…",
-   "n": 0,
+   "n": null,
    "p": "2026-12-08",
    "d": "FAA-2026-9938",
-   "r": 1
+   "r": 0
   },
   {
    "t": "Population Exposure Analysis Burden Reducing Clarification",
@@ -1702,12 +1700,12 @@
    "c": "2027-01-07",
    "s": 0,
    "u": "https://www.federalregister.gov/documents/2026/12/08/2026-24884/population-exposure-analysis-burden-reducing-clarification",
-   "k": "https://www.regulations.gov/commenton/FAA-2026-9939-0001",
+   "k": "",
    "x": "FAA proposes to amend its commercial space launch and reentry licensing regulations to streamline the licensing process and reduce regulatory burden for license applicants. Specifically, FAA proposes to clarify that the population exposure analysis required for a vehicle license application only needs to account for…",
-   "n": 0,
+   "n": null,
    "p": "2026-12-08",
    "d": "FAA-2026-9939",
-   "r": 1
+   "r": 0
   },
   {
    "t": "Airworthiness Directives; Airbus Helicopters",
@@ -2370,11 +2368,11 @@
    "c": "2027-02-01",
    "s": 0,
    "u": "https://www.federalregister.gov/documents/2026/12/02/2026-24434/annual-financial-and-actuarial-information-reporting",
-   "k": "https://www.regulations.gov/commenton/PBGC-2026-0232-0001",
+   "k": "https://www.regulations.gov/commenton/PBGC_FRDOC_0001-0691",
    "x": "The Pension Benefit Guaranty Corporation (PBGC) is proposing to amend its regulation on Annual Financial and Actuarial Information Reporting to add a new reporting waiver for companies that present a low risk to the pension insurance system because they have adequate capacity to meet their financial obligations. The…",
    "n": 1,
    "p": "2026-12-02",
-   "d": "PBGC-2026-0232",
+   "d": "PBGC_FRDOC_0001",
    "r": 1
   },
   {
@@ -2420,12 +2418,10 @@
    "c": "2027-02-08",
    "s": 0,
    "u": "https://www.federalregister.gov/documents/2026/12/08/2026-24896/regulation-customer-protection-and-identification",
-   "k": "https://www.regulations.gov/commenton/CFTC-2026-2476-0001",
+   "k": "",
    "x": "The Commodity Futures Trading Commission (\"CFTC\" or \"Commission\") is proposing three related sets of rules (the \"Proposal\"). First, the Commission is proposing new requirements for derivatives clearing organizations (\"DCOs\") that accept as clearing members market participants that are not futures commission merchants…",
-   "n": 0,
-   "p": "2026-12-08",
-   "d": "CFTC-2026-2476",
-   "r": 1
+   "n": null,
+   "p": "2026-12-08"
   },
   {
    "t": "Firearms License Processes When Changing Control",
@@ -2433,11 +2429,11 @@
    "c": "2027-03-01",
    "s": 0,
    "u": "https://www.federalregister.gov/documents/2026/12/01/2026-24349/firearms-license-processes-when-changing-control",
-   "k": "https://www.regulations.gov/commenton/ATF-2026-0430-0001",
+   "k": "https://www.regulations.gov/commenton/ATF_FRDOC_0001-0099",
    "x": "The Bureau of Alcohol, Tobacco, Firearms, and Explosives (\"ATF\") is proposing to amend Department of Justice (\"Department\") regulations to clarify the circumstances in which changing control of a licensed business entity affects its license status and whether it may renew its license.",
    "n": 3,
    "p": "2026-12-01",
-   "d": "ATF-2026-0430",
+   "d": "ATF_FRDOC_0001",
    "r": 1
   },
   {
