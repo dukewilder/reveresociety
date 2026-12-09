@@ -644,7 +644,7 @@ footer{padding:64px 0 32px;margin-top:auto}
 .foot-cols a:hover{color:var(--parchment);text-decoration:underline;text-decoration-color:var(--lantern);text-underline-offset:4px}
 /* the platforms' marks, in the color of the text around them */
 .soc-i{display:block;width:22px;height:22px;fill:currentColor}
-.foot-social{display:flex;margin:-11px 0 0 -11px}
+.foot-social{display:flex;flex-wrap:wrap;max-width:calc(100% + 11px);margin:-11px 0 0 -11px}
 .foot-social a{flex:0 1 46px;min-width:34px;height:44px;display:flex;align-items:center;justify-content:center;transition:color .15s}
 .motto{text-align:center;margin-top:56px}
 .motto img{display:block;height:13px;width:auto;margin:0 auto}
@@ -1240,3 +1240,35 @@ html.menu-open{overflow:hidden}
    Item titles (cards, the Library, the posts, the FAQ, steps, the ledger's groups) and the small-capital labels stay roman. */
 .section-head h2,.flow-h,.figure h2,.split h2,.habits-sec>h2,.posts-sec>h2,.prose h2,.hang>h2,.policy h2,.howto h2,.steps2 h2,.ins h2,.pushback h2,.callout h2,.tip-whistle h2,.mark-group h3,.trailer-h{font-family:var(--text);font-style:italic;letter-spacing:-.005em}
 .prose .first-letter h2,.prose .letters h2,.post-h h2,.ritem h2,.three h2,.lgroup-head h2,.principle-prose h2.label-h,.closer-in h2,.card-missing h2{font-family:var(--display);font-style:normal;letter-spacing:0}
+
+/* a work in the Library read in full: the title page and what the work did on Midnight, the text on parchment in the
+   printer's own spelling, small capitals, and italics, with the pages of the original printing in the margin */
+.work-front{padding:0 0 var(--sec)}
+.work-front .work-plate{margin:0 auto 48px}
+.work-front .work-plate img{display:block;width:100%;height:auto;box-shadow:none}
+.work-intro{padding-bottom:0}
+.work-intro p{color:var(--text-soft)}
+.work-intro p:last-child{margin-bottom:0}
+.work-text{position:relative}
+.work-text p{text-wrap:pretty}
+.work-text .w-date{text-align:center;margin:0 0 30px}
+.work-text .w-hang{padding-left:1.6em;text-indent:-1.6em}
+.work-text .w-ind{padding-left:1.6em}
+.work-text .w-sig{text-align:right}
+.work-text .w-num .w-n{font-feature-settings:"lnum"}
+.work-text .sc{font-size:.8em;letter-spacing:.05em}
+.work-text .sp{letter-spacing:.28em;margin-right:-.28em}
+.work-text .w-blank{display:inline-block;width:7em;height:1em;border-bottom:1px solid var(--rule);margin:0 .25em;vertical-align:-.1em}
+.work-text .w-drop{margin-top:8px}
+.work-text .w-drop::first-letter{-webkit-initial-letter:3;initial-letter:3;font-family:var(--display);margin-right:.08em}
+@supports not ((initial-letter:3) or (-webkit-initial-letter:3)){
+  .work-text .w-drop::first-letter{float:left;font-size:5.9em;line-height:.74;margin:.08em .08em 0 0}
+}
+.prose.work-text a.pg{position:absolute;left:-76px;width:44px;text-align:right;font-size:12px;line-height:inherit;letter-spacing:.08em;
+  color:var(--silver);text-decoration:none;text-indent:0;font-style:normal;font-feature-settings:"lnum"}
+.prose.work-text a.pg::before{content:"p. "}
+.prose.work-text a.pg:hover{color:var(--lantern-ink);text-decoration:underline;text-decoration-color:var(--lantern);text-underline-offset:3px}
+@media (max-width:1000px){.work-text .pg{display:none}}
+.next-plate{display:block;width:96px;height:128px;margin:0 auto 24px;object-fit:cover}
+@media (max-width:860px){.next-plate{width:78px;height:104px;margin-bottom:20px}.work-front .work-plate{margin-bottom:36px}}
+@media print{.work-text .pg{display:none}}
