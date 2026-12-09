@@ -1398,3 +1398,13 @@ html.menu-open{overflow:hidden}
 @media (min-width:1440px){.work-grid.w-wide{grid-template-columns:272px minmax(0,var(--measure)) 272px}}
 @media (min-width:1600px){.work-grid.w-wide{grid-template-columns:330px minmax(0,var(--measure)) 330px;column-gap:96px}}
 @media print{.work-toc,.work-side,.work-bar,.work-sheet{display:none!important}}
+
+/* ---------------------------------------------------------------- @reveresoc on About opens every account (site.js) */
+.soc-dialog{margin:auto;border:0;padding:0 0 28px;background:#EFE7D6;color:#0E1421;width:min(420px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto}
+.soc-dialog::backdrop{background:rgba(14,20,33,.72)}
+.soc-dialog h2{font-family:var(--display);font-weight:400;font-size:30px;line-height:1.1;margin:0;padding:40px 32px 16px}
+.soc-list{list-style:none;margin:0;padding:0 16px}
+.soc-list a{display:flex;align-items:center;gap:16px;min-height:52px;padding:0 16px;color:#0E1421;text-decoration:none;font-size:18px;border-top:1px solid rgba(14,20,33,.12)}
+.soc-list li:first-child a{border-top:0}
+.soc-list a:hover,.soc-list a:focus-visible{background:rgba(14,20,33,.06)}
+.soc-list .soc-i{flex:none}

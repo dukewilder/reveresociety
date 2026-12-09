@@ -325,4 +325,18 @@
 
   var y = document.querySelector('[data-year]');
   if (y) { y.textContent = new Date().getFullYear(); }
+  // @reveresoc on About opens a list of every account; the link itself goes to X if the dialog cannot open.
+  var soc = document.getElementById('social');
+  if (soc && typeof soc.showModal === 'function') {
+    document.querySelectorAll('[data-social-open]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button > 0) return;
+        e.preventDefault();
+        soc.showModal();
+      });
+    });
+    soc.addEventListener('click', function (e) {
+      if (e.target.closest('[data-close]') || e.target === soc) soc.close();
+    });
+  }
 })();
