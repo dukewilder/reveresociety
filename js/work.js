@@ -78,3 +78,25 @@
     if (a) sheet.close();   // the link then takes the reader to the part
   });
 })();
+
+// Side notes stand in the right margin on a wide screen; where one would run into the one before it, it moves down.
+(function () {
+  var notes = [].slice.call(document.querySelectorAll('.work-text .w-mn'));
+  if (!notes.length) return;
+  function stack() {
+    var last = -Infinity;
+    notes.forEach(function (n) {
+      n.style.marginTop = '';
+      if (window.getComputedStyle(n).position !== 'absolute') return;
+      var r = n.getBoundingClientRect(), top = r.top + window.scrollY;
+      var shift = Math.max(0, last + 16 - top);
+      if (shift) n.style.marginTop = shift + 'px';
+      last = top + shift + r.height;
+    });
+  }
+  var t = null;
+  window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(stack, 120); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(stack);
+  window.addEventListener('load', stack);
+  stack();
+})();

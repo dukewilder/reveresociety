@@ -1257,7 +1257,9 @@ html.menu-open{overflow:hidden}
 .work-text .w-ind{padding-left:2.2em;font-style:normal}
 .work-text .w-sig{text-align:right}
 .work-text .w-num{padding-left:2.2em;text-indent:-2.2em}
+.work-text .w-num.w-sec{padding-left:0;text-indent:0}
 .prose.work-text a.w-n{display:inline-block;width:1.7em;margin-right:.5em;text-indent:0;text-align:right;color:inherit;text-decoration:none;font-feature-settings:"lnum"}
+.prose.work-text .w-sec a.w-n{width:auto;margin-right:.4em;text-align:left}
 .prose.work-text a.w-n:hover{color:var(--lantern-ink)}
 .prose.work-text a.w-n:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .work-text .sc{font-size:.74em;letter-spacing:.06em}
