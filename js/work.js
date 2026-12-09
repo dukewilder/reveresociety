@@ -1,0 +1,74 @@
+// The Revere Society. The reading guide on a work in the Library: it marks where the reader is in the margin
+// contents on a wide screen, and on narrower screens shows a bar under the menu that names the part being read
+// and opens the contents.
+(function () {
+  var text = document.querySelector('.work-text');
+  var bar = document.querySelector('.work-bar');
+  if (!text || !bar) return;
+  var where = bar.querySelector('.wb-where');
+  var sheet = document.querySelector('.work-sheet');
+  var box = document.querySelector('.work-toc');
+  var about = document.getElementById('about');
+  var word = bar.getAttribute('data-word') || '';
+  var total = bar.getAttribute('data-total') || '';
+  var marks = [].slice.call(text.querySelectorAll('.w-part, .w-num'));
+  if (about) marks.push(about);
+  var side = [].slice.call(document.querySelectorAll('.work-side a, .work-sheet a'));
+  var nav = document.querySelector('.nav');
+  var ticking = false;
+
+  function navHeight() { return nav ? nav.getBoundingClientRect().height : 0; }
+
+  function update() {
+    ticking = false;
+    var line = navHeight() + (bar.hidden ? 0 : bar.offsetHeight) + 48;   // a part counts once it reaches the reading line
+    var part = null, num = null;
+    for (var i = 0; i < marks.length; i++) {
+      var m = marks[i];
+      if (m.getBoundingClientRect().top > line) break;
+      if (m.classList.contains('w-num')) { num = m; } else { part = m; num = null; }
+    }
+    var label = num ? word + ' ' + num.id.split('-').pop() + (total ? ' of ' + total : '')
+                    : part ? (part.getAttribute('data-label') || 'About this text') : 'Contents';
+    if (where.textContent !== label) where.textContent = label;
+    var partId = part ? part.id : '', numId = num ? num.id : '';
+    side.forEach(function (a) {
+      var id = a.getAttribute('href').slice(1);
+      if (id === partId || id === numId) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
+    var start = box ? box.getBoundingClientRect().bottom : text.getBoundingClientRect().top;
+    var show = start < navHeight();
+    if (bar.hidden === show) bar.hidden = !show;
+    bar.style.top = navHeight() + 'px';
+  }
+
+  function onScroll() {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
+
+  if (!sheet || typeof sheet.showModal !== 'function') {
+    bar.querySelector('.wb-open').addEventListener('click', function () {
+      if (box) box.scrollIntoView();
+    });
+    return;
+  }
+  var open = bar.querySelector('.wb-open');
+  open.addEventListener('click', function () {
+    sheet.showModal();
+    document.documentElement.classList.add('menu-open');
+    open.setAttribute('aria-expanded', 'true');
+  });
+  sheet.addEventListener('close', function () {
+    document.documentElement.classList.remove('menu-open');
+    open.setAttribute('aria-expanded', 'false');
+  });
+  sheet.querySelector('.sheet-close').addEventListener('click', function () { sheet.close(); });
+  sheet.addEventListener('click', function (e) {
+    var a = e.target.closest('a');
+    if (a) sheet.close();   // the link then takes the reader to the part
+  });
+})();
