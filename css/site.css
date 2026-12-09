@@ -1270,9 +1270,9 @@ html.menu-open{overflow:hidden}
 @supports not ((initial-letter:3) or (-webkit-initial-letter:3)){
   .work-text .w-drop::first-letter{float:left;font-size:5.9em;line-height:.74;margin:.08em .08em 0 0}
 }
-.prose.work-text a.pg{position:absolute;left:-76px;width:44px;text-align:right;font-size:12px;line-height:inherit;letter-spacing:.08em;
+.prose.work-text .pg{position:absolute;left:-76px;width:44px;text-align:right;font-size:12px;line-height:inherit;letter-spacing:.08em;
   color:var(--silver);text-decoration:none;text-indent:0;font-style:normal;font-feature-settings:"lnum"}
-.prose.work-text a.pg::before{content:"p.\00a0" attr(data-p)}
+.prose.work-text .pg::before{content:"p.\00a0" attr(data-p)}
 .prose.work-text a.pg:hover{color:var(--lantern-ink);text-decoration:underline;text-decoration-color:var(--lantern);text-underline-offset:3px}
 @media (max-width:1000px){.work-text .pg{display:none}}
 .next-plate{display:block;width:96px;height:128px;margin:0 auto 24px;object-fit:cover}
@@ -1382,6 +1382,7 @@ html.menu-open{overflow:hidden}
   .work-side .toc-nums a{height:30px;font-size:14px}
   .work-side .toc-nums a:hover,.work-side .toc-nums a[aria-current]{background:rgba(14,20,33,.05)}
   .work-side .toc-about{margin-top:8px;padding:12px 0 0 2.2rem;font-size:15px;border-top-color:var(--rule-soft)}
+  .work-grid.w-wide{grid-template-columns:236px minmax(0,var(--measure)) 236px;column-gap:84px}
   .work-bar{display:none!important}
 }
 @media (max-width:860px){
@@ -1390,4 +1391,6 @@ html.menu-open{overflow:hidden}
   .toc-nums{grid-template-columns:repeat(5,minmax(0,1fr));max-width:none;margin:0 0 16px 2.1rem}
   .toc-about{padding-left:2.1rem;font-size:17px}
 }
+@media (min-width:1440px){.work-grid.w-wide{grid-template-columns:272px minmax(0,var(--measure)) 272px}}
+@media (min-width:1600px){.work-grid.w-wide{grid-template-columns:330px minmax(0,var(--measure)) 330px;column-gap:96px}}
 @media print{.work-toc,.work-side,.work-bar,.work-sheet{display:none!important}}
