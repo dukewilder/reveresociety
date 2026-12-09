@@ -15,6 +15,7 @@
   if (about) marks.push(about);
   var side = [].slice.call(document.querySelectorAll('.work-side a, .work-sheet a'));
   var nav = document.querySelector('.nav');
+  var progress = bar.querySelector('.wb-progress');
   var ticking = false;
 
   function navHeight() { return nav ? nav.getBoundingClientRect().height : 0; }
@@ -41,6 +42,11 @@
     var show = start < navHeight();
     if (bar.hidden === show) bar.hidden = !show;
     bar.style.top = navHeight() + 'px';
+    if (progress) {   // how far through the text the reader has come
+      var r = text.getBoundingClientRect(), span = r.height - window.innerHeight + line;
+      var f = span > 0 ? Math.min(1, Math.max(0, (line - r.top) / span)) : 1;
+      progress.style.transform = 'scaleX(' + f.toFixed(3) + ')';
+    }
   }
 
   function onScroll() {
