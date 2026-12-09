@@ -1251,13 +1251,17 @@ html.menu-open{overflow:hidden}
 .work-intro p:last-child{margin-bottom:0}
 .work-text{position:relative}
 .work-text p{text-wrap:pretty}
-.work-text .w-date{text-align:center;margin:0 0 30px}
-.work-text .w-hang{padding-left:1.6em;text-indent:-1.6em}
-.work-text .w-ind{padding-left:1.6em}
+.prose.work-text h2.w-date{font-family:var(--text);font-style:normal;font-size:var(--fs-prose);line-height:1.6;letter-spacing:.02em;text-align:center;margin:44px 0 26px}
+.prose.work-text h2.w-date:first-child{margin-top:0}
+.work-text .w-hang{padding-left:2.2em;text-indent:-2.2em}
+.work-text .w-ind{padding-left:2.2em;font-style:normal}
 .work-text .w-sig{text-align:right}
-.work-text .w-num .w-n{font-feature-settings:"lnum"}
-.work-text .sc{font-size:.8em;letter-spacing:.05em}
-.work-text .sp{letter-spacing:.28em;margin-right:-.28em}
+.work-text .w-num{padding-left:2.2em;text-indent:-2.2em;scroll-margin-top:110px}
+.prose.work-text a.w-n{display:inline-block;width:1.7em;margin-right:.5em;text-indent:0;text-align:right;color:inherit;text-decoration:none;font-feature-settings:"lnum"}
+.prose.work-text a.w-n:hover{color:var(--lantern-ink)}
+.prose.work-text a.w-n:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.work-text .sc{font-size:.74em;letter-spacing:.06em}
+.work-text .sp{letter-spacing:.22em;margin-right:-.22em}
 .work-text .w-blank{display:inline-block;width:7em;height:1em;border-bottom:1px solid var(--rule);margin:0 .25em;vertical-align:-.1em}
 .work-text .w-drop{margin-top:8px}
 .work-text .w-drop::first-letter{-webkit-initial-letter:3;initial-letter:3;font-family:var(--display);margin-right:.08em}
@@ -1266,7 +1270,7 @@ html.menu-open{overflow:hidden}
 }
 .prose.work-text a.pg{position:absolute;left:-76px;width:44px;text-align:right;font-size:12px;line-height:inherit;letter-spacing:.08em;
   color:var(--silver);text-decoration:none;text-indent:0;font-style:normal;font-feature-settings:"lnum"}
-.prose.work-text a.pg::before{content:"p. "}
+.prose.work-text a.pg::before{content:"p.\00a0" attr(data-p)}
 .prose.work-text a.pg:hover{color:var(--lantern-ink);text-decoration:underline;text-decoration-color:var(--lantern);text-underline-offset:3px}
 @media (max-width:1000px){.work-text .pg{display:none}}
 .next-plate{display:block;width:96px;height:128px;margin:0 auto 24px;object-fit:cover}
