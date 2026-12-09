@@ -1252,6 +1252,7 @@ html.menu-open{overflow:hidden}
 .work-text{position:relative}
 .work-text p{text-wrap:pretty}
 .prose.work-text h2.w-date{font-family:var(--text);font-style:normal;font-size:var(--fs-prose);line-height:1.6;letter-spacing:.02em;text-align:center;margin:44px 0 26px}
+.prose.work-text hr.w-gap{border:0;border-top:1px solid var(--rule);width:64px;height:0;margin:40px auto}
 .prose.work-text h2.w-date:first-child{margin-top:0}
 .work-text .w-hang{padding-left:2.2em;text-indent:-2.2em}
 .work-text .w-ind{padding-left:2.2em;font-style:normal}
