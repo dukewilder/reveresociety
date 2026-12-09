@@ -1,11 +1,14 @@
 // The Revere Society. The shop: products, prices and photos come live from Fourthwall's Storefront API,
 // the cart is a Fourthwall cart kept by id in this browser, and checkout is Fourthwall's own page.
+// Fourthwall never tells this page that an order went through, and a paid cart keeps its items, so the
+// cart is let go the moment the shopper leaves for checkout. Coming back with the browser's Back button
+// means checkout was not finished, so that one way back brings the cart back; any other return starts empty.
 // Until a product is public in Fourthwall it shows only with ?preview in the address.
 (function () {
   var S = window.REVERE_SHOP, root = document.querySelector('[data-shop]');
   if (!S || !root) { return; }
   var PREVIEW = /[?&]preview\b/.test(location.search);
-  var KEY = 'revere-cart';
+  var KEY = 'revere-cart-v2', OUT = 'revere-cart-checkout';
   var grid = root.querySelector('[data-shop-grid]'), note = root.querySelector('[data-shop-note]');
   var pd = document.getElementById('shop-product'), cd = document.getElementById('shop-cart');
   var cartBtns = Array.prototype.slice.call(document.querySelectorAll('[data-cart-open]'));
@@ -19,7 +22,25 @@
     var o = body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {};
     return fetch(url(path), o).then(function (r) { if (!r.ok) { var e = new Error(r.status); e.status = r.status; throw e; } return r.json(); });
   }
-  function saved(v) { try { if (v === undefined) { return localStorage.getItem(KEY); } if (v) { localStorage.setItem(KEY, v); } else { localStorage.removeItem(KEY); } } catch (e) { return null; } }
+  function store(k, v) { try { if (v === undefined) { return localStorage.getItem(k); } if (v) { localStorage.setItem(k, v); } else { localStorage.removeItem(k); } } catch (e) { return null; } }
+  function saved(v) { return store(KEY, v); }
+  // carts kept before December 9, 2026 may already have been paid for, so they are let go once
+  if (store('revere-cart')) { store('revere-cart', null); }
+
+  // the cart handed to checkout: kept only if the shopper comes straight back with Back
+  function leaveForCheckout() { if (cart && cart.id) { store(OUT, cart.id); saved(null); } }
+  function cameBack(back) {
+    var out = store(OUT); if (!out) { return false; }
+    store(OUT, null);
+    if (back && !saved()) { saved(out); return true; }
+    if (!back && cart && cart.id === out) { cart = null; }
+    return false;
+  }
+  function wentBack() {
+    var n = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    return !!(n && n.type === 'back_forward');
+  }
+  cameBack(wentBack());
 
   // an option's label: sizes stay as they are; packs read "Pack of 50"
   function optName(v) {
@@ -177,7 +198,7 @@
     }).join('') + '</ul>' +
       '<div class="cd-foot"><p class="cd-total"><span>Subtotal</span><span>' + esc(money(total)) + '</span></p>' +
       '<p class="pd-small">Shipping and any sales tax are added at checkout, on Fourthwall’s secure page.</p>' +
-      '<a class="btn" href="' + esc(S.checkout + '/checkout/?cartCurrency=' + S.currency + '&cartId=' + encodeURIComponent(cart.id)) + '">Check out</a></div>';
+      '<a class="btn" href="' + esc(S.checkout + '/checkout/?cartCurrency=' + S.currency + '&cartId=' + encodeURIComponent(cart.id)) + '" data-checkout>Check out</a></div>';
   }
 
   function openCart() {
@@ -194,6 +215,7 @@
   });
   cd.addEventListener('click', function (e) {
     if (e.target.closest('[data-close]') || e.target === cd) { cd.close(); return; }
+    if (e.target.closest('[data-checkout]')) { leaveForCheckout(); return; }
     var li = e.target.closest('[data-vid]'); if (!li || !cart) { return; }
     var vid = li.getAttribute('data-vid');
     var it = cart.items.filter(function (x) { return x.variant.id === vid; })[0]; if (!it) { return; }
@@ -204,6 +226,14 @@
     var call = q <= 0 ? api('/carts/' + cart.id + '/remove', { items: [{ variantId: vid }] })
       : api('/carts/' + cart.id + '/change', { items: [{ variantId: vid, quantity: Math.min(q, 99) }] });
     call.then(function (c) { cart = c; paintCart(); paintCount(); }).catch(function () { li.classList.remove('is-busy'); });
+  });
+
+  // a page brought back whole from the browser's memory: Back keeps the cart, as above
+  window.addEventListener('pageshow', function (e) {
+    if (!e.persisted) { return; }
+    cameBack(true);
+    if (cd.open) { cd.close(); }
+    fetchCart().then(paintCount);
   });
 
   load().then(render).catch(function () {
