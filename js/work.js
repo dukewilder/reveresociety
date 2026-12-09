@@ -17,6 +17,7 @@
   var nav = document.querySelector('.nav');
   var progress = bar.querySelector('.wb-progress');
   var ticking = false;
+  var sideBox = document.querySelector('.work-side'), lastCur = null;
 
   function navHeight() { return nav ? nav.getBoundingClientRect().height : 0; }
 
@@ -38,6 +39,14 @@
       if (id === partId || id === numId) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (sideBox && sideBox.offsetParent) {   // a long contents in the margin keeps the part being read in view
+      var cur = sideBox.querySelector('a[aria-current]');
+      if (cur && cur !== lastCur) {
+        lastCur = cur;
+        var r = cur.getBoundingClientRect(), b = sideBox.getBoundingClientRect();
+        if (r.top < b.top + 24 || r.bottom > b.bottom - 24) sideBox.scrollTop += (r.top - b.top) - b.height / 3;
+      }
+    }
     var start = box ? box.getBoundingClientRect().bottom : text.getBoundingClientRect().top;
     var show = start < navHeight();
     if (bar.hidden === show) bar.hidden = !show;
