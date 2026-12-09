@@ -1297,6 +1297,8 @@ html.menu-open{overflow:hidden}
 .work-text .w-q+.w-note,.work-text .w-note+.w-note{margin-top:-14px}
 .work-text .w-br{display:block}
 .work-text .w-note .w-br{display:block;height:.55em}
+.work-text .w-vl{display:block;padding-left:1.6em}
+.work-text .w-vl:first-of-type{margin-top:.35em}
 .prose.work-text a.w-nb{display:inline-block;min-width:1.15em;text-indent:0;color:inherit;text-decoration:none;font-style:normal}
 .prose.work-text a.w-nm:target,.work-text .w-note:target{background:var(--tint);box-shadow:0 0 0 4px var(--tint)}
 .work-text .w-mn{font-size:.8em;color:var(--text-soft)}
