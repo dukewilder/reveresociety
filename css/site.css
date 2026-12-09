@@ -1276,6 +1276,35 @@ html.menu-open{overflow:hidden}
 .next-plate{display:block;width:96px;height:128px;margin:0 auto 24px;object-fit:cover}
 @media (max-width:860px){.next-plate{width:78px;height:104px;margin-bottom:20px}.work-front .work-plate{margin-bottom:36px}}
 @media print{.work-text .pg{display:none}}
+/* the parts of a printed work: its own headings, centered lines, attributions, quoted passages, verse, tables, the
+   printer's notes. A note follows the paragraph that calls it, as it stands at the foot of the printed page; its
+   mark links each way. A note in the printer's margin sits in the right-hand margin on a wide screen. */
+.prose.work-text h2.w-head{font-family:var(--text);font-style:normal;font-weight:400;font-size:calc(var(--fs-prose) * 1.3);line-height:1.35;letter-spacing:.01em;text-align:center;text-wrap:balance;margin:72px 0 30px}
+.prose.work-text h2.w-head:first-child,.prose.work-text .w-part:first-child+h2.w-head{margin-top:0}
+.prose.work-text h3.w-sub{font-family:var(--text);font-style:normal;font-weight:400;font-size:var(--fs-prose);line-height:1.5;text-align:center;text-wrap:balance;margin:44px 0 22px}
+.work-text .w-c{text-align:center;text-wrap:balance}
+.work-text .w-bib{text-align:right;margin-top:-10px}
+.work-text .w-sal{margin-bottom:12px}
+.work-text .w-q{margin:0 0 30px 2.2em;padding:0}
+.work-text .w-q p{margin-bottom:12px}
+.work-text .w-v{margin-left:2.2em}
+.work-text .w-l{display:block;padding-left:1.6em;text-indent:-1.6em}
+.work-text .w-t{border-collapse:collapse;margin:0 0 26px;font-size:calc(var(--fs-prose) * .9)}
+.work-text .w-t td{padding:4px 18px 4px 0;vertical-align:top}
+.prose.work-text a.w-nm{position:relative;top:-.42em;font-size:.74em;line-height:0;margin:0 .06em 0 .12em;padding:0 .08em;color:inherit;text-decoration:none;font-style:normal}
+.prose.work-text a.w-nm:hover,.prose.work-text a.w-nb:hover{text-decoration:underline;text-decoration-color:var(--lantern);text-underline-offset:3px}
+.work-text .w-note{margin:-8px 0 26px 2.2em;padding-left:1.15em;text-indent:-1.15em;font-size:calc(var(--fs-prose) * .84);line-height:1.6;color:var(--text-soft)}
+.work-text .w-q+.w-note,.work-text .w-note+.w-note{margin-top:-14px}
+.work-text .w-br{display:block}
+.work-text .w-note .w-br{display:block;height:.55em}
+.prose.work-text a.w-nb{display:inline-block;min-width:1.15em;text-indent:0;color:inherit;text-decoration:none;font-style:normal}
+.prose.work-text a.w-nm:target,.work-text .w-note:target{background:var(--tint);box-shadow:0 0 0 4px var(--tint)}
+.work-text .w-mn{font-size:.8em;color:var(--text-soft)}
+.work-text .w-mn::before{content:"["}.work-text .w-mn::after{content:"]"}
+@media (min-width:1360px){
+  .work-text .w-mn{position:absolute;right:-226px;width:200px;font-size:13px;line-height:1.45;text-indent:0;font-style:normal}
+  .work-text .w-mn::before,.work-text .w-mn::after{content:none}
+}
 
 /* the contents of a work, set like a book's: Roman numeral, part, dotted leader, the printing's page; the numbered
    articles as a ruled ledger; About this text under a rule. The same list stays in the margin while reading on wide
