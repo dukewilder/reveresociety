@@ -1,7 +1,16 @@
 {
- "updated": "2026-12-09T07:07+00:00",
+ "updated": "2026-12-10T01:05+00:00",
  "days": 365,
  "rules": [
+  {
+   "t": "Substances Generally Recognized as Safe",
+   "a": "Food and Drug Administration",
+   "c": "2026-12-09",
+   "u": "https://www.federalregister.gov/documents/2026/08/11/2026-16296/substances-generally-recognized-as-safe",
+   "n": 8397,
+   "d": "FDA-2025-N-3262",
+   "r": 1
+  },
   {
    "t": "Adviser and Regulated Fund Custody Rules; Crypto Custody Rules",
    "a": "Securities and Exchange Commission",
