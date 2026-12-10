@@ -365,8 +365,8 @@ main:has(> .solo:last-child)+footer{border-top:1px solid var(--rule-soft)}
 
 .ri-year{font-family:var(--display);font-size:26px;line-height:1.2;color:var(--silver)}
 .ritem h2,.ritem h3{font-size:var(--fs-item);line-height:1.15;margin-bottom:14px}
-.ritem h2 a,.ritem h3 a{text-decoration:none}
-.ritem h2 a:hover,.ritem h3 a:hover{text-decoration:underline;text-decoration-color:var(--lantern);text-underline-offset:6px;text-decoration-thickness:1px}
+.ritem h2 a,.ritem h3 a{text-decoration:underline;text-decoration-color:var(--lantern);text-underline-offset:6px;text-decoration-thickness:1px}
+.ritem h2 a:hover,.ritem h3 a:hover{color:var(--lantern-ink)}
 .ritem .kicker+h2,.ritem .kicker+h3{margin-top:8px}
 .ritem p:not(.kicker):not(.ri-year):not(.figure-n){font-size:var(--fs-body);line-height:1.7;color:var(--text-soft)}
 .ritem p:not(.kicker)+p{margin-top:12px}
