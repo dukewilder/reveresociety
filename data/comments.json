@@ -1,46 +1,7 @@
 {
- "updated": "2026-12-10T10:47+00:00",
- "count": 200,
+ "updated": "2026-12-11T03:48+00:00",
+ "count": 197,
  "rules": [
-  {
-   "t": "Federal Motor Vehicle Safety Standards; Modernization of FMVSS No. 108 To Accommodate ADS-Equipped Vehicles",
-   "a": "National Highway Traffic Safety Administration",
-   "c": "2026-12-10",
-   "s": 1,
-   "u": "https://www.federalregister.gov/documents/2026/11/16/2026-23239/federal-motor-vehicle-safety-standards-modernization-of-fmvss-no-108-to-accommodate-ads-equipped",
-   "k": "https://www.regulations.gov/commenton/NHTSA-2026-1519-0057",
-   "x": "In response to requests from the Alliance for Automotive Innovation (the Alliance), Society of Automotive Engineers (SAE) International, and Gatik AI Inc. (Gatik), NHTSA is announcing a 15-day extension of the public comment period for the notice of proposed rulemaking (NPRM) published on October 26, 2026 proposing to…",
-   "n": 21,
-   "p": "2026-11-16",
-   "d": "NHTSA-2026-1519",
-   "r": 1
-  },
-  {
-   "t": "Modification to Work Requirements for Able-Bodied Adults",
-   "a": "Food and Nutrition Administration",
-   "c": "2026-12-10",
-   "s": 0,
-   "u": "https://www.federalregister.gov/documents/2026/11/10/2026-22944/modification-to-work-requirements-for-able-bodied-adults",
-   "k": "https://www.regulations.gov/commenton/FNA-2026-0628-0001",
-   "x": "The proposed rule would codify USDA's regulatory implementation of provisions of the One Big Beautiful Bill Act of 2025 (OBBB) changing the three-month time limit for certain participants subject to work requirements in the Supplemental Nutrition Assistance Program (SNAP). These changes include modifying the list of…",
-   "n": 298,
-   "p": "2026-11-10",
-   "d": "FNA-2026-0628",
-   "r": 1
-  },
-  {
-   "t": "Supplemental Nutrition Assistance Program: Reforming Categorical Eligibility",
-   "a": "Food and Nutrition Administration",
-   "c": "2026-12-10",
-   "s": 1,
-   "u": "https://www.federalregister.gov/documents/2026/11/10/2026-22936/supplemental-nutrition-assistance-program-reforming-categorical-eligibility",
-   "k": "https://www.regulations.gov/commenton/FNA-2026-0661-0001",
-   "x": "Under section 5(a) of the Food and Nutrition Act of 2008, households in which each member receives benefits under a State program funded by Temporary Assistance for Needy Families (TANF) are categorically eligible for the Supplemental Nutrition Assistance Program (SNAP). Current SNAP regulations consider TANF benefits…",
-   "n": 11485,
-   "p": "2026-11-10",
-   "d": "FNA-2026-0661",
-   "r": 1
-  },
   {
    "t": "Agricultural Foreign Investment Disclosure Act of 1978",
    "a": "Agriculture Department",
@@ -1804,7 +1765,7 @@
    "u": "https://www.federalregister.gov/documents/2026/11/10/2026-22812/medicare-and-medicaid-programs-cutting-administrative-requirements-for-excellence-in-patient-care",
    "k": "https://www.regulations.gov/commenton/CMS-2026-3631-0001",
    "x": "This proposed rule would reform Medicare and Medicaid regulations deemed obsolete or excessively burdensome on healthcare providers and suppliers, with the objective of reducing costs, enhancing flexibility in delivering innovative care, and streamlining existing regulations. This reform seeks to enable healthcare…",
-   "n": 17458,
+   "n": 17641,
    "p": "2026-11-10",
    "d": "CMS-2026-3631",
    "r": 1
@@ -2008,7 +1969,7 @@
    "u": "https://www.federalregister.gov/documents/2026/11/25/2026-23960/medicare-program-contract-year-2028-policy-and-technical-changes-to-the-medicare-advantage-program",
    "k": "https://www.regulations.gov/commenton/CMS-2026-3533-0005",
    "x": "This proposed rule would revise the Medicare Advantage (Part C), Medicare Prescription Drug Benefit (Part D), and Programs of All- Inclusive Care for the Elderly regulations to implement changes related to marketing and communications, drug coverage, enrollment processes, special needs plans, and other programmatic…",
-   "n": 11408,
+   "n": 12124,
    "p": "2026-11-25",
    "d": "CMS-2026-3533",
    "r": 1
@@ -2021,7 +1982,7 @@
    "u": "https://www.federalregister.gov/documents/2026/11/19/2026-23461/medicare-medicaid-and-marketplace-programs-comprehensive-regulations-to-uncover-suspicious",
    "k": "https://www.regulations.gov/commenton/CMS-2026-0826-0562",
    "x": "This proposed rule would revise provisions regarding provider enrollment, medical review, investigations, and other program integrity oversight provisions to greatly strengthen our ability to crush fraud, enhance program integrity efforts across Medicare, Medicaid, Children's Health Insurance Program, and the…",
-   "n": 50,
+   "n": 54,
    "p": "2026-11-19",
    "d": "CMS-2026-0826",
    "r": 1
@@ -2110,12 +2071,12 @@
    "c": "2027-01-25",
    "s": 0,
    "u": "https://www.federalregister.gov/documents/2026/12/10/2026-25142/airworthiness-directives-airbus-sas-airplanes",
-   "k": "",
+   "k": "https://www.regulations.gov/commenton/FAA-2026-15298-0001",
    "x": "The FAA proposes to adopt a new airworthiness directive (AD) for certain Airbus SAS Model A319-151N, -153N, -171N, and -173N airplanes; Model A320-251N, -252N, -253N, -271N, -272N, and -273N airplanes; and Model A321-251N, -252N, -253N, -271N, -272N, -251NX, - 252NX, -253NX, -271NX, and -272NX airplanes. This proposed…",
-   "n": null,
+   "n": 0,
    "p": "2026-12-10",
    "d": "FAA-2026-15298",
-   "r": 0
+   "r": 1
   },
   {
    "t": "Airworthiness Directives; Bombardier, Inc., Airplanes",
@@ -2227,7 +2188,7 @@
    "u": "https://www.federalregister.gov/documents/2026/12/10/2026-25072/television-broadcasting-services-knoxville-tennessee",
    "k": "",
    "x": "This document proposes to amend the Table of TV Allotments (Table) of the Federal Communications Commission's (Commission) rules in response to a petition for rulemaking filed by Tennessee TV, LLC (Licensee), the licensee of WKNX-TV, Knoxville, Tennessee (Knoxville). The Licensee holds a construction permit to…",
-   "n": null,
+   "n": 0,
    "p": "2026-12-10"
   },
   {
@@ -2429,12 +2390,12 @@
    "c": "2027-02-08",
    "s": 0,
    "u": "https://www.federalregister.gov/documents/2026/12/10/2026-25033/nebraska-approval-of-state-coal-combustion-residuals-permit-program",
-   "k": "",
+   "k": "https://www.regulations.gov/commenton/EPA-HQ-OLEM-2026-7624-0001",
    "x": "The Environmental Protection Agency (EPA or the Agency) is proposing to approve the Nebraska partial Coal Combustion Residuals (CCR) permit program under the Resource Conservation and Recovery Act (RCRA). After reviewing the CCR permit program application submitted by the Nebraska Department of Water, Energy, and…",
-   "n": null,
+   "n": 0,
    "p": "2026-12-10",
    "d": "EPA-HQ-OLEM-2026-7624",
-   "r": 0
+   "r": 1
   },
   {
    "t": "Proposed Establishment of the Carmel Coast Viticultural Area",
@@ -2442,12 +2403,12 @@
    "c": "2027-02-08",
    "s": 0,
    "u": "https://www.federalregister.gov/documents/2026/12/10/2026-25093/proposed-establishment-of-the-carmel-coast-viticultural-area",
-   "k": "",
+   "k": "https://www.regulations.gov/commenton/TTB-2026-0010-0001",
    "x": "The Alcohol and Tobacco Tax and Trade Bureau (TTB) proposes to establish the approximately 4,127-acre \"Carmel Coast\" American viticultural area (AVA) in Monterey County, California. The proposed AVA is located entirely within the boundaries of the existing Monterey and Central Coast AVAs. TTB designates viticultural…",
-   "n": null,
+   "n": 0,
    "p": "2026-12-10",
    "d": "TTB-2026-0010",
-   "r": 0
+   "r": 1
   },
   {
    "t": "Proposed Establishment of the Highland Valley Viticultural Area",
@@ -2455,12 +2416,12 @@
    "c": "2027-02-08",
    "s": 0,
    "u": "https://www.federalregister.gov/documents/2026/12/10/2026-25096/proposed-establishment-of-the-highland-valley-viticultural-area",
-   "k": "",
+   "k": "https://www.regulations.gov/commenton/TTB-2026-0013-0001",
    "x": "The Alcohol and Tobacco Tax and Trade Bureau (TTB) proposes to establish the 3,821-acre \"Highland Valley\" American viticultural area (AVA) in San Diego County, California. The proposed AVA is located entirely within the existing South Coast AVA. TTB designates viticultural areas to allow vintners to better describe…",
-   "n": null,
+   "n": 0,
    "p": "2026-12-10",
    "d": "TTB-2026-0013",
-   "r": 0
+   "r": 1
   },
   {
    "t": "Proposed Expansion of the Arroyo Seco Viticultural Area",
@@ -2468,12 +2429,12 @@
    "c": "2027-02-08",
    "s": 0,
    "u": "https://www.federalregister.gov/documents/2026/12/10/2026-25095/proposed-expansion-of-the-arroyo-seco-viticultural-area",
-   "k": "",
+   "k": "https://www.regulations.gov/commenton/TTB-2026-0012-0001",
    "x": "The Alcohol and Tobacco Tax and Trade Bureau (TTB) proposes to expand the established \"Arroyo Seco\" American viticultural area (AVA) by 1,387 acres and to make two correcting amendments to the boundary description. The Arroyo Seco AVA and the proposed expansion area are both located in Monterey County, California, and…",
-   "n": null,
+   "n": 0,
    "p": "2026-12-10",
    "d": "TTB-2026-0012",
-   "r": 0
+   "r": 1
   },
   {
    "t": "Proposed Expansion of the Rockpile Viticultural Area",
@@ -2481,12 +2442,12 @@
    "c": "2027-02-08",
    "s": 0,
    "u": "https://www.federalregister.gov/documents/2026/12/10/2026-25094/proposed-expansion-of-the-rockpile-viticultural-area",
-   "k": "",
+   "k": "https://www.regulations.gov/commenton/TTB-2026-0011-0001",
    "x": "The Alcohol and Tobacco Tax and Trade Bureau (TTB) proposes to expand the 15,400-acre \"Rockpile\" American viticultural area (AVA) by approximately 4,072 acres. The Rockpile AVA and the proposed expansion area are both located in Sonoma County, California, and are located within the established North Coast viticultural…",
-   "n": null,
+   "n": 0,
    "p": "2026-12-10",
    "d": "TTB-2026-0011",
-   "r": 0
+   "r": 1
   },
   {
    "t": "Proposed Modification of the Sonoma Coast and Dry Creek Valley Viticultural Area Boundaries",
@@ -2494,12 +2455,12 @@
    "c": "2027-02-08",
    "s": 0,
    "u": "https://www.federalregister.gov/documents/2026/12/10/2026-25097/proposed-modification-of-the-sonoma-coast-and-dry-creek-valley-viticultural-area-boundaries",
-   "k": "",
+   "k": "https://www.regulations.gov/commenton/TTB-2026-0008-0001",
    "x": "The Alcohol and Tobacco Tax and Trade Bureau (TTB) proposes to expand the established \"Sonoma Coast\" American viticultural area (AVA) by removing approximately 187 acres from the adjacent Dry Creek Valley AVA and placing the removed acreage entirely within the Sonoma Coast AVA. The Sonoma Coast AVA and the Dry Creek…",
-   "n": null,
+   "n": 0,
    "p": "2026-12-10",
    "d": "TTB-2026-0008",
-   "r": 0
+   "r": 1
   },
   {
    "t": "Regulation Customer Protection & Identification",
@@ -2522,7 +2483,7 @@
    "u": "https://www.federalregister.gov/documents/2026/12/10/2026-25064/satellite-spectrum-abundance-spectrum-abundance-for-weird-space-stuff",
    "k": "",
    "x": "In the document, the Federal Communications Commission (Commission or we) proposes and seeks comment on ways to free up 1,450 megahertz of spectrum in the Ku- and Ka- bands, along with 138.25 gigahertz in the D-band, for more intensive satellite communications. We also seek comment on adopting new allocations and…",
-   "n": null,
+   "n": 0,
    "p": "2026-12-10"
   },
   {
@@ -2531,12 +2492,12 @@
    "c": "2027-02-08",
    "s": 0,
    "u": "https://www.federalregister.gov/documents/2026/12/10/2026-25048/transparency-in-property-broker-transactions",
-   "k": "",
+   "k": "https://www.regulations.gov/commenton/FMCSA-2023-0257-7032",
    "x": "FMCSA supplements its November 20, 2024, notice of proposed rulemaking (NPRM), which proposed to amend the Agency's property broker rules in response to petitions for rulemaking from the Owner-Operator Independent Drivers Association (OOIDA) and the Small Business in Transportation Coalition (SBTC). In this SNPRM,…",
-   "n": null,
+   "n": 0,
    "p": "2026-12-10",
    "d": "FMCSA-2023-0257",
-   "r": 0
+   "r": 1
   },
   {
    "t": "Firearms License Processes When Changing Control",

@@ -1,7 +1,25 @@
 {
- "updated": "2026-12-10T10:48+00:00",
+ "updated": "2026-12-11T03:48+00:00",
  "days": 365,
  "rules": [
+  {
+   "t": "Supplemental Nutrition Assistance Program: Reforming Categorical Eligibility",
+   "a": "Food and Nutrition Administration",
+   "c": "2026-12-10",
+   "u": "https://www.federalregister.gov/documents/2026/11/10/2026-22936/supplemental-nutrition-assistance-program-reforming-categorical-eligibility",
+   "n": 11485,
+   "d": "FNA-2026-0661",
+   "r": 1
+  },
+  {
+   "t": "Federal Motor Vehicle Safety Standards; Modernization of FMVSS No. 108 To Accommodate ADS-Equipped Vehicles",
+   "a": "National Highway Traffic Safety Administration",
+   "c": "2026-12-10",
+   "u": "https://www.federalregister.gov/documents/2026/11/16/2026-23239/federal-motor-vehicle-safety-standards-modernization-of-fmvss-no-108-to-accommodate-ads-equipped",
+   "n": 21,
+   "d": "NHTSA-2026-1519",
+   "r": 1
+  },
   {
    "t": "Substances Generally Recognized as Safe",
    "a": "Food and Drug Administration",
