@@ -1,33 +1,7 @@
 {
- "updated": "2026-12-11T11:46+00:00",
- "count": 202,
+ "updated": "2026-12-12T03:41+00:00",
+ "count": 200,
  "rules": [
-  {
-   "t": "Agricultural Foreign Investment Disclosure Act of 1978",
-   "a": "Agriculture Department",
-   "c": "2026-12-11",
-   "s": 0,
-   "u": "https://www.federalregister.gov/documents/2026/11/27/2026-24143/agricultural-foreign-investment-disclosure-act-of-1978",
-   "k": "https://www.regulations.gov/commenton/USDA-2026-0001-0068",
-   "x": "On June 25, 2026, the United States Department of Agriculture (the Agency) published a proposed rule to update its regulations regarding the Agricultural Foreign Investment Disclosure Act of 1978 (AFIDA) (91 FR 38315) and requested public comment by August 10, 2026. The Agency is reopening the comment period in…",
-   "n": 13,
-   "p": "2026-11-27",
-   "d": "USDA-2026-0001",
-   "r": 1
-  },
-  {
-   "t": "Locatable Minerals",
-   "a": "Forest Service",
-   "c": "2026-12-11",
-   "s": 1,
-   "u": "https://www.federalregister.gov/documents/2026/11/27/2026-24129/locatable-minerals",
-   "k": "https://www.regulations.gov/commenton/FS-2018-0052-0651",
-   "x": "The U.S. Department of Agriculture, Forest Service (Agency) is reopening the comment period for the proposed rule, \"Locatable Minerals,\" which published in the Federal Register on February 20, 2026 (91 FR 8316). The proposed rule would revise regulations governing occupancy and use of National Forest System lands in…",
-   "n": 299,
-   "p": "2026-11-27",
-   "d": "FS-2018-0052",
-   "r": 1
-  },
   {
    "t": "Advance Traveler Information for Rail",
    "a": "U.S. Customs and Border Protection",
@@ -1732,15 +1706,28 @@
    "r": 1
   },
   {
+   "t": "Eliminating Accessibility Barriers",
+   "a": "Federal Communications Commission",
+   "c": "2027-01-11",
+   "s": 0,
+   "u": "https://www.federalregister.gov/documents/2026/12/11/2026-25281/eliminating-accessibility-barriers",
+   "k": "",
+   "x": "In this document, the Federal Communications Commission (FCC or Commission) proposes to modernize its communications accessibility rules. The Commission seeks comment on proposals for ensuring that the rules are technology-neutral and forward-looking, reflect the current marketplace, and provide flexibility for…",
+   "n": 0,
+   "p": "2026-12-11"
+  },
+  {
    "t": "Ensuring Program Integrity for Head Start Programs",
    "a": "Children and Families Administration",
    "c": "2027-01-11",
    "s": 0,
    "u": "https://www.federalregister.gov/documents/2026/12/11/2026-25211/ensuring-program-integrity-for-head-start-programs",
-   "k": "",
+   "k": "https://www.regulations.gov/commenton/ACF_FRDOC_0001-0179",
    "x": "This NPRM proposes to add citizenship and immigration status verification requirements for program recipients to the Head Start Program Performance Standards (Performance Standards), last revised in 2026. The proposed Performance Standards ensure that only U.S. citizens, U.S. nationals, and qualified aliens receive…",
-   "n": null,
-   "p": "2026-12-11"
+   "n": 0,
+   "p": "2026-12-11",
+   "d": "ACF_FRDOC_0001",
+   "r": 1
   },
   {
    "t": "Establishment of Class E Airspace; Canton, TX",
@@ -1774,12 +1761,12 @@
    "c": "2027-01-11",
    "s": 0,
    "u": "https://www.federalregister.gov/documents/2026/12/11/2026-25228/litigation-protections-for-system-safety-program-ssp-and-risk-reduction-program-rrp-information",
-   "k": "",
+   "k": "https://www.regulations.gov/commenton/FRA-2026-3235-0001",
    "x": "FRA proposes to amend its regulations protecting certain SSP and RRP information from use in litigation by removing language stating that the protected information must have been compiled or collected \"solely\" for a railroad safety risk reduction program purpose.",
-   "n": null,
+   "n": 0,
    "p": "2026-12-11",
    "d": "FRA-2026-3235",
-   "r": 0
+   "r": 1
   },
   {
    "t": "Medicare and Medicaid Programs; Cutting Administrative Requirements for Excellence in Patient Care",
@@ -1800,10 +1787,12 @@
    "c": "2027-01-11",
    "s": 0,
    "u": "https://www.federalregister.gov/documents/2026/12/11/2026-25153/olives-grown-in-california-decreased-assessment-rate",
-   "k": "",
+   "k": "https://www.regulations.gov/commenton/AMS_FRDOC_0001-2787",
    "x": "This proposed rule would implement a recommendation from the California Olive Committee (Committee) to decrease the assessment rate established for the 2026 fiscal year and subsequent fiscal years from $24 to $19 per ton of assessable olives grown in California. The proposed assessment rate would remain in effect…",
-   "n": null,
-   "p": "2026-12-11"
+   "n": 0,
+   "p": "2026-12-11",
+   "d": "AMS_FRDOC_0001",
+   "r": 1
   },
   {
    "t": "Respirable Crystalline Silica and Respiratory Protection",
@@ -1837,10 +1826,12 @@
    "c": "2027-01-11",
    "s": 0,
    "u": "https://www.federalregister.gov/documents/2026/12/11/2026-25215/takes-of-marine-mammals-incidental-to-specified-activities-taking-marine-mammals-incidental-to-the",
-   "k": "",
+   "k": "https://www.regulations.gov/commenton/NOAA_FRDOC_0001-7753",
    "x": "The United States Army Corps of Engineers (USACE) applied for an authorization to take small numbers of marine mammals incidental to their Port Everglades Harbor Navigation Improvement Project over the course of 5 years from the date of effectiveness. Pursuant to the Marine Mammal Protection Act (MMPA), NMFS is…",
-   "n": null,
-   "p": "2026-12-11"
+   "n": 0,
+   "p": "2026-12-11",
+   "d": "NOAA_FRDOC_0001",
+   "r": 1
   },
   {
    "t": "Unemployment Insurance Program National Minimum Weekly Work Search Requirements",
@@ -2544,17 +2535,6 @@
    "p": "2026-12-10",
    "d": "FMCSA-2023-0257",
    "r": 1
-  },
-  {
-   "t": "Eliminating Accessibility Barriers",
-   "a": "Federal Communications Commission",
-   "c": "2027-02-09",
-   "s": 0,
-   "u": "https://www.federalregister.gov/documents/2026/12/11/2026-25281/eliminating-accessibility-barriers",
-   "k": "",
-   "x": "In this document, the Federal Communications Commission (FCC or Commission) proposes to modernize its communications accessibility rules. The Commission seeks comment on proposals for ensuring that the rules are technology-neutral and forward-looking, reflect the current marketplace, and provide flexibility for…",
-   "n": null,
-   "p": "2026-12-11"
   },
   {
    "t": "Firearms License Processes When Changing Control",

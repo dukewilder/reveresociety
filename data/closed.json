@@ -1,7 +1,16 @@
 {
- "updated": "2026-12-11T11:46+00:00",
+ "updated": "2026-12-12T03:41+00:00",
  "days": 365,
  "rules": [
+  {
+   "t": "Locatable Minerals",
+   "a": "Forest Service",
+   "c": "2026-12-11",
+   "u": "https://www.federalregister.gov/documents/2026/11/27/2026-24129/locatable-minerals",
+   "n": 299,
+   "d": "FS-2018-0052",
+   "r": 1
+  },
   {
    "t": "Supplemental Nutrition Assistance Program: Reforming Categorical Eligibility",
    "a": "Food and Nutrition Administration",
