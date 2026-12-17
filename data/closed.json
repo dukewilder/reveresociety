@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T02:48+00:00",
+ "updated": "2026-12-17T16:54+00:00",
  "days": 365,
  "rules": [
   {
@@ -7,7 +7,7 @@
    "a": "Environmental Protection Agency",
    "c": "2026-12-16",
    "u": "https://www.federalregister.gov/documents/2026/10/29/2026-22082/additional-reconsideration-standards-of-performance-for-new-reconstructed-and-modified-sources-and",
-   "n": 30584,
+   "n": 40116,
    "d": "EPA-HQ-OAR-2025-0163",
    "r": 1
   },
@@ -57,7 +57,7 @@
    "a": "Food and Drug Administration",
    "c": "2026-12-09",
    "u": "https://www.federalregister.gov/documents/2026/08/11/2026-16296/substances-generally-recognized-as-safe",
-   "n": 10557,
+   "n": 10592,
    "d": "FDA-2025-N-3262",
    "r": 1
   },
@@ -551,7 +551,7 @@
    "a": "Housing and Urban Development Department",
    "c": "2026-06-29",
    "u": "https://www.federalregister.gov/documents/2026/04/28/2026-08244/equal-access-to-housing-in-hud-programs-revisions",
-   "n": 23372
+   "n": 23374
   },
   {
    "t": "Begin Actual Construction in the New Source Review (NSR) Preconstruction Permitting Program",
@@ -813,7 +813,7 @@
    "a": "Housing and Urban Development Department",
    "c": "2026-04-21",
    "u": "https://www.federalregister.gov/documents/2026/02/20/2026-03405/housing-and-community-development-act-of-1980-verification-of-eligible-status",
-   "n": 16238
+   "n": 16239
   },
   {
    "t": "Maximum Line Speed Under the New Swine Slaughter Inspection System (NSIS)",

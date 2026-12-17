@@ -3,7 +3,7 @@
   "Insurance Panda": {
    "read": "2026-12-17",
    "rows": 51,
-   "failing_since": null
+   "failing_since": "2026-12-17"
   },
   "CarInsurance.com": {
    "read": "2026-12-17",
