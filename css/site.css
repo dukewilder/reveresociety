@@ -298,9 +298,6 @@ select.field option{background:var(--midnight)}
 .tip-whistle{margin-top:64px}
 .tip-whistle p{font-size:var(--fs-body);line-height:1.65;color:var(--text-soft);margin-top:14px}
 .tip-whistle a,.tip-anon .ls-body a{color:inherit;text-decoration:underline;text-decoration-color:var(--lantern);text-underline-offset:3px;text-decoration-thickness:1px}
-.tip-standards{margin-top:56px}
-.tip-standards .lg-h{margin:0}
-.tip-standards p{margin-top:14px;font-size:var(--fs-body);line-height:1.65;color:var(--text-soft)}
 
 /* long-form */
 .prose{max-width:var(--measure);margin:0 auto;padding-bottom:var(--sec)}

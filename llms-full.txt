@@ -2781,7 +2781,7 @@ Every April 18, the night of the ride, the roll opens on this site for a week, a
 
 We judge every officeholder by the same five principles and leave the choice of candidates to you. We take money from no government, party, or candidate. Members owe the Society the pledge they took and keep their own judgment on everything else.
 
-The roll stays private, and we use it only to run the Society. Every claim we publish links the record it rests on. Before we accuse an official, we ask for a response and print it, and when we get a fact wrong, we correct the page and say what changed.
+The roll stays private, and we use it only to run the Society.
 
 This site is set in Caslon, the type John Dunlap used for the first printing of the Declaration of Independence in 1776.
 
@@ -2992,7 +2992,7 @@ Download every logo (ZIP)
 ### Contact
 https://reveresociety.org/contact
 
-Questions, press requests, questions about the shop, partnership ideas, and corrections all come here. Tips have a form of their own.
+Questions, press requests, questions about the shop, and partnership ideas all come here. Tips have a form of their own.
 
 You can also write to contact@reveresociety.org.
 
@@ -3009,7 +3009,7 @@ What an officeholder near you is doing goes through Send a Tip, where you can st
 ### Send a Tip
 https://reveresociety.org/tip
 
-Tell us what an officeholder near you is doing that the public should see. You can send it anonymously, and we check every tip against the record before we write about it.
+Tell us what an officeholder near you is doing that the public should see. You can send it anonymously.
 
 Anything other than a tip goes through the contact form.
 
@@ -3047,10 +3047,6 @@ Tell nobody you sent it.
 
 Federal employees are protected from retaliation when they report a violation of law, gross mismanagement, a gross waste of funds, an abuse of authority, or a substantial and specific danger to public health or safety. The protection covers telling the press or a group like ours, except where the information is classified or another law forbids its release. Classified disclosures, and those another law forbids, are protected only when made to an inspector general, the Office of Special Counsel, or Congress.
 In private companies, OSHA enforces the whistleblower protections in more than twenty federal laws, which protect workers who report violations in workplace safety, aviation, trucking, consumer products, the environment, finance, and food safety to their employer or the government. State and local employees fall under their own state’s whistleblower law. A lawyer who handles whistleblower cases can tell you which protections reach your situation before you act.
-
-#### How we report
-
-Every claim we publish links the record it rests on, so you can check it yourself. Before we accuse an official, we ask for a response and print it. When we get a fact wrong, the correction goes at the top of the piece and says what changed.
 
 
 ### The Shop
@@ -3115,7 +3111,7 @@ Anyone can join The Revere Society on any day of the year.
 ### Terms of use
 https://reveresociety.org/terms
 
-Last updated December 1, 2026.
+Last updated December 16, 2026.
 
 #### Using this site
 
@@ -3127,7 +3123,7 @@ Links on this site lead to archives, government offices, and other sites, and ea
 
 Send us only what you believe to be true and have the right to share. We may quote a tip or a message when we write about what it describes, and we publish a tipster’s name only with permission. The privacy policy explains what we do with your information.
 
-We link our sources so anyone can check our work, and when we get a fact wrong, we correct the page and say what changed. To report an error, write to us and choose Corrections as the topic. If these terms change, the new version goes on this page with a new date at the top. Questions go to contact@reveresociety.org.
+If these terms change, the new version goes on this page with a new date at the top. Questions go to contact@reveresociety.org.
 
 
 ## Data
