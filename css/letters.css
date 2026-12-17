@@ -1,0 +1,56 @@
+.found{padding-top:8px;padding-bottom:var(--sec)}
+.found-prose{max-width:700px;margin:0 auto;padding:0}
+.found-prose .plate:first-child{margin-top:0}
+.prose h2.sec-h.found-h{margin:88px 0 36px}
+.finds{list-style:none;margin:0 auto;padding:0;display:grid;gap:72px;max-width:900px}
+.find{display:grid;grid-template-columns:220px minmax(0,1fr);gap:52px;align-items:start}
+.find-plate{display:block;outline:1px solid var(--rule);outline-offset:8px;margin:8px}
+.find-plate img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+.find-no{font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--silver)}
+.find-t{margin-top:10px;font-family:var(--display);font-weight:400;font-size:30px;line-height:1.15}
+.find-t a{color:inherit;text-decoration:none}
+.find-t a:hover{text-decoration:underline;text-decoration-color:var(--lantern);text-underline-offset:5px}
+.find-who{margin-top:6px;font-style:italic;font-size:16px;color:var(--silver)}
+.find-q{margin:22px 0 0;padding:0}
+.find-q p{font-family:var(--display);font-size:22px;line-height:1.45;color:var(--ink);text-wrap:pretty}
+.find-story{margin-top:18px;font-size:var(--fs-prose);line-height:1.7;color:var(--text-soft)}
+.prose p.found-all{margin-top:80px}
+.found-form{margin-top:28px}
+.found-msg{min-height:1.6em;margin-top:18px;font-size:16px;line-height:1.6}
+.found-msg a{color:inherit}
+@media (max-width:860px){
+  .find{grid-template-columns:1fr;gap:28px}
+  .find-plate{max-width:200px}
+  .find-q p{font-size:20px}
+  .prose p.found-all{margin-top:64px}
+  .prose h2.sec-h.found-h{margin:72px 0 30px}
+}
+.find-sig{margin-top:26px}
+.find-sig img{width:220px;height:auto;display:block}
+.sign-defs{position:absolute;width:0;height:0;overflow:hidden}
+.hunt-letter{margin:36px 0 28px}
+.hunt-letter>.inner{padding:40px 44px}
+.signs{display:flex;flex-wrap:wrap;gap:20px 30px;line-height:0}
+.sw{display:inline-flex;gap:4px}
+.sg{width:20px;height:28px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.seal-form{margin-top:28px}
+.seal-form.is-open .field{border-color:var(--rule);color:var(--text-soft)}
+.book-line{margin:0;text-align:center;font-family:var(--display);font-size:26px;line-height:2}
+.trip{white-space:nowrap;margin-left:.45em;letter-spacing:.02em}
+.sealed .sec-h:focus{outline:none}
+@media (max-width:860px){.hunt-letter>.inner{padding:26px 20px}.signs{gap:14px 18px}.sw{gap:3px}.sg{width:15px;height:21px;stroke-width:1.5}.book-line{font-size:21px;line-height:1.9}.trip{margin-left:.3em}}
+.locke-q{margin:8px 0 0;padding:0}
+.locke-q blockquote{margin:0;padding:0}
+.prose .locke-q blockquote p{margin:0 0 16px;font-family:var(--display);font-size:22px;line-height:1.45;color:var(--ink);text-wrap:pretty}
+.locke-q figcaption{margin-top:20px;font-size:12.5px;line-height:1.8;letter-spacing:.24em;text-transform:uppercase;color:var(--silver)}
+.locke-q figcaption a{color:inherit;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:5px}
+.locke-q figcaption a:hover{text-decoration-color:var(--lantern)}
+.prose p.watch-gone{margin-top:72px}
+.prose p.watch-yours{margin:40px 0 112px;text-align:center;font-family:var(--display);font-size:clamp(34px,4.4vw,46px);line-height:1.15;color:var(--ink);text-wrap:balance}
+.prose p.found-ins{margin:0 0 14px}
+.found-ins label{font:inherit;letter-spacing:normal;text-transform:none;color:inherit}
+.prose p.found-join{margin-top:20px;font-size:16px;color:var(--text-soft)}
+.prose p.found-join a{color:inherit}
+.found-done{margin-top:18px}
+.prose .found-done p{margin:0 0 10px}
+@media (max-width:860px){.prose .locke-q blockquote p{font-size:20px}.prose p.watch-gone{margin-top:56px}.prose p.watch-yours{margin:32px 0 88px}}

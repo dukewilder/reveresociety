@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//The Revere Society//Roll Call//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:roll-call@reveresociety.org
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270418
+DTEND;VALUE=DATE:20270419
+RRULE:FREQ=YEARLY
+SUMMARY:Answer the roll of The Revere Society
+DESCRIPTION:The roll is open for a week. Renew the pledge at https://reveresociety.org/roll
+URL:https://reveresociety.org/roll
+END:VEVENT
+END:VCALENDAR
