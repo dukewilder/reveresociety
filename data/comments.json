@@ -1,59 +1,7 @@
 {
- "updated": "2026-12-17T16:54+00:00",
- "count": 209,
+ "updated": "2026-12-18T01:43+00:00",
+ "count": 206,
  "rules": [
-  {
-   "t": "Advisory Committee on Reactor Safeguards Functions",
-   "a": "Nuclear Regulatory Commission",
-   "c": "2026-12-17",
-   "s": 0,
-   "u": "https://www.federalregister.gov/documents/2026/11/17/2026-23342/advisory-committee-on-reactor-safeguards-functions",
-   "k": "https://www.regulations.gov/commenton/NRC-2025-0974-0002",
-   "x": "The U.S. Nuclear Regulatory Commission (NRC) is proposing to amend its regulations in response to Section 4.(b) of Executive Order (E.O.) 14300, \"Ordering the Reform of the Nuclear Regulatory Commission.\" Specifically, this proposed rule revises the NRC's regulations to reduce the personnel and functions of the…",
-   "n": 28,
-   "p": "2026-11-17",
-   "d": "NRC-2025-0974",
-   "r": 1
-  },
-  {
-   "t": "Discontinuing Premium Collection From Policyholders on Certain National Service Life Insurance Policies",
-   "a": "Veterans Affairs Department",
-   "c": "2026-12-17",
-   "s": 0,
-   "u": "https://www.federalregister.gov/documents/2026/11/17/2026-23364/discontinuing-premium-collection-from-policyholders-on-certain-national-service-life-insurance",
-   "k": "https://www.regulations.gov/commenton/VA-2026-VBA-0430-0001",
-   "x": "The Department of Veterans Affairs (VA) is proposing to amend its National Service Life Insurance (NSLI) regulations to cease collecting premiums from veterans with NSLI policies identified by the prefixes \"V,\" \"J,\" and \"JR.\" VA has determined there are sufficient financial resources to cover the remaining active…",
-   "n": 26,
-   "p": "2026-11-17",
-   "d": "VA-2026-VBA-0430",
-   "r": 1
-  },
-  {
-   "t": "Fisheries of the Northeastern United States; Atlantic Surfclam and Ocean Quahog Fisheries; Proposed 2027-2028 Fishing Quotas",
-   "a": "National Oceanic and Atmospheric Administration",
-   "c": "2026-12-17",
-   "s": 0,
-   "u": "https://www.federalregister.gov/documents/2026/12/02/2026-24427/fisheries-of-the-northeastern-united-states-atlantic-surfclam-and-ocean-quahog-fisheries-proposed",
-   "k": "https://www.regulations.gov/commenton/NOAA-NMFS-2026-2971-0001",
-   "x": "NMFS proposes to implement status quo commercial quotas for the Atlantic surfclam and ocean quahog fisheries for 2027 and projects status quo quotas for 2028. This action is necessary to establish allowable harvest levels of Atlantic surfclams and ocean quahogs that will prevent overfishing and allow harvesting of…",
-   "n": 4,
-   "p": "2026-12-02",
-   "d": "NOAA-NMFS-2026-2971",
-   "r": 1
-  },
-  {
-   "t": "Fisheries of the Northeastern United States; Mid-Atlantic Blueline Tilefish Fisheries; 2027-2029 Specifications",
-   "a": "National Oceanic and Atmospheric Administration",
-   "c": "2026-12-17",
-   "s": 0,
-   "u": "https://www.federalregister.gov/documents/2026/12/02/2026-24403/fisheries-of-the-northeastern-united-states-mid-atlantic-blueline-tilefish-fisheries-2027-2029",
-   "k": "https://www.regulations.gov/commenton/NOAA-NMFS-2026-2674-0001",
-   "x": "In this action, NMFS proposes specifications for the 2027-2029 fishing years for the blueline tilefish fishery north of the North Carolina/Virginia border. The proposed action is necessary to establish allowable harvest levels and other management measures to prevent overfishing while allowing optimum yield,…",
-   "n": 9,
-   "p": "2026-12-02",
-   "d": "NOAA-NMFS-2026-2674",
-   "r": 1
-  },
   {
    "t": "Additional Reconsideration Standards of Performance for New, Reconstructed, and Modified Sources and Emissions Guidelines for Existing Sources: Oil and Natural Gas Sector Climate Review; Extension of Comment Period",
    "a": "Environmental Protection Agency",
@@ -2142,6 +2090,17 @@
    "r": 1
   },
   {
+   "t": "Radio Broadcasting Services; San Diego, Texas",
+   "a": "Federal Communications Commission",
+   "c": "2027-01-25",
+   "s": 0,
+   "u": "https://www.federalregister.gov/documents/2026/12/17/2026-25740/radio-broadcasting-services-san-diego-texas",
+   "k": "",
+   "x": "This document requests comments on a proposal to amend the Table of FM Allotments, by substituting Channel 295A for vacant Channel 273A at San Diego, Texas. A staff engineering analysis determines that Channel 295A can be allotted to San Diego consistent with the Commission's minimum distance separation requirements…",
+   "n": 0,
+   "p": "2026-12-17"
+  },
+  {
    "t": "Restructuring the Governance and Funding Model of the Consolidated Audit Trail",
    "a": "Securities and Exchange Commission",
    "c": "2027-01-25",
@@ -2537,17 +2496,6 @@
    "r": 1
   },
   {
-   "t": "Radio Broadcasting Services; San Diego, Texas",
-   "a": "Federal Communications Commission",
-   "c": "2027-02-09",
-   "s": 0,
-   "u": "https://www.federalregister.gov/documents/2026/12/17/2026-25740/radio-broadcasting-services-san-diego-texas",
-   "k": "",
-   "x": "This document requests comments on a proposal to amend the Table of FM Allotments, by substituting Channel 295A for vacant Channel 273A at San Diego, Texas. A staff engineering analysis determines that Channel 295A can be allotted to San Diego consistent with the Commission's minimum distance separation requirements…",
-   "n": 0,
-   "p": "2026-12-17"
-  },
-  {
    "t": "Off-Channel Communications Safe Harbor for Investment Advisers, Broker-Dealers, Security-Based Swap Dealers, Major Security-Based Swap Participants, Municipal Advisors, and Nationally Recognized Statistical Rating Organizations; Investment Adviser Recordkeeping Rule",
    "a": "Securities and Exchange Commission",
    "c": "2027-02-12",
@@ -2667,6 +2615,19 @@
    "n": 33,
    "p": "2026-11-02",
    "d": "FDA-2026-N-10832",
+   "r": 1
+  },
+  {
+   "t": "Request for Information Related to Recordkeeping for Tax Return and Operational Report Requirements",
+   "a": "Alcohol and Tobacco Tax and Trade Bureau",
+   "c": "2027-03-16",
+   "s": 0,
+   "u": "https://www.federalregister.gov/documents/2026/12/16/2026-25562/request-for-information-related-to-recordkeeping-for-tax-return-and-operational-report-requirements",
+   "k": "https://www.regulations.gov/commenton/TTB-2026-0007-0001",
+   "x": "The Alcohol and Tobacco Tax and Trade Bureau (TTB) is issuing this Request for Information (RFI) to solicit input on opportunities to reduce operational and tax-related recordkeeping burdens on alcohol industry members, while still obtaining information necessary to comply with Federal law and ensure appropriate tax…",
+   "n": 0,
+   "p": "2026-12-16",
+   "d": "TTB-2026-0007",
    "r": 1
   }
  ]
