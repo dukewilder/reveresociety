@@ -17,8 +17,96 @@
   }
   function ages() { $$('[data-since]').forEach(function (el) { el.textContent = age(el.getAttribute('data-since'), el.hasAttribute('data-bare')); }); }
   var statesP = null, billsIdxP = null;
-  function stateData() { return statesP || (statesP = getJSON('/data/states.json')); }
+  // states.json is built at deploy; cottage.json, acp.json and recognition.json are refreshed every day by
+  // state_watch.py on GitHub and laid over it, so the newest reading always wins
+  function stateData() {
+    if (statesP) { return statesP; }
+    var opt = function (u) { return getJSON(u).catch(function () { return null; }); };
+    return (statesP = Promise.all([getJSON('/data/states.json'), opt('/data/cottage.json'), opt('/data/acp.json'), opt('/data/recognition.json')]).then(function (r) {
+      var d = r[0];
+      Object.keys(d.states).forEach(function (c) {
+        var s = d.states[c];
+        if (r[1] && r[1].states[c]) { s.cf = r[1].states[c]; }
+        if (r[2] && r[2].states[c]) { var a = r[2].states[c]; s.acp = a.dl_only && !a.url ? { prog: a.prog, office: s.acp.office || a.office, url: s.acp.url, dl_only: true } : a; }
+        if (r[3] && r[3].states[c]) { s.ur = r[3].states[c]; }
+      });
+      d.checked = { cottage: r[1] && r[1].checked, acp: r[2] && r[2].checked, ur: r[3] && r[3].checked, urEdition: r[3] && r[3].edition };
+      $$('[data-checked]').forEach(function (el) { var v = d.checked[el.getAttribute('data-checked')]; if (v) { el.textContent = longDate(v); } });
+      return d;
+    }));
+  }
   function billsIndex() { return billsIdxP || (billsIdxP = getJSON('/data/bills/index.json')); }
+  if ($('[data-checked]')) { stateData().catch(function () {}); }
+
+  // ------------------------------------------------------------ the tab bar under each tool's head
+  // One tab per part of the tool, so nothing sits at the foot of a long page, and one state picker for every tab. The
+  // address bar keeps the tab, so a link to /have-your-say#bills opens on the bills. Without this script every part shows.
+  var tabBar = $('[data-tabs]');
+  var showPanel = function () {};
+  if (tabBar) {
+    var tabs = $$('.tt-tab', tabBar), panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+    var ttState = $('[data-tt-state]', tabBar);
+    document.documentElement.classList.add('has-tabs');
+    var pick = function (i, focus, push) {
+      tabs.forEach(function (t, k) {
+        var on = k === i;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.setAttribute('tabindex', on ? '0' : '-1');
+        panels[k].hidden = !on;
+      });
+      if (ttState) { ttState.classList.toggle('tt-off', !tabs[i].hasAttribute('data-uses-state')); }
+      if (focus) { tabs[i].focus(); }
+      if (push && history.replaceState) { history.replaceState(null, '', '#' + panels[i].id); }
+      var r = tabs[i].getBoundingClientRect(), list = tabs[i].parentNode;
+      if (r.left < 0 || r.right > window.innerWidth) { list.scrollLeft += r.left - 24; }
+    };
+    // a tab chosen after the reader has scrolled down opens at its top, just under the bar
+    var toTop = function () {
+      var head = tabBar.previousElementSibling, target = window.scrollY + head.getBoundingClientRect().bottom - (parseFloat(getComputedStyle(tabBar).top) || 0);
+      if (window.scrollY > target + 1) { window.scrollTo(0, target); }
+    };
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function (e) { e.preventDefault(); pick(i, false, true); toTop(); });
+      t.addEventListener('keydown', function (e) {
+        var j = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (j === undefined) { return; }
+        e.preventDefault(); pick((j + tabs.length) % tabs.length, true, true);
+      });
+    });
+    showPanel = function (el) {
+      var p = el && el.closest('.tab-panel'), i = panels.indexOf(p);
+      if (i >= 0 && p.hidden) { pick(i, false, false); }
+    };
+    var fromHash = function () {
+      var id = decodeURIComponent(location.hash.slice(1)), el = id && document.getElementById(id);
+      var i = el ? panels.indexOf(el.closest('.tab-panel')) : -1;
+      pick(i >= 0 ? i : 0, false, false);
+      if (el && panels.indexOf(el) < 0) { setTimeout(function () { el.scrollIntoView(); }, 0); }
+    };
+    // when the tabs and the state picker don't fit on one line, the picker drops its label, then takes a line of its own
+    var fit = function () {
+      if (!ttState) { return; }
+      var inner = tabBar.firstElementChild, list = $('.tt-list', tabBar);
+      tabBar.classList.remove('tt-tight', 'tt-terse', 'tt-stack');
+      if (window.innerWidth <= 860) { return; }
+      var over = function () { return list.scrollWidth > list.clientWidth + 1; };
+      ['tt-terse', 'tt-tight', 'tt-stack'].forEach(function (c) { if (over()) { tabBar.classList.add(c); } });
+    };
+    fit();
+    window.addEventListener('resize', fit);
+    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(fit); }
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
+    $$('[data-tab-go]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var i = panels.indexOf(document.getElementById(a.getAttribute('data-tab-go')));
+        if (i >= 0) { pick(i, false, true); toTop(); tabs[i].focus({ preventScroll: true }); }
+      });
+    });
+  }
+  // a band's state picker is its own, or else the one in the tab bar
+  var pickFor = function (scope) { return $('[data-area="state"]:not([type="hidden"])', scope) || $('[data-tool-state]'); };
 
   // ------------------------------------------------------------ Lock It Down
   var boxes = $$('[data-step]');
@@ -138,15 +226,18 @@
     Promise.all([getJSON('/data/emergencies.json'), getJSON('/data/emergency_powers.json').catch(function () { return {}; })]).then(function (res) {
       var d = res[0], P = res[1].powers;
       var open = {}; $$('.e-more[open]', ledger).forEach(function (x) { open[x.closest('.erow').id] = 1; });
+      var openG = $$('details.lgroup', ledger).map(function (g) { return g.open; });
       var groups = [];
       d.emergencies.forEach(function (e) {
         var t = PRES.filter(function (p) { return e.declared >= p[0]; }).pop();
         if (!groups.length || groups[groups.length - 1].start !== t[0]) { groups.push({ start: t[0], name: t[1], years: t[2], rows: [] }); }
         groups[groups.length - 1].rows.push(e);
       });
-      ledger.innerHTML = groups.map(function (g) {
-        return '<section class="lgroup"><div class="lgroup-head"><div><p class="kicker">' + g.years + '</p><h3>' + g.name + '</h3></div>' +
-          '<p class="count">' + g.rows.length + ' in force</p></div><ol class="erows">' + g.rows.map(function (e) {
+      // each president's orders fold under his name, and the latest opens; a group the reader opened stays open
+      ledger.innerHTML = groups.map(function (g, gi) {
+        var isOpen = openG.length === groups.length ? openG[gi] : gi === groups.length - 1;
+        return '<details class="lgroup"' + (isOpen ? ' open' : '') + '><summary class="lgroup-head"><div><p class="kicker">' + g.years + '</p><h3>' + g.name + '</h3></div>' +
+          '<p class="count">' + g.rows.length + ' in force</p></summary><ol class="erows">' + g.rows.map(function (e) {
             var p = e.declared.split('-');
             var renew = e.renewed ? 'Renewed <time datetime="' + e.renewed + '">' + longDate(e.renewed) + '</time>'
                                   : 'First renewal due ' + longDate((+p[0] + 1) + '-' + p[1] + '-' + p[2]);
@@ -154,8 +245,10 @@
             return '<li class="erow" id="' + rid + '"><p class="e-date"><time datetime="' + e.declared + '">' + longDate(e.declared) + '</time></p>' +
               '<p class="e-main"><a class="e-title" href="' + esc(e.link) + '" target="_blank" rel="noopener">' + esc(e.title) + '</a>' +
               '<span class="e-order">' + esc(e.order) + '</span></p><p class="e-renew"><span>In force <span data-since="' + e.declared + '"></span></span><span>' + renew + '</span></p>' + powers(P, e.order) + '</li>';
-          }).join('') + '</ol></section>';
+          }).join('') + '</ol></details>';
       }).join('');
+      var hashRow = location.hash && document.getElementById(location.hash.slice(1));
+      if (hashRow && ledger.contains(hashRow)) { hashRow.closest('details').open = true; showPanel(hashRow); hashRow.scrollIntoView(); }
       Object.keys(open).forEach(function (id) { var r = document.getElementById(id); var m = r && $('.e-more', r); if (m) { m.open = true; } });
       var set = function (k, v) { var el = $('[data-em="' + k + '"]'); if (el) { el.textContent = v; } };
       set('count', d.emergencies.length);
@@ -282,6 +375,7 @@
     $$('[data-kind-go]').forEach(function (b) {
       b.addEventListener('click', function () {
         var r = $('input[name="kind"][value="' + b.getAttribute('data-kind-go') + '"]'); r.checked = true; build();
+        showPanel(builder);
         builder.closest('.tool-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
         setTimeout(function () { f('b-sent').focus({ preventScroll: true }); }, 500);
       });
@@ -309,8 +403,12 @@
   // ------------------------------------------------------------ Permission Slips
   var finder = $('[data-finder]');
   if (finder) {
+    // the License Finder needs the state chosen in the tab bar
+    finder.addEventListener('submit', function (e) {
+      if (!$('#p-state').value) { e.preventDefault(); var t = $('#t-state'); t.focus(); t.classList.add('tt-need'); setTimeout(function () { t.classList.remove('tt-need'); }, 1600); }
+    });
     $$('[data-job]').forEach(function (b) {
-      b.addEventListener('click', function () { $('#p-job').value = b.getAttribute('data-job'); $('#p-state').focus(); });
+      b.addEventListener('click', function () { $('#p-job').value = b.getAttribute('data-job'); if (!$('#p-state').value) { $('#t-state').focus(); } });
     });
   }
 
@@ -406,7 +504,7 @@
       var a = s.acp;
       if (!a.url) { return '<p>' + esc(s.n) + ' has no address confidentiality program.</p>'; }
       var office = a.office.replace('Office Of', 'Office of').replace('Dept.', 'Department');
-      if (c === 'AR') { return '<p>Arkansas keeps a victim’s address confidential only on a driver’s license, through its ' + esc(office) + '.</p><p class="area-go">' + link(a.url, 'How to apply') + '</p>'; }
+      if (c === 'AR' || a.dl_only) { return '<p>Arkansas keeps a victim’s address confidential only on a driver’s license, through its ' + esc(office) + '.</p><p class="area-go">' + link(a.url, 'How to apply') + '</p>'; }
       return '<p>' + esc(s.n) + '’s ' + esc(a.prog) + ', run by the ' + esc(office) + ', gives victims of abuse, stalking, and similar crimes a substitute address to use on public records, so the real one stays off them.</p><p class="area-go">' + link(a.url, 'How to apply') + '</p>';
     },
     voter: function (s) {
@@ -445,7 +543,7 @@
       : j[1] + ' states license this work, counting D.C., and ' + (51 - j[1]) + ' let people do it without one. Where it is licensed, it costs ' + cost + ' on average.') + '</p>';
   };
   $$('[data-area-scope]').forEach(function (scope) {
-    var pick = $('[data-area="state"]', scope);
+    var pick = pickFor(scope);
     if (!pick || !$('[data-st]', scope)) { return; }
     var render = function () {
       var needIndex = !!$('[data-st="leg"]', scope);
@@ -469,7 +567,7 @@
   // ------------------------------------------------------------ bills moving in your legislature, from /data/bills/XX.json
   var billBox = $('[data-bills]');
   if (billBox) {
-    var bScope = billBox.closest('[data-area-scope]'), bPick = $('[data-area="state"]', bScope), bQ = $('[data-bills-q]'), bCount = $('[data-bills-count]');
+    var bScope = billBox.closest('[data-area-scope]'), bPick = pickFor(bScope), bQ = $('[data-bills-q]'), bCount = $('[data-bills-count]');
     var bMore = $('[data-bills-more]'), bWrap = bMore.parentNode, bAll = [], bShown = 10, bMeta = null, bState = '';
     var caps = function (t) { var letters = t.replace(/[^A-Za-z]/g, ''); return letters && letters === letters.toUpperCase() ? t.charAt(0) + t.slice(1).toLowerCase() : t; };
     var bRender = function () {
@@ -508,7 +606,7 @@
   // ------------------------------------------------------------ federal declarations in your state, from /data/fema.json
   var femaBox = $('[data-fema]');
   if (femaBox) {
-    var femaP = null, femaPick = $('[data-area="state"]', femaBox.closest('[data-area-scope]'));
+    var femaP = null, femaPick = pickFor(femaBox.closest('[data-area-scope]'));
     var femaRender = function () {
       femaP = femaP || getJSON('/data/fema.json');
       femaP.then(function (d) {

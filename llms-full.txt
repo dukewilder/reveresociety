@@ -563,7 +563,7 @@ https://reveresociety.org/lock-it-down
 
 Your Life Is Your Own
 
-Ten steps that protect your identity, your money, and your privacy.
+Ten steps that protect your identity, your money, and your privacy, and the protections your own state adds.
 
 #### Your earnings
 
@@ -637,24 +637,23 @@ These ten close the doors used most often against ordinary people. Someone facin
 
 #### Your state’s own protections
 
-Some states let you make data brokers delete what they hold on you, and nearly every state gives victims of abuse and stalking a substitute address for public records. Choose your state to see what it offers.
-Your state
+Some states let you make data brokers delete what they hold on you, and nearly every state gives victims of abuse and stalking a substitute address for public records.
 
 ##### Data brokers
 
-Choose a state to see whether its law lets you make companies delete your data.
+Choose your state above to see whether its law lets you make companies delete your data.
 
 ##### A substitute address
 
-Choose a state to see its address confidentiality program.
+Choose your state above to see its address confidentiality program.
 
 ##### Your voter record
 
-Choose a state to see who can get its voter list and what the law keeps off it.
+Choose your state above to see who can get its voter list and what the law keeps off it.
 
 Your driver’s record falls under federal law. The Driver’s Privacy Protection Act bars a state motor vehicle agency from releasing your name, address, and photo except for the uses it lists, such as law enforcement, insurance, and vehicle recalls, and the agency needs your written consent before it can sell them for marketing.
 
-Privacy laws from the state statutes as of December 2026. Address programs from the Missouri Secretary of State’s national list, checked against the National Association of Secretaries of State’s January 2026 brief. Voter lists from the National Conference of State Legislatures’ survey of state law, updated June 10, 2026.
+Address programs checked every day against the Missouri Secretary of State’s national list, last on December 18, 2026. Privacy laws from the state statutes as of December 2026. Voter lists from the National Conference of State Legislatures’ survey of state law, updated June 10, 2026.
 
 #### One tool for each principle
 
@@ -674,7 +673,7 @@ https://reveresociety.org/have-your-say
 
 Consent of the Governed
 
-A federal agency has to take public comments before a proposed rule becomes final, and so do most state agencies. Find the rules open now in Washington and in your state, and the legislature that writes your laws.
+A federal agency has to take public comments before a proposed rule becomes final, and so do most state agencies. Find the rules open now in Washington and in your state, and the bills moving in your legislature.
 
 163
 Laws passed by Congress
@@ -687,34 +686,9 @@ Rules rated significant
 
 Counted since the 119th Congress took office on January 3, 2025. A law passes both houses of Congress and goes to the president. A rule is written by an agency under a law already on the books, and many are routine, such as the hours a drawbridge opens or a repair order for one model of aircraft. The White House rates a rule significant when it is likely to cost $100 million a year or more or raises new questions of policy. A rule binds you the way a statute does, and nobody you elected voted on it.
 
-#### Your state and your town
+#### Federal rules open for comment
 
-Your legislature and your state’s agencies write most of the laws and rules you live under, and your city, county, and school district set what you pay in property tax. Choose your state to see where it posts what it plans.
-Your state
-
-##### Your state
-
-Proposed rules
-Choose a state to see where its agencies publish proposed rules.
-
-The legislature
-Choose a state to see whether its legislature is in session.
-
-##### Bills moving in your legislature
-
-Every bill your legislature acted on in the past sixty days, newest first. A bill gets its public hearing in committee, and most legislatures take written testimony from anyone who sends it, so the time to speak is before the committee votes.
-
-Search these bills
-
-##### Your town
-
-Your city council, county board, and school board meet in public every month, and most let anyone speak. Take a Seat searches the bodies over your address for the next meetings, the agenda items that spend money or set taxes, how to speak at each, and the board seats open to residents.
-
-Go to Take a Seat
-
-The state register links were checked December 17, 2026. Bills and sessions come every day from Open States, which collects them from every legislature’s own site.
-
-#### How to write a comment that counts
+How to write a comment that counts
 
 - Say who you are and how the rule affects you.
 
@@ -723,8 +697,6 @@ The state register links were checked December 17, 2026. Bills and sessions come
 - Give a fact, a cost, or an example. Agencies weigh evidence, and they have to answer the significant points when they publish the final rule.
 
 - Press Follow this rule and sign up on the Federal Register for an email when the final rule comes out. Its preamble is where the agency answers the comments.
-
-#### Federal rules open for comment
 
 16 rated significant, of 206 open for comment.
 
@@ -1571,6 +1543,38 @@ Awaiting the final ruleFollow this rule
 
 The federal list updates every morning from the Federal Register. Last updated December 18, 2026.
 
+#### Your state and your town
+
+Your legislature and your state’s agencies write most of the laws and rules you live under, and your city, county, and school district set what you pay in property tax.
+
+##### Your state
+
+Proposed rules
+Choose your state above to see where its agencies publish proposed rules.
+
+The legislature
+Choose your state above to see whether its legislature is in session.
+
+See the bills moving in your legislature
+
+##### Your town
+
+Your city council, county board, and school board meet in public every month, and most let anyone speak. Take a Seat searches the bodies over your address for the next meetings, the agenda items that spend money or set taxes, how to speak at each, and the board seats open to residents.
+
+Go to Take a Seat
+
+The state register links were checked December 17, 2026. Sessions come every day from Open States, which collects them from every legislature’s own site.
+
+#### Bills moving in your legislature
+
+Every bill your legislature acted on in the past sixty days, newest first. A bill gets its public hearing in committee, and most legislatures take written testimony from anyone who sends it, so the time to speak is before the committee votes.
+
+Search these bills
+
+Choose your state above to see its bills.
+
+Bills come every day from Open States, which collects them from every legislature’s own site.
+
 #### One tool for each principle
 
 - Lock It Down Principle I
@@ -1600,46 +1604,12 @@ Years the oldest has run
 92
 Declared since 1976
 
-#### Ask Congress to vote
+#### The ledger
 
-A president keeps an emergency alive with one notice a year in the Federal Register. Congress can end any of them with a joint resolution that the president signs or that passes over his veto, and the law tells each house to consider that vote every six months. Ask your representative and senators to hold it.
-
-Find your representative Find your senators
-
-#### Your state’s emergency law
-
-Every state lets its governor declare an emergency, and each sets its own limit on how long the declaration runs and who can end it.
-Your state
-
-##### Limits on the governor
-
-Choose a state to see how long a governor’s emergency lasts and who can end it.
-
-##### Federal declarations in your state
-
-When a governor asks, the president can declare a major disaster or an emergency in the state, and FEMA can approve help with a wildfire. Each declaration opens federal money to the counties it names. These are the declarations of the past year and any older ones whose incident FEMA still lists as under way.
-
-Choose a state to see its federal declarations.
-
-State limits condensed from the National Conference of State Legislatures’ survey of emergency powers, updated September 22, 2023, with the later limits in Kentucky and Texas taken from the statutes. Federal declarations come every morning from FEMA’s open data.
-
-#### Reading the ledger
-
+How to read the ledger
 Open any entry for the laws its order invokes, what the order does, how often the Federal Register has cited it in the past year, and every vote on ending it in this Congress. A count of one is usually the yearly renewal notice by itself. The Treasury posts most new sanctions listings on its own site, so a sanctions program can be in daily use with few entries in the Register.
 
 Several of the oldest orders still freeze the money of terrorists and weapons smugglers, and Congress could write any of those powers into permanent law with one vote. It rarely takes that vote in either direction. A power granted for a crisis runs instead for decades on one notice a year, and in 2025 the House adopted rules that stopped the clock on the six-month review the law requires.
-
-#### Latest from the Federal Register
-
-- November 30, 2026 Renewed Serious Human Rights Abuse and Corruption
-
-- November 30, 2026 Renewed The Global Illicit Drug Trade
-
-- November 3, 2026 Renewed Iran
-
-- November 3, 2026 Renewed The Proliferation of Weapons of Mass Destruction
-
-#### The ledger
 
 1977–1981
 
@@ -2164,8 +2134,40 @@ In the Federal Register2 documents cite it in the past year. See them
 In CongressNo vote on ending it in the 119th Congress.
 Search resolutions on Congress.gov
 
+#### Ask Congress to vote
+
+A president keeps an emergency alive with one notice a year in the Federal Register. Congress can end any of them with a joint resolution that the president signs or that passes over his veto, and the law tells each house to consider that vote every six months. Ask your representative and senators to hold it.
+
+Find your representative Find your senators
+
+#### Latest from the Federal Register
+
+- November 30, 2026 Renewed Serious Human Rights Abuse and Corruption
+
+- November 30, 2026 Renewed The Global Illicit Drug Trade
+
+- November 3, 2026 Renewed Iran
+
+- November 3, 2026 Renewed The Proliferation of Weapons of Mass Destruction
+
 Sources
 Checked against the Brennan Center’s list of national emergencies (updated November 5, 2026). Renewals, new declarations, and terminations come in every morning from the Federal Register; last checked December 18, 2026. The law is 50 U.S.C. 1622, and Congressional Research Service report R46567 explains how the House and Senate read the six-month rule. Each title links to the order as it was published. The laws each order invokes come from its own text, the citation counts from the Federal Register every morning, and the votes from the Congressional Record, current to December 18, 2026.
+
+#### Your state’s emergency law
+
+Every state lets its governor declare an emergency, and each sets its own limit on how long the declaration runs and who can end it.
+
+##### Limits on the governor
+
+Choose your state above to see how long a governor’s emergency lasts and who can end it.
+
+##### Federal declarations in your state
+
+When a governor asks, the president can declare a major disaster or an emergency in the state, and FEMA can approve help with a wildfire. Each declaration opens federal money to the counties it names. These are the declarations of the past year and any older ones whose incident FEMA still lists as under way.
+
+Choose your state above to see its federal declarations.
+
+State limits condensed from the National Conference of State Legislatures’ survey of emergency powers, updated September 22, 2023, with the later limits in Kentucky and Texas taken from the statutes. Federal declarations come every morning from FEMA’s open data.
 
 #### One tool for each principle
 
@@ -2192,6 +2194,8 @@ Your letter
 Choose a state and describe the records, and your letter appears here.
 Open in email
 
+Nothing you type here leaves your device. Every records law has exemptions, and agencies may charge for copies. Laws checked November 30, 2026 against the Reporters Committee for Freedom of the Press’s state guides.
+
 #### If they stall or say no
 
 ##### Hold them to the deadline
@@ -2211,8 +2215,6 @@ If the agency calls the request too broad or too costly, offer a shorter stretch
 
 A federal requester has at least ninety days to appeal a denial to the agency, and the National Archives’ Office of Government Information Services mediates disputes at no charge. Many states give you an appeal to the agency’s head, the attorney general, or a records office, and every state lets you take a refusal to court. The appeal letter names where your state sends it.
 Office of Government Information Services
-
-Nothing you type here leaves your device. Every records law has exemptions, and agencies may charge for copies. Laws checked November 30, 2026 against the Reporters Committee for Freedom of the Press’s state guides.
 
 #### One tool for each principle
 
@@ -2234,23 +2236,29 @@ Free to Build
 
 Find out what license and insurance your state requires for your work, and start with as little as the law allows.
 
-#### Your state’s rules for your work
+#### Licensing in your state
 
-How many jobs a state licenses, whether it honors a license from another state, what it lets you sell from your own kitchen, and the insurance it makes you carry all differ from one state to the next.
+How many jobs your state licenses, what a license costs, and whether the state honors one you earned somewhere else.
 
-Your state
+##### How heavily it licenses
 
-##### Licensing in your state
-
-Choose a state to see how many lower-income jobs it licenses and what those licenses cost.
+Choose your state above to see how many lower-income jobs it licenses and what those licenses cost.
 
 ##### Moving with a license
 
-Choose a state to see whether it honors a license from another state.
+Choose your state above to see whether it honors a license from another state.
 
-##### Selling food from home
+Licensing counts from the Institute for Justice’s License to Work, third edition, with data from 2020 to 2022. License recognition checked every day against the Archbridge Institute’s State Occupational Licensing Index, last on December 18, 2026.
 
-Choose a state to see what its cottage food law allows.
+#### Selling food from home
+
+Every state lets people sell some foods made in a home kitchen, and each sets its own limits on what, where, and how much.
+
+##### What your state allows
+
+Choose your state above to see what its cottage food law allows.
+
+Cottage food rules checked every day against Forrager, which keeps each state’s page current, last on December 18, 2026.
 
 #### Insurance the law makes you carry
 
@@ -2258,11 +2266,11 @@ What your state makes you carry to drive, to hire, or to sell insurance, and the
 
 ##### Driving
 
-Choose a state to see its minimums.
+Choose your state above to see its minimums.
 
 ##### Hiring
 
-Choose a state to see what an employer has to carry.
+Choose your state above to see what an employer has to carry.
 
 Unemployment insurance
 Every state taxes an employer’s payroll to pay for unemployment benefits, in most states once wages reach $1,500 in a calendar quarter. Find your state’s tax office
@@ -2282,13 +2290,11 @@ Selling, soliciting, or negotiating insurance takes a producer license from ever
 
 ##### Your health insurance
 
-Choose a state to see whether it fines residents who go without.
+Choose your state above to see whether it fines residents who go without.
 
 ##### Licensed trades
 
-Contractors, electricians, plumbers, and many other licensed trades must post a surety bond or carry liability insurance to get or keep the license. The License Finder at the top of the page shows what each license requires.
-
-Licensing counts from the Institute for Justice’s License to Work, third edition, with data from 2020 to 2022. License recognition from the Archbridge Institute’s 2026 State Occupational Licensing Index. Cottage food rules from Forrager, which keeps each state’s page current and dates its last update.
+Contractors, electricians, plumbers, and many other licensed trades must post a surety bond or carry liability insurance to get or keep the license. The License Finder under Your license shows what each license requires.
 
 #### Starting on your own
 

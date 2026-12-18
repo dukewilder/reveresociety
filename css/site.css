@@ -1784,3 +1784,71 @@ a.shop-card{text-decoration:none}
 .bl-subj{margin-top:4px;font-size:14px!important;letter-spacing:.06em;color:var(--silver)!important}
 .bl-pass{display:inline-block;margin-left:6px;padding:0 8px;border:1px solid var(--lantern);color:var(--parchment);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
 .bl-morewrap{margin-top:16px}
+
+/* ---------------------------------------------------------------- the tab bar on each tool page
+   One bar under the head holds a tab for each part of the tool and, where the tool has state facts, the reader's state.
+   It rides under the navigation as the reader scrolls. The chosen tab carries the page's one Lantern rule. */
+.tool-tabs{position:sticky;top:84px;z-index:15;background:var(--midnight);border-top:1px solid var(--rule-soft);border-bottom:1px solid var(--rule-soft)}
+.tt-inner{display:flex;align-items:center;justify-content:space-between;gap:32px;min-height:68px}
+.tt-list{display:flex;gap:36px;overflow-x:auto;scrollbar-width:none;align-self:stretch}
+.tt-list::-webkit-scrollbar{display:none}
+.tt-tab{display:flex;align-items:center;flex:none;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--silver);text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-1px;padding:2px 0 0;white-space:nowrap;transition:color .12s}
+.tt-tab:hover{color:var(--parchment)}
+.tt-tab[aria-selected="true"]{color:var(--parchment);border-bottom-color:var(--lantern)}
+.tt-tab:focus-visible{outline:1px solid var(--lantern);outline-offset:4px}
+.tt-state{display:flex;align-items:center;gap:14px;flex:none;transition:opacity .12s}
+.tt-state.tt-off{visibility:hidden}
+.tt-label{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--silver);white-space:nowrap}
+.tt-select{width:220px;height:44px;font-size:16px;padding-left:14px}
+.tt-select.tt-need{border-color:var(--lantern);outline:1px solid var(--lantern)}
+.tab-panel:focus{outline:none}
+.has-tabs .tab-panel[hidden]{display:none}
+.tab-panel>.night:first-child{padding-top:72px}
+.tab-panel>.night:last-child{padding-bottom:88px}
+.tab-panel .area-band{scroll-margin-top:170px}
+.has-tabs{scroll-padding-top:170px}
+.has-tabs .tool-form{scroll-margin-top:170px}
+/* without the script every part shows in turn, and the bar is a list of links to them */
+html:not(.has-tabs) .tt-state{display:none}
+details.lgroup>summary{list-style:none;cursor:pointer}
+details.lgroup>summary::-webkit-details-marker{display:none}
+details.lgroup>summary .count::after{content:'';display:inline-block;width:9px;height:9px;margin-left:16px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-3px) rotate(45deg);transition:transform .12s}
+details.lgroup[open]>summary .count::after{transform:translateY(1px) rotate(-135deg)}
+details.lgroup>summary:hover h3{text-decoration:underline;text-decoration-color:var(--lantern);text-underline-offset:6px;text-decoration-thickness:1px}
+details.lgroup>summary:focus-visible{outline:1px solid var(--lantern);outline-offset:6px}
+details.lgroup:not([open])>summary{border-bottom-color:var(--rule-soft)}
+.lgroup+.lgroup{margin-top:40px}
+@media (max-width:1239px){.tool-tabs{top:72px}}
+@media (max-width:860px){
+  .tool-tabs{top:64px}
+  .tt-inner{flex-direction:column;align-items:stretch;gap:0;min-height:0;padding:0}
+  .tt-list{gap:28px;padding:0 var(--gutter);min-height:52px}
+  .tt-tab{font-size:12px;letter-spacing:.18em}
+  .tt-state{padding:10px var(--gutter) 12px;border-top:1px solid var(--rule-soft);gap:12px}
+  .tt-state.tt-off{display:none}
+  .tt-select{width:auto;flex:1;height:42px}
+  .tab-panel>.night:first-child{padding-top:52px}
+  .has-tabs,.tab-panel .area-band,.has-tabs .tool-form{scroll-padding-top:190px;scroll-margin-top:190px}
+}
+/* the ledger opens straight under the tally, with its key folded under the heading */
+.tally+.ledger-h{margin-top:72px}
+.ledger-h+.ledger-how{margin:18px auto 0}
+.ledger-how+.ledger{margin-top:40px}
+.ledger+.callout{max-width:var(--list);margin:88px auto 0}
+.tool-tabs .tt-inner{max-width:var(--list)}
+@media (min-width:861px){.tt-list{gap:30px}.tt-select{width:180px}}
+.tt-tight .tt-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (min-width:861px){
+  .tt-stack .tt-inner{flex-wrap:wrap;row-gap:0}
+  .tt-stack .tt-list{flex:1 0 100%;min-height:60px}
+  .tt-stack .tt-state{flex:1 0 100%;padding:10px 0 12px;border-top:1px solid var(--rule-soft)}
+}
+@media (min-width:861px){.tt-stack .tt-state.tt-off{display:none}}
+.tt-short{display:none}
+@media (max-width:860px){.tt-tab .tt-long{display:none}.tt-tab .tt-short{display:inline}.tt-list{gap:22px}}
+@media (max-width:860px){.tt-list{gap:18px}.tt-tab{letter-spacing:.16em}}
+.tt-terse .tt-tab .tt-long{display:none}.tt-terse .tt-tab .tt-short{display:inline}
+.howto-drop ol{margin-left:1.2em}
+.howto-drop li{font-size:16px;line-height:1.6;color:var(--text-soft);margin-top:6px}
+.howto-drop li:first-child{margin-top:0}
+.howto-drop+.filters{margin-top:28px}
