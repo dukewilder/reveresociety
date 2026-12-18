@@ -471,7 +471,6 @@
     insline: function (s, c) {
       var a = s.ins.auto, out = [], low = function (x) { return x.charAt(0).toLowerCase() + x.slice(1); };
       var and = function (xs) { xs = xs.map(low); return xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + (xs.length > 2 ? ',' : '') + ' and ' + xs[xs.length - 1]; };
-      out.push(s.n + ' requires at least this much ' + (a.bi ? 'liability coverage' : 'coverage') + ' to drive.');
       if (NO_FAULT[c]) { out.push(s.n + ' is a no-fault state, so after a crash your own policy pays your medical bills first, whoever caused it' + (NO_FAULT[c] === 2 ? ', unless you choose to keep the full right to sue.' : '.')); }
       if (a.req.length) { out.push('Every policy must also carry ' + and(a.req) + '.'); }
       if (a.unless.length) { out.push('Every policy includes ' + and(a.unless) + ' unless you turn it down in writing.'); }
@@ -576,9 +575,9 @@
       if (soon) { figs.push([soon, 'New laws taking effect soon']); }
       bTally.innerHTML = tally(figs);
       bTally.setAttribute('data-n', figs.length);
-      var line = now ? body + ' is in session' + (now[2] ? ' until ' + longDate(now[2]) : '') + '. Committees hold hearings on the bills below, and most take written testimony.'
+      var line = now ? body + ' is in session' + (now[2] ? ' until ' + longDate(now[2]) : '') + '. Its committees hold hearings while it sits, and most take written testimony.'
         : next ? body + ' is out of session. Its next session opens ' + longDate(next[1]) + ', and bills are being filed for it now.'
-        : body + ' is out of session' + (past ? ' since ' + longDate(past[2]) : '') + '. These are the last bills it acted on, and the laws they made.';
+        : body + ' is out of session' + (past ? ', and its last session ended ' + longDate(past[2]) : '') + '.';
       bLine.innerHTML = esc(line) + ' ' + link(stateLeg[c] || '#', body.replace('The ', 'The ') + ' online');
     };
     var stateLeg = {};
@@ -653,7 +652,7 @@
         go.textContent = wRule && wRule.k ? 'Copy and open the form' : 'Copy and open the rule';
         where.textContent = (wRule && wRule.k ? 'The form opens on Regulations.gov. Paste your comment into its box, or attach it as a file if it runs past 5,000 characters. '
           : 'This rule takes comments outside Regulations.gov, and its notice says where to send them. ') + (wRule ? 'Comments close at the end of ' + longDate(wRule.c) + ', Eastern time. ' : '') +
-          'Comments are public, with your name.';
+          'Regulations.gov posts every comment in public with the name on it.';
       } else if (wKind === 'state') {
         wGo = st ? st.reg[1] : '';
         go.textContent = st ? 'Copy and open the register' : 'Copy';

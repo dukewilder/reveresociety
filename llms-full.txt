@@ -409,11 +409,11 @@ Power moves when nobody is watching. Most of these steps take an evening.
 
 - Have Your Say Find the rules and bills open to comment, and write yours. Principle II
 
-- Emergencies in Force Every national emergency still in force, and how to end them. Principle III
+- Emergencies in Force The national emergencies still in force and how Congress can end them. Principle III
 
-- Ask for the Record Write a public records request, and the reminder or appeal if they stall. Principle IV
+- Ask for the Record Write a public records request and the reminder or appeal if the agency stalls. Principle IV
 
-- Permission Slips Find the license and insurance your state requires, and the least the law allows. Principle V
+- Permission Slips Find the license and insurance your state requires and the least the law allows. Principle V
 
 #### Where you live
 
@@ -439,7 +439,7 @@ Federal campaigns must report every donor who gives more than $200 in an electio
 
 ##### Vote in every election
 
-Primaries decide who is on the ballot in November, local elections decide who governs your town, and both draw a fraction of the voters who turn out for president. Vote in every one of them. Can I Vote, run by the secretaries of state, checks your registration and finds your polling place.
+Primaries decide who is on the ballot in November, local elections decide who governs your town, and both draw a fraction of the voters who turn out for president. Vote in every one of them. The secretaries of state run Can I Vote, which checks your registration and finds your polling place.
 
 #### The Posts
 
@@ -513,7 +513,7 @@ I
 #### City council or town board
 
 Your city council or town board sets the property tax rate and the city budget, writes the zoning code, and decides what you pay to build, open a business, or park on the street. Your state’s open meetings law requires it to meet in public and post its agenda ahead of time. Look on the city’s website first, and if the council records its meetings, a recording counts as being there.
-Read every agenda before the meeting and the minutes after it, and open the packet posted with each agenda, which holds the staff reports, contracts, and budgets behind every item. Read the consent agenda first. Its items pass together in one vote without discussion, and contracts, fee changes, and land sales ride on it, but any one member can pull an item off for a vote of its own, so a call to your member before the meeting is how a buried item gets a hearing. Watch the budget and the tax rate each year, new fees and licenses, any emergency declaration, and every closed session and the reason the board gives for it. Take a Seat, at the foot of this page, finds the next meeting.
+Read every agenda before the meeting and the minutes after it, and open the packet posted with each agenda, which holds the staff reports, contracts, and budgets behind every item. Read the consent agenda first. Its items pass together in one vote without discussion, and contracts, fee changes, and land sales ride on it, but any one member can pull an item off for a vote of its own, so a call to your member before the meeting is how a buried item gets a hearing. Watch the budget and the tax rate each year, new fees and licenses, any emergency declaration, and every closed session and the reason the board gives for it. Take a Seat at the foot of this page finds the next meeting.
 
 II
 
@@ -2197,6 +2197,8 @@ The comparison is the Institute for Justice’s study of 102 lower-income jobs, 
 
 Licensing figures from the Institute for Justice’s License to Work, third edition, with data from 2020 to 2022. License recognition checked every day against the Archbridge Institute’s State Occupational Licensing Index.
 
+#### Driving minimums
+
 Choose your state above to see the insurance its law makes you carry.
 
 #### What else the law asks
@@ -2221,7 +2223,7 @@ State unemployment tax offices
 
 ##### Your home
 
-No state requires homeowners insurance, and none requires renters insurance. A mortgage lender requires homeowners coverage until the loan is paid off, and a landlord can require renters coverage in the lease. Federal law requires flood insurance on a home in a special flood hazard area with a loan from a federally regulated or insured lender, under the Flood Disaster Protection Act of 1973.
+A mortgage lender requires homeowners insurance until the loan is paid off, and a landlord can require renters insurance in the lease. State law requires neither. Federal law requires flood insurance on a home in a special flood hazard area with a loan from a federally regulated or insured lender, under the Flood Disaster Protection Act of 1973.
 
 Look up your flood zone
 
@@ -2247,7 +2249,7 @@ Apply through NIPR
 
 Every state’s insurance department takes complaints against insurers and agents and checks whether an agent is licensed.
 
-Driving minimums and workers’ compensation rules checked twice a day against state-by-state tables, last on December 18, 2026. State marketplaces checked every day against the list kept by the Centers for Medicare & Medicaid Services. Confirm with the state insurance department before you plan around a number.
+Driving minimums and workers’ compensation rules checked twice a day against state-by-state tables, last on December 18, 2026. State marketplaces checked every day against the list kept by the Centers for Medicare & Medicaid Services.
 
 #### One tool for each principle
 
@@ -3159,5 +3161,5 @@ If these terms change, the new version goes on this page with a new date at the 
 - [emergencies.json](https://reveresociety.org/data/emergencies.json): Every national emergency declared under the National Emergencies Act that is still in force. Emergencies in Force runs on it.
 - [comments.json](https://reveresociety.org/data/comments.json): The proposed federal rules open for public comment. Have Your Say runs on it.
 - [records.json](https://reveresociety.org/data/records.json): The public records law of each state and of the federal government, with the deadline each sets. Ask for the Record runs on it.
-- [states.json](https://reveresociety.org/data/states.json): For each state: where it publishes proposed rules, its legislature, its records deadline and appeal, its limits on a governor's emergency, its licensing burden, license recognition, cottage food rules, privacy law, and address confidentiality program. Every tool's state section runs on it.
+- [states.json](https://reveresociety.org/data/states.json): Each state's register of proposed rules, legislature, records deadline and appeal, limits on a governor's emergency, licensing burden, and license recognition. Every tool's state section runs on it.
 - [insurance.json](https://reveresociety.org/data/insurance.json): The insurance each state makes a business carry. Permission Slips runs on it.

@@ -92,5 +92,5 @@ The newsletter, The Midnight Ride, is at https://midnightride.reveresociety.org.
 - [emergencies.json](https://reveresociety.org/data/emergencies.json): Every national emergency declared under the National Emergencies Act that is still in force. Emergencies in Force runs on it.
 - [comments.json](https://reveresociety.org/data/comments.json): The proposed federal rules open for public comment. Have Your Say runs on it.
 - [records.json](https://reveresociety.org/data/records.json): The public records law of each state and of the federal government, with the deadline each sets. Ask for the Record runs on it.
-- [states.json](https://reveresociety.org/data/states.json): For each state: where it publishes proposed rules, its legislature, its records deadline and appeal, its limits on a governor's emergency, its licensing burden, license recognition, cottage food rules, privacy law, and address confidentiality program. Every tool's state section runs on it.
+- [states.json](https://reveresociety.org/data/states.json): Each state's register of proposed rules, legislature, records deadline and appeal, limits on a governor's emergency, licensing burden, and license recognition. Every tool's state section runs on it.
 - [insurance.json](https://reveresociety.org/data/insurance.json): The insurance each state makes a business carry. Permission Slips runs on it.
