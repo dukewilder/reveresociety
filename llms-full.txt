@@ -421,13 +421,13 @@ Power moves when nobody is watching. Most of these steps take an evening.
 
 ##### Know who votes on your life
 
-Two senators and a representative in Washington vote on your life, and so do a governor, your state legislators, and whoever sits on your city council, county commission, and school board. Write their names down. USA.gov finds your federal and state officials from your address, and your county’s website lists the local ones. Then read what they vote on. Congress.gov posts every bill in Congress with its text, its sponsors, and each recorded vote, and your state legislature posts its own bills. Start with the sections that spend money.
+Two senators and a representative in Washington vote on your life, and so do a governor, your state legislators, and whoever sits on your city council, county commission, and school board. Write their names down. USA.gov finds your federal and state officials from your address, and your county’s website lists the local ones. Then read what they vote on. Congress.gov posts every bill in Congress with its text, its sponsors, and each recorded vote, and Have Your Say lists the bills moving in your own legislature. Start with the sections that spend money.
 
 - II
 
 ##### Show up where it is decided
 
-City councils, county boards, and school boards set your property tax, pave your roads, and run your children’s schools, and every state has an open meetings law that makes them do it in public. They post their agendas ahead of time, and most set aside time for anyone to speak. Go once, sit near the front, and take notes. The Reporters Committee for Freedom of the Press keeps a guide to the open meetings and public records laws of every state. The posts page covers each of these bodies and what to watch for when it meets.
+City councils, county boards, and school boards set your property tax, pave your roads, and run your children’s schools, and every state has an open meetings law that makes them do it in public. They post their agendas ahead of time, and most set aside time for anyone to speak. Go once, sit near the front, and take notes. The Reporters Committee for Freedom of the Press keeps a guide to the open meetings and public records laws of every state. The posts page covers each of these bodies and what to watch for when it meets, and Take a Seat finds their next meetings over your address.
 
 - III
 
@@ -439,7 +439,7 @@ Federal campaigns must report every donor who gives more than $200 in an electio
 
 ##### Vote in every election
 
-Primaries decide who is on the ballot in November, local elections decide who governs your town, and both draw a fraction of the voters who turn out for president. Vote in every one of them.
+Primaries decide who is on the ballot in November, local elections decide who governs your town, and both draw a fraction of the voters who turn out for president. Vote in every one of them. Can I Vote, run by the secretaries of state, checks your registration and finds your polling place.
 
 #### The Posts
 
@@ -513,42 +513,42 @@ I
 #### City council or town board
 
 Your city council or town board sets the property tax rate and the city budget, writes the zoning code, and decides what you pay to build, open a business, or park on the street. Your state’s open meetings law requires it to meet in public and post its agenda ahead of time. Look on the city’s website first, and if the council records its meetings, a recording counts as being there.
-Read every agenda before the meeting and the minutes after it. Watch the budget and the tax rate each year, the contracts on the consent agenda, which pass together in one vote without discussion, any emergency declaration, new fees and licenses, and every closed session and the reason the board gives for it.
+Read every agenda before the meeting and the minutes after it, and open the packet posted with each agenda, which holds the staff reports, contracts, and budgets behind every item. Read the consent agenda first. Its items pass together in one vote without discussion, and contracts, fee changes, and land sales ride on it, but any one member can pull an item off for a vote of its own, so a call to your member before the meeting is how a buried item gets a hearing. Watch the budget and the tax rate each year, new fees and licenses, any emergency declaration, and every closed session and the reason the board gives for it. Take a Seat, at the foot of this page, finds the next meeting.
 
 II
 
 #### County government
 
 Counties run the jail, the sheriff’s office, and the roads outside city limits, and in most states they keep the property records and run elections. The governing board is called a county commission in most states, a board of supervisors in others, and a commissioners court in Texas. It meets in public and posts its agendas like a city council. Many county boards meet on weekday mornings, so the recordings and minutes will do much of your watching.
-Watch the budget and the tax rate, the sheriff’s budget and policies, contracts and land deals, and the office that runs elections. A county answers public records requests like any other government, and Ask for the Record will write one for you.
+Watch the budget and the tax rate, the sheriff’s budget and policies, contracts and land deals, and the office that runs elections. The county also values the property your tax bill is figured on, and the assessment notice comes with a deadline to appeal, so put that date on your calendar the day it arrives. A county answers public records requests like any other government, and Ask for the Record will write one for you.
 
 III
 
 #### School board
 
 Your school board hires the superintendent, sets the district’s budget, and in most places sets part of your property tax. It adopts the curriculum and the books, decides how the schools spend state and federal money, and sets the rules for what the public may see and say at its meetings.
-Watch the budget, the contracts, the curriculum the board adopts, and its policies on records and public comment. Districts often adopt their budgets in late spring or summer, so put the budget hearing on your calendar as soon as the district posts it.
+Watch the budget, the contracts, the curriculum the board adopts, and its policies on records and public comment. Many boards adopt a policy over two readings at two meetings, so the first reading is your notice. Watch the superintendent’s contract when it comes up for renewal and every bond or levy the board puts on the ballot. Districts often adopt their budgets in late spring or summer, so put the budget hearing on your calendar as soon as the district posts it.
 
 IV
 
 #### State legislators
 
 Your state legislature writes the law on taxes, licensing, schools, and policing, and it decides how far the governor’s emergency powers reach. You have a state senator and at least one state representative, unless you live in Nebraska, whose legislature has a single house. Most legislatures meet for a few months of the year and a few meet only every other year, so this post is busiest in session.
-Find your legislators at Open States and follow their bills and votes there or on the legislature’s own website. Read the bills that spend money or create a new license, and between sessions watch the governor’s emergency orders.
+Find your legislators at Open States and follow their bills and votes there or on the legislature’s own website. Have Your Say lists the bills your legislature acted on, newest first, and its Testify button writes your testimony. A bill takes its shape in committee, where the public may speak or send written testimony. Read the fiscal note, the legislature’s own estimate of what a bill will cost, and every amendment, since a late amendment can replace the whole text of a bill under its old number. Read the bills that spend money or create a new license, and between sessions watch the governor’s emergency orders.
 
 V
 
 #### Members of Congress
 
 Your representative and your two senators vote on every federal law, including each spending bill and each resolution to end a national emergency. Congress.gov lists the bills each one sponsors, the House and the Senate post every recorded vote, and FEC.gov shows who pays for their campaigns.
-Watch how they vote on spending bills, above all the long ones released days before the vote, and on resolutions to end the emergencies on the ledger. Their offices take calls and letters from constituents, and many hold town halls.
+Watch how they vote on spending bills, above all the long ones released days before the vote, and on resolutions to end the emergencies on the ledger. Only a recorded vote shows how a member voted, so when a bill passes by voice vote or unanimous consent, ask the office for the member’s position in writing. Their offices take calls and letters from constituents, and many hold town halls.
 
 VI
 
 #### A federal agency
 
 Choose the agency whose rules reach your work or your life, such as the Environmental Protection Agency for a farmer, the Federal Aviation Administration for a pilot, or the Food and Drug Administration for a small food maker. Every rule an agency proposes appears in the Federal Register, and most must be open for public comment before they take effect.
-Read the proposals that touch you on Have Your Say, comment before the deadline, and send us the ones people should know about. When you want the agency’s own records, Ask for the Record will write a Freedom of Information Act request.
+Read the proposals that touch you on Have Your Say, and press Comment on one to write yours before the deadline. The comments that carry weight show what a rule would do to a real business or household, with figures, and propose a fix, and the agency must answer the significant ones when it publishes the final rule. Watch for interim final rules, which take effect before anyone comments, and send us the ones people should know about. When you want the agency’s own records, Ask for the Record will write a Freedom of Information Act request.
 
 #### Take a Seat
 
@@ -658,10 +658,10 @@ A federal agency has to take public comments before a proposed rule becomes fina
 163
 Laws passed by Congress
 
-5,262
+5,278
 Rules issued by agencies
 
-391
+392
 Rules rated significant
 
 Counted since the 119th Congress took office on January 3, 2025. A law passes both houses of Congress and goes to the president. A rule is written by an agency under a law already on the books, and many are routine, such as the hours a drawbridge opens or a repair order for one model of aircraft. The White House rates a rule significant when it is likely to cost $100 million a year or more or raises new questions of policy. A rule binds you the way a statute does, and nobody you elected voted on it.
@@ -670,7 +670,7 @@ Counted since the 119th Congress took office on January 3, 2025. A law passes bo
 
 Press Comment on a rule to write yours. The comment builds as you type, and one button copies it and opens the agency’s comment form.
 
-16 rated significant, of 206 open for comment.
+16 rated significant, of 210 open for comment.
 
 - Closes December 18, 2026
 
@@ -684,7 +684,7 @@ Follow this rule
 
 ##### Supplemental Nutrition Assistance Program: Electronic Benefits Transfer Card Security Measures
 
-Food and Nutrition Administration. 83 comments. Significant
+Food and Nutrition Administration. 87 comments. Significant
 What it doesThe Food and Nutrition Administration (FNA or the Agency), an agency of the U.S. Department of Agriculture (USDA or the Department), is issuing a rule proposing changes to Supplemental Nutrition Assistance Program (SNAP, the Program) regulations to modernize Electronic Benefit Transfer (EBT) technology and align EBT…
 Follow this rule
 
@@ -700,7 +700,7 @@ Follow this rule
 
 ##### Clarification of Certain Mariner Training Requirements
 
-Coast Guard. 13 comments. Significant
+Coast Guard. 14 comments. Significant
 What it doesThe Coast Guard proposes removing six requirements related to endorsements for the International Convention on Standards of Training, Certification, and Watchkeeping for Seafarers, 1978, as amended, and the Seafarer’s Training, Certification, and Watchkeeping Code. Changes would affect Masters and Officers in Charge…
 Follow this rule
 
@@ -708,7 +708,7 @@ Follow this rule
 
 ##### Deepwater Port Application Processing and Licensing
 
-Maritime Administration. 5 comments. Significant
+Maritime Administration. 42 comments. Significant
 What it doesThis document proposes procedures for the processing of applications for the licensing of deepwater ports. The proposed rule reflects the transfer of deepwater port license application processing management under the Deepwater Port Act from the United States Coast Guard (USCG) to MARAD. Pursuant to the National…
 Follow this rule
 
@@ -724,7 +724,7 @@ Follow this rule
 
 ##### Proposed Rule: Child Nutrition Programs: Aligning Program Requirements With the 2025-2030 Dietary Guidelines for Americans
 
-Food and Nutrition Administration. 12,105 comments. Significant
+Food and Nutrition Administration. 13,972 comments. Significant
 What it doesThis rulemaking proposes changes to align Child Nutrition Program requirements with the goals of the Dietary Guidelines for Americans, 2025-2030. Several provisions emphasize providing more whole foods, promoting protein foods, limiting highly processed foods, and simplifying Program requirements in the National…
 Follow this rule
 
@@ -732,7 +732,7 @@ Follow this rule
 
 ##### Removing Gender Ideology From National Standards To Prevent, Detect, and Respond to Prison Rape
 
-Justice Department. 919 comments. Significant
+Justice Department. 964 comments. Significant
 What it doesThe Department of Justice (“Department”) proposes to amend regulations setting forth national standards for adult prisons and jails, lockups, community confinement facilities, and juvenile facilities that were issued by the Department in 2012 pursuant to the Prison Rape Elimination Act of 2003. The proposed rule would…
 Follow this rule
 
@@ -763,7 +763,7 @@ Follow this rule
 
 ##### Loyalty and the Exclusive Purpose Rule in Selecting Plan Investments and Exercising Shareholder Rights
 
-Employee Benefits Security Administration. 28 comments. Significant
+Employee Benefits Security Administration. 989 comments. Significant
 What it doesIn this proposed rule, the Department of Labor (Department) clarifies the fiduciary duty of loyalty under the Employee Retirement Income Security Act of 1974 (ERISA). The proposed rule affirms that ERISA’s duty of loyalty requires fiduciaries to act with the exclusive purpose of ensuring retirement security and…
 Follow this rule
 
@@ -778,7 +778,7 @@ What it doesAlthough the consolidated audit trail (the “CAT”) continues to b
 
 ##### Federal Motor Vehicle Safety Standards: Automatic Emergency Braking Systems for Light Vehicles
 
-National Highway Traffic Safety Administration. 23 comments. Significant
+National Highway Traffic Safety Administration. 24 comments. Significant
 What it doesNHTSA proposes to modify Federal Motor Vehicle Safety Standard No. 127; Automatic emergency braking systems for light vehicles. NHTSA proposes to delay the compliance date by two years so that manufacturers have more time to comply with the standard. NHTSA also proposes test procedures for testing the malfunction…
 Follow this rule
 
@@ -786,7 +786,7 @@ Follow this rule
 
 ##### Administrative Detention of Tobacco Products
 
-Food and Drug Administration. 14 comments. Significant
+Food and Drug Administration. 15 comments. Significant
 What it doesThe Food and Drug Administration is proposing to establish requirements for the administrative detention of tobacco products believed to be adulterated or misbranded under the Federal Food, Drug, and Cosmetic Act. This action, if finalized, will allow FDA to detain such products if encountered during inspections of…
 Follow this rule
 
@@ -802,7 +802,7 @@ Significant rules whose comment period closed in the past year, newest first, wi
 
 - Closed December 16, 2026
 Additional Reconsideration Standards of Performance for New, Reconstructed, and Modified Sources and Emissions Guidelines for Existing Sources: Oil and Natural Gas Sector Climate Review
-Environmental Protection Agency. 40,116 comments.
+Environmental Protection Agency. 40,634 comments.
 Awaiting the final ruleFollow this rule
 
 - Closed December 14, 2026
@@ -822,7 +822,7 @@ Awaiting the final rule
 
 - Closed December 10, 2026
 Supplemental Nutrition Assistance Program: Reforming Categorical Eligibility
-Food and Nutrition Administration. 12,960 comments.
+Food and Nutrition Administration. 12,969 comments.
 Awaiting the final ruleFollow this rule
 
 - Closed December 10, 2026
@@ -832,7 +832,7 @@ Awaiting the final ruleFollow this rule
 
 - Closed December 9, 2026
 Substances Generally Recognized as Safe
-Food and Drug Administration. 10,592 comments.
+Food and Drug Administration. 10,644 comments.
 Awaiting the final ruleFollow this rule
 
 - Closed December 7, 2026
@@ -1403,7 +1403,7 @@ Awaiting the final rule
 - Closed March 2, 2026
 Interstate Transport Plan Review for the 2015 Ozone NAAQS
 Environmental Protection Agency. 18,627 comments.
-Awaiting the final ruleFollow this rule
+Final rule published December 18, 2026 Follow this rule
 
 - Closed February 27, 2026
 Health Data, Technology, and Interoperability: ASTP/ONC Deregulatory Actions To Unleash Prosperity
@@ -1810,7 +1810,7 @@ Blocking the Property of Certain Persons Engaging in Significant Malicious Cyber
 In force 11 years Renewed March 24, 2026
 Powers and recordLaws it invokesInternational Emergency Economic Powers Act; National Emergencies Act; Immigration and Nationality Act, sec. 212(f)
 What it doesFreezes the U.S. property of those it names and bars Americans from dealing with them, and keeps them out of the country, for serious hacking against American targets.
-In the Federal Register6 documents cite it in the past year. See them
+In the Federal Register7 documents cite it in the past year. See them
 In CongressNo vote on ending it in the 119th Congress.
 Search resolutions on Congress.gov
 
@@ -1957,7 +1957,7 @@ Strengthening and Promoting Innovation in the Nation’s Cybersecurity E.O. 1414
 In force 1 year Renewed March 24, 2026
 Powers and recordLaws it invokesInternational Emergency Economic Powers Act; National Emergencies Act; Immigration and Nationality Act, sec. 212(f)
 What it doesSets cybersecurity requirements for federal systems and widens the sanctions on foreign hackers.
-In the Federal Register5 documents cite it in the past year. See them
+In the Federal Register6 documents cite it in the past year. See them
 In CongressNo vote on ending it in the 119th Congress.
 Search resolutions on Congress.gov
 
@@ -2147,7 +2147,7 @@ Nothing you type here leaves your device. Every records law has exemptions, and 
 
 ##### Hold them to the deadline
 
-Most records laws set a deadline for an answer, and the letter above names your state’s. When it passes, send the reminder. It names the law and the date you sent the request, and asks when the records will come.
+Most records laws set a deadline for an answer, and the letter names your state’s. When it passes, send the reminder. It names the law and the date you sent the request, and asks when the records will come.
 Every state’s law in full
 
 ##### Get the refusal in writing
@@ -2789,7 +2789,7 @@ We answer to those five principles alone, and anyone who holds the five is welco
 
 The Midnight Ride is our newsletter. It comes by email and takes up liberty and self-government wherever they lead, from the arguments of the founding to the record of the people in power today. You can also follow the Society on social media as @reveresoc.
 
-Each principle has a tool on Take Action. Lock It Down takes you through ten steps that put your accounts and your identity back in your own hands. Have Your Say lists the federal rules open for public comment and helps you write a comment that counts. Emergencies in Force tracks every national emergency still in force and every vote in Congress to end one. Ask for the Record drafts a public records request to any agency in the country under the law that governs it. Permission Slips finds the license your line of work needs in your state and the insurance the law makes you carry, and shows how to push back on a license. The posts page shows where each body of power keeps its records and how to keep watch on it from your own town.
+Each principle has a tool on Take Action. Lock It Down takes you through ten steps that put your accounts and your identity back in your own hands. Have Your Say lists the federal rules open for public comment and the bills in your legislature, and writes your comment or your testimony. Emergencies in Force tracks every national emergency still in force and every vote in Congress to end one. Ask for the Record drafts a public records request to any agency in the country under the law that governs it. Permission Slips finds the license your line of work needs in your state and the insurance the law makes you carry, and shows how to push back on a license. The posts page shows where each body of power keeps its records and how to keep watch on it from your own town.
 
 The Library gathers the books, letters, and speeches behind the five principles in their authors’ own words, each linked to a full text you can read.
 

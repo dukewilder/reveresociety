@@ -2,7 +2,7 @@
 refresh.py on GitHub, standard library only.
 
 Writes, relative to the site root, each file only when every state parsed, so a bad day keeps yesterday's file:
-  data/cottage.json      each state's cottage food rules from Forrager's state pages, with the date its editor last
+  data/cottage.json      (no longer run; cottage() stays for a page that shows it again) each state's cottage food rules from Forrager's state pages, with the date its editor last
                          updated each one
   data/exchanges.json   each state that runs its own health insurance marketplace, with its website, from CMS's list of
                          State-based Exchanges for the coming plan year; every other state uses HealthCare.gov
@@ -206,7 +206,7 @@ def exchanges():
     return len(out)
 
 if __name__ == "__main__":
-    for name, fn in (("cottage", cottage), ("recognition", recognition), ("exchanges", exchanges)):
+    for name, fn in (("recognition", recognition), ("exchanges", exchanges)):
         try:
             print(name, fn())
         except Exception as e:
