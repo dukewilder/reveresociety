@@ -1,6 +1,6 @@
 # Twice a day: pull the open comment periods, the rule and law counts and the national emergencies 
 # from the Federal Register and Congress.gov, check the insurance minimums, pull the state bills,
-# and each state's cottage food and license recognition facts,
+# and each state's license recognition and health insurance marketplace,
 # and publish any change to the site.
 name: Refresh the watch
 
@@ -29,7 +29,7 @@ jobs:
           CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 .github/scripts/refresh.py .
-      - name: Refresh the state facts (cottage food, license recognition)
+      - name: Refresh the state facts (license recognition, health marketplaces)
         run: python3 .github/scripts/state_watch.py .
       - name: Refresh the state bills
         env:
