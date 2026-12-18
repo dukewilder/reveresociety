@@ -17,12 +17,12 @@
   }
   function ages() { $$('[data-since]').forEach(function (el) { el.textContent = age(el.getAttribute('data-since'), el.hasAttribute('data-bare')); }); }
   var statesP = null, billsIdxP = null;
-  // states.json is built at deploy; cottage.json, acp.json and recognition.json are refreshed every day by
+  // states.json is built at deploy; cottage.json and recognition.json are refreshed every day by
   // state_watch.py on GitHub and laid over it, so the newest reading always wins
   function stateData() {
     if (statesP) { return statesP; }
     var opt = function (u) { return getJSON(u).catch(function () { return null; }); };
-    return (statesP = Promise.all([getJSON('/data/states.json'), opt('/data/cottage.json'), opt('/data/acp.json'), opt('/data/recognition.json')]).then(function (r) {
+    return (statesP = Promise.all([getJSON('/data/states.json'), opt('/data/cottage.json'), null, opt('/data/recognition.json')]).then(function (r) {
       var d = r[0];
       Object.keys(d.states).forEach(function (c) {
         var s = d.states[c];

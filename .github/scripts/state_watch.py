@@ -4,12 +4,11 @@ refresh.py on GitHub, standard library only.
 Writes, relative to the site root, each file only when every state parsed, so a bad day keeps yesterday's file:
   data/cottage.json      each state's cottage food rules from Forrager's state pages, with the date its editor last
                          updated each one
-  data/acp.json          each state's address confidentiality program, from the Missouri Secretary of State's national
-                         list
   data/recognition.json  each state's universal license recognition rating, from the master data of the Archbridge
                          Institute's latest State Occupational Licensing Index (it finds the newest file on its own)
 
-tools.js lays these over /data/states.json, so the newest reading always wins. The rest of states.json comes from
+acp() is kept for when a page shows address programs again; nothing calls it now (Lock It Down went back to the ten steps
+alone, December 18, 2026). tools.js lays these over /data/states.json, so the newest reading always wins. The rest of states.json comes from
 surveys that sit behind bot walls (NCSL, the Institute for Justice) or from the statutes, and carries its date on the page.
 
 Usage: python3 state_watch.py [site_root]"""
@@ -176,7 +175,7 @@ def recognition():
 
 
 if __name__ == "__main__":
-    for name, fn in (("cottage", cottage), ("acp", acp), ("recognition", recognition)):
+    for name, fn in (("cottage", cottage), ("recognition", recognition)):
         try:
             print(name, fn())
         except Exception as e:

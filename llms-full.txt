@@ -405,7 +405,7 @@ Power moves when nobody is watching. Most of these steps take an evening.
 
 #### One tool for each principle
 
-- Lock It Down Ten steps that protect your identity, money, and privacy, and your state’s own. Principle I
+- Lock It Down Ten steps that protect your identity, your money, and your privacy. Principle I
 
 - Have Your Say Comment on federal and state rules before they become final. Principle II
 
@@ -563,7 +563,7 @@ https://reveresociety.org/lock-it-down
 
 Your Life Is Your Own
 
-Ten steps that protect your identity, your money, and your privacy, and the protections your own state adds.
+Ten steps that protect your identity, your money, and your privacy.
 
 #### Your earnings
 
@@ -634,26 +634,6 @@ Free forms for every state
 30 minutes, plus the witnesses or notary your state requires.
 
 These ten close the doors used most often against ordinary people. Someone facing a targeted threat needs more than a checklist. Links checked December 2, 2026.
-
-#### Your state’s own protections
-
-Some states let you make data brokers delete what they hold on you, and nearly every state gives victims of abuse and stalking a substitute address for public records.
-
-##### Data brokers
-
-Choose your state above to see whether its law lets you make companies delete your data.
-
-##### A substitute address
-
-Choose your state above to see its address confidentiality program.
-
-##### Your voter record
-
-Choose your state above to see who can get its voter list and what the law keeps off it.
-
-Your driver’s record falls under federal law. The Driver’s Privacy Protection Act bars a state motor vehicle agency from releasing your name, address, and photo except for the uses it lists, such as law enforcement, insurance, and vehicle recalls, and the agency needs your written consent before it can sell them for marketing.
-
-Address programs checked every day against the Missouri Secretary of State’s national list, last on December 18, 2026. Privacy laws from the state statutes as of December 2026. Voter lists from the National Conference of State Legislatures’ survey of state law, updated June 10, 2026.
 
 #### One tool for each principle
 
