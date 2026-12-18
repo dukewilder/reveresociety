@@ -4,6 +4,8 @@ refresh.py on GitHub, standard library only.
 Writes, relative to the site root, each file only when every state parsed, so a bad day keeps yesterday's file:
   data/cottage.json      each state's cottage food rules from Forrager's state pages, with the date its editor last
                          updated each one
+  data/exchanges.json   each state that runs its own health insurance marketplace, with its website, from CMS's list of
+                         State-based Exchanges for the coming plan year; every other state uses HealthCare.gov
   data/recognition.json  each state's universal license recognition rating, from the master data of the Archbridge
                          Institute's latest State Occupational Licensing Index (it finds the newest file on its own)
 
@@ -174,8 +176,37 @@ def recognition():
     return len(out)
 
 
+
+# ---------------------------------------------------------------- health insurance marketplaces, from CMS
+def exchanges():
+    h = get("https://www.cms.gov/cciio/resources/fact-sheets-and-faqs/state-marketplaces", raw=False)
+    out, year, part, cur = {}, None, None, None
+    # the page runs h2 (the kind of exchange and its plan year), then h3 per state, then a list of links
+    for m in re.finditer(r"<h([23])[^>]*>(.*?)</h\1>|<a [^>]*href=\"(https?://[^\"]+)\"[^>]*>(.*?)</a>", h, re.S):
+        if m.group(1) == "2":
+            title = html.unescape(re.sub(r"<[^>]+>", "", m.group(2))).strip()
+            y = re.search(r"Plan Year (\d{4})", title)
+            part = None
+            if y and title.startswith("State-based Exchanges"):
+                part = "own" if "Federal Platform" not in title else "federal"
+                year = year or y.group(1)
+        elif m.group(1) == "3" and part:
+            name = re.sub(r"\s*\(.*?\)", "", html.unescape(re.sub(r"<[^>]+>", "", m.group(2))).replace("\xa0", " ")).strip()
+            cur = CODES.get(name)
+            if cur and cur not in out:
+                out[cur] = {"own": part == "own", "name": None, "url": None}
+        elif m.group(3) and part and cur in out and out[cur]["url"] is None:
+            text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", m.group(4))).replace("\xa0", " ")).strip()
+            if not re.search(r"\.pdf$|cms\.gov|hhs\.gov", m.group(3), re.I):
+                out[cur]["name"], out[cur]["url"] = re.sub(r"\s*website$", "", text, flags=re.I), m.group(3)
+    own = [c for c, v in out.items() if v["own"]]
+    if len(own) < 15:
+        raise RuntimeError(f"only {len(own)} state exchanges parsed")
+    save("exchanges.json", {"checked": now(), "year": year, "states": out})
+    return len(out)
+
 if __name__ == "__main__":
-    for name, fn in (("cottage", cottage), ("recognition", recognition)):
+    for name, fn in (("cottage", cottage), ("recognition", recognition), ("exchanges", exchanges)):
         try:
             print(name, fn())
         except Exception as e:

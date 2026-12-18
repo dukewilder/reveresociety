@@ -22,15 +22,16 @@
   function stateData() {
     if (statesP) { return statesP; }
     var opt = function (u) { return getJSON(u).catch(function () { return null; }); };
-    return (statesP = Promise.all([getJSON('/data/states.json'), opt('/data/cottage.json'), opt('/data/insurance.json'), opt('/data/recognition.json')]).then(function (r) {
+    return (statesP = Promise.all([getJSON('/data/states.json'), opt('/data/cottage.json'), opt('/data/insurance.json'), opt('/data/recognition.json'), opt('/data/exchanges.json')]).then(function (r) {
       var d = r[0];
       Object.keys(d.states).forEach(function (c) {
         var s = d.states[c];
         if (r[1] && r[1].states[c]) { s.cf = r[1].states[c]; }
-        if (r[2] && r[2].states[c]) { s.wc = r[2].states[c].wc; }
+        if (r[2] && r[2].states[c]) { s.ins = r[2].states[c]; s.wc = s.ins.wc; }
+        if (r[4]) { s.ex = r[4].states[c] || null; }
         if (r[3] && r[3].states[c]) { s.ur = r[3].states[c]; }
       });
-      d.checked = { cottage: r[1] && r[1].checked, wc: r[2] && r[2].checked, ur: r[3] && r[3].checked, urEdition: r[3] && r[3].edition };
+      d.checked = { cottage: r[1] && r[1].checked, wc: r[2] && r[2].checked, ex: r[4] && r[4].checked, ur: r[3] && r[3].checked, urEdition: r[3] && r[3].edition };
       $$('[data-checked]').forEach(function (el) { var v = d.checked[el.getAttribute('data-checked')]; if (v) { el.textContent = longDate(v); } });
       return d;
     }));
@@ -442,6 +443,7 @@
   var tally = function (figs) {
     return figs.map(function (f) { return '<div><p class="tally-n">' + f[0] + '</p><p class="kicker">' + f[1] + '</p></div>'; }).join('');
   };
+  var NO_FAULT = { FL: 1, HI: 1, KS: 1, MA: 1, MI: 1, MN: 1, NY: 1, ND: 1, UT: 1, KY: 2, NJ: 2, PA: 2 };
   var CARD = {
     regline: function (s) {
       return esc(s.n) + '’s agencies publish their proposed rules in the ' + esc(s.reg[0]) + '. Each notice names who takes comments, how to send them, and the last day.';
@@ -458,13 +460,35 @@
       return 'The Institute for Justice studied 102 lower-income jobs, from barber to locksmith, and ranks ' + esc(s.n) + ' ' + ord(s.lic[3]) + ' of 51 for how heavily it licenses them, where 1st is the worst. ' +
         'If you move there with a license, ' + esc(s.n) + (t || ' has no law that honors it. A license from elsewhere counts only under an interstate compact or a licensing board’s own rules.');
     },
-    cfline: function (s) {
-      var f = s.cf, lim = f.limit ? 'up to ' + f.limit.replace(' per year', ' a year') : 'with no cap on sales';
-      var permit = f.permit === 'Not required' ? 'no permit' : 'a permit' + (f.permit_fee && f.permit_fee !== 'Free' ? ' (' + f.permit_fee.replace('About ', 'about ') + ')' : '');
-      var online = f.online === 'Allowed' ? (f.ship === 'Allowed' ? ', and you can sell online and ship' : ', and you can take orders online') : '';
-      return esc(s.n) + ' lets you sell ' + esc(lim) + ' with ' + esc(permit) + (f.inspection === 'Required' ? ' and a kitchen inspection' : '') + esc(online) + '. ' + link(s.cfu, 'Its full cottage food rules');
+    // ---- Insurance, from insurance.json and exchanges.json, both refreshed on GitHub
+    ins: function (s) {
+      var a = s.ins.auto, figs = [];
+      if (a.bi) { figs.push([money(a.bi[0]), 'Injuries to one person'], [money(a.bi[1]), 'All injuries in one crash']); }
+      figs.push([money(a.pd), 'Damage to property']);
+      if (!a.bi) { a.req.forEach(function (x) { var m = x.match(/^(.*?) (?:of|with) .*?(\$[\d,]+)/); if (m && figs.length < 3) { figs.push([m[2], m[1]]); } }); }
+      return tally(figs);
     },
-    wcline: function (s) { return s.wc ? 'In ' + esc(s.n) + ', workers’ compensation is ' + esc(s.wc.charAt(0).toLowerCase() + s.wc.slice(1)) : ''; }
+    insline: function (s, c) {
+      var a = s.ins.auto, out = [], low = function (x) { return x.charAt(0).toLowerCase() + x.slice(1); };
+      var and = function (xs) { xs = xs.map(low); return xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + (xs.length > 2 ? ',' : '') + ' and ' + xs[xs.length - 1]; };
+      out.push(s.n + ' requires at least this much ' + (a.bi ? 'liability coverage' : 'coverage') + ' to drive.');
+      if (NO_FAULT[c]) { out.push(s.n + ' is a no-fault state, so after a crash your own policy pays your medical bills first, whoever caused it' + (NO_FAULT[c] === 2 ? ', unless you choose to keep the full right to sue.' : '.')); }
+      if (a.req.length) { out.push('Every policy must also carry ' + and(a.req) + '.'); }
+      if (a.unless.length) { out.push('Every policy includes ' + and(a.unless) + ' unless you turn it down in writing.'); }
+      if (a.note) { out.push(a.note); }
+      return esc(out.join(' '));
+    },
+    health: function (s) {
+      var ex = s.ex && s.ex.own ? s.ex : null;
+      return esc(s.ins.health) + ' Buy your own coverage ' + (ex ? 'through ' + esc(ex.name) + ', ' + esc(s.n) + '’s own marketplace,' : 'on HealthCare.gov') +
+        ' during open enrollment each fall, or within 60 days of losing other coverage, marrying, having a child, or moving.';
+    },
+    healthgo: function (s) { var ex = s.ex && s.ex.own ? s.ex : null; return ex ? link(ex.url, ex.name) : link('https://www.healthcare.gov/', 'HealthCare.gov'); },
+    hire: function (s) {
+      return 'In ' + esc(s.n) + ', workers’ compensation is ' + esc(s.ins.wc.charAt(0).toLowerCase() + s.ins.wc.slice(1)) + (s.ins.fund ? ' Only the state fund sells it.' : '') + (s.ins.tdi ? ' ' + esc(s.ins.tdi) : '');
+    },
+    doi: function (s) { return 'The ' + esc(s.n) + ' insurance department takes complaints against insurers and agents and checks whether an agent is licensed.'; },
+    doigo: function (s) { return link(s.ins.doi, 'The insurance department'); }
   };
   var jobCard = function (jobs) {
     var el = $('[data-st="job"]'), inp = $('#p-job'); if (!el || !inp) { return; }
@@ -483,7 +507,7 @@
         $$('[data-st]', scope).forEach(function (el) {
           var k = el.getAttribute('data-st');
           if (k === 'job') { jobCard(d.jobs); return; }
-          if (s && CARD[k]) { el.innerHTML = CARD[k](s, c, r[1]); }
+          if (s && CARD[k]) { el.innerHTML = CARD[k](s, c, r[1]); if (el.classList.contains('tally')) { el.setAttribute('data-n', el.children.length); } }
         });
       }).catch(function () {});
     };

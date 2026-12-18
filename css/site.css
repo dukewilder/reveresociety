@@ -1931,3 +1931,5 @@ textarea.field.w-mid{min-height:120px}
   .tally-empty{display:block!important;padding:28px 0!important}
 }
 @media (max-width:700px){.wr-actions .btn{white-space:normal;line-height:1.25;letter-spacing:.14em}.wr-actions [data-w-copy]{flex:none;padding-left:18px;padding-right:18px}}
+.tally[data-st="ins"] .tally-n{font-size:clamp(44px,4.4vw,64px)}
+.go-rows p+p{margin-top:10px}
