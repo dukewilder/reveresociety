@@ -22,15 +22,15 @@
   function stateData() {
     if (statesP) { return statesP; }
     var opt = function (u) { return getJSON(u).catch(function () { return null; }); };
-    return (statesP = Promise.all([getJSON('/data/states.json'), opt('/data/cottage.json'), null, opt('/data/recognition.json')]).then(function (r) {
+    return (statesP = Promise.all([getJSON('/data/states.json'), opt('/data/cottage.json'), opt('/data/insurance.json'), opt('/data/recognition.json')]).then(function (r) {
       var d = r[0];
       Object.keys(d.states).forEach(function (c) {
         var s = d.states[c];
         if (r[1] && r[1].states[c]) { s.cf = r[1].states[c]; }
-        if (r[2] && r[2].states[c]) { var a = r[2].states[c]; s.acp = a.dl_only && !a.url ? { prog: a.prog, office: s.acp.office || a.office, url: s.acp.url, dl_only: true } : a; }
+        if (r[2] && r[2].states[c]) { s.wc = r[2].states[c].wc; }
         if (r[3] && r[3].states[c]) { s.ur = r[3].states[c]; }
       });
-      d.checked = { cottage: r[1] && r[1].checked, acp: r[2] && r[2].checked, ur: r[3] && r[3].checked, urEdition: r[3] && r[3].edition };
+      d.checked = { cottage: r[1] && r[1].checked, wc: r[2] && r[2].checked, ur: r[3] && r[3].checked, urEdition: r[3] && r[3].edition };
       $$('[data-checked]').forEach(function (el) { var v = d.checked[el.getAttribute('data-checked')]; if (v) { el.textContent = longDate(v); } });
       return d;
     }));
@@ -140,8 +140,7 @@
     var docketLinks = function (r) {
       if (!r.d) { return ''; }
       var d = encodeURIComponent(r.d);
-      return (r.r ? '<a class="c-link" href="https://www.regulations.gov/docket/' + d + '" target="_blank" rel="noopener">Docket</a>' : '') +
-        '<a class="c-link" href="' + FRD + d + '" target="_blank" rel="noopener">Follow this rule</a>';
+      return '<a class="c-link" href="' + FRD + d + '" target="_blank" rel="noopener">Follow this rule</a>';
     };
     var closedAll = [], closedList = $('[data-closed]');
     var closedRow = function (r) {
@@ -167,9 +166,7 @@
       $('[data-alert-rss]').href = 'https://www.federalregister.gov/api/v1/documents.rss?' + q;
     };
     var row = function (r) {
-      var act = '<button type="button" class="btn btn-ghost btn-sm" data-write="' + esc(r.u) + '">Write a comment</button>' +
-        (r.k ? '<a class="c-link" href="' + esc(r.k) + '" target="_blank" rel="noopener">Comment form</a>'
-             : '<a class="c-link" href="' + esc(r.u) + '" target="_blank" rel="noopener">How to comment</a>');
+      var act = '<button type="button" class="btn btn-ghost btn-sm" data-write="' + esc(r.u) + '">Comment</button>';
       return '<li class="crow"><p class="c-close">Closes ' + longDate(r.c) + '</p>' +
         '<h3><a href="' + esc(r.u) + '" target="_blank" rel="noopener">' + esc(r.t) + '</a></h3>' +
         '<p class="c-meta">' + esc(r.a) + (r.n ? '. ' + r.n.toLocaleString() + (r.n === 1 ? ' comment.' : ' comments.') : '.') + ' ' + (r.s ? '<span class="tag-sig">Significant</span>' : '') + '</p>' +
@@ -419,41 +416,6 @@
     });
   }
 
-  // the insurance the law makes you carry, read from /data/insurance.json, which the refresh workflow keeps current
-  var insPick = $('[data-ins-state]');
-  if (insPick) {
-    var ins = null;
-    var money = function (n) { return '$' + Number(n).toLocaleString('en-US'); };
-    var list = function (head, items) { return items.length ? '<p class="ins-sub">' + head + '</p><ul class="ins-list">' + items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : ''; };
-    var part = function (k, h) { var el = $('[data-ins-part="' + k + '"]'); if (el) { el.innerHTML = h; } };
-    var show = function () {
-      var code = insPick.value, st = ins && ins.states[code];
-      if (!st) { return; }
-      var a = st.auto, rows = [];
-      if (a.bi) { rows.push(['Injuries to one person', money(a.bi[0])], ['All injuries in one crash', money(a.bi[1])]); }
-      rows.push(['Damage to property', money(a.pd)]);
-      var left = '<p class="ins-sub">Liability minimums</p>' +
-        '<table class="ins-table"><caption class="visually-hidden">Liability minimums in ' + esc(st.name) + '</caption><tbody>' +
-        rows.map(function (r) { return '<tr><th scope="row">' + r[0] + '</th><td>' + r[1] + '</td></tr>'; }).join('') + '</tbody></table>' +
-        (a.changed ? '<p class="ins-note">These minimums changed on ' + longDate(a.changed) + '.</p>' : '');
-      var right = list('Also required', a.req) + list('On the policy unless you turn it down in writing', a.unless) +
-        (a.note ? '<p class="ins-note">' + esc(a.note) + '</p>' : '');
-      part('drive', right ? '<div class="ins-cols ins-cols2"><div>' + left + '</div><div>' + right + '</div></div>' : '<div class="ins-solo">' + left + '</div>');
-      part('hire', '<p class="ins-sub">Workers\u2019 comp</p><p>' + esc(st.wc) + (st.fund ? ' Only the state fund sells it.' : '') + '</p>' +
-        (st.tdi ? '<p class="ins-sub">Disability insurance</p><p>' + esc(st.tdi) + '</p>' : ''));
-      part('health', '<p>' + esc(st.health) + '</p>');
-      part('sell', '<p>A license to sell in ' + esc(st.name) + ' comes from its insurance department. <a href="' + esc(st.doi) + '" target="_blank" rel="noopener">Go to the ' + esc(st.name) + ' insurance department</a></p>');
-    };
-    getJSON('/data/insurance.json').then(function (d) {
-      ins = d;
-      var c = $('[data-ins-checked]');
-      if (c && d.checked) { c.textContent = 'Checked against published state tables on ' + longDate(d.checked) + '.'; }
-      show();
-    }).catch(function () {
-      part('drive', '<p class="ins-empty">The minimums didn\u2019t load. Reload the page to try again.</p>');
-    });
-    insPick.addEventListener('change', show);
-  }
   // ------------------------------------------------------------ your state, on every tool
   // One city and state, kept on this device under revere-area, fills in every state picker and city field on the site,
   // Take a Seat's included. Nothing here leaves the device except in a link the reader opens.
@@ -476,70 +438,33 @@
     var m = jobs.filter(function (j) { return j[0].toLowerCase().indexOf(q) === 0; });
     return m.length === 1 ? m[0] : null;
   };
+  // a row of large figures, the same on every tab: [[figure, label], ...]
+  var tally = function (figs) {
+    return figs.map(function (f) { return '<div><p class="tally-n">' + f[0] + '</p><p class="kicker">' + f[1] + '</p></div>'; }).join('');
+  };
   var CARD = {
-    reg: function (s) {
-      return '<p>' + esc(s.n) + '’s agencies publish their proposed rules in one place, and most take written comments before a rule becomes final.</p><p class="area-go">' + link(s.reg[1], s.reg[0]) + '</p>';
+    regline: function (s) {
+      return esc(s.n) + '’s agencies publish their proposed rules in the ' + esc(s.reg[0]) + '. Each notice names who takes comments, how to send them, and the last day.';
     },
-    leg: function (s, c, d) {
-      var body = s.n === 'District of Columbia' ? 'The D.C. Council' : 'The ' + s.n + ' legislature', ses = d && d.sessions && d.sessions[c.toLowerCase()], line = '';
-      if (ses && ses.length) {
-        var t = isoToday(), now = ses.filter(function (x) { return x[1] && x[1] <= t && (!x[2] || x[2] >= t); }).pop(), next = ses.filter(function (x) { return x[1] > t; })[0];
-        if (now) { line = body + ' is in session' + (now[2] ? ' until ' + longDate(now[2]) : '') + '.'; }
-        else if (next) { line = body + ' is out of session. Its next session begins ' + longDate(next[1]) + ', and bills are being filed for it now.'; }
-        else { line = body + ' is out of session.'; }
-      }
-      return (line ? '<p>' + esc(line) + '</p>' : '') + '<p>Each legislature posts its committee schedule and how to sign up to speak.</p><p class="area-go">' + link(s.leg, body + ' online') + '</p>';
-    },
-    em: function (s) {
-      return '<div class="ins-cols"><div><p class="ins-sub">How long it lasts</p><p>' + esc(s.em[0]) + '</p></div><div><p class="ins-sub">Who can end it</p><p>' + esc(s.em[1]) +
-        '</p></div><div><p class="ins-sub">The law</p><p>' + esc(s.em[2]) + '</p></div></div>';
-    },
-    priv: function (s, c) {
-      var out, p = s.priv;
-      if (c === 'CA') {
-        out = '<p>California’s Delete Act lets you send one request, through the state’s DROP site, that tells every registered data broker to delete what it holds on you and stop selling it. Brokers have had to process those requests since August 1, 2026.</p><p class="area-go">' + link(s.broker, 'Use DROP') + '</p>';
-        return out;
-      }
-      var law = p ? (/’s /.test(p[0]) ? esc(p[0]) : 'The ' + esc(p[0])) : '';
-      if (p && p[1] <= isoToday()) { out = '<p>' + law + ' lets you tell a company that holds your personal data to delete it and to stop selling it. Send the request through each company’s privacy page.</p>'; }
-      else if (p) { out = '<p>' + law + ' takes effect ' + longDate(p[1]) + '. From then you can tell a company that holds your personal data to delete it and to stop selling it.</p>'; }
-      else { out = '<p>' + esc(s.n) + ' has no general privacy law that lets you make a company delete your data.</p>'; }
-      if (s.broker) { out += '<p>' + esc(s.n) + ' keeps a public list of the data brokers registered there.</p><p class="area-go">' + link(s.broker, 'See the list') + '</p>'; }
-      return out;
-    },
-    acp: function (s, c) {
-      var a = s.acp;
-      if (!a.url) { return '<p>' + esc(s.n) + ' has no address confidentiality program.</p>'; }
-      var office = a.office.replace('Office Of', 'Office of').replace('Dept.', 'Department');
-      if (c === 'AR' || a.dl_only) { return '<p>Arkansas keeps a victim’s address confidential only on a driver’s license, through its ' + esc(office) + '.</p><p class="area-go">' + link(a.url, 'How to apply') + '</p>'; }
-      return '<p>' + esc(s.n) + '’s ' + esc(a.prog) + ', run by the ' + esc(office) + ', gives victims of abuse, stalking, and similar crimes a substitute address to use on public records, so the real one stays off them.</p><p class="area-go">' + link(a.url, 'How to apply') + '</p>';
-    },
-    voter: function (s) {
-      return '<div class="ins-cols ins-cols-h"><div><p class="ins-sub">Who can get the voter list</p><p>' + esc(s.voter[0]) + '</p></div>' +
-        '<div><p class="ins-sub">What the law keeps off it</p><p>' + esc(s.voter[1]) + '</p></div></div>';
-    },
+    reglink: function (s) { return link(s.reg[1], 'Open the ' + s.reg[0]); },
     lic: function (s) {
       var l = s.lic;
-      return '<p>The Institute for Justice studied 102 lower-income jobs, from barber to locksmith, and ranked every state on how many it licenses and how hard it makes the license.</p>' + table([
-        ['Jobs ' + esc(s.n) + ' licenses, of 102', l[0]], ['Average fees', money(l[1])], ['Average days of training and experience', l[2].toLocaleString()],
-        ['Rank, where 1st is the worst', ord(l[3]) + ' of 51']]);
+      return tally([[l[0] + '<span class="tally-of"> of 102</span>', 'Jobs it licenses'], [money(l[1]), 'Average fees'], [l[2].toLocaleString(), 'Days of training']]);
     },
-    ur: function (s) {
+    licline: function (s) {
       var t = { Gold: ' honors a license in good standing from any other state, for newcomers and residents alike.',
         Silver: ' honors a license in good standing from any other state once you live there.',
         Bronze: ' honors a license from another state only when that state’s requirements are substantially similar to its own.' }[s.ur];
-      return '<p>' + esc(s.n) + (t || ' has no law that honors licenses from other states. A license from elsewhere counts there only under an interstate compact or a licensing board’s own rules.') + '</p>' +
-        (t ? '<p>Its licensing board can still charge its own fee and give its own exam.</p>' : '');
+      return 'The Institute for Justice studied 102 lower-income jobs, from barber to locksmith, and ranks ' + esc(s.n) + ' ' + ord(s.lic[3]) + ' of 51 for how heavily it licenses them, where 1st is the worst. ' +
+        'If you move there with a license, ' + esc(s.n) + (t || ' has no law that honors it. A license from elsewhere counts only under an interstate compact or a licensing board’s own rules.');
     },
-    cf: function (s) {
-      var f = s.cf, v = function (x) { return x === 'Gray area' ? 'Unsettled' : esc(x); };
-      var ship = f.ship === 'Allowed' ? (f.ship_scope === 'Including to other states' ? 'To other states too' : f.ship_scope ? 'Within the state' : 'Allowed') : v(f.ship);
-      var fee = function (a, b) { return v(a) + (b && b !== 'Free' ? ', ' + esc(b.replace('About ', 'about ')) : b === 'Free' ? ', no fee' : ''); };
-      return '<div class="cf-two"><div><p class="ins-sub">Getting started</p>' + table([['Sales limit', f.limit ? esc(f.limit) : (f.limit_note && f.limit_note.indexOf('Some') >= 0 ? 'None for most foods' : 'None')],
-        ['Permit', fee(f.permit, f.permit_fee)], ['Training', fee(f.training, f.training_fee)], ['Kitchen inspection', v(f.inspection)]], true) +
-        '</div><div><p class="ins-sub">Where and what you can sell</p>' + table([['Sell online', v(f.online)], ['Ship orders', ship], ['Sell in stores', v(f.stores)], ['Foods that need refrigeration', v(f.perishable)]], true) + '</div></div>' +
-        '<p class="ins-note">Forrager updated these rules ' + (f.updated ? f.updated.replace(/^(\w+) (\d+), (\d+)$/, '$1 $2, $3') : '') + '. ' + link(s.cfu, 'The full rules for ' + s.n) + '</p>';
-    }
+    cfline: function (s) {
+      var f = s.cf, lim = f.limit ? 'up to ' + f.limit.replace(' per year', ' a year') : 'with no cap on sales';
+      var permit = f.permit === 'Not required' ? 'no permit' : 'a permit' + (f.permit_fee && f.permit_fee !== 'Free' ? ' (' + f.permit_fee.replace('About ', 'about ') + ')' : '');
+      var online = f.online === 'Allowed' ? (f.ship === 'Allowed' ? ', and you can sell online and ship' : ', and you can take orders online') : '';
+      return esc(s.n) + ' lets you sell ' + esc(lim) + ' with ' + esc(permit) + (f.inspection === 'Required' ? ' and a kitchen inspection' : '') + esc(online) + '. ' + link(s.cfu, 'Its full cottage food rules');
+    },
+    wcline: function (s) { return s.wc ? 'In ' + esc(s.n) + ', workers’ compensation is ' + esc(s.wc.charAt(0).toLowerCase() + s.wc.slice(1)) : ''; }
   };
   var jobCard = function (jobs) {
     var el = $('[data-st="job"]'), inp = $('#p-job'); if (!el || !inp) { return; }
@@ -553,8 +478,7 @@
     var pick = pickFor(scope);
     if (!pick || !$('[data-st]', scope)) { return; }
     var render = function () {
-      var needIndex = !!$('[data-st="leg"]', scope);
-      Promise.all([stateData(), needIndex ? billsIndex().catch(function () { return null; }) : null]).then(function (r) {
+      Promise.all([stateData()]).then(function (r) {
         var d = r[0], c = pick.value, s = d.states[c];
         $$('[data-st]', scope).forEach(function (el) {
           var k = el.getAttribute('data-st');
@@ -571,171 +495,193 @@
     }
   });
 
-  // ------------------------------------------------------------ bills moving in your legislature, from /data/bills/XX.json
-  // ------------------------------------------------------------ the comment writer on Have Your Say
-  // Press Write a comment on a rule, or Write testimony on a bill, and the form opens filled in. The comment builds as you
-  // type, ticks off what makes a comment count, and says where and by when to send it. Nothing leaves the device.
-  var writer = $('[data-writer]');
-  if (writer) {
-    var W = function (id) { return document.getElementById(id); };
-    var wOut = $('[data-w-letter]'), wText = '', wTarget = null, wStates = null, wDue = null;
-    var wPick = $('[data-tool-state]');
-    var radio = function (n) { var r = $('input[name="' + n + '"]:checked'); return r ? r.value : ''; };
-    var setRadio = function (n, v) { var r = $('input[name="' + n + '"][value="' + v + '"]'); if (r) { r.checked = true; } };
-    var LABELS = {
-      federal: ['The rule', 'Its title, as the agency published it', 'Agency', 'Environmental Protection Agency', 'Docket number', 'EPA-HQ-OAR-2025-0163'],
-      state: ['The rule', 'Its title, as your state’s register printed it', 'Agency', 'Texas Department of Licensing and Regulation', 'Rule number, if it has one', '16 TAC 60.21'],
-      bill: ['The bill’s title', 'Relating to the licensing of hair braiders', 'Committee, if you know it', 'House Committee on Licensing', 'Bill number', 'HB 1531']
-    };
-    var ASK = { against: 'What you want instead', change: 'The changes you want', 'for': 'Anything you want added' };
-    stateData().then(function (d) { wStates = d.states; build(); }).catch(function () {});
-    var build = function () {
-      var kind = radio('w-kind'), stand = radio('w-stand'), L = LABELS[kind];
-      $('[data-w-title-label]').textContent = L[0]; W('w-title').placeholder = L[1];
-      $('[data-w-agency-label]').textContent = L[2]; W('w-agency').placeholder = L[3];
-      $('[data-w-docket-label]').textContent = L[4]; W('w-docket').placeholder = L[5];
-      $('[data-w-ask-label]').textContent = ASK[stand];
-      $('[data-w-out-label]').textContent = kind === 'bill' ? 'Your testimony' : 'Your comment';
-      var v = function (id) { return W(id).value.trim(); };
-      var title = v('w-title'), agency = v('w-agency'), num = v('w-docket'), who = v('w-who'), hit = v('w-hit'), ask = v('w-ask');
-      var name = v('w-name'), city = v('w-city'), sc = wPick ? wPick.value : '', st = wStates && sc ? wStates[sc] : null;
-      var place = [city, st ? st.n : ''].filter(Boolean).join(', ');
-      var sent = function (t) { t = t.trim(); return t && !/[.!?]$/.test(t) ? t + '.' : t; };
-      var lines = [], me = 'My name is ' + (name || '[your name]') + (place ? ', and I live in ' + place + '.' : '.') + (who ? ' ' + sent(who) : '');
-      if (kind === 'bill') {
-        var bill = num || '[the bill number]';
-        lines.push('Written testimony on ' + bill + (title ? '\n' + title : ''), '', 'To the members of the ' + (agency || 'committee') + ':', '', me, '');
-        lines.push(stand === 'for' ? 'I ask you to vote for ' + bill + '.' : stand === 'change' ? 'I ask you to vote against ' + bill + ' unless it is amended.' : 'I ask you to vote against ' + bill + '.');
-        if (hit) { lines.push('', sent(hit)); }
-        if (stand === 'change') { lines.push('', 'I ask the committee to amend it. ' + (sent(ask) || '[Name the changes.]')); }
-        else if (ask) { lines.push('', sent(ask)); }
-        lines.push('', 'Please make this testimony part of the committee’s record.');
-      } else {
-        lines.push((agency || '[The agency]'), 'Re: ' + (title || '[the rule]'));
-        if (num) { lines.push((kind === 'federal' ? 'Docket No. ' : 'Rule ') + num); }
-        lines.push('', 'To the ' + (agency || 'agency') + ':', '', me, '');
-        lines.push(stand === 'for' ? 'I support this proposed rule.' : stand === 'change' ? 'I oppose this proposed rule as written.' : 'I oppose this proposed rule.');
-        if (hit) { lines.push('', sent(hit)); }
-        if (stand === 'change') { lines.push('', 'I ask the agency to make these changes before it adopts the rule. ' + (sent(ask) || '[Name the changes.]')); }
-        else if (stand === 'against') { lines.push('', sent(ask) || 'I ask the agency to withdraw it.'); }
-        else { lines.push('', 'I ask the agency to adopt it as proposed.' + (ask ? ' ' + sent(ask) : '')); }
-        lines.push('', 'Please make this comment part of the public record and consider it before the final rule is adopted.');
-      }
-      lines.push('', name || '[your name]');
-      if (place) { lines.push(place); }
-      wText = lines.join('\n');
-      wOut.textContent = wText;
-      // what makes a comment count, ticked as it is filled in
-      var ok = { who: who.length > 8, hit: /\d/.test(hit) || hit.length > 120, ask: stand !== 'change' || ask.length > 4 };
-      $$('[data-w-check]').forEach(function (li) { li.classList.toggle('on', !!ok[li.getAttribute('data-w-check')]); });
-      var n = wText.length, cnt = $('[data-w-count]');
-      cnt.textContent = kind === 'federal' ? n.toLocaleString() + ' of 5,000 characters, the most the Regulations.gov comment box takes. Anything longer goes in as an attached file.' : '';
-      cnt.classList.toggle('w-over', kind === 'federal' && n > 5000);
-      // where and by when
-      var send = $('[data-w-send]'), where = $('[data-w-where]'), due = $('[data-w-due]'), r = kind === 'federal' && wTarget && wTarget.u ? wTarget : null;
-      wDue = r ? r.c : null; due.hidden = !wDue;
-      if (wDue) { $('[data-w-due-text]').textContent = 'Comments close at the end of ' + longDate(wDue) + ', Eastern time.'; }
-      send.hidden = false;
-      if (kind === 'federal') {
-        send.textContent = r && r.k ? 'Open the comment form' : 'Find it on Regulations.gov';
-        send.href = r && r.k ? r.k : r ? r.u : 'https://www.regulations.gov/search?filter=' + encodeURIComponent(num || title);
-        where.innerHTML = r && r.k ? 'Paste it into the comment box on Regulations.gov, or attach it as a file.'
-          : r ? 'This rule takes comments outside Regulations.gov. Its Federal Register notice says where to send them.'
-          : 'Search Regulations.gov for the docket number, open the rule, and press Comment.';
-      } else if (kind === 'state') {
-        send.hidden = !st; if (st) { send.textContent = 'Open the ' + st.reg[0]; send.href = st.reg[1]; }
-        where.innerHTML = 'Each proposed rule’s notice in the register names the person who takes comments, how to send them, and the last day.' +
-          (st ? '' : ' Choose your state above for the link to its register.');
-      } else {
-        var b = wTarget && wTarget.bill ? wTarget.bill : null;
-        send.hidden = !(b || st); send.textContent = b ? 'Open the bill' : 'Open your legislature’s site';
-        if (b) { send.href = b[6]; } else if (st) { send.href = st.leg; }
-        where.innerHTML = 'Committees take written testimony before they vote, by email or an online form. Your legislature’s site lists each committee’s hearings and how to send it' +
-          (st ? ' (<a href="' + esc(st.leg) + '" target="_blank" rel="noopener">' + esc(st.n) + '</a>).' : '.');
-      }
-    };
-    $$('input, textarea', writer).forEach(function (el) { el.addEventListener('input', build); el.addEventListener('change', build); });
-    if (wPick) { wPick.addEventListener('change', build); }
-    var open = function (kind) { setRadio('w-kind', kind); build(); openTab('write'); setTimeout(function () { W('w-who').focus({ preventScroll: true }); }, 50); };
-    document.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-write], [data-write-bill], [data-write-kind]');
-      if (!b) { return; }
-      if (b.hasAttribute('data-write')) {
-        var r = ruleByUrl[b.getAttribute('data-write')]; if (!r) { return; }
-        wTarget = r; W('w-title').value = r.t; W('w-agency').value = r.a; W('w-docket').value = r.d || ''; open('federal');
-      } else if (b.hasAttribute('data-write-bill')) {
-        var bl = billById[b.getAttribute('data-write-bill')]; if (!bl) { return; }
-        wTarget = { bill: bl }; W('w-title').value = bl[1].replace(/^([^a-z]*)$/, function (t) { return t.charAt(0) + t.slice(1).toLowerCase(); });
-        W('w-agency').value = ''; W('w-docket').value = bl[0]; open('bill');
-      } else {
-        e.preventDefault(); wTarget = null; W('w-title').value = ''; W('w-agency').value = ''; W('w-docket').value = ''; open(b.getAttribute('data-write-kind'));
-      }
-    });
-    // typing a different rule by hand lets go of the one that opened the writer
-    ['w-title', 'w-docket'].forEach(function (id) { W(id).addEventListener('input', function () { wTarget = null; build(); }); });
-    $$('input[name="w-kind"]').forEach(function (r) { r.addEventListener('change', function () { wTarget = null; build(); }); });
-    $('[data-w-copy]').addEventListener('click', function (e) {
-      var btn = e.currentTarget, label = btn.textContent;
-      var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = label; }, 2000); };
-      if (navigator.clipboard) { navigator.clipboard.writeText(wText).then(done, function () {}); }
-      else { var rg = document.createRange(); rg.selectNodeContents(wOut); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(rg); document.execCommand('copy'); done(); }
-    });
-    $('[data-w-ics]').addEventListener('click', function () {
-      if (!wDue) { return; }
-      var d = wDue.replace(/-/g, ''), nx = new Date(wDue + 'T12:00:00'); nx.setDate(nx.getDate() + 1);
-      var title = (W('w-title').value.trim() || 'the rule').slice(0, 120).replace(/[,;\\]/g, ' ');
-      var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//The Revere Society//Have Your Say//EN', 'BEGIN:VEVENT',
-        'UID:' + Date.now() + '@reveresociety.org', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z',
-        'DTSTART;VALUE=DATE:' + d, 'DTEND;VALUE=DATE:' + nx.toISOString().slice(0, 10).replace(/-/g, ''),
-        'SUMMARY:Last day to comment on ' + title,
-        'DESCRIPTION:Comments close tonight at 11:59 p.m. Eastern. Write yours at reveresociety.org/have-your-say#write.',
-        'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
-      var link = document.createElement('a');
-      link.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
-      link.download = 'comment-deadline.ics';
-      document.body.appendChild(link); link.click(); link.remove();
-    });
-    build();
-  }
-
+  // ------------------------------------------------------------ your legislature, from /data/bills/XX.json
+  // The tab opens on figures for the chosen state (the session, the bills that moved this month, the laws about to take
+  // effect), then the bills themselves, newest action first, each with Testify while testimony can still count.
   var billBox = $('[data-bills]');
   if (billBox) {
     var bScope = billBox.closest('[data-area-scope]'), bPick = pickFor(bScope), bQ = $('[data-bills-q]'), bCount = $('[data-bills-count]');
-    var bMore = $('[data-bills-more]'), bWrap = bMore.parentNode, bAll = [], bShown = 10, bMeta = null, bState = '';
+    var bMore = $('[data-bills-more]'), bWrap = bMore.parentNode, bAll = [], bShown = 10, bState = '', bOpen = false;
+    var bTally = $('[data-st="session"]', bScope), bLine = $('[data-st="sessionline"]', bScope);
     var caps = function (t) { var letters = t.replace(/[^A-Za-z]/g, ''); return letters && letters === letters.toUpperCase() ? t.charAt(0) + t.slice(1).toLowerCase() : t; };
+    var days = function (a, b) { return Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 864e5); };
+    var addDays = function (iso, n) { var d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
+    // Texas and a few others tag subjects with index codes and dashes: "Courts--Judges (I0140)" reads as Courts, judges
+    var subjects = function (xs) {
+      var seen = {};
+      return xs.map(function (x) { x = x.replace(/\s*\([A-Z]?\d+\)/g, '').replace(/--/g, ', ').trim().toLowerCase(); return x.charAt(0).toUpperCase() + x.slice(1); })
+        .filter(function (x) { var k = x.toLowerCase(); if (seen[k]) { return false; } seen[k] = 1; return true; }).slice(0, 3).join('. ');
+    };
+    var DONE = /signed|effective|chapter|became law|enacted|veto|died|dead|failed|withdrawn|filed with secretary of state|act no\.|public act|session law/i;
+    var lastEnd = '';
     var bRender = function () {
-      var term = (bQ.value || '').trim().toLowerCase();
+      var term = (bQ.value || '').trim().toLowerCase(), t = isoToday();
       var list = bAll.filter(function (b) { return !term || (b[0] + ' ' + b[1] + ' ' + b[3] + ' ' + b[5].join(' ')).toLowerCase().indexOf(term) >= 0; });
       billBox.innerHTML = list.slice(0, bShown).map(function (b) {
         billById[b[0]] = b;
-        return '<li class="bl-row"><p class="bl-when">' + longDate(b[2]) + '. ' + esc(b[3]) + (b[4] ? ' <span class="bl-pass">Passed ' + (b[4] === b[2] ? '' : longDate(b[4])) + '</span>' : '') + '</p>' +
-          '<h4><a href="' + esc(b[6]) + '" target="_blank" rel="noopener"><span class="bl-id">' + esc(b[0]) + '</span> ' + esc(caps(b[1])) + '</a></h4>' +
-          (b[5].length ? '<p class="bl-subj">' + esc(b[5].join(', ')) + '</p>' : '') +
-          '<p class="bl-act"><button type="button" class="linkish" data-write-bill="' + esc(b[0]) + '">Write testimony</button></p></li>';
+        var future = b[2] > t, done = future || DONE.test(b[3]);
+        // testimony counts while the legislature can still act: in session, or filed for the coming one
+        var live = !done && (bOpen || !lastEnd || b[2] > lastEnd);
+        var when = future ? 'Takes effect ' + longDate(b[2]) : longDate(b[2]) + '. ' + esc(b[3]);
+        return '<li class="crow"><p class="c-close">' + when + (done && !future ? '' : '') + '</p>' +
+          '<h3><a href="' + esc(b[6]) + '" target="_blank" rel="noopener"><span class="bl-id">' + esc(b[0]) + '</span> ' + esc(caps(b[1])) + '</a></h3>' +
+          (b[5].length ? '<p class="c-meta">' + esc(subjects(b[5])) + '</p>' : '') +
+          (live ? '<p class="c-act"><button type="button" class="btn btn-ghost btn-sm" data-write-bill="' + esc(b[0]) + '">Testify</button></p>' : '') + '</li>';
       }).join('');
-      var name = bPick.options[bPick.selectedIndex] ? bPick.options[bPick.selectedIndex].text : '';
-      bCount.textContent = !bMeta ? '' : term ? list.length + (list.length === 1 ? ' bill matches.' : ' bills match.')
-        : bAll.length ? (bMeta.since ? bAll.length + (bAll.length === 1 ? ' bill' : ' bills') + ' acted on since ' + longDate(bMeta.since) + '.'
-                                    : 'No bill has moved in ' + name + ' in the past sixty days. These are the latest it acted on.')
-        : bMeta.since ? 'No bill has moved in ' + name + ' since ' + longDate(bMeta.since) + '.' : 'No bills on record for ' + name + ' yet.';
+      bCount.textContent = term ? list.length + (list.length === 1 ? ' bill matches.' : ' bills match.')
+        : bAll.length ? bAll.length + ' bills, newest action first.' : '';
       bWrap.hidden = list.length <= bShown;
     };
+    var bHead = function (c, idx, d) {
+      var name = bPick.options[bPick.selectedIndex].text, t = isoToday();
+      var body = c === 'DC' ? 'The D.C. Council' : 'The ' + name + ' legislature';
+      var ses = (idx && idx.sessions && idx.sessions[c.toLowerCase()]) || [];
+      var now = ses.filter(function (x) { return x[1] && x[1] <= t && (!x[2] || x[2] >= t); }).pop();
+      var next = ses.filter(function (x) { return x[1] > t; })[0];
+      var past = ses.filter(function (x) { return x[2] && x[2] < t; }).sort(function (a, b) { return a[2] < b[2] ? -1 : 1; }).pop();
+      bOpen = !!now; lastEnd = past ? past[2] : '';
+      var bills = d ? d.bills || [] : [], month = addDays(t, -30);
+      var moved = bills.filter(function (b) { return b[2] <= t && b[2] >= month; }).length;
+      var soon = bills.filter(function (b) { return b[2] > t; }).length;
+      var figs = [];
+      if (now && now[2]) { figs.push([Math.max(0, days(t, now[2])), 'Days left in the session']); }
+      else if (now) { figs.push([days(now[1], t), 'Days into the session']); }
+      else if (next) { figs.push([days(t, next[1]), 'Days until the next session']); }
+      else if (past) { figs.push([longDate(past[2]).replace(/, \d{4}$/, ''), 'Its last session ended']); }
+      figs.push([moved, 'Bills that moved in 30 days']);
+      if (soon) { figs.push([soon, 'New laws taking effect soon']); }
+      bTally.innerHTML = tally(figs);
+      bTally.setAttribute('data-n', figs.length);
+      var line = now ? body + ' is in session' + (now[2] ? ' until ' + longDate(now[2]) : '') + '. Committees hold hearings on the bills below, and most take written testimony.'
+        : next ? body + ' is out of session. Its next session opens ' + longDate(next[1]) + ', and bills are being filed for it now.'
+        : body + ' is out of session' + (past ? ' since ' + longDate(past[2]) : '') + '. These are the last bills it acted on, and the laws they made.';
+      bLine.innerHTML = esc(line) + ' ' + link(stateLeg[c] || '#', body.replace('The ', 'The ') + ' online');
+    };
+    var stateLeg = {};
     var bLoad = function () {
       var c = bPick.value; if (!c || c === bState) { return; }
-      bState = c; bAll = []; bMeta = null; bShown = 10; billBox.innerHTML = ''; bCount.textContent = 'Loading the bills.';
-      getJSON('/data/bills/' + c.toLowerCase() + '.json').then(function (d) {
+      bState = c; bAll = []; bShown = 10; billBox.innerHTML = ''; bCount.textContent = 'Loading the bills.';
+      Promise.all([billsIndex().catch(function () { return null; }), getJSON('/data/bills/' + c.toLowerCase() + '.json').catch(function () { return null; }),
+                   stateData().catch(function () { return null; })]).then(function (r) {
         if (bState !== c) { return; }
-        bMeta = d; bAll = d.bills || [];
-        var u = $('[data-bills-updated]'); if (u) { u.textContent = 'These were last refreshed ' + longDate(d.updated) + '.'; }
+        if (r[2] && r[2].states[c]) { stateLeg[c] = r[2].states[c].leg; }
+        bHead(c, r[0], r[1]);
+        if (!r[1]) { bCount.textContent = bPick.options[bPick.selectedIndex].text + '’s bills are being gathered now and appear here within a day.'; return; }
+        bAll = r[1].bills || [];
+        var u = $('[data-bills-updated]'); if (u) { u.textContent = 'Last refreshed ' + longDate(r[1].updated) + '.'; }
         bRender();
-      }).catch(function (e) {
-        var name = bPick.options[bPick.selectedIndex].text;
-        bCount.textContent = String(e && e.message) === '404' ? name + '’s bills are being gathered now and appear here within a day.' : 'The bills didn’t load. Reload the page to try again.';
       });
     };
     bPick.addEventListener('change', bLoad);
     bQ.addEventListener('input', function () { bShown = 10; bRender(); });
     bMore.addEventListener('click', function () { bShown += 20; bRender(); });
+  }
+
+  // ------------------------------------------------------------ the writer, a sheet over Have Your Say
+  // Comment on a federal rule, Testify on a bill, or Comment on a state rule opens the same sheet with what is known
+  // filled in. The comment builds as you type, and one button copies it and opens the place it goes. Nothing leaves the device.
+  var sheet = $('#writer');
+  if (sheet) {
+    var W = function (id) { return document.getElementById(id); };
+    var wOut = $('[data-w-letter]'), wText = '', wKind = 'federal', wRule = null, wBill = null, wStates = null, wGo = '';
+    var wPick = $('[data-tool-state]');
+    var radio = function (n) { var r = $('input[name="' + n + '"]:checked'); return r ? r.value : ''; };
+    var ASK = { against: 'What you want instead', change: 'The changes you want', 'for': 'Anything you want added' };
+    stateData().then(function (d) { wStates = d.states; }).catch(function () {});
+    var sent = function (x) { x = x.trim(); return x && !/[.!?]$/.test(x) ? x + '.' : x; };
+    var build = function () {
+      var stand = radio('w-stand'), v = function (id) { return W(id).value.trim(); };
+      var who = v('w-who'), hit = v('w-hit'), ask = v('w-ask'), name = v('w-name'), city = v('w-city');
+      var sc = wPick ? wPick.value : '', st = wStates && sc ? wStates[sc] : null;
+      var place = [city, st ? st.n : ''].filter(Boolean).join(', ');
+      $('[data-w-ask-label]').textContent = ASK[stand];
+      var me = 'My name is ' + (name || '[your name]') + (place ? ', and I live in ' + place + '.' : '.') + (who ? ' ' + sent(who) : '');
+      var L = [];
+      if (wKind === 'bill') {
+        var id = wBill ? wBill[0] : '[the bill]';
+        L.push('Written testimony on ' + id + (wBill ? '\n' + caps(wBill[1]) : ''), '', 'To the members of the committee:', '', me, '');
+        L.push(stand === 'for' ? 'I ask you to vote for ' + id + '.' : stand === 'change' ? 'I ask you to vote against ' + id + ' unless it is amended.' : 'I ask you to vote against ' + id + '.');
+        if (hit) { L.push('', sent(hit)); }
+        if (stand === 'change') { L.push('', 'I ask the committee to amend it. ' + (sent(ask) || '[Name the changes.]')); } else if (ask) { L.push('', sent(ask)); }
+        L.push('', 'Please make this testimony part of the committee’s record.');
+      } else {
+        var title = wRule ? wRule.t : v('w-title'), agency = wRule ? wRule.a : v('w-agency');
+        L.push(agency || '[The agency]', 'Re: ' + (title || '[the rule]'));
+        if (wRule && wRule.d) { L.push('Docket No. ' + wRule.d); }
+        L.push('', 'To the ' + (agency || 'agency') + ':', '', me, '');
+        L.push(stand === 'for' ? 'I support this proposed rule.' : stand === 'change' ? 'I oppose this proposed rule as written.' : 'I oppose this proposed rule.');
+        if (hit) { L.push('', sent(hit)); }
+        if (stand === 'change') { L.push('', 'I ask the agency to make these changes before it adopts the rule. ' + (sent(ask) || '[Name the changes.]')); }
+        else if (stand === 'against') { L.push('', sent(ask) || 'I ask the agency to withdraw it.'); }
+        else { L.push('', 'I ask the agency to adopt it as proposed.' + (ask ? ' ' + sent(ask) : '')); }
+        L.push('', 'Please make this comment part of the public record and consider it before the final rule is adopted.');
+      }
+      L.push('', name || '[your name]'); if (place) { L.push(place); }
+      wText = L.join('\n'); wOut.textContent = wText;
+      var ok = { who: who.length > 8, hit: /\d/.test(hit) || hit.length > 120, ask: stand !== 'change' || ask.length > 4 };
+      $$('[data-w-check]').forEach(function (li) { li.classList.toggle('on', !!ok[li.getAttribute('data-w-check')]); });
+      // where it goes, and the one button that copies it and opens that place
+      var go = $('[data-w-go]'), where = $('[data-w-where]'), cnt = $('[data-w-count]'), n = wText.length;
+      cnt.textContent = wKind === 'federal' ? n.toLocaleString() + ' of 5,000 characters' : n.toLocaleString() + ' characters';
+      cnt.classList.toggle('w-over', wKind === 'federal' && n > 5000);
+      if (wKind === 'federal') {
+        wGo = wRule ? (wRule.k || wRule.u) : '';
+        go.textContent = wRule && wRule.k ? 'Copy and open the form' : 'Copy and open the rule';
+        where.textContent = (wRule && wRule.k ? 'The form opens on Regulations.gov. Paste your comment into its box, or attach it as a file if it runs past 5,000 characters. '
+          : 'This rule takes comments outside Regulations.gov, and its notice says where to send them. ') + (wRule ? 'Comments close at the end of ' + longDate(wRule.c) + ', Eastern time. ' : '') +
+          'Comments are public, with your name.';
+      } else if (wKind === 'state') {
+        wGo = st ? st.reg[1] : '';
+        go.textContent = st ? 'Copy and open the register' : 'Copy';
+        where.textContent = 'Find the rule in the register. Its notice names the person who takes comments, how to send them, and the last day.' + (st ? '' : ' Choose your state above for its register.');
+      } else {
+        wGo = st ? st.leg : (wBill ? wBill[6] : '');
+        go.textContent = st ? 'Copy and open the legislature' : 'Copy and open the bill';
+        where.textContent = 'Committees take written testimony before they vote, by email or an online form. Your legislature’s site lists each committee’s hearings and how to send it. Send yours to the committee that has ' + (wBill ? wBill[0] : 'the bill') + '.';
+      }
+    };
+    var copy = function (then) {
+      var done = function () { if (then) { then(); } };
+      if (navigator.clipboard) { navigator.clipboard.writeText(wText).then(done, done); }
+      else { var rg = document.createRange(); rg.selectNodeContents(wOut); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(rg); try { document.execCommand('copy'); } catch (e) {} done(); }
+    };
+    var flash = function (btn, label) { var was = btn.textContent; btn.textContent = label; setTimeout(function () { btn.textContent = was; }, 2000); };
+    $('[data-w-copy]').addEventListener('click', function (e) { var b = e.currentTarget; copy(function () { flash(b, 'Copied'); }); });
+    $('[data-w-go]').addEventListener('click', function (e) {
+      var b = e.currentTarget;
+      // open the window inside the click so no browser blocks it, then copy
+      var win = wGo ? window.open(wGo, '_blank') : null;
+      if (win) { try { win.opener = null; } catch (err) {} }
+      copy(function () { flash(b, win || !wGo ? 'Copied' : 'Copied. Allow pop-ups to open it'); });
+    });
+    $$('input, textarea', sheet).forEach(function (el) { el.addEventListener('input', build); el.addEventListener('change', build); });
+    if (wPick) { wPick.addEventListener('change', build); }
+    var opener = null;
+    var openSheet = function (kind, from) {
+      wKind = kind; opener = from;
+      var stName = wStates && wPick && wPick.value && wStates[wPick.value] ? wStates[wPick.value].n : '';
+      $('[data-wr-kicker]').textContent = kind === 'bill' ? 'Testimony on a bill' + (stName ? ' in ' + stName : '') : kind === 'state' ? 'Comment on a proposed ' + (stName ? stName + ' ' : 'state ') + 'rule' : 'Comment on a federal rule';
+      $('[data-wr-title]').textContent = kind === 'bill' ? wBill[0] + ' ' + caps(wBill[1]) : kind === 'state' ? 'Your comment' : wRule.t;
+      $('[data-wr-meta]').textContent = kind === 'federal' ? wRule.a + (wRule.d ? '. Docket ' + wRule.d : '') + '. Comments close ' + longDate(wRule.c) + '.' : kind === 'bill' ? (wBill[3] ? 'Latest action ' + longDate(wBill[2]) + '. ' + wBill[3] : '') : '';
+      $('[data-wr-manual]').hidden = kind !== 'state';
+      $('[data-w-out-label]').textContent = kind === 'bill' ? 'Your testimony' : 'Your comment';
+      build();
+      if (sheet.showModal) { sheet.showModal(); } else { sheet.setAttribute('open', ''); }
+      sheet.querySelector('.wr-body').scrollTop = 0;
+      setTimeout(function () { (kind === 'state' ? W('w-title') : W('w-who')).focus({ preventScroll: true }); }, 30);
+    };
+    var closeSheet = function () { if (sheet.close) { sheet.close(); } else { sheet.removeAttribute('open'); } };
+    $('[data-wr-close]').addEventListener('click', closeSheet);
+    sheet.addEventListener('close', function () { if (opener && opener.focus) { opener.focus({ preventScroll: true }); } });
+    sheet.addEventListener('click', function (e) { if (e.target === sheet) { closeSheet(); } });
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-write], [data-write-bill], [data-write-kind]');
+      if (!b) { return; }
+      e.preventDefault();
+      if (b.hasAttribute('data-write')) { wRule = ruleByUrl[b.getAttribute('data-write')]; if (wRule) { wBill = null; openSheet('federal', b); } }
+      else if (b.hasAttribute('data-write-bill')) { wBill = billById[b.getAttribute('data-write-bill')]; if (wBill) { wRule = null; openSheet('bill', b); } }
+      else { wRule = null; wBill = null; openSheet('state', b); }
+    });
   }
 
 

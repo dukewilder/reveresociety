@@ -1,14 +1,15 @@
 """Refreshes the state bills behind Have Your Say. Runs with refresh.py on GitHub, standard library only.
 
 Writes, relative to the site root:
-  data/bills/XX.json  for each state and D.C., the bills with an action in the past 60 days, newest first (Open States),
+  data/bills/XX.json  for each state and D.C., the sixty bills with the latest action, newest first (Open States),
                   and data/bills/index.json with each legislature's sessions. Needs OPENSTATES_API_KEY, a repository
                   secret. Open States allows about ten requests a minute and 250 a day, so each run refreshes the states
                   whose files are oldest until it has spent BUDGET (110) requests; two runs a day refresh every state
                   at least every day and a half.
 
-FEMA's disaster declarations were listed on Emergencies in Force until December 18, 2026, when Dylan cut them (aid to
-a state is not a seizure of power). Town meetings were tried here on December 17, 2026 and dropped the same night: Legistar and PrimeGov reach only 72 cities
+FEMA's declarations were listed on Emergencies in Force until December 18, 2026. Its records of incidents still open are
+mostly fire grants never closed out, not emergencies in force, and no source lists the governors' own proclamations, so
+the state side of Emergencies came off. Town meetings were tried here on December 17, 2026 and dropped the same night: Legistar and PrimeGov reach only 72 cities
 and counties, and every tool has to work for a reader in any state and any town (Dylan, December 18, 2026)."""
 import json, os, re, sys, time, urllib.parse, urllib.request
 from datetime import date, datetime, timedelta, timezone
@@ -38,7 +39,6 @@ def save(name, obj):
     print("saved", name)
 
 
-KIND = {"DR": "Major disaster", "EM": "Emergency", "FM": "Fire management"}
 
 
 def os_get(path, params, key):
@@ -53,6 +53,13 @@ def os_get(path, params, key):
                 continue
             raise
     raise RuntimeError("Open States kept refusing")
+
+
+OS = "https://v3.openstates.org"
+STATES = "al ak az ar ca co ct de dc fl ga hi id il in ia ks ky la me md ma mi mn ms mo mt ne nv nh nj nm ny nc nd oh ok or pa ri sc sd tn tx ut vt va wa wv wi wy".split()
+BUDGET = int(os.environ.get("OPENSTATES_BUDGET", "110"))   # Open States allows 250 requests a day; two runs spend 220
+PAGES = 3   # twenty bills a page, so up to sixty bills a state
+
 
 
 def bills():
@@ -77,43 +84,30 @@ def bills():
         index["sessions"] = sessions
         index["sessions_checked"] = date.today().isoformat()
     today = date.today().isoformat()
-    since = (date.today() - timedelta(days=60)).isoformat()
     order = sorted(STATES, key=lambda s: index["states"].get(s, ""))
     done = []
     for st in order:
         if spent + PAGES > BUDGET:
             break
         jur = "ocd-jurisdiction/country:us/district:dc/government" if st == "dc" else f"ocd-jurisdiction/country:us/state:{st}/government"
-        out, recent = [], True
+        out = []
+        # the sixty bills with the latest action, in session or out. A latest action dated after today is a date the
+        # bill takes effect, kept so the page can show what becomes law next
         for page in range(1, PAGES + 1):
-            params = {"jurisdiction": jur, "sort": "latest_action_desc", "per_page": 20, "page": page}
-            if recent:
-                params["action_since"] = since
-            res = os_get("/bills", params, key)
+            res = os_get("/bills", {"jurisdiction": jur, "sort": "latest_action_desc", "per_page": 20, "page": page}, key)
             spent += 1
             for b in res["results"]:
-                kinds = b.get("classification") or []
-                if not any(k in ("bill", "constitutional amendment", "joint resolution") for k in kinds):
+                if not any(k in ("bill", "constitutional amendment", "joint resolution") for k in (b.get("classification") or [])):
                     continue   # memorials and ceremonial resolutions
                 d = (b.get("latest_action_date") or "")[:10]
-                if not d or d > today:
-                    continue   # a future effective date is not an action
+                if not d:
+                    continue
                 out.append([b["identifier"], re.sub(r"\s+", " ", b["title"]).strip()[:300], d,
                             (b.get("latest_action_description") or "").strip()[:160], (b.get("latest_passage_date") or "")[:10],
                             [x.title() for x in (b.get("subject") or [])][:4], b["openstates_url"]])
             if page >= res["pagination"]["max_page"]:
                 break
-        if not out and spent < BUDGET:
-            # out of session with nothing moving: show the latest bills the legislature acted on, whenever that was
-            recent = False
-            res = os_get("/bills", {"jurisdiction": jur, "sort": "latest_action_desc", "per_page": 20, "page": 1}, key)
-            spent += 1
-            for b in res["results"]:
-                d = (b.get("latest_action_date") or "")[:10]
-                if d and d <= today and any(k in ("bill", "constitutional amendment", "joint resolution") for k in (b.get("classification") or [])):
-                    out.append([b["identifier"], re.sub(r"\s+", " ", b["title"]).strip()[:300], d, (b.get("latest_action_description") or "").strip()[:160],
-                                (b.get("latest_passage_date") or "")[:10], [x.title() for x in (b.get("subject") or [])][:4], b["openstates_url"]])
-        save(f"bills/{st}.json", {"updated": datetime.now(timezone.utc).isoformat(timespec="minutes"), "since": since if recent else None, "bills": out})
+        save(f"bills/{st}.json", {"updated": datetime.now(timezone.utc).isoformat(timespec="minutes"), "bills": out})
         index["states"][st] = datetime.now(timezone.utc).isoformat(timespec="minutes")
         done.append(st)
     save("bills/index.json", index)

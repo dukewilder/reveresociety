@@ -409,11 +409,11 @@ Power moves when nobody is watching. Most of these steps take an evening.
 
 - Have Your Say Find the rules and bills open to comment, and write yours. Principle II
 
-- Emergencies in Force Every national emergency still in force, your state’s emergency law, and how to end them. Principle III
+- Emergencies in Force Every national emergency still in force, and how to end them. Principle III
 
 - Ask for the Record Write a public records request, and the reminder or appeal if they stall. Principle IV
 
-- Permission Slips Find the license and insurance your work needs, and the least the law allows. Principle V
+- Permission Slips Find the license your work needs, and start with as little as the law allows. Principle V
 
 #### Where you live
 
@@ -653,7 +653,7 @@ https://reveresociety.org/have-your-say
 
 Consent of the Governed
 
-A federal agency has to take public comments before a proposed rule becomes final, and so do most state agencies. Find the rules open now in Washington and in your state and the bills moving in your legislature, then write your comment here.
+A federal agency has to take public comments before a proposed rule becomes final, and so do most state agencies. Find the rules open now in Washington and the bills in your legislature, and write your comment or testimony here.
 
 163
 Laws passed by Congress
@@ -668,7 +668,7 @@ Counted since the 119th Congress took office on January 3, 2025. A law passes bo
 
 #### Federal rules open for comment
 
-Press Write a comment on any rule and the writer opens with it filled in.
+Press Comment on a rule to write yours. The comment builds as you type, and one button copies it and opens the agency’s comment form.
 
 16 rated significant, of 206 open for comment.
 
@@ -678,7 +678,7 @@ Press Write a comment on any rule and the writer opens with it filled in.
 
 Environmental Protection Agency. Significant
 What it doesOn October 29, 2026, the U.S. Environmental Protection Agency (EPA) proposed a rule titled “Additional Reconsideration Standards of Performance for New, Reconstructed, and Modified Sources and Emissions Guidelines for Existing Sources: Oil and Natural Gas Sector Climate Review.” The EPA announced a public hearing for…
-Comment form Docket Follow this rule
+Follow this rule
 
 - Closes December 22, 2026
 
@@ -686,7 +686,7 @@ Comment form Docket Follow this rule
 
 Food and Nutrition Administration. 83 comments. Significant
 What it doesThe Food and Nutrition Administration (FNA or the Agency), an agency of the U.S. Department of Agriculture (USDA or the Department), is issuing a rule proposing changes to Supplemental Nutrition Assistance Program (SNAP, the Program) regulations to modernize Electronic Benefit Transfer (EBT) technology and align EBT…
-Comment form Docket Follow this rule
+Follow this rule
 
 - Closes December 24, 2026
 
@@ -694,7 +694,7 @@ Comment form Docket Follow this rule
 
 Safety and Environmental Enforcement Bureau. 6 comments. Significant
 What it doesThe Department of the Interior (DOI or Department), through Marine Minerals Administration (MMA), is incorporating by reference a collection of production measurement industry standards and safety industry standards into its regulations governing oil, gas, and sulfur operations on the Outer Continental Shelf (OCS).…
-Comment form Docket Follow this rule
+Follow this rule
 
 - Closes December 30, 2026
 
@@ -702,7 +702,7 @@ Comment form Docket Follow this rule
 
 Coast Guard. 13 comments. Significant
 What it doesThe Coast Guard proposes removing six requirements related to endorsements for the International Convention on Standards of Training, Certification, and Watchkeeping for Seafarers, 1978, as amended, and the Seafarer’s Training, Certification, and Watchkeeping Code. Changes would affect Masters and Officers in Charge…
-Comment form Docket Follow this rule
+Follow this rule
 
 - Closes January 4, 2027
 
@@ -710,7 +710,7 @@ Comment form Docket Follow this rule
 
 Maritime Administration. 5 comments. Significant
 What it doesThis document proposes procedures for the processing of applications for the licensing of deepwater ports. The proposed rule reflects the transfer of deepwater port license application processing management under the Deepwater Port Act from the United States Coast Guard (USCG) to MARAD. Pursuant to the National…
-Comment form Docket Follow this rule
+Follow this rule
 
 - Closes January 4, 2027
 
@@ -718,7 +718,7 @@ Comment form Docket Follow this rule
 
 Pipeline and Hazardous Materials Safety Administration. 12 comments. Significant
 What it doesPHMSA proposes updating its regulations for liquefied natural gas (LNG) facilities to incorporate by reference the most recent industry safety standards and to make other changes to account for more than two decades of improvements and technological advancements. This rulemaking also responds to congressional mandates…
-Comment form Docket Follow this rule
+Follow this rule
 
 - Closes January 4, 2027
 
@@ -726,7 +726,7 @@ Comment form Docket Follow this rule
 
 Food and Nutrition Administration. 12,105 comments. Significant
 What it doesThis rulemaking proposes changes to align Child Nutrition Program requirements with the goals of the Dietary Guidelines for Americans, 2025-2030. Several provisions emphasize providing more whole foods, promoting protein foods, limiting highly processed foods, and simplifying Program requirements in the National…
-Comment form Docket Follow this rule
+Follow this rule
 
 - Closes January 4, 2027
 
@@ -734,7 +734,7 @@ Comment form Docket Follow this rule
 
 Justice Department. 919 comments. Significant
 What it doesThe Department of Justice (“Department”) proposes to amend regulations setting forth national standards for adult prisons and jails, lockups, community confinement facilities, and juvenile facilities that were issued by the Department in 2012 pursuant to the Prison Rape Elimination Act of 2003. The proposed rule would…
-Comment form Docket Follow this rule
+Follow this rule
 
 - Closes January 8, 2027
 
@@ -742,7 +742,6 @@ Comment form Docket Follow this rule
 
 Food and Drug Administration. Significant
 What it doesThe Food and Drug Administration (FDA or we) is extending the comment period for the proposed rule titled “Substances Generally Recognized as Safe” that appeared in the Federal Register of August 11, 2026. We are taking this action after considering requests for an extension to allow interested parties additional time…
-How to comment
 
 - Closes January 19, 2027
 
@@ -750,7 +749,7 @@ How to comment
 
 Pipeline and Hazardous Materials Safety Administration. Significant
 What it doesOn November 3, 2026, PHMSA published a notice of proposed rulemaking (NPRM), titled “Pipeline Safety: Amendments to Liquefied Natural Gas Facilities,” in the Federal Register which proposes updates to regulations for liquefied natural gas (LNG) facilities by incorporating by reference the most recent industry safety…
-Comment form Docket Follow this rule
+Follow this rule
 
 - Closes January 19, 2027
 
@@ -758,7 +757,7 @@ Comment form Docket Follow this rule
 
 Food and Drug Administration. 9 comments. Significant
 What it doesThe Food and Drug Administration (FDA or we) is proposing to issue a regulation finding that N-acetyl-L-cysteine (NAC) is not excluded from the dietary supplement definition in the Federal Food, Drug, and Cosmetic Act (FD&C Act). This action, if finalized, would allow products containing NAC to be lawfully marketed as…
-Comment form Docket Follow this rule
+Follow this rule
 
 - Closes January 25, 2027
 
@@ -766,7 +765,7 @@ Comment form Docket Follow this rule
 
 Employee Benefits Security Administration. 28 comments. Significant
 What it doesIn this proposed rule, the Department of Labor (Department) clarifies the fiduciary duty of loyalty under the Employee Retirement Income Security Act of 1974 (ERISA). The proposed rule affirms that ERISA’s duty of loyalty requires fiduciaries to act with the exclusive purpose of ensuring retirement security and…
-Comment form Docket Follow this rule
+Follow this rule
 
 - Closes January 25, 2027
 
@@ -774,7 +773,6 @@ Comment form Docket Follow this rule
 
 Securities and Exchange Commission. Significant
 What it doesAlthough the consolidated audit trail (the “CAT”) continues to be a necessary regulatory tool, its decentralized governance has presented certain challenges to administering the CAT. To address those shortcomings, the Securities and Exchange Commission (the “Commission” or the “SEC”) proposes to assume direct control…
-How to comment
 
 - Closes January 26, 2027
 
@@ -782,7 +780,7 @@ How to comment
 
 National Highway Traffic Safety Administration. 23 comments. Significant
 What it doesNHTSA proposes to modify Federal Motor Vehicle Safety Standard No. 127; Automatic emergency braking systems for light vehicles. NHTSA proposes to delay the compliance date by two years so that manufacturers have more time to comply with the standard. NHTSA also proposes test procedures for testing the malfunction…
-Comment form Docket Follow this rule
+Follow this rule
 
 - Closes February 2, 2027
 
@@ -790,7 +788,7 @@ Comment form Docket Follow this rule
 
 Food and Drug Administration. 14 comments. Significant
 What it doesThe Food and Drug Administration is proposing to establish requirements for the administrative detention of tobacco products believed to be adulterated or misbranded under the Federal Food, Drug, and Cosmetic Act. This action, if finalized, will allow FDA to detain such products if encountered during inspections of…
-Comment form Docket Follow this rule
+Follow this rule
 
 - Closes February 16, 2027
 
@@ -798,7 +796,6 @@ Comment form Docket Follow this rule
 
 Securities and Exchange Commission. Significant
 What it doesThe Securities and Exchange Commission (“Commission” or “SEC”) proposes to amend the net capital, customer protection, books and records, reporting, notification, and securities count rules for broker-dealers under the Securities Exchange Act of 1934 (“Exchange Act”). The Commission is also proposing an additional…
-How to comment
 
 Closed in the past year
 Significant rules whose comment period closed in the past year, newest first, with the final rule where the agency has published one. For older rules, search every proposed rule since 1994.
@@ -806,7 +803,7 @@ Significant rules whose comment period closed in the past year, newest first, wi
 - Closed December 16, 2026
 Additional Reconsideration Standards of Performance for New, Reconstructed, and Modified Sources and Emissions Guidelines for Existing Sources: Oil and Natural Gas Sector Climate Review
 Environmental Protection Agency. 40,116 comments.
-Awaiting the final ruleDocket Follow this rule
+Awaiting the final ruleFollow this rule
 
 - Closed December 14, 2026
 Investment Company Cross Trading
@@ -836,7 +833,7 @@ Awaiting the final ruleFollow this rule
 - Closed December 9, 2026
 Substances Generally Recognized as Safe
 Food and Drug Administration. 10,592 comments.
-Awaiting the final ruleDocket Follow this rule
+Awaiting the final ruleFollow this rule
 
 - Closed December 7, 2026
 Adviser and Regulated Fund Custody Rules; Crypto Custody Rules
@@ -1515,49 +1512,31 @@ Awaiting the final ruleFollow this rule
 
 The federal list updates every morning from the Federal Register. Last updated December 18, 2026.
 
-#### Your state and your town
+Choose your state above to see its legislature and the bills it is moving.
 
-Your legislature and your state’s agencies write most of the laws and rules you live under, and your city, county, and school district set what you pay in property tax.
+#### Bills in your legislature
 
-##### Your state
-
-Proposed rules
-Choose your state above to see where its agencies publish proposed rules.
-
-The legislature
-Choose your state above to see whether its legislature is in session.
-
-See the bills moving in your legislature Write a comment on a state rule
-
-##### Your town
-
-Your city council, county board, and school board meet in public every month, and most let anyone speak. Take a Seat searches the bodies over your address for the next meetings, the agenda items that spend money or set taxes, how to speak at each, and the board seats open to residents.
-
-Go to Take a Seat
-
-The state register links were checked December 17, 2026. Sessions come every day from Open States, which collects them from every legislature’s own site.
-
-#### Bills moving in your legislature
-
-Every bill your legislature acted on in the past sixty days, newest first. A bill gets its public hearing in committee, and most legislatures take written testimony from anyone who sends it, so the time to speak is before the committee votes.
+A bill gets its hearing in committee, and most committees take written testimony from anyone. Press Testify on a bill to write yours.
 
 Search these bills
 
-Choose your state above to see its bills.
+#### State rules and your town
 
-Bills come every day from Open States, which collects them from every legislature’s own site.
+-
 
-Your comment
+##### Proposed state rules
 
-- Says who you are
+Your state’s agencies publish their proposed rules in one register, and most take written comments before a rule becomes final.
 
-- Gives a number or an example
+-
 
-- Says what you want
+##### Your city, county, and school board
 
-Fill in the form and your comment appears here.
+They meet in public every month and most let anyone speak. Take a Seat finds their next meetings, the agenda items that spend money or set taxes, and the board seats open to residents.
 
-Nothing you type here leaves your device. Comments on federal rules are public, with your name, on Regulations.gov. After you send yours, press Follow this rule on the rule’s listing for an email when the final rule comes out; its preamble is where the agency answers the comments.
+Take a Seat
+
+Bills and sessions come from Open States, which collects them from every legislature’s own site. The state register links were checked December 17, 2026.
 
 #### One tool for each principle
 
@@ -2137,16 +2116,6 @@ Find your representative Find your senators
 Sources
 Checked against the Brennan Center’s list of national emergencies (updated November 5, 2026). Renewals, new declarations, and terminations come in every morning from the Federal Register; last checked December 18, 2026. The law is 50 U.S.C. 1622, and Congressional Research Service report R46567 explains how the House and Senate read the six-month rule. Each title links to the order as it was published. The laws each order invokes come from its own text, the citation counts from the Federal Register every morning, and the votes from the Congressional Record, current to December 18, 2026.
 
-#### Your state’s emergency law
-
-Every state lets its governor declare an emergency, and each sets its own limit on how long the declaration runs and who can end it.
-
-##### Limits on the governor
-
-Choose your state above to see how long a governor’s emergency lasts and who can end it.
-
-State limits condensed from the National Conference of State Legislatures’ survey of emergency powers, updated September 22, 2023, with the later limits in Kentucky and Texas taken from the statutes.
-
 #### One tool for each principle
 
 - Lock It Down Principle I
@@ -2212,67 +2181,13 @@ https://reveresociety.org/permission-slips
 
 Free to Build
 
-Find out what license and insurance your state requires for your work, and start with as little as the law allows.
+Find the license your work needs in your state, and start on your own with as little as the law allows.
 
-#### Licensing in your state
+Choose your state above to see how heavily it licenses work.
 
-How many jobs your state licenses, what a license costs, and whether the state honors one you earned somewhere else.
+#### Look up your license
 
-##### How heavily it licenses
-
-Choose your state above to see how many lower-income jobs it licenses and what those licenses cost.
-
-##### Moving with a license
-
-Choose your state above to see whether it honors a license from another state.
-
-Licensing counts from the Institute for Justice’s License to Work, third edition, with data from 2020 to 2022. License recognition checked every day against the Archbridge Institute’s State Occupational Licensing Index, last on December 18, 2026.
-
-#### Selling food from home
-
-Every state lets people sell some foods made in a home kitchen, and each sets its own limits on what, where, and how much.
-
-##### What your state allows
-
-Choose your state above to see what its cottage food law allows.
-
-Cottage food rules checked every day against Forrager, which keeps each state’s page current, last on December 18, 2026.
-
-#### Insurance the law makes you carry
-
-What your state makes you carry to drive, to hire, or to sell insurance, and the least it allows.
-
-##### Driving
-
-Choose your state above to see its minimums.
-
-##### Hiring
-
-Choose your state above to see what an employer has to carry.
-
-Unemployment insurance
-Every state taxes an employer’s payroll to pay for unemployment benefits, in most states once wages reach $1,500 in a calendar quarter. Find your state’s tax office
-
-Health coverage
-An employer with 50 or more full-time workers, counting part-time hours toward the total, owes the IRS a payment if it offers no coverage and a worker gets subsidized coverage on an exchange.
-
-##### Owning a home
-
-No state requires homeowners insurance. A mortgage lender does, until the loan is paid off.
-
-Flood insurance is the one federal law requires. A home in a special flood hazard area with a loan from a federally regulated or insured lender must carry it, under the Flood Disaster Protection Act of 1973. Look up your flood zone
-
-##### Selling insurance
-
-Selling, soliciting, or negotiating insurance takes a producer license from every state where you do it. That means a license from your home state and a nonresident license from each of the others, often through the National Insurance Producer Registry.
-
-##### Your health insurance
-
-Choose your state above to see whether it fines residents who go without.
-
-##### Licensed trades
-
-Contractors, electricians, plumbers, and many other licensed trades must post a surety bond or carry liability insurance to get or keep the license. The License Finder under Your license shows what each license requires.
+Licensing figures from the Institute for Justice’s License to Work, third edition, with data from 2020 to 2022. License recognition checked every day against the Archbridge Institute’s State Occupational Licensing Index.
 
 #### Starting on your own
 
@@ -2290,6 +2205,14 @@ Where to register in your state
 
 Cities and counties issue their own business licenses and permits, including for work run from home, and zoning decides what work can be done where. The License Finder doesn’t list local permits, so call your city’s business or zoning office before you open and ask what applies to your trade.
 
+##### Selling food you make at home
+
+Every state lets people sell some foods from a home kitchen under a cottage food law, with its own limits on what, where, and how much.
+
+##### When you hire
+
+Every state taxes an employer’s payroll for unemployment insurance, and nearly every state requires workers’ compensation insurance once you have employees.
+
 #### When a license blocks honest work
 
 Licensing laws are made and repealed by state legislatures. Write to your state legislators. Name the license, what it costs in fees and hours of training, and the states that do without it.
@@ -2298,7 +2221,7 @@ Find your legislators Compare the states
 
 The comparison is the Institute for Justice’s study of 102 lower-income jobs, with data from 2020 to 2022.
 
-The License Finder covers state licenses. The insurance minimums are checked twice a day against state-by-state tables kept by Insurance Panda and CarInsurance.com. Rules change, so confirm with the licensing agency or the state insurance department before you plan around one.
+The License Finder covers state licenses. Cottage food rules are checked every day against Forrager, and the workers’ compensation rules twice a day against state-by-state tables. Rules change, so confirm with the licensing agency or the state insurance department before you plan around one.
 
 #### One tool for each principle
 
