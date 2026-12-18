@@ -413,7 +413,7 @@ Power moves when nobody is watching. Most of these steps take an evening.
 
 - Ask for the Record Write a public records request, and the reminder or appeal if they stall. Principle IV
 
-- Permission Slips Find the license, permits, and insurance your work needs, and the least the law allows. Principle V
+- Permission Slips Find the license and insurance your work needs, and the least the law allows. Principle V
 
 #### Where you live
 
@@ -648,14 +648,13 @@ Choose a state to see whether its law lets you make companies delete your data.
 
 Choose a state to see its address confidentiality program.
 
-##### Your address in public records
+##### Your voter record
 
-Voter rolls, property records, and motor vehicle records carry your home address, and states differ on who can keep it off them and how.
+Choose a state to see who can get its voter list and what the law keeps off it.
 
-Find out how with
-ChatGPT Claude Grok
+Your driver’s record falls under federal law. The Driver’s Privacy Protection Act bars a state motor vehicle agency from releasing your name, address, and photo except for the uses it lists, such as law enforcement, insurance, and vehicle recalls, and the agency needs your written consent before it can sell them for marketing.
 
-Privacy laws from the state statutes as of December 2026. Address programs from the Missouri Secretary of State’s national list, checked against the National Association of Secretaries of State’s January 2026 brief.
+Privacy laws from the state statutes as of December 2026. Address programs from the Missouri Secretary of State’s national list, checked against the National Association of Secretaries of State’s January 2026 brief. Voter lists from the National Conference of State Legislatures’ survey of state law, updated June 10, 2026.
 
 #### One tool for each principle
 
@@ -675,7 +674,7 @@ https://reveresociety.org/have-your-say
 
 Consent of the Governed
 
-A federal agency has to take public comments before a proposed rule becomes final. These rules are open now, and the ones that close soonest come first.
+A federal agency has to take public comments before a proposed rule becomes final, and so do most state agencies. Find the rules open now in Washington and in your state, your legislature, and the next meetings in your town.
 
 163
 Laws passed by Congress
@@ -688,6 +687,28 @@ Rules rated significant
 
 Counted since the 119th Congress took office on January 3, 2025. A law passes both houses of Congress and goes to the president. A rule is written by an agency under a law already on the books, and many are routine, such as the hours a drawbridge opens or a repair order for one model of aircraft. The White House rates a rule significant when it is likely to cost $100 million a year or more or raises new questions of policy. A rule binds you the way a statute does, and nobody you elected voted on it.
 
+#### Your state and your town
+
+Your legislature and your state’s agencies write most of the laws and rules you live under, and your city, county, and school board set what you pay in property tax. Choose your state to see where each posts what it plans.
+Your state
+Your city or town
+
+##### Your state
+
+Proposed rules
+Choose a state to see where its agencies publish proposed rules.
+
+Bills and hearings
+A bill gets its public hearing in committee, and most legislatures take written testimony from anyone who sends it. Each legislature posts its committee schedule and how to sign up to speak.
+
+##### Meetings in your town
+
+City councils, county boards, and the boards under them post each agenda a few days before they meet, and most set aside time for anyone to speak. These are the meetings of the next thirty days, with the items that spend money, set taxes and fees, or change zoning first.
+
+City or county
+
+The state register links were checked December 17, 2026. Meetings come every morning from the Legistar and PrimeGov systems that 72 cities and counties use to publish their agendas, so a town that posts them elsewhere isn’t listed yet.
+
 #### How to write a comment that counts
 
 - Say who you are and how the rule affects you.
@@ -698,7 +719,7 @@ Counted since the 119th Congress took office on January 3, 2025. A law passes bo
 
 - Press Follow this rule and sign up on the Federal Register for an email when the final rule comes out. Its preamble is where the agency answers the comments.
 
-#### Open for comment
+#### Federal rules open for comment
 
 16 rated significant, of 206 open for comment.
 
@@ -1545,32 +1566,6 @@ Awaiting the final ruleFollow this rule
 
 The federal list updates every morning from the Federal Register. Last updated December 18, 2026.
 
-#### Your state and your town
-
-Your legislature and your state’s agencies write most of the laws and rules you live under, and your city, county, and school board set what you pay in property tax. Choose your state to see where each posts what it plans.
-Your state
-Your city or town
-
-##### State rules
-
-Choose a state to see where its agencies publish proposed rules.
-
-##### Bills and hearings
-
-A bill gets its public hearing in committee, and most legislatures take written testimony from anyone who sends it.
-
-Find this month’s hearings with
-ChatGPT Claude Grok
-
-##### Your town
-
-Your city council, county board, and school board post each agenda a few days before the meeting, and most set aside time for anyone to speak.
-
-Find the next agendas with
-ChatGPT Claude Grok
-
-The state register links were checked December 17, 2026. The searches run in the assistant you choose, and we never see what you type.
-
 #### One tool for each principle
 
 - Lock It Down Principle I
@@ -1605,6 +1600,23 @@ Declared since 1976
 A president keeps an emergency alive with one notice a year in the Federal Register. Congress can end any of them with a joint resolution that the president signs or that passes over his veto, and the law tells each house to consider that vote every six months. Ask your representative and senators to hold it.
 
 Find your representative Find your senators
+
+#### Your state’s emergency law
+
+Every state lets its governor declare an emergency, and each sets its own limit on how long the declaration runs and who can end it.
+Your state
+
+##### Limits on the governor
+
+Choose a state to see how long a governor’s emergency lasts and who can end it.
+
+##### Federal declarations in your state
+
+When a governor asks, the president can declare a major disaster or an emergency in the state, and FEMA can approve help with a wildfire. Each declaration opens federal money to the counties it names. These are the declarations of the past year and any older ones whose incident FEMA still lists as under way.
+
+Choose a state to see its federal declarations.
+
+State limits condensed from the National Conference of State Legislatures’ survey of emergency powers, updated September 22, 2023, with the later limits in Kentucky and Texas taken from the statutes. Federal declarations come every morning from FEMA’s open data.
 
 #### Reading the ledger
 
@@ -2150,24 +2162,6 @@ Search resolutions on Congress.gov
 Sources
 Checked against the Brennan Center’s list of national emergencies (updated November 5, 2026). Renewals, new declarations, and terminations come in every morning from the Federal Register; last checked December 18, 2026. The law is 50 U.S.C. 1622, and Congressional Research Service report R46567 explains how the House and Senate read the six-month rule. Each title links to the order as it was published. The laws each order invokes come from its own text, the citation counts from the Federal Register every morning, and the votes from the Congressional Record, current to December 18, 2026.
 
-#### Your state’s emergency law
-
-Every state lets its governor declare an emergency, and each sets its own limit on how long the declaration runs and who can end it.
-Your state
-
-##### Limits on the governor
-
-Choose a state to see how long a governor’s emergency lasts and who can end it.
-
-##### Emergencies in force where you live
-
-Governors, counties, and cities declare their own emergencies. Search for the ones in force where you live, what each suspends, and when each runs out.
-
-Find them with
-ChatGPT Claude Grok
-
-State limits condensed from the National Conference of State Legislatures’ survey of emergency powers, updated September 22, 2023, with the later limits in Kentucky and Texas taken from the statutes.
-
 #### One tool for each principle
 
 - Lock It Down Principle I
@@ -2197,7 +2191,7 @@ Open in email
 
 ##### Hold them to the deadline
 
-Most records laws set a deadline for an answer, and the letter above names your state’s. When it passes, choose the reminder at the top of the form. It names the law and the date you sent the request, and asks when the records will come.
+Most records laws set a deadline for an answer, and the letter above names your state’s. When it passes, send the reminder. It names the law and the date you sent the request, and asks when the records will come.
 Every state’s law in full
 
 ##### Get the refusal in writing
@@ -2210,7 +2204,7 @@ If the agency calls the request too broad or too costly, offer a shorter stretch
 
 ##### Appeal the denial
 
-A federal requester has at least ninety days to appeal a denial to the agency, and the National Archives’ Office of Government Information Services mediates disputes at no charge. Many states give you an appeal to the agency’s head, the attorney general, or a records office, and every state lets you take a refusal to court. Choose the appeal at the top of the form for the letter, and the form names where your state sends it.
+A federal requester has at least ninety days to appeal a denial to the agency, and the National Archives’ Office of Government Information Services mediates disputes at no charge. Many states give you an appeal to the agency’s head, the attorney general, or a records office, and every state lets you take a refusal to court. The appeal letter names where your state sends it.
 Office of Government Information Services
 
 Nothing you type here leaves your device. Every records law has exemptions, and agencies may charge for copies. Laws checked November 30, 2026 against the Reporters Committee for Freedom of the Press’s state guides.
@@ -2237,7 +2231,8 @@ Find out what license and insurance your state requires for your work, and start
 
 #### Your state’s rules for your work
 
-How many jobs a state licenses, whether it honors a license from another state, and what it lets you sell from your own kitchen all differ from one state to the next.
+How many jobs a state licenses, whether it honors a license from another state, what it lets you sell from your own kitchen, and the insurance it makes you carry all differ from one state to the next.
+
 Your state
 
 ##### Licensing in your state
@@ -2252,35 +2247,9 @@ Choose a state to see whether it honors a license from another state.
 
 Choose a state to see what its cottage food law allows.
 
-Licensing counts from the Institute for Justice’s License to Work, third edition, with data from 2020 to 2022. License recognition from the Archbridge Institute’s 2026 State Occupational Licensing Index. Cottage food rules from Forrager, which keeps each state’s page current and dates its last update.
-
-#### Starting on your own
-
-##### Get your EIN free from the IRS
-
-An Employer Identification Number is a federal tax ID for your business. It lets you open a business bank account and keeps your Social Security number off invoices and the tax forms you give clients. The IRS issues one online in minutes and never charges for it, so a site that asks for a fee is not the IRS.
-Apply at IRS.gov
-
-##### Register only what you have to
-
-Working under your own legal name needs no business registration. Working under another name, such as Smith Plumbing when your name is John Smith, usually means filing a trade name with your state or county. Forming an LLC or a corporation means filing with your state, paying its fees, and keeping up yearly paperwork. In return the business’s debts stay off your personal savings, except any loan or lease you sign personally, which most banks and landlords ask a new owner to do.
-Where to register in your state
-
-##### Check your city before you open
-
-Cities and counties issue their own business licenses and permits, including for work run from home, and zoning decides what work can be done where. The License Finder doesn’t list local permits, so look up your city’s before you open.
-
-Your city or town
-State
-
-Find your city’s rules with
-ChatGPT Claude Grok
-
 #### Insurance the law makes you carry
 
-Choose a state to see what its law makes you carry to drive, to hire, or to sell insurance, and the least it allows.
-
-State
+What your state makes you carry to drive, to hire, or to sell insurance, and the least it allows.
 
 ##### Driving
 
@@ -2312,7 +2281,25 @@ Choose a state to see whether it fines residents who go without.
 
 ##### Licensed trades
 
-Contractors, electricians, plumbers, and many other licensed trades must post a surety bond or carry liability insurance to get or keep the license. The License Finder above shows what each license requires.
+Contractors, electricians, plumbers, and many other licensed trades must post a surety bond or carry liability insurance to get or keep the license. The License Finder at the top of the page shows what each license requires.
+
+Licensing counts from the Institute for Justice’s License to Work, third edition, with data from 2020 to 2022. License recognition from the Archbridge Institute’s 2026 State Occupational Licensing Index. Cottage food rules from Forrager, which keeps each state’s page current and dates its last update.
+
+#### Starting on your own
+
+##### Get your EIN free from the IRS
+
+An Employer Identification Number is a federal tax ID for your business. It lets you open a business bank account and keeps your Social Security number off invoices and the tax forms you give clients. The IRS issues one online in minutes and never charges for it, so a site that asks for a fee is not the IRS.
+Apply at IRS.gov
+
+##### Register only what you have to
+
+Working under your own legal name needs no business registration. Working under another name, such as Smith Plumbing when your name is John Smith, usually means filing a trade name with your state or county. Forming an LLC or a corporation means filing with your state, paying its fees, and keeping up yearly paperwork. In return the business’s debts stay off your personal savings, except any loan or lease you sign personally, which most banks and landlords ask a new owner to do.
+Where to register in your state
+
+##### Check your city before you open
+
+Cities and counties issue their own business licenses and permits, including for work run from home, and zoning decides what work can be done where. The License Finder doesn’t list local permits, so call your city’s business or zoning office before you open and ask what applies to your trade.
 
 #### When a license blocks honest work
 
@@ -3234,5 +3221,7 @@ If these terms change, the new version goes on this page with a new date at the 
 - [emergencies.json](https://reveresociety.org/data/emergencies.json): Every national emergency declared under the National Emergencies Act that is still in force. Emergencies in Force runs on it.
 - [comments.json](https://reveresociety.org/data/comments.json): The proposed federal rules open for public comment. Have Your Say runs on it.
 - [records.json](https://reveresociety.org/data/records.json): The public records law of each state and of the federal government, with the deadline each sets. Ask for the Record runs on it.
+- [meetings.json](https://reveresociety.org/data/meetings.json): The next thirty days of public meetings for the cities and counties that publish their agendas through Legistar or PrimeGov, with the substantive agenda items. Have Your Say runs on it.
+- [fema.json](https://reveresociety.org/data/fema.json): Federal disaster and emergency declarations by state, from FEMA's open data. Emergencies in Force runs on it.
 - [states.json](https://reveresociety.org/data/states.json): For each state: where it publishes proposed rules, its legislature, its records deadline and appeal, its limits on a governor's emergency, its licensing burden, license recognition, cottage food rules, privacy law, and address confidentiality program. Every tool's state section runs on it.
 - [insurance.json](https://reveresociety.org/data/insurance.json): The insurance each state makes a business carry. Permission Slips runs on it.

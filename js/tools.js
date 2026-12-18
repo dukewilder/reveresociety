@@ -198,6 +198,8 @@
       $('[data-waiver]').hidden = !fed || kind !== 'new';
       $('[data-sent-row]').hidden = kind === 'new';
       f('b-fee').closest('div').hidden = kind !== 'new';
+      $('[data-what-label]').textContent = kind === 'new' ? 'Records you want' : 'Records you asked for';
+      $('[data-examples]').hidden = kind !== 'new';
       var code = f('b-state').value, st = states[code], r = routes[code];
       var dl = fed ? FED : (r && r[0] ? { d: r[0], cite: r[1], n: r[2], u: r[3] } : null);
       var law = fed ? rec.federal.law + ', ' + rec.federal.cite : (st ? st.law + ' (' + st.cite + ')' : '[your state’s public records law]');
@@ -276,6 +278,13 @@
       if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done, function () {}); }
       else { var r = document.createRange(); r.selectNodeContents(letterEl); var s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); done(); }
     });
+    $$('[data-kind-go]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var r = $('input[name="kind"][value="' + b.getAttribute('data-kind-go') + '"]'); r.checked = true; build();
+        builder.closest('.tool-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(function () { f('b-sent').focus({ preventScroll: true }); }, 500);
+      });
+    });
     $('[data-ics]').addEventListener('click', function () {
       if (!dueDate) { return; }
       var ymd = function (d) { return d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2); };
@@ -338,8 +347,6 @@
       part('drive', '<p class="ins-empty">The minimums didn\u2019t load. Reload the page to try again.</p>');
     });
     insPick.addEventListener('change', show);
-    var ps = $('#p-state');
-    if (ps) { ps.addEventListener('change', function () { if (!insPick.value && ps.value) { insPick.value = ps.value; show(); } }); }
   }
   // ------------------------------------------------------------ your state, on every tool
   // One city and state, kept on this device under revere-area, fills in every state picker and city field on the site,
@@ -392,6 +399,10 @@
       if (c === 'AR') { return '<p>Arkansas keeps a victim’s address confidential only on a driver’s license, through its ' + esc(office) + '.</p><p class="area-go">' + link(a.url, 'How to apply') + '</p>'; }
       return '<p>' + esc(s.n) + '’s ' + esc(a.prog) + ', run by the ' + esc(office) + ', gives victims of abuse, stalking, and similar crimes a substitute address to use on public records, so the real one stays off them.</p><p class="area-go">' + link(a.url, 'How to apply') + '</p>';
     },
+    voter: function (s) {
+      return '<div class="ins-cols ins-cols-h"><div><p class="ins-sub">Who can get the voter list</p><p>' + esc(s.voter[0]) + '</p></div>' +
+        '<div><p class="ins-sub">What the law keeps off it</p><p>' + esc(s.voter[1]) + '</p></div></div>';
+    },
     lic: function (s) {
       var l = s.lic;
       return '<p>The Institute for Justice studied 102 lower-income jobs, from barber to locksmith, and ranked every state on how many it licenses and how hard it makes the license.</p>' + table([
@@ -409,9 +420,9 @@
       var f = s.cf, v = function (x) { return x === 'Gray area' ? 'Unsettled' : esc(x); };
       var ship = f.ship === 'Allowed' ? (f.ship_scope === 'Including to other states' ? 'To other states too' : f.ship_scope ? 'Within the state' : 'Allowed') : v(f.ship);
       var fee = function (a, b) { return v(a) + (b && b !== 'Free' ? ', ' + esc(b.replace('About ', 'about ')) : b === 'Free' ? ', no fee' : ''); };
-      return table([['Sales limit', f.limit ? esc(f.limit) : (f.limit_note && f.limit_note.indexOf('Some') >= 0 ? 'None for most foods' : 'None')],
-        ['Permit', fee(f.permit, f.permit_fee)], ['Training', fee(f.training, f.training_fee)], ['Kitchen inspection', v(f.inspection)],
-        ['Sell online', v(f.online)], ['Ship orders', ship], ['Sell in stores', v(f.stores)], ['Foods that need refrigeration', v(f.perishable)]], true) +
+      return '<div class="cf-two"><div><p class="ins-sub">Getting started</p>' + table([['Sales limit', f.limit ? esc(f.limit) : (f.limit_note && f.limit_note.indexOf('Some') >= 0 ? 'None for most foods' : 'None')],
+        ['Permit', fee(f.permit, f.permit_fee)], ['Training', fee(f.training, f.training_fee)], ['Kitchen inspection', v(f.inspection)]], true) +
+        '</div><div><p class="ins-sub">Where and what you can sell</p>' + table([['Sell online', v(f.online)], ['Ship orders', ship], ['Sell in stores', v(f.stores)], ['Foods that need refrigeration', v(f.perishable)]], true) + '</div></div>' +
         '<p class="ins-note">Forrager updated these rules ' + (f.updated ? f.updated.replace(/^(\w+) (\d+), (\d+)$/, '$1 $2, $3') : '') + '. ' + link(s.cfu, 'The full rules for ' + s.n) + '</p>';
     }
   };
@@ -444,73 +455,94 @@
     }
   });
 
-  // searches the reader opens in ChatGPT, Claude, or Grok, built from the city and state beside them
-  var AIS = { chatgpt: 'https://chatgpt.com/?q=', claude: 'https://claude.ai/new?q=', grok: 'https://grok.com/?q=' };
-  var RULES = 'Use official government pages. Check today\'s date and report only what is current. Every item needs a working link to the official page. If you can\'t confirm something, leave it out. Don\'t write "not found" or list what you checked. No opinions on politics or parties. Don\'t narrate your search. Answer in under 350 words, with no tables, written for a phone. Start with the first heading, with no intro line.';
-  var PROMPTS = {
-    'hys-state': function (x) {
-      return 'Search the web and brief me on how to weigh in on new state laws and rules in ' + x.state + (x.city ? '. I live in ' + x.city : '') + '.\n\n' +
-        '**Hearings this month**\nUp to 4 committee hearings of the ' + x.state + ' legislature in the next 30 days on bills about taxes, fees, licensing, property, policing, or spending. For each: the bill number and title linked to its official page, the committee, the date, and one line on what it does. If the legislature is not in session, say when it next meets and link its bill search instead.\n\n' +
-        '**How to testify**\nHow a resident signs up to testify in person, sends written testimony, or registers a position on a bill in ' + x.state + ', with the official link and any deadline before a hearing.\n\n' +
-        '**Rules open for comment**\nUp to 3 proposed rules from ' + x.state + ' agencies with comment periods open now, each with the deadline and a link to comment.\n\n' +
-        '**Who represents you**\nThe official lookup for my state legislators' + (x.city ? ', and the names of mine if you can place ' + x.city + ' in a single district' : '') + '.\n\n' + RULES;
-    },
-    'hys-local': function (x) {
-      return 'Search the web and brief me on the meetings where I can speak up in ' + x.city + ', ' + x.state + '.\n\n' +
-        '**Coming up**\nThe next meeting of my city or town council, my county board, and my school board in the next 30 days, from posted agendas only: date, time, place, and the agenda items that raise taxes or fees, approve contracts or spending, change zoning, or set police policy. [Agenda](link)\n\n' +
-        '**How to speak**\nFor each body, how public comment works: whether I sign up in advance, the deadline, the time limit, and whether I can comment in writing or online.\n\n' +
-        '**Watch the money**\nThe date of the next public hearing on the city, county, or school budget or the property tax rate, if one is posted.\n\n' + RULES;
-    },
-    'em-local': function (x) {
-      return 'Search the web and list every emergency declaration in force today that covers ' + (x.city ? x.city + ', ' + x.state : x.state) + ': from the governor' + (x.city ? ', my county, and my city' : ' and state agencies') + '.\n\n' +
-        'For each one: who declared it and when, what it covers, which laws or rules it suspends or which powers it invokes, when it expires or was last renewed, and a link to the official order. Skip a level of government with no declaration in force, without comment.\n\n' +
-        'End with one line, from the ' + x.state + ' statute, on how the legislature' + (x.city ? ' or the local council' : '') + ' can end an emergency, with the link.\n\n' + RULES;
-    },
-    'ps-city': function (x) {
-      var job = x.job ? 'a ' + x.job.toLowerCase() + ' business' : 'a small business';
-      return 'Search the web and tell me exactly what ' + x.city + ', ' + x.state + ' requires before I can open ' + job + ', including from my home.\n\n' +
-        '**Before your first sale**\nIn order: the city or county business license or registration and its fee, any state license this work needs, the state sales tax permit if I sell taxable goods, and any health or fire permit. One line each with the cost and the official link.\n\n' +
-        '**Working from home**\nWhat the zoning code says about a home business in ' + x.city + ': whether it needs a permit, and the limits on customers, employees, signs, parking, and deliveries. Quote the section number and link it.\n\n' +
-        '**What you can skip**\nAnything a home business of this kind does not need in ' + x.city + ', if an official page says so.\n\n' + RULES;
-    },
-    'lock-records': function (x) {
-      return 'Search the web and tell me how to keep my home address off public records in ' + x.state + '.\n\n' +
-        '**Voter rolls**\nWhether ' + x.state + ' lets a voter keep the home address on the voter list confidential, who qualifies, and the form, with the official link.\n\n' +
-        '**Motor vehicle records**\nWhether the ' + x.state + ' motor vehicle agency sells or shares driver and vehicle records, and how to opt out, with the official link.\n\n' +
-        '**Property records**\nWhether ' + x.state + ' or my county lets a homeowner shield the name or address on property tax and deed records, who qualifies, and how.\n\n' +
-        '**Address confidentiality**\nThe state\'s address confidentiality program, who qualifies, and how to apply.\n\n' + RULES;
-    }
-  };
-  $$('[data-ask]').forEach(function (box) {
-    var scope = box.closest('[data-area-scope]') || document;
-    var key = box.getAttribute('data-ask'), need = box.getAttribute('data-need');
-    var pick = $('[data-area="state"]', scope), city = $('[data-area="city"]', scope);
-    var hint = $('[data-ask-hint]', box), copy = $('[data-ask-copy]', box);
-    var ctx = function () {
-      var c = pick && pick.value ? pick.options[pick.selectedIndex].text : '';
-      var j = key === 'ps-city' && $('#p-job') ? $('#p-job').value.trim() : '';
-      var saved = store('revere-area') || {};
-      return { state: c, city: city ? city.value.replace(/\s+/g, ' ').trim() : (saved.state === (pick && pick.value) ? saved.city || '' : ''), job: j };
+  // ------------------------------------------------------------ federal declarations in your state, from /data/fema.json
+  var femaBox = $('[data-fema]');
+  if (femaBox) {
+    var femaP = null, femaPick = $('[data-area="state"]', femaBox.closest('[data-area-scope]'));
+    var femaRender = function () {
+      femaP = femaP || getJSON('/data/fema.json');
+      femaP.then(function (d) {
+        var u = $('[data-fema-updated]'); if (u) { u.textContent = 'Last updated ' + longDate(d.updated) + '.'; }
+        var c = femaPick.value; if (!c) { return; }
+        var list = d.states[c] || [], name = femaPick.options[femaPick.selectedIndex].text;
+        if (!list.length) { femaBox.innerHTML = '<p>No federal declaration for ' + esc(name) + ' in the past year, and none older is still open.</p>'; return; }
+        femaBox.innerHTML = '<ol class="fm-list">' + list.map(function (x, k) {
+          var when = x.end ? 'Incident ' + longDate(x.begin) + ' to ' + longDate(x.end) : 'Incident began ' + longDate(x.begin) + ' and is still open';
+          var areas = x.areas.length > 6 ? '<details class="fm-areas"><summary>' + x.areas.length + ' counties and areas</summary><p>' + esc(x.areas.join(', ')) + '</p></details>'
+                                          : '<p class="fm-meta">' + esc(x.areas.join(', ')) + '</p>';
+                    return '<li class="fm-row"' + (k >= 6 ? ' hidden data-later="1"' : '') + '><p class="fm-kind">'  + esc(x.type) + ', declared ' + longDate(x.declared) + '</p>' +
+            '<h4><a href="https://www.fema.gov/disaster/' + x.n + '" target="_blank" rel="noopener">' + esc(x.title) + '</a></h4>' +
+            '<p class="fm-meta">' + when + '.' + (x.help.length ? ' ' + esc(x.help.join(', ')) + '.' : '') + '</p>' + areas + '</li>';
+        }).join('') + '</ol>' + (list.length > 6 ? '<p class="more-wrap mt-morewrap"><button type="button" class="btn btn-ghost btn-sm" data-fema-more>Show all ' + list.length + '</button></p>' : '');
+        var more = $('[data-fema-more]', femaBox);
+        if (more) { more.addEventListener('click', function () { $$('[data-later]', femaBox).forEach(function (r) { r.hidden = false; }); more.parentNode.remove(); }); }
+      }).catch(function () { femaBox.innerHTML = '<p class="ins-empty">The declarations didn’t load. Reload the page to try again.</p>'; });
     };
-    var ready = function () { var x = ctx(); return x.state && (need === 'state' || x.city); };
-    var update = function () {
-      var ok = ready();
-      $$('[data-ai]', box).forEach(function (a) {
-        if (ok) { a.href = AIS[a.getAttribute('data-ai')] + encodeURIComponent(PROMPTS[key](ctx())); a.removeAttribute('aria-disabled'); }
-        else { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); }
+    femaPick.addEventListener('change', femaRender);
+  }
+
+  // ------------------------------------------------------------ meetings in your town, from /data/meetings.json
+  var meetBox = $('[data-meetings]');
+  if (meetBox) {
+    var mPick = $('[data-meet-pick]'), mNote = $('[data-meet-note]'), mScope = meetBox.closest('[data-area-scope]');
+    var mState = $('[data-area="state"]', mScope), mCity = $('[data-area="city"]', mScope), M = null, chosen = false;
+    var DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    var dayOf = function (iso) { var p = iso.split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2]); return DAY[d.getDay()] + ', ' + MONTHS[d.getMonth()] + ' ' + d.getDate(); };
+    var norm = function (x) { return (x || '').toLowerCase().replace(/^(city of|town of)\s+/, '').replace(/^saint /, 'st ').replace(/^st\.? /, 'st ').replace(/[^a-z ]/g, '').trim(); };
+    var showPlace = function () {
+      var i = mPick.value; if (i === '') { meetBox.innerHTML = ''; return; }
+      var pl = M.places[+i], today = isoToday();
+      var mins = function (t) { var m = /(\d+):(\d+)\s*([AP])M/i.exec(t || ''); return m ? (+m[1] % 12 + (m[3].toUpperCase() === 'P' ? 12 : 0)) * 60 + +m[2] : 0; };
+      var evs = pl.events.filter(function (e) { return e.d >= today; }).sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : mins(a.t) - mins(b.t); });
+      if (!evs.length) { meetBox.innerHTML = '<p>' + esc(pl.name) + ' has posted no meetings for the next thirty days. <a href="' + esc(pl.home) + '" target="_blank" rel="noopener">See its calendar</a></p>'; return; }
+      meetBox.innerHTML = '<ol class="mt-rows">' + evs.map(function (e, k) {
+        var links = (e.agenda ? '<a href="' + esc(e.agenda) + '" target="_blank" rel="noopener">Agenda</a>' : '') + (e.page ? '<a href="' + esc(e.page) + '" target="_blank" rel="noopener">Meeting page</a>' : '');
+        var items = '';
+        if (e.items && e.items.length) {
+          var money = e.items.filter(function (it) { return it[0]; }).length;
+          items = '<details class="mt-items"><summary>' + (e.n || e.items.length) + (e.n === 1 ? ' item' : ' items') + ' on the agenda' + (money ? ', ' + money + ' on money, taxes, contracts, or zoning' : '') + '</summary><ul>' +
+            e.items.map(function (it) { return '<li' + (it[0] ? ' class="mt-flag"' : '') + '>' + (it[1] ? '<span class="mt-num">' + esc(it[1]) + '</span>' : '') + esc(it[2]) + (it[3] ? ' <span class="mt-type">' + esc(it[3]) + '</span>' : '') + '</li>'; }).join('') +
+            (e.n > e.items.length ? '<li class="mt-more">The full agenda has ' + (e.n - e.items.length) + ' more.</li>' : '') + '</ul></details>';
+        }
+                return '<li class="mt-row' + (e.x ? ' is-x' : '') + (k >= 6 ? ' mt-later" hidden data-later="1' : '') + '"><p class="mt-when">'  + dayOf(e.d) + (e.t ? ', ' + esc(e.t) : '') + (e.x ? ' <span class="mt-x">Cancelled</span>' : '') + '</p>' +
+          '<h4>' + esc(e.body) + '</h4>' + (e.loc ? '<p class="mt-loc">' + esc(e.loc) + '</p>' : '') + (links ? '<p class="mt-links">' + links + '</p>' : '') + items + '</li>';
+      }).join('') + '</ol>' + (evs.length > 6 ? '<p class="more-wrap mt-morewrap"><button type="button" class="btn btn-ghost btn-sm" data-meet-more>Show all ' + evs.length + ' meetings</button></p>' : '');
+      var more = $('[data-meet-more]', meetBox);
+      if (more) { more.addEventListener('click', function () { $$('[data-later]', meetBox).forEach(function (r) { r.hidden = false; }); more.parentNode.remove(); }); }
+    };
+    var match = function () {
+      if (!M || chosen) { return; }
+      var st = mState.value, city = norm(mCity && mCity.value), hit = '', county = '';
+      M.places.forEach(function (p, i) {
+        if (p.st !== st) { return; }
+        if (p.kind === 'city' && city && norm(p.name) === city) { hit = String(i); }
+        if (p.kind === 'county' && city && (M.towns[p.st + '|' + p.name] || []).some(function (t) { return norm(t) === city; })) { county = String(i); }
       });
-      copy.disabled = !ok;
-      if (ok) { hint.hidden = true; }
+      var inState = M.places.filter(function (p) { return p.st === st; }).length;
+      mPick.value = hit || county || '';
+      mNote.hidden = !(st && !hit);
+      if (st && !hit) {
+        var cityName = mCity && mCity.value.trim();
+        mNote.textContent = county ? 'Your town isn’t listed on its own, so this is your county.'
+          : (cityName ? cityName + ' isn’t in the list yet. ' : '') + (inState ? inState + (inState === 1 ? ' place' : ' places') + ' in ' + mState.options[mState.selectedIndex].text + ' ' + (inState === 1 ? 'is' : 'are') + ' in the list.' : 'No place in ' + mState.options[mState.selectedIndex].text + ' is in the list yet.');
+      }
+      showPlace();
     };
-    [pick, city, $('#p-job')].forEach(function (el) { if (el) { el.addEventListener('input', update); el.addEventListener('change', update); } });
-    $$('[data-ai]', box).forEach(function (a) { a.addEventListener('click', function (e) { if (!ready()) { e.preventDefault(); hint.hidden = false; } }); });
-    copy.addEventListener('click', function () {
-      if (!ready()) { return; }
-      var done = function () { copy.textContent = 'Copied'; setTimeout(function () { copy.textContent = 'Copy the prompt'; }, 2000); };
-      if (navigator.clipboard) { navigator.clipboard.writeText(PROMPTS[key](ctx())).then(done, function () {}); }
-    });
-    update();
-  });
+    getJSON('/data/meetings.json').then(function (d) {
+      M = d;
+      var u = $('[data-meet-updated]'); if (u) { u.textContent = 'Last updated ' + longDate(d.updated) + '.'; }
+      var groups = {};
+      d.places.forEach(function (p, i) { (groups[p.st] = groups[p.st] || []).push([p.name, i]); });
+      var names = {}; $$('option', mState).forEach(function (o) { names[o.value] = o.textContent; });
+      mPick.innerHTML = '<option value="">Choose a city or county</option>' + Object.keys(groups).sort(function (a, b) { return names[a] < names[b] ? -1 : 1; }).map(function (st) {
+        return '<optgroup label="' + esc(names[st]) + '">' + groups[st].map(function (x) { return '<option value="' + x[1] + '">' + esc(x[0]) + '</option>'; }).join('') + '</optgroup>';
+      }).join('');
+      match();
+    }).catch(function () { meetBox.innerHTML = '<p class="ins-empty">The meetings didn’t load. Reload the page to try again.</p>'; });
+    mPick.addEventListener('change', function () { chosen = mPick.value !== ''; mNote.hidden = true; showPlace(); });
+    mState.addEventListener('change', function () { chosen = false; match(); });
+    if (mCity) { mCity.addEventListener('input', function () { chosen = false; match(); }); }
+  }
 
   // fill every picker from the saved area, then keep them in step
   var fields = $$('[data-area]');
@@ -533,7 +565,8 @@
     syncing = true;
     fields.forEach(function (el) {
       var v = saved[el.getAttribute('data-area')];
-      if (v && !el.value) { el.value = v; if (el.value) { fire(el); } }
+      if (v && !el.value) { el.value = v; }
+      if (el.value) { fire(el); }
     });
     syncing = false;
   }

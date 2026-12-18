@@ -635,10 +635,6 @@ legend.label{padding:0}
 .area-picks-in{margin-top:18px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);max-width:560px}
 .area-go{margin-top:12px}
 .area-go a{color:var(--parchment);text-decoration:underline;text-decoration-color:var(--lantern);text-underline-offset:4px}
-.ask{margin-top:22px}
-.ask .seat-actions{margin-top:10px}
-.ask .seat-actions .btn[aria-disabled="true"]{opacity:.4;cursor:not-allowed}
-.ask-foot{margin-top:12px;font-size:var(--fs-small)!important;line-height:1.6!important;color:var(--silver)!important}
 .ins-table.ins-table-sm td{font-family:var(--text);font-size:16.5px;line-height:1.4;white-space:normal;color:var(--parchment)}
 .ins-table.ins-table-sm th,.ins-table.ins-table-sm td{padding:9px 0}
 .ins-card .ins-table+p{margin-top:14px}
@@ -648,7 +644,34 @@ legend.label{padding:0}
 .b-due{margin-top:16px;font-size:var(--fs-small);line-height:1.65;color:var(--parchment)}
 .b-due .linkish{margin-top:6px;font-size:var(--fs-small)}
 .b-date{max-width:240px}
-@media (max-width:860px){.area-picks,.area-picks-in{grid-template-columns:1fr}}
+/* federal declarations and town meetings, inside the state bands */
+.fm-list,.mt-rows{list-style:none;margin-top:18px}
+.fm-row,.mt-row{padding:18px 0;border-top:1px solid var(--rule-soft)}
+.fm-kind,.mt-when{font-size:var(--fs-small)!important;color:var(--silver)!important;letter-spacing:.02em}
+.fm-row h4,.mt-row h4{font-family:var(--text);font-weight:400;font-size:19px;line-height:1.4;margin-top:4px;color:var(--parchment)}
+.fm-row h4 a{color:var(--parchment);text-decoration:underline;text-decoration-color:var(--lantern);text-underline-offset:4px}
+.fm-meta,.mt-loc{margin-top:4px;font-size:16px!important;line-height:1.55!important}
+.fm-areas,.mt-items{margin-top:8px}
+.fm-areas summary,.mt-items summary{cursor:pointer;font-size:var(--fs-small);color:var(--text-soft);width:max-content;max-width:100%}
+.fm-areas p{margin-top:6px;font-size:16px!important}
+.mt-pick{max-width:420px;margin-top:20px}
+.mt-note{margin-top:14px;font-size:var(--fs-small)!important;color:var(--silver)!important}
+.mt-links{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:var(--fs-small)!important}
+.mt-links a{color:var(--parchment);text-decoration:underline;text-decoration-color:var(--lantern);text-underline-offset:4px}
+.mt-items ul{list-style:none;margin-top:6px}
+.mt-items li{padding:9px 0 9px 0;border-top:1px solid var(--rule-soft);font-size:16px;line-height:1.55;color:var(--text-soft)}
+.mt-items li.mt-flag{color:var(--parchment)}
+.mt-num{display:inline-block;min-width:3.2em;color:var(--silver);font-variant-numeric:tabular-nums}
+.mt-type{color:var(--silver);font-size:14px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.mt-more{color:var(--silver)!important}
+.mt-x{display:inline-block;margin-left:8px;padding:0 8px;border:1px solid var(--rule);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.mt-row.is-x h4{color:var(--silver);text-decoration:line-through}
+.band-sub{margin-top:80px;padding-top:56px;border-top:1px solid var(--rule)}
+.cf-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.cf-two .ins-table{margin-top:4px}
+.b-radios{align-items:start}
+.b-radios fieldset{margin:0}
+@media (max-width:860px){.area-picks,.area-picks-in,.cf-two{grid-template-columns:1fr}.cf-two>div+div{margin-top:22px}.band-sub{margin-top:56px;padding-top:44px}}
 @media (max-width:860px){.ins-grid,.ins-cols,.ins-cols2,.ins-cols-h{grid-template-columns:1fr}.ins-cols-h{gap:22px}.ins-cols2>div+div{margin-top:10px}.ins-card{padding:24px 22px 26px}.ins-table td{font-size:22px}}
 .pushback{border:1px solid var(--rule);padding:32px 36px}
 /* tool callouts on principle pages and the take action tiles */
@@ -1756,3 +1779,6 @@ a.shop-card{text-decoration:none}
   .mc-lamp{width:62px;height:80px}
   .mc-keyline{margin-top:14px;font-size:15px}
 }
+.tool-form{scroll-margin-top:96px}
+.mt-morewrap{margin-top:18px;text-align:left}
+@media (max-width:600px){.callout .actions .btn{width:100%;padding:0 12px;letter-spacing:.14em;text-indent:.14em}}
