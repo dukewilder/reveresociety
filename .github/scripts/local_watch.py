@@ -1,101 +1,22 @@
-"""Refreshes the local data behind the tools' state and town sections. Runs with refresh.py on GitHub, standard library only.
+"""Refreshes the FEMA data behind Emergencies in Force. Runs with refresh.py on GitHub, standard library only.
 
 Writes, relative to the site root:
-  data/meetings.json  the next 30 days of public meetings for the cities and counties whose clerks publish them through
-                      Legistar or PrimeGov, with each agenda and, for Legistar, the substantive items on it
-  data/fema.json      federal disaster and emergency declarations by state: every incident still open, and every
-                      declaration of the past year (OpenFEMA)
+  data/fema.json  federal disaster and emergency declarations by state: every declaration of the past year, and every
+                  incident still open that was declared in the past two years (OpenFEMA)
+  data/bills/XX.json  for each state and D.C., the bills with an action in the past 60 days, newest first (Open States),
+                  and data/bills/index.json with each legislature's sessions. Needs OPENSTATES_API_KEY, a repository
+                  secret. Open States allows about ten requests a minute and 250 a day, so each run refreshes the states
+                  whose files are oldest until it has spent BUDGET (110) requests; two runs a day refresh every state
+                  at least every day and a half.
 
-The place list was built December 17, 2026 by testing every U.S. city over 100,000 people and every county over 500,000
-against both systems' public APIs and keeping those with current meetings; each Legistar site was matched to its city by
-the name it gives itself. Add a place by adding a line to PLACES."""
-import json, os, re, sys, time, urllib.parse, urllib.request, concurrent.futures as cf
+Town meetings were tried here on December 17, 2026 and dropped the same night: Legistar and PrimeGov reach only 72 cities
+and counties, and every tool has to work for a reader in any state and any town (Dylan, December 18, 2026)."""
+import json, os, re, sys, time, urllib.parse, urllib.request
 from datetime import date, datetime, timedelta, timezone
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DATA = os.path.join(ROOT, "data")
-# Legistar's API sits behind Akamai, which turns away a bare script; it answers a browser's user agent
-BROWSER = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
-           "Accept": "application/json"}
 UA = {"User-Agent": "reveresociety.org data refresh (contact@reveresociety.org)"}
-# state, name, city or county, system, the system's name for it
-PLACES = [["AZ", "Mesa", "city", "legistar", "mesa"],
-    ["AZ", "Phoenix", "city", "legistar", "phoenix"],
-    ["CA", "Costa Mesa", "city", "legistar", "costamesa"],
-    ["CA", "Fontana", "city", "legistar", "fontana"],
-    ["CA", "Fresno", "city", "legistar", "fresno"],
-    ["CA", "Fresno County", "county", "legistar", "fresnocounty"],
-    ["CA", "Fullerton", "city", "legistar", "fullerton"],
-    ["CA", "Hayward", "city", "legistar", "hayward"],
-    ["CA", "Hesperia", "city", "legistar", "hesperia"],
-    ["CA", "Huntington Beach", "city", "legistar", "huntingtonbeach"],
-    ["CA", "Long Beach", "city", "primegov", "longbeach"],
-    ["CA", "Menifee", "city", "primegov", "cityofmenifee"],
-    ["CA", "Murrieta", "city", "legistar", "murrieta"],
-    ["CA", "Oakland", "city", "legistar", "oakland"],
-    ["CA", "Pomona", "city", "legistar", "pomona"],
-    ["CA", "Rancho Cucamonga", "city", "primegov", "ranchocucamonga"],
-    ["CA", "Rialto", "city", "legistar", "rialto"],
-    ["CA", "Sacramento", "city", "legistar", "sacramento"],
-    ["CA", "Salinas", "city", "legistar", "salinas"],
-    ["CA", "San Bernardino County", "county", "legistar", "sanbernardino"],
-    ["CA", "San Jose", "city", "legistar", "sanjose"],
-    ["CA", "San Mateo", "city", "primegov", "sanmateo"],
-    ["CA", "San Mateo County", "county", "legistar", "sanmateocounty"],
-    ["CA", "Santa Clara", "city", "legistar", "santaclara"],
-    ["CA", "Santa Clara County", "county", "primegov", "santaclaracounty"],
-    ["CA", "Stockton", "city", "legistar", "stockton"],
-    ["CA", "Visalia", "city", "legistar", "visalia"],
-    ["CO", "Colorado Springs", "city", "legistar", "coloradosprings"],
-    ["CO", "Denver", "city", "legistar", "denver"],
-    ["CO", "Douglas County", "county", "legistar", "douglascounty"],
-    ["FL", "Clearwater", "city", "legistar", "clearwater"],
-    ["FL", "Deltona", "city", "legistar", "deltona"],
-    ["FL", "Fort Lauderdale", "city", "legistar", "fortlauderdale"],
-    ["FL", "Hillsborough County", "county", "legistar", "hillsboroughcounty"],
-    ["FL", "Miramar", "city", "legistar", "miramar"],
-    ["FL", "Palm Coast", "city", "primegov", "palmcoast"],
-    ["ID", "Nampa", "city", "primegov", "nampa"],
-    ["IL", "Joliet", "city", "legistar", "joliet"],
-    ["IL", "Naperville", "city", "legistar", "naperville"],
-    ["MA", "Boston", "city", "legistar", "boston"],
-    ["MD", "Baltimore", "city", "legistar", "baltimore"],
-    ["MN", "Saint Paul", "city", "legistar", "stpaul"],
-    ["MO", "Kansas City", "city", "legistar", "kansascity"],
-    ["NJ", "Newark", "city", "legistar", "newark"],
-    ["NV", "Las Vegas", "city", "primegov", "lasvegas"],
-    ["NV", "North Las Vegas", "city", "primegov", "cityofnorthlasvegas"],
-    ["NV", "Reno", "city", "primegov", "reno"],
-    ["OH", "Columbus", "city", "legistar", "columbus"],
-    ["OH", "Toledo", "city", "legistar", "toledo"],
-    ["OK", "Oklahoma County", "county", "legistar", "oklahomacounty"],
-    ["OR", "Salem", "city", "legistar", "salem"],
-    ["PA", "Pittsburgh", "city", "legistar", "pittsburgh"],
-    ["TN", "Nashville", "city", "legistar", "nashville"],
-    ["TX", "Corpus Christi", "city", "legistar", "corpuschristi"],
-    ["TX", "Killeen", "city", "legistar", "killeen"],
-    ["TX", "League City", "city", "legistar", "leaguecity"],
-    ["TX", "McKinney", "city", "legistar", "mckinney"],
-    ["TX", "Mesquite", "city", "legistar", "mesquite"],
-    ["TX", "New Braunfels", "city", "legistar", "newbraunfels"],
-    ["TX", "Plano", "city", "legistar", "plano"],
-    ["TX", "Round Rock", "city", "legistar", "roundrock"],
-    ["TX", "San Antonio", "city", "primegov", "sanantonio"],
-    ["UT", "West Jordan", "city", "primegov", "westjordan"],
-    ["VA", "Alexandria", "city", "legistar", "alexandria"],
-    ["VA", "Hampton", "city", "legistar", "hampton"],
-    ["WA", "Bellevue", "city", "legistar", "bellevue"],
-    ["WA", "King County", "county", "legistar", "kingcounty"],
-    ["WA", "Renton", "city", "primegov", "renton"],
-    ["WA", "Seattle", "city", "legistar", "seattle"],
-    ["WI", "Madison", "city", "legistar", "madison"],
-    ["WI", "Milwaukee", "city", "legistar", "milwaukee"],
-    ["WI", "Milwaukee County", "county", "legistar", "milwaukeecounty"]]
-# the incorporated towns inside each county listed above (Census Bureau, 2024 estimates), so a reader in a town is shown
-# the county's meetings too
-COUNTY_TOWNS = {"CA|Fresno County": ["Clovis", "Coalinga", "Firebaugh", "Fowler", "Fresno", "Huron", "Kerman", "Kingsburg", "Mendota", "Orange Cove", "Parlier", "Reedley", "San Joaquin", "Sanger", "Selma"], "CA|San Bernardino County": ["Adelanto", "Apple Valley", "Barstow", "Big Bear Lake", "Chino", "Chino Hills", "Colton", "Fontana", "Grand Terrace", "Hesperia", "Highland", "Loma Linda", "Montclair", "Needles", "Ontario", "Rancho Cucamonga", "Redlands", "Rialto", "San Bernardino", "Twentynine Palms", "Upland", "Victorville", "Yucaipa", "Yucca Valley"], "CA|San Mateo County": ["Atherton", "Belmont", "Brisbane", "Burlingame", "Colma", "Daly City", "East Palo Alto", "Foster City", "Half Moon Bay", "Hillsborough", "Menlo Park", "Millbrae", "Pacifica", "Portola Valley", "Redwood City", "San Bruno", "San Carlos", "San Mateo", "South San Francisco", "Woodside"], "CA|Santa Clara County": ["Campbell", "Cupertino", "Gilroy", "Los Altos", "Los Altos Hills", "Los Gatos", "Milpitas", "Monte Sereno", "Morgan Hill", "Mountain View", "Palo Alto", "San Jose", "Santa Clara", "Saratoga", "Sunnyvale"], "CO|Douglas County": ["Aurora", "Castle Pines", "Castle Rock", "Larkspur", "Littleton", "Lone Tree", "Parker"], "FL|Hillsborough County": ["Plant City", "Tampa", "Temple Terrace"], "OK|Oklahoma County": ["Arcadia", "Bethany", "Choctaw", "Del City", "Edmond", "Forest Park", "Harrah", "Jones", "Lake Aluma", "Luther", "Midwest City", "Nichols Hills", "Nicoma Park", "Oklahoma City", "Smith Village", "Spencer", "The Village", "Valley Brook", "Warr Acres", "Woodlawn Park"], "WA|King County": ["Algona", "Auburn", "Beaux Arts Village", "Bellevue", "Black Diamond", "Bothell", "Burien", "Carnation", "Clyde Hill", "Covington", "Des Moines", "Duvall", "Enumclaw", "Federal Way", "Hunts Point", "Issaquah", "Kenmore", "Kent", "Kirkland", "Lake Forest Park", "Maple Valley", "Medina", "Mercer Island", "Milton", "Newcastle", "Normandy Park", "North Bend", "Pacific", "Redmond", "Renton", "Sammamish", "SeaTac", "Seattle", "Shoreline", "Skykomish", "Snoqualmie", "Tukwila", "Woodinville", "Yarrow Point"], "WI|Milwaukee County": ["Bayside", "Brown Deer", "Cudahy", "Fox Point", "Franklin", "Glendale", "Greendale", "Greenfield", "Hales Corners", "Milwaukee", "Oak Creek", "River Hills", "Shorewood", "South Milwaukee", "St. Francis", "Wauwatosa", "West Allis", "West Milwaukee", "Whitefish Bay"]}
-FLAG = re.compile(r"\b(tax|taxes|fee|fees|budget|bond|levy|rate|rates|contract|agreement|purchase|zoning|rezon\w*|annex\w*|ordinance|police|million|appropriat\w*|assessment|incentive|abatement|eminent|condemn\w*|dollars?)", re.I)
-SKIP = re.compile(r"^(call (meeting )?to order|roll call|pledge|invocation|adjourn|approval of (the )?(agenda|minutes)|minutes|public comment|citizen communication|consent agenda|presentations?|proclamations?|executive session|closed session)\b", re.I)
 
 
 def get(url, headers=UA, raw=False, tries=3):
@@ -111,77 +32,11 @@ def get(url, headers=UA, raw=False, tries=3):
 
 
 def save(name, obj):
+    if "/" in name:
+        os.makedirs(os.path.join(DATA, os.path.dirname(name)), exist_ok=True)
     os.makedirs(DATA, exist_ok=True)
     open(os.path.join(DATA, name), "w").write(json.dumps(obj, ensure_ascii=False, separators=(",", ":")) + "\n")
     print("saved", name)
-
-
-def clock(t):
-    """Legistar and PrimeGov both give times like 9:30 AM; keep them as given, minus a leading zero."""
-    return re.sub(r"^0", "", (t or "").strip()) or None
-
-
-def legistar(slug):
-    today = date.today()
-    q = urllib.parse.quote(f"EventDate ge datetime'{today}' and EventDate lt datetime'{today + timedelta(days=30)}'")
-    evs = get(f"https://webapi.legistar.com/v1/{slug}/events?$filter={q}&$orderby=EventDate", BROWSER)
-    out = []
-    for e in evs:
-        status = (e.get("EventAgendaStatusName") or "").strip()
-        ev = {"d": e["EventDate"][:10], "t": clock(e.get("EventTime")), "body": (e.get("EventBodyName") or "").strip(),
-              "loc": (e.get("EventLocation") or "").strip()[:140], "agenda": e.get("EventAgendaFile"),
-              "page": e.get("EventInSiteURL"), "x": "cancelled" in status.lower(), "items": []}
-        if not ev["x"]:
-            try:
-                time.sleep(0.4)
-                items = get(f"https://webapi.legistar.com/v1/{slug}/events/{e['EventId']}/eventitems?AgendaNote=0&MinutesNote=0&Attachments=0", BROWSER)
-                keep = []
-                for i in items:
-                    title = re.sub(r"\s+", " ", (i.get("EventItemTitle") or "")).strip()
-                    if len(title) < 25 or SKIP.match(title) or title.endswith(":"):
-                        continue
-                    keep.append([bool(FLAG.search(title)), (i.get("EventItemAgendaNumber") or "").strip(),
-                                 title[:260] + ("…" if len(title) > 260 else ""), (i.get("EventItemMatterType") or "").strip()])
-                keep.sort(key=lambda k: not k[0])
-                ev["items"] = [[int(k[0])] + k[1:] for k in keep[:12]]
-                ev["n"] = len(keep)
-            except Exception as err:
-                print(" items failed", slug, e["EventId"], err)
-        out.append(ev)
-    return out, f"https://{slug}.legistar.com/Calendar.aspx"
-
-
-def primegov(slug):
-    base = f"https://{slug}.primegov.com"
-    out = []
-    for m in get(f"{base}/api/v2/PublicPortal/ListUpcomingMeetings", BROWSER):
-        d = (m.get("dateTime") or "")[:10]
-        if not d or d < date.today().isoformat() or d >= (date.today() + timedelta(days=30)).isoformat():
-            continue
-        docs = m.get("documentList") or []
-        html = next((x for x in docs if x.get("compileOutputType") == 3), None)
-        pdf = next((x for x in docs if x.get("compileOutputType") == 1 and "agenda" in (x.get("templateName") or "").lower()), None)
-        out.append({"d": d, "t": clock(m.get("time")), "body": (m.get("title") or "").strip(), "loc": (m.get("location") or "").strip()[:140],
-                    "agenda": f"{base}/Public/CompiledDocument?meetingTemplateId={pdf['templateId']}&compileOutputType=1" if pdf else None,
-                    "page": f"{base}/Portal/Meeting?meetingTemplateId={html['templateId']}" if html else None, "x": False, "items": []})
-    return sorted(out, key=lambda e: (e["d"], e["t"] or "")), f"{base}/public/portal"
-
-
-def meetings():
-    def one(p):
-        st, name, kind, system, slug = p
-        try:
-            evs, home = (legistar if system == "legistar" else primegov)(slug)
-            return {"st": st, "name": name, "kind": kind, "src": system, "home": home, "events": evs}
-        except Exception as err:
-            print(" failed", name, err)
-            return None
-    with cf.ThreadPoolExecutor(3) as ex:
-        res = [r for r in ex.map(one, PLACES) if r]
-    if len(res) < len(PLACES) * 0.6:
-        raise RuntimeError(f"only {len(res)} of {len(PLACES)} places answered; keeping the last file")
-    save("meetings.json", {"updated": datetime.now(timezone.utc).isoformat(timespec="minutes"), "places": res, "towns": COUNTY_TOWNS})
-    return sum(len(r["events"]) for r in res)
 
 
 KIND = {"DR": "Major disaster", "EM": "Emergency", "FM": "Fire management"}
@@ -225,8 +80,94 @@ def fema():
     return len(by)
 
 
+
+OS = "https://v3.openstates.org"
+STATES = "al ak az ar ca co ct de dc fl ga hi id il in ia ks ky la me md ma mi mn ms mo mt ne nv nh nj nm ny nc nd oh ok or pa ri sc sd tn tx ut vt va wa wv wi wy".split()
+BUDGET = int(os.environ.get("OPENSTATES_BUDGET", "110"))   # Open States allows 250 requests a day; two runs spend 220
+PAGES = 3   # twenty bills a page, so up to sixty bills a state
+
+
+def os_get(path, params, key):
+    q = urllib.parse.urlencode({**params, "apikey": key}, doseq=True)
+    for attempt in range(5):
+        try:
+            time.sleep(6.5)   # under ten a minute
+            return get(f"{OS}{path}?{q}", tries=1)
+        except Exception as e:
+            if "429" in str(e) or "502" in str(e) or "503" in str(e):
+                time.sleep(30 * (attempt + 1))
+                continue
+            raise
+    raise RuntimeError("Open States kept refusing")
+
+
+def bills():
+    key = os.environ.get("OPENSTATES_API_KEY")
+    if not key:
+        return "skipped: no OPENSTATES_API_KEY"
+    ipath = os.path.join(DATA, "bills", "index.json")
+    index = json.load(open(ipath)) if os.path.exists(ipath) else {"states": {}}
+    spent = 0
+    if not index.get("sessions_checked") or index["sessions_checked"] < date.today().isoformat():
+        sessions = {}
+        for page in (1, 2):
+            res = os_get("/jurisdictions", {"classification": "state", "per_page": 52, "page": page, "include": "legislative_sessions"}, key)
+            spent += 1
+            for j in res["results"]:
+                m = re.search(r"/(?:state|district):(\w\w)/", j["id"])
+                if m and m.group(1) in STATES:
+                    sessions[m.group(1)] = [[x["name"], x.get("start_date") or "", x.get("end_date") or ""]
+                                            for x in j.get("legislative_sessions", []) if (x.get("start_date") or "") >= "2024"]
+            if res["pagination"]["max_page"] <= page:
+                break
+        index["sessions"] = sessions
+        index["sessions_checked"] = date.today().isoformat()
+    today = date.today().isoformat()
+    since = (date.today() - timedelta(days=60)).isoformat()
+    order = sorted(STATES, key=lambda s: index["states"].get(s, ""))
+    done = []
+    for st in order:
+        if spent + PAGES > BUDGET:
+            break
+        jur = "ocd-jurisdiction/country:us/district:dc/government" if st == "dc" else f"ocd-jurisdiction/country:us/state:{st}/government"
+        out, recent = [], True
+        for page in range(1, PAGES + 1):
+            params = {"jurisdiction": jur, "sort": "latest_action_desc", "per_page": 20, "page": page}
+            if recent:
+                params["action_since"] = since
+            res = os_get("/bills", params, key)
+            spent += 1
+            for b in res["results"]:
+                kinds = b.get("classification") or []
+                if not any(k in ("bill", "constitutional amendment", "joint resolution") for k in kinds):
+                    continue   # memorials and ceremonial resolutions
+                d = (b.get("latest_action_date") or "")[:10]
+                if not d or d > today:
+                    continue   # a future effective date is not an action
+                out.append([b["identifier"], re.sub(r"\s+", " ", b["title"]).strip()[:300], d,
+                            (b.get("latest_action_description") or "").strip()[:160], (b.get("latest_passage_date") or "")[:10],
+                            [x.title() for x in (b.get("subject") or [])][:4], b["openstates_url"]])
+            if page >= res["pagination"]["max_page"]:
+                break
+        if not out and spent < BUDGET:
+            # out of session with nothing moving: show the latest bills the legislature acted on, whenever that was
+            recent = False
+            res = os_get("/bills", {"jurisdiction": jur, "sort": "latest_action_desc", "per_page": 20, "page": 1}, key)
+            spent += 1
+            for b in res["results"]:
+                d = (b.get("latest_action_date") or "")[:10]
+                if d and d <= today and any(k in ("bill", "constitutional amendment", "joint resolution") for k in (b.get("classification") or [])):
+                    out.append([b["identifier"], re.sub(r"\s+", " ", b["title"]).strip()[:300], d, (b.get("latest_action_description") or "").strip()[:160],
+                                (b.get("latest_passage_date") or "")[:10], [x.title() for x in (b.get("subject") or [])][:4], b["openstates_url"]])
+        save(f"bills/{st}.json", {"updated": datetime.now(timezone.utc).isoformat(timespec="minutes"), "since": since if recent else None, "bills": out})
+        index["states"][st] = datetime.now(timezone.utc).isoformat(timespec="minutes")
+        done.append(st)
+    save("bills/index.json", index)
+    return f"{len(done)} states, {spent} requests"
+
+
 if __name__ == "__main__":
-    for name, fn in (("fema", fema), ("meetings", meetings)):
+    for name, fn in (("fema", fema), ("bills", bills)):
         try:
             print(name, fn())
         except Exception as e:

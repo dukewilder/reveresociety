@@ -407,7 +407,7 @@ Power moves when nobody is watching. Most of these steps take an evening.
 
 - Lock It Down Ten steps that protect your identity, money, and privacy, and your state’s own. Principle I
 
-- Have Your Say Comment on federal and state rules, and speak at your town’s meetings. Principle II
+- Have Your Say Comment on federal and state rules before they become final. Principle II
 
 - Emergencies in Force Every national emergency still in force, your state’s emergency law, and how to end them. Principle III
 
@@ -443,7 +443,7 @@ Primaries decide who is on the ballot in November, local elections decide who go
 
 #### The Posts
 
-A member can keep watch on any of these six bodies of power, and each one asks about an hour a month. Many of them also appoint residents to their boards, and Take a Seat finds the open seats near you.
+A member can keep watch on any of these six bodies of power, and each one asks about an hour a month. Many of them also appoint residents to their boards, and Take a Seat finds the open seats and the next public meetings near you.
 
 - I
 
@@ -552,7 +552,7 @@ Read the proposals that touch you on Have Your Say, comment before the deadline,
 
 #### Take a Seat
 
-Your city, county, and school district fill their oversight boards with residents who apply, and few do.
+Your city, county, and school district meet in public every month, and most let anyone speak. They also fill their oversight boards with residents who apply, and few do. Take a Seat finds the next meetings and the open seats over your address.
 
 Choose what you will watch when you join The Revere Society.
 Join The Revere Society
@@ -674,7 +674,7 @@ https://reveresociety.org/have-your-say
 
 Consent of the Governed
 
-A federal agency has to take public comments before a proposed rule becomes final, and so do most state agencies. Find the rules open now in Washington and in your state, your legislature, and the next meetings in your town.
+A federal agency has to take public comments before a proposed rule becomes final, and so do most state agencies. Find the rules open now in Washington and in your state, and the legislature that writes your laws.
 
 163
 Laws passed by Congress
@@ -689,25 +689,30 @@ Counted since the 119th Congress took office on January 3, 2025. A law passes bo
 
 #### Your state and your town
 
-Your legislature and your state’s agencies write most of the laws and rules you live under, and your city, county, and school board set what you pay in property tax. Choose your state to see where each posts what it plans.
+Your legislature and your state’s agencies write most of the laws and rules you live under, and your city, county, and school district set what you pay in property tax. Choose your state to see where it posts what it plans.
 Your state
-Your city or town
 
 ##### Your state
 
 Proposed rules
 Choose a state to see where its agencies publish proposed rules.
 
-Bills and hearings
-A bill gets its public hearing in committee, and most legislatures take written testimony from anyone who sends it. Each legislature posts its committee schedule and how to sign up to speak.
+The legislature
+Choose a state to see whether its legislature is in session.
 
-##### Meetings in your town
+##### Bills moving in your legislature
 
-City councils, county boards, and the boards under them post each agenda a few days before they meet, and most set aside time for anyone to speak. These are the meetings of the next thirty days, with the items that spend money, set taxes and fees, or change zoning first.
+Every bill your legislature acted on in the past sixty days, newest first. A bill gets its public hearing in committee, and most legislatures take written testimony from anyone who sends it, so the time to speak is before the committee votes.
 
-City or county
+Search these bills
 
-The state register links were checked December 17, 2026. Meetings come every morning from the Legistar and PrimeGov systems that 72 cities and counties use to publish their agendas, so a town that posts them elsewhere isn’t listed yet.
+##### Your town
+
+Your city council, county board, and school board meet in public every month, and most let anyone speak. Take a Seat searches the bodies over your address for the next meetings, the agenda items that spend money or set taxes, how to speak at each, and the board seats open to residents.
+
+Go to Take a Seat
+
+The state register links were checked December 17, 2026. Bills and sessions come every day from Open States, which collects them from every legislature’s own site.
 
 #### How to write a comment that counts
 
@@ -3221,7 +3226,6 @@ If these terms change, the new version goes on this page with a new date at the 
 - [emergencies.json](https://reveresociety.org/data/emergencies.json): Every national emergency declared under the National Emergencies Act that is still in force. Emergencies in Force runs on it.
 - [comments.json](https://reveresociety.org/data/comments.json): The proposed federal rules open for public comment. Have Your Say runs on it.
 - [records.json](https://reveresociety.org/data/records.json): The public records law of each state and of the federal government, with the deadline each sets. Ask for the Record runs on it.
-- [meetings.json](https://reveresociety.org/data/meetings.json): The next thirty days of public meetings for the cities and counties that publish their agendas through Legistar or PrimeGov, with the substantive agenda items. Have Your Say runs on it.
 - [fema.json](https://reveresociety.org/data/fema.json): Federal disaster and emergency declarations by state, from FEMA's open data. Emergencies in Force runs on it.
 - [states.json](https://reveresociety.org/data/states.json): For each state: where it publishes proposed rules, its legislature, its records deadline and appeal, its limits on a governor's emergency, its licensing burden, license recognition, cottage food rules, privacy law, and address confidentiality program. Every tool's state section runs on it.
 - [insurance.json](https://reveresociety.org/data/insurance.json): The insurance each state makes a business carry. Permission Slips runs on it.

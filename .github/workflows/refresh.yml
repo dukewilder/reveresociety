@@ -1,5 +1,5 @@
 # Twice a day: pull the open comment periods, the rule and law counts and the national emergencies 
-# from the Federal Register and Congress.gov, check the insurance minimums, pull the town meetings and FEMA declarations,
+# from the Federal Register and Congress.gov, check the insurance minimums, pull the FEMA declarations,
 # and publish any change to the site.
 name: Refresh the watch
 
@@ -28,7 +28,7 @@ jobs:
           CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 .github/scripts/refresh.py .
-      - name: Refresh the local data (town meetings and FEMA declarations)
+      - name: Refresh the FEMA declarations
         run: python3 .github/scripts/local_watch.py .
       - name: Publish any change
         run: |

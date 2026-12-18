@@ -644,28 +644,16 @@ legend.label{padding:0}
 .b-due{margin-top:16px;font-size:var(--fs-small);line-height:1.65;color:var(--parchment)}
 .b-due .linkish{margin-top:6px;font-size:var(--fs-small)}
 .b-date{max-width:240px}
-/* federal declarations and town meetings, inside the state bands */
-.fm-list,.mt-rows{list-style:none;margin-top:18px}
-.fm-row,.mt-row{padding:18px 0;border-top:1px solid var(--rule-soft)}
-.fm-kind,.mt-when{font-size:var(--fs-small)!important;color:var(--silver)!important;letter-spacing:.02em}
-.fm-row h4,.mt-row h4{font-family:var(--text);font-weight:400;font-size:19px;line-height:1.4;margin-top:4px;color:var(--parchment)}
+/* federal declarations, inside the Emergencies state band */
+.fm-list{list-style:none;margin-top:18px}
+.fm-row{padding:18px 0;border-top:1px solid var(--rule-soft)}
+.fm-kind{font-size:var(--fs-small)!important;color:var(--silver)!important;letter-spacing:.02em}
+.fm-row h4{font-family:var(--text);font-weight:400;font-size:19px;line-height:1.4;margin-top:4px;color:var(--parchment)}
 .fm-row h4 a{color:var(--parchment);text-decoration:underline;text-decoration-color:var(--lantern);text-underline-offset:4px}
-.fm-meta,.mt-loc{margin-top:4px;font-size:16px!important;line-height:1.55!important}
-.fm-areas,.mt-items{margin-top:8px}
-.fm-areas summary,.mt-items summary{cursor:pointer;font-size:var(--fs-small);color:var(--text-soft);width:max-content;max-width:100%}
+.fm-meta{margin-top:4px;font-size:16px!important;line-height:1.55!important}
+.fm-areas{margin-top:8px}
+.fm-areas summary{cursor:pointer;font-size:var(--fs-small);color:var(--text-soft);width:max-content;max-width:100%}
 .fm-areas p{margin-top:6px;font-size:16px!important}
-.mt-pick{max-width:420px;margin-top:20px}
-.mt-note{margin-top:14px;font-size:var(--fs-small)!important;color:var(--silver)!important}
-.mt-links{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:var(--fs-small)!important}
-.mt-links a{color:var(--parchment);text-decoration:underline;text-decoration-color:var(--lantern);text-underline-offset:4px}
-.mt-items ul{list-style:none;margin-top:6px}
-.mt-items li{padding:9px 0 9px 0;border-top:1px solid var(--rule-soft);font-size:16px;line-height:1.55;color:var(--text-soft)}
-.mt-items li.mt-flag{color:var(--parchment)}
-.mt-num{display:inline-block;min-width:3.2em;color:var(--silver);font-variant-numeric:tabular-nums}
-.mt-type{color:var(--silver);font-size:14px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
-.mt-more{color:var(--silver)!important}
-.mt-x{display:inline-block;margin-left:8px;padding:0 8px;border:1px solid var(--rule);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
-.mt-row.is-x h4{color:var(--silver);text-decoration:line-through}
 .band-sub{margin-top:80px;padding-top:56px;border-top:1px solid var(--rule)}
 .cf-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
 .cf-two .ins-table{margin-top:4px}
@@ -1780,5 +1768,19 @@ a.shop-card{text-decoration:none}
   .mc-keyline{margin-top:14px;font-size:15px}
 }
 .tool-form{scroll-margin-top:96px}
-.mt-morewrap{margin-top:18px;text-align:left}
 @media (max-width:600px){.callout .actions .btn{width:100%;padding:0 12px;letter-spacing:.14em;text-indent:.14em}}
+
+.mt-morewrap{margin-top:18px;text-align:left}
+/* bills moving in your legislature */
+.bl-search{max-width:480px;margin-top:20px}
+.bl-count{margin-top:14px;font-size:var(--fs-small)!important;color:var(--silver)!important}
+.bl-list{list-style:none;margin-top:6px}
+.bl-row{padding:16px 0;border-top:1px solid var(--rule-soft)}
+.bl-when{font-size:var(--fs-small)!important;color:var(--silver)!important}
+.bl-row h4{font-family:var(--text);font-weight:400;font-size:18px;line-height:1.45;margin-top:4px}
+.bl-row h4 a{color:var(--parchment);text-decoration:none}
+.bl-row h4 a:hover{text-decoration:underline;text-decoration-color:var(--lantern);text-underline-offset:4px}
+.bl-id{color:var(--silver);white-space:nowrap;margin-right:4px}
+.bl-subj{margin-top:4px;font-size:14px!important;letter-spacing:.06em;color:var(--silver)!important}
+.bl-pass{display:inline-block;margin-left:6px;padding:0 8px;border:1px solid var(--lantern);color:var(--parchment);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
+.bl-morewrap{margin-top:16px}

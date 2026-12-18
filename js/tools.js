@@ -16,8 +16,9 @@
     return y >= 1 ? y + (y === 1 ? ' year' : ' years') : Math.max(m, 0) + (m === 1 ? ' month' : ' months');
   }
   function ages() { $$('[data-since]').forEach(function (el) { el.textContent = age(el.getAttribute('data-since'), el.hasAttribute('data-bare')); }); }
-  var statesP = null;
+  var statesP = null, billsIdxP = null;
   function stateData() { return statesP || (statesP = getJSON('/data/states.json')); }
+  function billsIndex() { return billsIdxP || (billsIdxP = getJSON('/data/bills/index.json')); }
 
   // ------------------------------------------------------------ Lock It Down
   var boxes = $$('[data-step]');
@@ -374,7 +375,16 @@
     reg: function (s) {
       return '<p>' + esc(s.n) + '’s agencies publish their proposed rules in one place, and most take written comments before a rule becomes final.</p><p class="area-go">' + link(s.reg[1], s.reg[0]) + '</p>';
     },
-    leg: function (s) { return '<p class="area-go">' + link(s.leg, s.n === 'District of Columbia' ? 'The D.C. Council' : 'The ' + s.n + ' legislature') + '</p>'; },
+    leg: function (s, c, d) {
+      var body = s.n === 'District of Columbia' ? 'The D.C. Council' : 'The ' + s.n + ' legislature', ses = d && d.sessions && d.sessions[c.toLowerCase()], line = '';
+      if (ses && ses.length) {
+        var t = isoToday(), now = ses.filter(function (x) { return x[1] && x[1] <= t && (!x[2] || x[2] >= t); }).pop(), next = ses.filter(function (x) { return x[1] > t; })[0];
+        if (now) { line = body + ' is in session' + (now[2] ? ' until ' + longDate(now[2]) : '') + '.'; }
+        else if (next) { line = body + ' is out of session. Its next session begins ' + longDate(next[1]) + ', and bills are being filed for it now.'; }
+        else { line = body + ' is out of session.'; }
+      }
+      return (line ? '<p>' + esc(line) + '</p>' : '') + '<p>Each legislature posts its committee schedule and how to sign up to speak.</p><p class="area-go">' + link(s.leg, body + ' online') + '</p>';
+    },
     em: function (s) {
       return '<div class="ins-cols"><div><p class="ins-sub">How long it lasts</p><p>' + esc(s.em[0]) + '</p></div><div><p class="ins-sub">Who can end it</p><p>' + esc(s.em[1]) +
         '</p></div><div><p class="ins-sub">The law</p><p>' + esc(s.em[2]) + '</p></div></div>';
@@ -438,12 +448,13 @@
     var pick = $('[data-area="state"]', scope);
     if (!pick || !$('[data-st]', scope)) { return; }
     var render = function () {
-      stateData().then(function (d) {
-        var c = pick.value, s = d.states[c];
+      var needIndex = !!$('[data-st="leg"]', scope);
+      Promise.all([stateData(), needIndex ? billsIndex().catch(function () { return null; }) : null]).then(function (r) {
+        var d = r[0], c = pick.value, s = d.states[c];
         $$('[data-st]', scope).forEach(function (el) {
           var k = el.getAttribute('data-st');
           if (k === 'job') { jobCard(d.jobs); return; }
-          if (s && CARD[k]) { el.innerHTML = CARD[k](s, c); }
+          if (s && CARD[k]) { el.innerHTML = CARD[k](s, c, r[1]); }
         });
       }).catch(function () {});
     };
@@ -454,6 +465,45 @@
       $$('[data-job]').forEach(function (b) { b.addEventListener('click', render); });
     }
   });
+
+  // ------------------------------------------------------------ bills moving in your legislature, from /data/bills/XX.json
+  var billBox = $('[data-bills]');
+  if (billBox) {
+    var bScope = billBox.closest('[data-area-scope]'), bPick = $('[data-area="state"]', bScope), bQ = $('[data-bills-q]'), bCount = $('[data-bills-count]');
+    var bMore = $('[data-bills-more]'), bWrap = bMore.parentNode, bAll = [], bShown = 10, bMeta = null, bState = '';
+    var caps = function (t) { var letters = t.replace(/[^A-Za-z]/g, ''); return letters && letters === letters.toUpperCase() ? t.charAt(0) + t.slice(1).toLowerCase() : t; };
+    var bRender = function () {
+      var term = (bQ.value || '').trim().toLowerCase();
+      var list = bAll.filter(function (b) { return !term || (b[0] + ' ' + b[1] + ' ' + b[3] + ' ' + b[5].join(' ')).toLowerCase().indexOf(term) >= 0; });
+      billBox.innerHTML = list.slice(0, bShown).map(function (b) {
+        return '<li class="bl-row"><p class="bl-when">' + longDate(b[2]) + '. ' + esc(b[3]) + (b[4] ? ' <span class="bl-pass">Passed ' + (b[4] === b[2] ? '' : longDate(b[4])) + '</span>' : '') + '</p>' +
+          '<h4><a href="' + esc(b[6]) + '" target="_blank" rel="noopener"><span class="bl-id">' + esc(b[0]) + '</span> ' + esc(caps(b[1])) + '</a></h4>' +
+          (b[5].length ? '<p class="bl-subj">' + esc(b[5].join(', ')) + '</p>' : '') + '</li>';
+      }).join('');
+      var name = bPick.options[bPick.selectedIndex] ? bPick.options[bPick.selectedIndex].text : '';
+      bCount.textContent = !bMeta ? '' : term ? list.length + (list.length === 1 ? ' bill matches.' : ' bills match.')
+        : bAll.length ? (bMeta.since ? bAll.length + (bAll.length === 1 ? ' bill' : ' bills') + ' acted on since ' + longDate(bMeta.since) + '.'
+                                    : 'No bill has moved in ' + name + ' in the past sixty days. These are the latest it acted on.')
+        : bMeta.since ? 'No bill has moved in ' + name + ' since ' + longDate(bMeta.since) + '.' : 'No bills on record for ' + name + ' yet.';
+      bWrap.hidden = list.length <= bShown;
+    };
+    var bLoad = function () {
+      var c = bPick.value; if (!c || c === bState) { return; }
+      bState = c; bAll = []; bMeta = null; bShown = 10; billBox.innerHTML = ''; bCount.textContent = 'Loading the bills.';
+      getJSON('/data/bills/' + c.toLowerCase() + '.json').then(function (d) {
+        if (bState !== c) { return; }
+        bMeta = d; bAll = d.bills || [];
+        var u = $('[data-bills-updated]'); if (u) { u.textContent = 'These were last refreshed ' + longDate(d.updated) + '.'; }
+        bRender();
+      }).catch(function (e) {
+        var name = bPick.options[bPick.selectedIndex].text;
+        bCount.textContent = String(e && e.message) === '404' ? name + '’s bills are being gathered now and appear here within a day.' : 'The bills didn’t load. Reload the page to try again.';
+      });
+    };
+    bPick.addEventListener('change', bLoad);
+    bQ.addEventListener('input', function () { bShown = 10; bRender(); });
+    bMore.addEventListener('click', function () { bShown += 20; bRender(); });
+  }
 
   // ------------------------------------------------------------ federal declarations in your state, from /data/fema.json
   var femaBox = $('[data-fema]');
@@ -479,69 +529,6 @@
       }).catch(function () { femaBox.innerHTML = '<p class="ins-empty">The declarations didn’t load. Reload the page to try again.</p>'; });
     };
     femaPick.addEventListener('change', femaRender);
-  }
-
-  // ------------------------------------------------------------ meetings in your town, from /data/meetings.json
-  var meetBox = $('[data-meetings]');
-  if (meetBox) {
-    var mPick = $('[data-meet-pick]'), mNote = $('[data-meet-note]'), mScope = meetBox.closest('[data-area-scope]');
-    var mState = $('[data-area="state"]', mScope), mCity = $('[data-area="city"]', mScope), M = null, chosen = false;
-    var DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-    var dayOf = function (iso) { var p = iso.split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2]); return DAY[d.getDay()] + ', ' + MONTHS[d.getMonth()] + ' ' + d.getDate(); };
-    var norm = function (x) { return (x || '').toLowerCase().replace(/^(city of|town of)\s+/, '').replace(/^saint /, 'st ').replace(/^st\.? /, 'st ').replace(/[^a-z ]/g, '').trim(); };
-    var showPlace = function () {
-      var i = mPick.value; if (i === '') { meetBox.innerHTML = ''; return; }
-      var pl = M.places[+i], today = isoToday();
-      var mins = function (t) { var m = /(\d+):(\d+)\s*([AP])M/i.exec(t || ''); return m ? (+m[1] % 12 + (m[3].toUpperCase() === 'P' ? 12 : 0)) * 60 + +m[2] : 0; };
-      var evs = pl.events.filter(function (e) { return e.d >= today; }).sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : mins(a.t) - mins(b.t); });
-      if (!evs.length) { meetBox.innerHTML = '<p>' + esc(pl.name) + ' has posted no meetings for the next thirty days. <a href="' + esc(pl.home) + '" target="_blank" rel="noopener">See its calendar</a></p>'; return; }
-      meetBox.innerHTML = '<ol class="mt-rows">' + evs.map(function (e, k) {
-        var links = (e.agenda ? '<a href="' + esc(e.agenda) + '" target="_blank" rel="noopener">Agenda</a>' : '') + (e.page ? '<a href="' + esc(e.page) + '" target="_blank" rel="noopener">Meeting page</a>' : '');
-        var items = '';
-        if (e.items && e.items.length) {
-          var money = e.items.filter(function (it) { return it[0]; }).length;
-          items = '<details class="mt-items"><summary>' + (e.n || e.items.length) + (e.n === 1 ? ' item' : ' items') + ' on the agenda' + (money ? ', ' + money + ' on money, taxes, contracts, or zoning' : '') + '</summary><ul>' +
-            e.items.map(function (it) { return '<li' + (it[0] ? ' class="mt-flag"' : '') + '>' + (it[1] ? '<span class="mt-num">' + esc(it[1]) + '</span>' : '') + esc(it[2]) + (it[3] ? ' <span class="mt-type">' + esc(it[3]) + '</span>' : '') + '</li>'; }).join('') +
-            (e.n > e.items.length ? '<li class="mt-more">The full agenda has ' + (e.n - e.items.length) + ' more.</li>' : '') + '</ul></details>';
-        }
-                return '<li class="mt-row' + (e.x ? ' is-x' : '') + (k >= 6 ? ' mt-later" hidden data-later="1' : '') + '"><p class="mt-when">'  + dayOf(e.d) + (e.t ? ', ' + esc(e.t) : '') + (e.x ? ' <span class="mt-x">Cancelled</span>' : '') + '</p>' +
-          '<h4>' + esc(e.body) + '</h4>' + (e.loc ? '<p class="mt-loc">' + esc(e.loc) + '</p>' : '') + (links ? '<p class="mt-links">' + links + '</p>' : '') + items + '</li>';
-      }).join('') + '</ol>' + (evs.length > 6 ? '<p class="more-wrap mt-morewrap"><button type="button" class="btn btn-ghost btn-sm" data-meet-more>Show all ' + evs.length + ' meetings</button></p>' : '');
-      var more = $('[data-meet-more]', meetBox);
-      if (more) { more.addEventListener('click', function () { $$('[data-later]', meetBox).forEach(function (r) { r.hidden = false; }); more.parentNode.remove(); }); }
-    };
-    var match = function () {
-      if (!M || chosen) { return; }
-      var st = mState.value, city = norm(mCity && mCity.value), hit = '', county = '';
-      M.places.forEach(function (p, i) {
-        if (p.st !== st) { return; }
-        if (p.kind === 'city' && city && norm(p.name) === city) { hit = String(i); }
-        if (p.kind === 'county' && city && (M.towns[p.st + '|' + p.name] || []).some(function (t) { return norm(t) === city; })) { county = String(i); }
-      });
-      var inState = M.places.filter(function (p) { return p.st === st; }).length;
-      mPick.value = hit || county || '';
-      mNote.hidden = !(st && !hit);
-      if (st && !hit) {
-        var cityName = mCity && mCity.value.trim();
-        mNote.textContent = county ? 'Your town isn’t listed on its own, so this is your county.'
-          : (cityName ? cityName + ' isn’t in the list yet. ' : '') + (inState ? inState + (inState === 1 ? ' place' : ' places') + ' in ' + mState.options[mState.selectedIndex].text + ' ' + (inState === 1 ? 'is' : 'are') + ' in the list.' : 'No place in ' + mState.options[mState.selectedIndex].text + ' is in the list yet.');
-      }
-      showPlace();
-    };
-    getJSON('/data/meetings.json').then(function (d) {
-      M = d;
-      var u = $('[data-meet-updated]'); if (u) { u.textContent = 'Last updated ' + longDate(d.updated) + '.'; }
-      var groups = {};
-      d.places.forEach(function (p, i) { (groups[p.st] = groups[p.st] || []).push([p.name, i]); });
-      var names = {}; $$('option', mState).forEach(function (o) { names[o.value] = o.textContent; });
-      mPick.innerHTML = '<option value="">Choose a city or county</option>' + Object.keys(groups).sort(function (a, b) { return names[a] < names[b] ? -1 : 1; }).map(function (st) {
-        return '<optgroup label="' + esc(names[st]) + '">' + groups[st].map(function (x) { return '<option value="' + x[1] + '">' + esc(x[0]) + '</option>'; }).join('') + '</optgroup>';
-      }).join('');
-      match();
-    }).catch(function () { meetBox.innerHTML = '<p class="ins-empty">The meetings didn’t load. Reload the page to try again.</p>'; });
-    mPick.addEventListener('change', function () { chosen = mPick.value !== ''; mNote.hidden = true; showPlace(); });
-    mState.addEventListener('change', function () { chosen = false; match(); });
-    if (mCity) { mCity.addEventListener('input', function () { chosen = false; match(); }); }
   }
 
   // fill every picker from the saved area, then keep them in step
