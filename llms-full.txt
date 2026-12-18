@@ -405,15 +405,15 @@ Power moves when nobody is watching. Most of these steps take an evening.
 
 #### One tool for each principle
 
-- Lock It Down Ten steps that protect your identity, money, and privacy. Principle I
+- Lock It Down Ten steps that protect your identity, money, and privacy, and your state’s own. Principle I
 
-- Have Your Say Comment on federal rules before they become final. Principle II
+- Have Your Say Comment on federal and state rules, and speak at your town’s meetings. Principle II
 
-- Emergencies in Force Every national emergency still in force, and how Congress can end them. Principle III
+- Emergencies in Force Every national emergency still in force, your state’s emergency law, and how to end them. Principle III
 
-- Ask for the Record Write a public records request in a minute. Principle IV
+- Ask for the Record Write a public records request, and the reminder or appeal if they stall. Principle IV
 
-- Permission Slips Find the license and insurance your state requires, and the least it allows. Principle V
+- Permission Slips Find the license, permits, and insurance your work needs, and the least the law allows. Principle V
 
 #### Where you live
 
@@ -635,6 +635,28 @@ Free forms for every state
 
 These ten close the doors used most often against ordinary people. Someone facing a targeted threat needs more than a checklist. Links checked December 2, 2026.
 
+#### Your state’s own protections
+
+Some states let you make data brokers delete what they hold on you, and nearly every state gives victims of abuse and stalking a substitute address for public records. Choose your state to see what it offers.
+Your state
+
+##### Data brokers
+
+Choose a state to see whether its law lets you make companies delete your data.
+
+##### A substitute address
+
+Choose a state to see its address confidentiality program.
+
+##### Your address in public records
+
+Voter rolls, property records, and motor vehicle records carry your home address, and states differ on who can keep it off them and how.
+
+Find out how with
+ChatGPT Claude Grok
+
+Privacy laws from the state statutes as of December 2026. Address programs from the Missouri Secretary of State’s national list, checked against the National Association of Secretaries of State’s January 2026 brief.
+
 #### One tool for each principle
 
 - Lock It Down Principle I
@@ -658,7 +680,7 @@ A federal agency has to take public comments before a proposed rule becomes fina
 163
 Laws passed by Congress
 
-5,252
+5,262
 Rules issued by agencies
 
 391
@@ -678,7 +700,7 @@ Counted since the 119th Congress took office on January 3, 2025. A law passes bo
 
 #### Open for comment
 
-15 rated significant, of 203 open for comment.
+16 rated significant, of 206 open for comment.
 
 - Closes December 18, 2026
 
@@ -692,7 +714,7 @@ Comment Docket Follow this rule
 
 ##### Supplemental Nutrition Assistance Program: Electronic Benefits Transfer Card Security Measures
 
-Food and Nutrition Administration. 80 comments. Significant
+Food and Nutrition Administration. 83 comments. Significant
 What it doesThe Food and Nutrition Administration (FNA or the Agency), an agency of the U.S. Department of Agriculture (USDA or the Department), is issuing a rule proposing changes to Supplemental Nutrition Assistance Program (SNAP, the Program) regulations to modernize Electronic Benefit Transfer (EBT) technology and align EBT…
 Comment Docket Follow this rule
 
@@ -700,7 +722,7 @@ Comment Docket Follow this rule
 
 ##### Oil and Gas and Sulfur Operations in the Outer Continental Shelf-Documents Incorporated by Reference
 
-Safety and Environmental Enforcement Bureau. 4 comments. Significant
+Safety and Environmental Enforcement Bureau. 6 comments. Significant
 What it doesThe Department of the Interior (DOI or Department), through Marine Minerals Administration (MMA), is incorporating by reference a collection of production measurement industry standards and safety industry standards into its regulations governing oil, gas, and sulfur operations on the Outer Continental Shelf (OCS).…
 Comment Docket Follow this rule
 
@@ -708,7 +730,7 @@ Comment Docket Follow this rule
 
 ##### Clarification of Certain Mariner Training Requirements
 
-Coast Guard. 12 comments. Significant
+Coast Guard. 13 comments. Significant
 What it doesThe Coast Guard proposes removing six requirements related to endorsements for the International Convention on Standards of Training, Certification, and Watchkeeping for Seafarers, 1978, as amended, and the Seafarer’s Training, Certification, and Watchkeeping Code. Changes would affect Masters and Officers in Charge…
 Comment Docket Follow this rule
 
@@ -724,7 +746,7 @@ Comment Docket Follow this rule
 
 ##### Pipeline Safety: Amendments to Liquefied Natural Gas Facilities
 
-Pipeline and Hazardous Materials Safety Administration. 10 comments. Significant
+Pipeline and Hazardous Materials Safety Administration. 12 comments. Significant
 What it doesPHMSA proposes updating its regulations for liquefied natural gas (LNG) facilities to incorporate by reference the most recent industry safety standards and to make other changes to account for more than two decades of improvements and technological advancements. This rulemaking also responds to congressional mandates…
 Comment Docket Follow this rule
 
@@ -732,7 +754,7 @@ Comment Docket Follow this rule
 
 ##### Proposed Rule: Child Nutrition Programs: Aligning Program Requirements With the 2025-2030 Dietary Guidelines for Americans
 
-Food and Nutrition Administration. 9,752 comments. Significant
+Food and Nutrition Administration. 12,105 comments. Significant
 What it doesThis rulemaking proposes changes to align Child Nutrition Program requirements with the goals of the Dietary Guidelines for Americans, 2025-2030. Several provisions emphasize providing more whole foods, promoting protein foods, limiting highly processed foods, and simplifying Program requirements in the National…
 Comment Docket Follow this rule
 
@@ -740,7 +762,7 @@ Comment Docket Follow this rule
 
 ##### Removing Gender Ideology From National Standards To Prevent, Detect, and Respond to Prison Rape
 
-Justice Department. 885 comments. Significant
+Justice Department. 919 comments. Significant
 What it doesThe Department of Justice (“Department”) proposes to amend regulations setting forth national standards for adult prisons and jails, lockups, community confinement facilities, and juvenile facilities that were issued by the Department in 2012 pursuant to the Prison Rape Elimination Act of 2003. The proposed rule would…
 Comment Docket Follow this rule
 
@@ -772,7 +794,7 @@ Comment Docket Follow this rule
 
 ##### Loyalty and the Exclusive Purpose Rule in Selecting Plan Investments and Exercising Shareholder Rights
 
-Employee Benefits Security Administration. 22 comments. Significant
+Employee Benefits Security Administration. 28 comments. Significant
 What it doesIn this proposed rule, the Department of Labor (Department) clarifies the fiduciary duty of loyalty under the Employee Retirement Income Security Act of 1974 (ERISA). The proposed rule affirms that ERISA’s duty of loyalty requires fiduciaries to act with the exclusive purpose of ensuring retirement security and…
 Comment Docket Follow this rule
 
@@ -788,7 +810,7 @@ How to comment
 
 ##### Federal Motor Vehicle Safety Standards: Automatic Emergency Braking Systems for Light Vehicles
 
-National Highway Traffic Safety Administration. 22 comments. Significant
+National Highway Traffic Safety Administration. 23 comments. Significant
 What it doesNHTSA proposes to modify Federal Motor Vehicle Safety Standard No. 127; Automatic emergency braking systems for light vehicles. NHTSA proposes to delay the compliance date by two years so that manufacturers have more time to comply with the standard. NHTSA also proposes test procedures for testing the malfunction…
 Comment Docket Follow this rule
 
@@ -796,16 +818,24 @@ Comment Docket Follow this rule
 
 ##### Administrative Detention of Tobacco Products
 
-Food and Drug Administration. 12 comments. Significant
+Food and Drug Administration. 14 comments. Significant
 What it doesThe Food and Drug Administration is proposing to establish requirements for the administrative detention of tobacco products believed to be adulterated or misbranded under the Federal Food, Drug, and Cosmetic Act. This action, if finalized, will allow FDA to detain such products if encountered during inspections of…
 Comment Docket Follow this rule
+
+- Closes February 16, 2027
+
+##### Broker-Dealer Financial Responsibility Rules as Applied to Tokenized Securities and Non-Security Crypto Assets
+
+Securities and Exchange Commission. Significant
+What it doesThe Securities and Exchange Commission (“Commission” or “SEC”) proposes to amend the net capital, customer protection, books and records, reporting, notification, and securities count rules for broker-dealers under the Securities Exchange Act of 1934 (“Exchange Act”). The Commission is also proposing an additional…
+How to comment
 
 Closed in the past year
 Significant rules whose comment period closed in the past year, newest first, with the final rule where the agency has published one. For older rules, search every proposed rule since 1994.
 
 - Closed December 16, 2026
 Additional Reconsideration Standards of Performance for New, Reconstructed, and Modified Sources and Emissions Guidelines for Existing Sources: Oil and Natural Gas Sector Climate Review
-Environmental Protection Agency. 30,584 comments.
+Environmental Protection Agency. 40,116 comments.
 Awaiting the final ruleDocket Follow this rule
 
 - Closed December 14, 2026
@@ -835,7 +865,7 @@ Awaiting the final ruleFollow this rule
 
 - Closed December 9, 2026
 Substances Generally Recognized as Safe
-Food and Drug Administration. 10,557 comments.
+Food and Drug Administration. 10,592 comments.
 Awaiting the final ruleDocket Follow this rule
 
 - Closed December 7, 2026
@@ -1135,7 +1165,7 @@ Awaiting the final ruleFollow this rule
 
 - Closed June 29, 2026
 Equal Access to Housing in HUD Programs Revisions
-Housing and Urban Development Department. 23,372 comments.
+Housing and Urban Development Department. 23,374 comments.
 Awaiting the final rule
 
 - Closed June 29, 2026
@@ -1285,7 +1315,7 @@ Awaiting the final rule
 
 - Closed April 21, 2026
 Housing and Community Development Act of 1980: Verification of Eligible Status
-Housing and Urban Development Department. 16,238 comments.
+Housing and Urban Development Department. 16,239 comments.
 Awaiting the final rule
 
 - Closed April 20, 2026
@@ -1513,7 +1543,33 @@ Endangered and Threatened Wildlife and Plants; Interagency Cooperation Regulatio
 Fish and Wildlife Service. 316,849 comments.
 Awaiting the final ruleFollow this rule
 
-Federal agencies only. Your state publishes its own proposed rules in its state register. The list updates every morning from the Federal Register. Last updated December 17, 2026.
+The federal list updates every morning from the Federal Register. Last updated December 18, 2026.
+
+#### Your state and your town
+
+Your legislature and your state’s agencies write most of the laws and rules you live under, and your city, county, and school board set what you pay in property tax. Choose your state to see where each posts what it plans.
+Your state
+Your city or town
+
+##### State rules
+
+Choose a state to see where its agencies publish proposed rules.
+
+##### Bills and hearings
+
+A bill gets its public hearing in committee, and most legislatures take written testimony from anyone who sends it.
+
+Find this month’s hearings with
+ChatGPT Claude Grok
+
+##### Your town
+
+Your city council, county board, and school board post each agenda a few days before the meeting, and most set aside time for anyone to speak.
+
+Find the next agendas with
+ChatGPT Claude Grok
+
+The state register links were checked December 17, 2026. The searches run in the assistant you choose, and we never see what you type.
 
 #### One tool for each principle
 
@@ -1672,7 +1728,7 @@ Blocking Property and Prohibiting Transactions With Persons Who Commit, Threaten
 In force 25 years Renewed September 11, 2026
 Powers and recordLaws it invokesInternational Emergency Economic Powers Act; National Emergencies Act; United Nations Participation Act, sec. 5
 What it doesFreezes the U.S. property of those it names for terrorism and bars Americans from dealing with them. The Treasury’s terrorist list rests on it.
-In the Federal Register49 documents cite it in the past year. See them
+In the Federal Register48 documents cite it in the past year. See them
 In CongressNo vote on ending it in the 119th Congress.
 Search resolutions on Congress.gov
 
@@ -1750,7 +1806,7 @@ Blocking Property of Transnational Criminal Organizations E.O. 13581
 In force 15 years Renewed July 13, 2026
 Powers and recordLaws it invokesInternational Emergency Economic Powers Act; National Emergencies Act
 What it doesFreezes the U.S. property of those it names and bars Americans from dealing with them as transnational criminal organizations.
-In the Federal Register5 documents cite it in the past year. See them
+In the Federal Register6 documents cite it in the past year. See them
 In CongressNo vote on ending it in the 119th Congress.
 Search resolutions on Congress.gov
 
@@ -1897,7 +1953,7 @@ Blocking Property With Respect to Specified Harmful Foreign Activities of the Go
 In force 5 years Renewed March 24, 2026
 Powers and recordLaws it invokesInternational Emergency Economic Powers Act; National Emergencies Act; Immigration and Nationality Act, sec. 212(f)
 What it doesFreezes the U.S. property of those it names and bars Americans from dealing with them, and keeps them out of the country, for harmful foreign activity by the Russian government.
-In the Federal Register17 documents cite it in the past year. See them
+In the Federal Register13 documents cite it in the past year. See them
 In CongressNo vote on ending it in the 119th Congress.
 Search resolutions on Congress.gov
 
@@ -2092,7 +2148,25 @@ In CongressNo vote on ending it in the 119th Congress.
 Search resolutions on Congress.gov
 
 Sources
-Checked against the Brennan Center’s list of national emergencies (updated November 5, 2026). Renewals, new declarations, and terminations come in every morning from the Federal Register; last checked December 17, 2026. The law is 50 U.S.C. 1622, and Congressional Research Service report R46567 explains how the House and Senate read the six-month rule. Each title links to the order as it was published. The laws each order invokes come from its own text, the citation counts from the Federal Register every morning, and the votes from the Congressional Record, current to December 17, 2026.
+Checked against the Brennan Center’s list of national emergencies (updated November 5, 2026). Renewals, new declarations, and terminations come in every morning from the Federal Register; last checked December 18, 2026. The law is 50 U.S.C. 1622, and Congressional Research Service report R46567 explains how the House and Senate read the six-month rule. Each title links to the order as it was published. The laws each order invokes come from its own text, the citation counts from the Federal Register every morning, and the votes from the Congressional Record, current to December 18, 2026.
+
+#### Your state’s emergency law
+
+Every state lets its governor declare an emergency, and each sets its own limit on how long the declaration runs and who can end it.
+Your state
+
+##### Limits on the governor
+
+Choose a state to see how long a governor’s emergency lasts and who can end it.
+
+##### Emergencies in force where you live
+
+Governors, counties, and cities declare their own emergencies. Search for the ones in force where you live, what each suspends, and when each runs out.
+
+Find them with
+ChatGPT Claude Grok
+
+State limits condensed from the National Conference of State Legislatures’ survey of emergency powers, updated September 22, 2023, with the later limits in Kentucky and Texas taken from the statutes.
 
 #### One tool for each principle
 
@@ -2112,7 +2186,7 @@ https://reveresociety.org/ask-for-the-record
 
 Above Board
 
-Write a public records request in a minute. Pick who holds the records, say what you want, and copy the letter.
+Write a public records request in a minute. Pick who holds the records, say what you want, and copy the letter. If they stall, the same form writes the reminder or the appeal.
 
 Your letter
 
@@ -2123,8 +2197,8 @@ Open in email
 
 ##### Hold them to the deadline
 
-Every records law sets a deadline for an answer. Federal agencies get twenty working days, and the Reporters Committee’s guide lists your state’s. When the deadline passes, write again, name the law and the date your request arrived, and ask when the records will come.
-Your state’s deadline
+Most records laws set a deadline for an answer, and the letter above names your state’s. When it passes, choose the reminder at the top of the form. It names the law and the date you sent the request, and asks when the records will come.
+Every state’s law in full
 
 ##### Get the refusal in writing
 
@@ -2136,7 +2210,7 @@ If the agency calls the request too broad or too costly, offer a shorter stretch
 
 ##### Appeal the denial
 
-A federal requester has at least ninety days to appeal a denial to the agency, and the National Archives’ Office of Government Information Services mediates disputes at no charge. Many states give you an appeal to the agency’s head, the attorney general, or a records office, and every state lets you take a refusal to court.
+A federal requester has at least ninety days to appeal a denial to the agency, and the National Archives’ Office of Government Information Services mediates disputes at no charge. Many states give you an appeal to the agency’s head, the attorney general, or a records office, and every state lets you take a refusal to court. Choose the appeal at the top of the form for the letter, and the form names where your state sends it.
 Office of Government Information Services
 
 Nothing you type here leaves your device. Every records law has exemptions, and agencies may charge for copies. Laws checked November 30, 2026 against the Reporters Committee for Freedom of the Press’s state guides.
@@ -2161,6 +2235,25 @@ Free to Build
 
 Find out what license and insurance your state requires for your work, and start with as little as the law allows.
 
+#### Your state’s rules for your work
+
+How many jobs a state licenses, whether it honors a license from another state, and what it lets you sell from your own kitchen all differ from one state to the next.
+Your state
+
+##### Licensing in your state
+
+Choose a state to see how many lower-income jobs it licenses and what those licenses cost.
+
+##### Moving with a license
+
+Choose a state to see whether it honors a license from another state.
+
+##### Selling food from home
+
+Choose a state to see what its cottage food law allows.
+
+Licensing counts from the Institute for Justice’s License to Work, third edition, with data from 2020 to 2022. License recognition from the Archbridge Institute’s 2026 State Occupational Licensing Index. Cottage food rules from Forrager, which keeps each state’s page current and dates its last update.
+
 #### Starting on your own
 
 ##### Get your EIN free from the IRS
@@ -2175,7 +2268,13 @@ Where to register in your state
 
 ##### Check your city before you open
 
-Cities and counties issue their own business licenses and permits, including for work run from home, and zoning decides what work can be done where. The License Finder doesn’t list local permits, so call your city’s business or zoning office before you open and ask what applies to your trade.
+Cities and counties issue their own business licenses and permits, including for work run from home, and zoning decides what work can be done where. The License Finder doesn’t list local permits, so look up your city’s before you open.
+
+Your city or town
+State
+
+Find your city’s rules with
+ChatGPT Claude Grok
 
 #### Insurance the law makes you carry
 
@@ -3135,4 +3234,5 @@ If these terms change, the new version goes on this page with a new date at the 
 - [emergencies.json](https://reveresociety.org/data/emergencies.json): Every national emergency declared under the National Emergencies Act that is still in force. Emergencies in Force runs on it.
 - [comments.json](https://reveresociety.org/data/comments.json): The proposed federal rules open for public comment. Have Your Say runs on it.
 - [records.json](https://reveresociety.org/data/records.json): The public records law of each state and of the federal government, with the deadline each sets. Ask for the Record runs on it.
+- [states.json](https://reveresociety.org/data/states.json): For each state: where it publishes proposed rules, its legislature, its records deadline and appeal, its limits on a governor's emergency, its licensing burden, license recognition, cottage food rules, privacy law, and address confidentiality program. Every tool's state section runs on it.
 - [insurance.json](https://reveresociety.org/data/insurance.json): The insurance each state makes a business carry. Permission Slips runs on it.

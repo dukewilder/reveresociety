@@ -16,6 +16,8 @@
     return y >= 1 ? y + (y === 1 ? ' year' : ' years') : Math.max(m, 0) + (m === 1 ? ' month' : ' months');
   }
   function ages() { $$('[data-since]').forEach(function (el) { el.textContent = age(el.getAttribute('data-since'), el.hasAttribute('data-bare')); }); }
+  var statesP = null;
+  function stateData() { return statesP || (statesP = getJSON('/data/states.json')); }
 
   // ------------------------------------------------------------ Lock It Down
   var boxes = $$('[data-step]');
@@ -171,45 +173,93 @@
   }
 
   // ------------------------------------------------------------ Ask for the Record
+  // A new request, a reminder once the deadline passes, or an appeal of a denial. Each state's deadline and where a
+  // refusal goes come from /data/states.json; the letter counts the days and offers the due date as a calendar file.
   var builder = $('[data-builder]');
   if (builder) {
     var rec = JSON.parse($('#records-data').textContent);
     var states = {}; rec.states.forEach(function (s) { states[s[0]] = { name: s[1], law: s[2], cite: s[3], residents: s[4] }; });
+    var routes = {};
+    var FED = { d: 'twenty working days', cite: '5 U.S.C. § 552(a)(6)(A)(i)', n: 20, u: 'b' };
     var f = function (id) { return $('#' + id); };
     var letterEl = $('[data-letter]'), warn = $('[data-warn]'), where = $('[data-where]'), mail = $('[data-mail]'), text = '';
-    var level = function () { return $('input[name="level"]:checked').value; };
-    var today = function () { var d = new Date(); return MONTHS[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear(); };
+    var dueBox = $('[data-due]'), dueText = $('[data-due-text]'), dueDate = null;
+    var radio = function (n) { return $('input[name="' + n + '"]:checked').value; };
+    var fmt = function (d) { return MONTHS[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear(); };
+    var addDays = function (d, n, unit) {
+      var x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+      while (n > 0) { x.setDate(x.getDate() + 1); if (unit !== 'b' || (x.getDay() !== 0 && x.getDay() !== 6)) { n--; } }
+      return x;
+    };
+    var sentDate = function () { var v = f('b-sent').value; if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) { return null; } var p = v.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); };
     var build = function () {
-      var fed = level() === 'federal';
+      var fed = radio('level') === 'federal', kind = radio('kind');
       $('[data-state-row]').hidden = fed;
-      $('[data-waiver]').hidden = !fed;
-      var st = states[f('b-state').value];
+      $('[data-waiver]').hidden = !fed || kind !== 'new';
+      $('[data-sent-row]').hidden = kind === 'new';
+      f('b-fee').closest('div').hidden = kind !== 'new';
+      var code = f('b-state').value, st = states[code], r = routes[code];
+      var dl = fed ? FED : (r && r[0] ? { d: r[0], cite: r[1], n: r[2], u: r[3] } : null);
       var law = fed ? rec.federal.law + ', ' + rec.federal.cite : (st ? st.law + ' (' + st.cite + ')' : '[your state’s public records law]');
       var agency = f('b-agency').value.trim() || '[Agency]';
       var what = f('b-what').value.trim() || '[The records you want]';
-      var fee = f('b-fee').value.replace(/[^0-9.]/g, '');
-      var feeLine = fee ? 'more than $' + fee + ' in fees' : 'any fees';
-      var feeP = (fed && f('b-waive').checked)
-        ? 'I ask that you waive all fees. These records concern the operations of the government, releasing them is likely to contribute significantly to public understanding of those operations, and I do not seek them for commercial use. If you deny the waiver, please tell me before charging ' + feeLine + '.'
-        : 'Please tell me before charging ' + feeLine + '.';
-      text = today() + '\n\n' + (fed ? 'FOIA Officer' : 'Public Records Officer') + '\n' + agency + '\n\n' +
-        'Under the ' + law + ', I request copies of the following records:\n\n' + what + '\n\n' +
-        'Please send them electronically, by email if possible.\n\n' + feeP + '\n\n' +
-        'If you withhold any part of these records, please release the rest and cite the exemption that applies to each part you withhold.\n\n' +
-        (fed ? 'The Act requires a response within ' + rec.federal.days + '.' : 'Please respond as promptly as the law requires.') + '\n\n' +
-        'Thank you,\n' + (f('b-name').value.trim() || '[Your name]') + '\n' + (f('b-contact').value.trim() || '[Your email or mailing address]');
+      var sign = '\n\nThank you,\n' + (f('b-name').value.trim() || '[Your name]') + '\n' + (f('b-contact').value.trim() || '[Your email or mailing address]');
+      var today = new Date(), sent = sentDate(), sentS = sent ? fmt(sent) : '[the date you sent it]';
+      var asked = 'On ' + sentS + ', I asked ' + agency + ' for copies of the following records under the ' + law + ':\n\n' + what + '\n\n';
+      var subject = 'Public records request';
+      dueDate = null; warn.hidden = true; warn.textContent = '';
+      if (kind === 'new') {
+        var fee = f('b-fee').value.replace(/[^0-9.]/g, '');
+        var feeLine = fee ? 'more than $' + fee + ' in fees' : 'any fees';
+        var feeP = (fed && f('b-waive').checked)
+          ? 'I ask that you waive all fees. These records concern the operations of the government, releasing them is likely to contribute significantly to public understanding of those operations, and I do not seek them for commercial use. If you deny the waiver, please tell me before charging ' + feeLine + '.'
+          : 'Please tell me before charging ' + feeLine + '.';
+        text = fmt(today) + '\n\n' + (fed ? 'FOIA Officer' : 'Public Records Officer') + '\n' + agency + '\n\n' +
+          'Under the ' + law + ', I request copies of the following records:\n\n' + what + '\n\n' +
+          'Please send them electronically, by email if possible.\n\n' + feeP + '\n\n' +
+          'If you withhold any part of these records, please release the rest and cite the exemption that applies to each part you withhold.\n\n' +
+          (dl ? 'The law requires a response within ' + dl.d + ' (' + dl.cite + ').' : 'Please respond as promptly as the law requires.') + sign;
+        if (dl) { dueDate = addDays(today, dl.n, dl.u); }
+      } else if (kind === 'late') {
+        subject = 'Overdue public records request';
+        var due = dl && sent ? addDays(sent, dl.n, dl.u) : null;
+        text = fmt(today) + '\n\n' + (fed ? 'FOIA Officer' : 'Public Records Officer') + '\n' + agency + '\n\n' + asked +
+          (dl ? 'The law required a response within ' + dl.d + ' (' + dl.cite + ')' + (due ? ', and that time ran out on ' + fmt(due) + '.' : '.') : 'I have not received the records or a response.') + '\n\n' +
+          (fed ? 'Please give me the tracking number for this request and the date you expect to complete it, as the Act requires (5 U.S.C. § 552(a)(7)(B)). If I do not hear from you, I may treat the request as denied and take it to court, as the Act allows (5 U.S.C. § 552(a)(6)(C)(i)).'
+               : 'Please tell me in writing when the records will be released. If you are withholding any part of them, cite the exemption that applies to each part and release the rest.' +
+                 (r && r[4] ? ' If I do not hear from you, I will treat your silence as a denial and appeal it.' : '')) + sign;
+        if (due && due > today) { warn.hidden = false; warn.textContent = 'The deadline hasn’t passed yet. It falls on ' + fmt(due) + '.'; }
+      } else {
+        subject = fed ? 'Freedom of Information Act appeal' : 'Appeal of a public records denial';
+        text = fmt(today) + '\n\n' + (fed ? 'FOIA Appeals Officer' : 'Head of the agency') + '\n' + agency + '\n\nRe: ' + subject + '\n\n' + asked +
+          'The agency denied all or part of the request, and I appeal that decision.\n\n' +
+          (fed ? 'The Act requires the agency to release any reasonably segregable part of a record once the exempt portions are deleted (5 U.S.C. § 552(b)), and to decide this appeal within twenty working days (5 U.S.C. § 552(a)(6)(A)(ii)). '
+               : '') +
+          'Please release the records, or explain in writing which exemption covers each part you withhold and why, and release every part no exemption reaches.' + sign;
+      }
       letterEl.textContent = text;
-      mail.href = 'mailto:?subject=' + encodeURIComponent('Public records request') + '&body=' + encodeURIComponent(text);
-      if (!fed && st && st.residents) {
+      mail.href = 'mailto:?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
+      if (!fed && st && st.residents && kind === 'new') {
         warn.hidden = false;
         warn.textContent = st.name + '’s law guarantees access only to its own residents. Agencies there may still answer you; if they won’t, a resident can file for you.';
-      } else { warn.hidden = true; }
-      if (fed) {
+      }
+      dueBox.hidden = !dueDate;
+      if (dueDate) {
+        dueText.textContent = 'If the agency gets your letter today, the law gives it until ' + fmt(dueDate) + ' to answer' +
+          (dl.u === 'b' ? ', counting weekdays only. A holiday in between adds a day.' : '.');
+      }
+      var slug = st ? st.name.toLowerCase().replace(/ /g, '-') : '';
+      var guide = st ? ' <a href="https://www.rcfp.org/open-government-guide/' + slug + '/" target="_blank" rel="noopener">The Reporters Committee’s ' + st.name + ' guide</a> has the law in full.' : '';
+      if (kind === 'appeal') {
+        where.innerHTML = fed ? 'File the appeal within ninety days of the denial, unless the denial letter gives you longer, and put “FOIA Appeal” in the subject line. The <a href="https://www.archives.gov/ogis" target="_blank" rel="noopener">Office of Government Information Services</a> mediates disputes while you wait.'
+          : (r ? esc(r[5]) + ' Where the law names no other office, send the letter to the head of the agency.' : 'Choose a state to see where its law sends an appeal.') + guide;
+      } else if (kind === 'late') {
+        where.innerHTML = fed ? 'Send it to the same FOIA office, with the tracking number if you have one.' : 'Send it to the same records officer or clerk.' + guide;
+      } else if (fed) {
         where.innerHTML = 'Send it to the agency’s FOIA office. Most take requests online; find yours at <a href="https://www.foia.gov/agency-search.html" target="_blank" rel="noopener">FOIA.gov</a>.';
       } else {
-        var slug = st ? st.name.toLowerCase().replace(/ /g, '-') : '';
         where.innerHTML = 'Send it to the agency’s records officer or clerk. Most post a records email or online portal on their website.' +
-          (st ? ' Deadlines and appeals: <a href="https://www.rcfp.org/open-government-guide/' + slug + '/" target="_blank" rel="noopener">the Reporters Committee’s ' + st.name + ' guide</a>.' : '');
+          (st && !(r && r[0]) ? ' ' + esc(st.name) + '’s law sets no fixed number of days for an answer.' : '') + guide;
       }
     };
     $$('input, select, textarea', builder).forEach(function (el) { el.addEventListener('input', build); el.addEventListener('change', build); });
@@ -226,6 +276,23 @@
       if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done, function () {}); }
       else { var r = document.createRange(); r.selectNodeContents(letterEl); var s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); done(); }
     });
+    $('[data-ics]').addEventListener('click', function () {
+      if (!dueDate) { return; }
+      var ymd = function (d) { return d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2); };
+      var next = new Date(dueDate.getFullYear(), dueDate.getMonth(), dueDate.getDate() + 1);
+      var agency = (f('b-agency').value.trim() || 'the agency').replace(/[,;\\]/g, ' ');
+      var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//The Revere Society//Ask for the Record//EN', 'BEGIN:VEVENT',
+        'UID:' + Date.now() + '@reveresociety.org', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z',
+        'DTSTART;VALUE=DATE:' + ymd(dueDate), 'DTEND;VALUE=DATE:' + ymd(next),
+        'SUMMARY:Records request due from ' + agency,
+        'DESCRIPTION:The law gives ' + agency + ' until today to answer your public records request. If it hasn’t\\, write the reminder at reveresociety.org/ask-for-the-record.',
+        'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+      var link = document.createElement('a');
+      link.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+      link.download = 'records-request-deadline.ics';
+      document.body.appendChild(link); link.click(); link.remove();
+    });
+    stateData().then(function (d) { Object.keys(d.states).forEach(function (c) { routes[c] = d.states[c].rec; }); build(); }).catch(function () {});
     build();
   }
 
@@ -273,5 +340,201 @@
     insPick.addEventListener('change', show);
     var ps = $('#p-state');
     if (ps) { ps.addEventListener('change', function () { if (!insPick.value && ps.value) { insPick.value = ps.value; show(); } }); }
+  }
+  // ------------------------------------------------------------ your state, on every tool
+  // One city and state, kept on this device under revere-area, fills in every state picker and city field on the site,
+  // Take a Seat's included. Nothing here leaves the device except in a link the reader opens.
+  var ord = function (n) { var v = n % 100; return n + ((v > 10 && v < 14) ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th')); };
+  var money = function (n) { return '$' + Number(n).toLocaleString('en-US'); };
+  var link = function (u, t) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(t) + '</a>'; };
+  var table = function (rows, small) {
+    return '<table class="ins-table' + (small ? ' ins-table-sm' : '') + '"><tbody>' + rows.map(function (r) { return '<tr><th scope="row">' + r[0] + '</th><td>' + r[1] + '</td></tr>'; }).join('') + '</tbody></table>';
+  };
+  var isoToday = function () { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
+  var JOB_ALIAS = { 'child care': 'Child Care Home, Family', 'daycare': 'Child Care Home, Family', 'day care': 'Child Care Home, Family', 'emt': 'Emergency Medical Technician',
+    'security guard': 'Security Guard, Unarmed', 'landscaper': 'Landscape Contractor (Residential)', 'landscaping': 'Landscape Contractor (Residential)',
+    'truck driver': 'Truck Driver, Tractor-Trailer', 'pest control': 'Pest Control Applicator', 'hvac': 'HVAC Contractor (Residential)', 'nail technician': 'Manicurist',
+    'nail tech': 'Manicurist', 'esthetician': 'Skin Care Specialist', 'tree trimmer': 'Tree Trimmer', 'locksmith': 'Locksmith', 'bartender': 'Bartender' };
+  var findJob = function (jobs, q) {
+    q = (q || '').toLowerCase().trim(); if (q.length < 3) { return null; }
+    var name = JOB_ALIAS[q] || null, hit = null;
+    jobs.forEach(function (j) { if (name ? j[0] === name : j[0].toLowerCase() === q) { hit = j; } });
+    if (hit) { return hit; }
+    var m = jobs.filter(function (j) { return j[0].toLowerCase().indexOf(q) === 0; });
+    return m.length === 1 ? m[0] : null;
+  };
+  var CARD = {
+    reg: function (s) {
+      return '<p>' + esc(s.n) + '’s agencies publish their proposed rules in one place, and most take written comments before a rule becomes final.</p><p class="area-go">' + link(s.reg[1], s.reg[0]) + '</p>';
+    },
+    leg: function (s) { return '<p class="area-go">' + link(s.leg, s.n === 'District of Columbia' ? 'The D.C. Council' : 'The ' + s.n + ' legislature') + '</p>'; },
+    em: function (s) {
+      return '<div class="ins-cols"><div><p class="ins-sub">How long it lasts</p><p>' + esc(s.em[0]) + '</p></div><div><p class="ins-sub">Who can end it</p><p>' + esc(s.em[1]) +
+        '</p></div><div><p class="ins-sub">The law</p><p>' + esc(s.em[2]) + '</p></div></div>';
+    },
+    priv: function (s, c) {
+      var out, p = s.priv;
+      if (c === 'CA') {
+        out = '<p>California’s Delete Act lets you send one request, through the state’s DROP site, that tells every registered data broker to delete what it holds on you and stop selling it. Brokers have had to process those requests since August 1, 2026.</p><p class="area-go">' + link(s.broker, 'Use DROP') + '</p>';
+        return out;
+      }
+      var law = p ? (/’s /.test(p[0]) ? esc(p[0]) : 'The ' + esc(p[0])) : '';
+      if (p && p[1] <= isoToday()) { out = '<p>' + law + ' lets you tell a company that holds your personal data to delete it and to stop selling it. Send the request through each company’s privacy page.</p>'; }
+      else if (p) { out = '<p>' + law + ' takes effect ' + longDate(p[1]) + '. From then you can tell a company that holds your personal data to delete it and to stop selling it.</p>'; }
+      else { out = '<p>' + esc(s.n) + ' has no general privacy law that lets you make a company delete your data.</p>'; }
+      if (s.broker) { out += '<p>' + esc(s.n) + ' keeps a public list of the data brokers registered there.</p><p class="area-go">' + link(s.broker, 'See the list') + '</p>'; }
+      return out;
+    },
+    acp: function (s, c) {
+      var a = s.acp;
+      if (!a.url) { return '<p>' + esc(s.n) + ' has no address confidentiality program.</p>'; }
+      var office = a.office.replace('Office Of', 'Office of').replace('Dept.', 'Department');
+      if (c === 'AR') { return '<p>Arkansas keeps a victim’s address confidential only on a driver’s license, through its ' + esc(office) + '.</p><p class="area-go">' + link(a.url, 'How to apply') + '</p>'; }
+      return '<p>' + esc(s.n) + '’s ' + esc(a.prog) + ', run by the ' + esc(office) + ', gives victims of abuse, stalking, and similar crimes a substitute address to use on public records, so the real one stays off them.</p><p class="area-go">' + link(a.url, 'How to apply') + '</p>';
+    },
+    lic: function (s) {
+      var l = s.lic;
+      return '<p>The Institute for Justice studied 102 lower-income jobs, from barber to locksmith, and ranked every state on how many it licenses and how hard it makes the license.</p>' + table([
+        ['Jobs ' + esc(s.n) + ' licenses, of 102', l[0]], ['Average fees', money(l[1])], ['Average days of training and experience', l[2].toLocaleString()],
+        ['Rank, where 1st is the worst', ord(l[3]) + ' of 51']]);
+    },
+    ur: function (s) {
+      var t = { Gold: ' honors a license in good standing from any other state, for newcomers and residents alike.',
+        Silver: ' honors a license in good standing from any other state once you live there.',
+        Bronze: ' honors a license from another state only when that state’s requirements are substantially similar to its own.' }[s.ur];
+      return '<p>' + esc(s.n) + (t || ' has no law that honors licenses from other states. A license from elsewhere counts there only under an interstate compact or a licensing board’s own rules.') + '</p>' +
+        (t ? '<p>Its licensing board can still charge its own fee and give its own exam.</p>' : '');
+    },
+    cf: function (s) {
+      var f = s.cf, v = function (x) { return x === 'Gray area' ? 'Unsettled' : esc(x); };
+      var ship = f.ship === 'Allowed' ? (f.ship_scope === 'Including to other states' ? 'To other states too' : f.ship_scope ? 'Within the state' : 'Allowed') : v(f.ship);
+      var fee = function (a, b) { return v(a) + (b && b !== 'Free' ? ', ' + esc(b.replace('About ', 'about ')) : b === 'Free' ? ', no fee' : ''); };
+      return table([['Sales limit', f.limit ? esc(f.limit) : (f.limit_note && f.limit_note.indexOf('Some') >= 0 ? 'None for most foods' : 'None')],
+        ['Permit', fee(f.permit, f.permit_fee)], ['Training', fee(f.training, f.training_fee)], ['Kitchen inspection', v(f.inspection)],
+        ['Sell online', v(f.online)], ['Ship orders', ship], ['Sell in stores', v(f.stores)], ['Foods that need refrigeration', v(f.perishable)]], true) +
+        '<p class="ins-note">Forrager updated these rules ' + (f.updated ? f.updated.replace(/^(\w+) (\d+), (\d+)$/, '$1 $2, $3') : '') + '. ' + link(s.cfu, 'The full rules for ' + s.n) + '</p>';
+    }
+  };
+  var jobCard = function (jobs) {
+    var el = $('[data-st="job"]'), inp = $('#p-job'); if (!el || !inp) { return; }
+    var j = findJob(jobs, inp.value);
+    if (!j || !j[1]) { el.innerHTML = ''; return; }
+    var cost = j[3] ? money(j[2]) + ' in fees and ' + j[3].toLocaleString() + ' days of training and experience' : money(j[2]) + ' in fees, with no training required';
+    el.innerHTML = '<p class="ins-sub">' + esc(j[0]) + '</p><p>' + (j[1] === 51 ? 'Every state and D.C. license this work. The license costs ' + cost + ' on average.'
+      : j[1] + ' states license this work, counting D.C., and ' + (51 - j[1]) + ' let people do it without one. Where it is licensed, it costs ' + cost + ' on average.') + '</p>';
+  };
+  $$('[data-area-scope]').forEach(function (scope) {
+    var pick = $('[data-area="state"]', scope);
+    if (!pick || !$('[data-st]', scope)) { return; }
+    var render = function () {
+      stateData().then(function (d) {
+        var c = pick.value, s = d.states[c];
+        $$('[data-st]', scope).forEach(function (el) {
+          var k = el.getAttribute('data-st');
+          if (k === 'job') { jobCard(d.jobs); return; }
+          if (s && CARD[k]) { el.innerHTML = CARD[k](s, c); }
+        });
+      }).catch(function () {});
+    };
+    pick.addEventListener('change', render);
+    var pj = $('#p-job');
+    if (pj && $('[data-st="job"]', scope)) {
+      pj.addEventListener('input', render);
+      $$('[data-job]').forEach(function (b) { b.addEventListener('click', render); });
+    }
+  });
+
+  // searches the reader opens in ChatGPT, Claude, or Grok, built from the city and state beside them
+  var AIS = { chatgpt: 'https://chatgpt.com/?q=', claude: 'https://claude.ai/new?q=', grok: 'https://grok.com/?q=' };
+  var RULES = 'Use official government pages. Check today\'s date and report only what is current. Every item needs a working link to the official page. If you can\'t confirm something, leave it out. Don\'t write "not found" or list what you checked. No opinions on politics or parties. Don\'t narrate your search. Answer in under 350 words, with no tables, written for a phone. Start with the first heading, with no intro line.';
+  var PROMPTS = {
+    'hys-state': function (x) {
+      return 'Search the web and brief me on how to weigh in on new state laws and rules in ' + x.state + (x.city ? '. I live in ' + x.city : '') + '.\n\n' +
+        '**Hearings this month**\nUp to 4 committee hearings of the ' + x.state + ' legislature in the next 30 days on bills about taxes, fees, licensing, property, policing, or spending. For each: the bill number and title linked to its official page, the committee, the date, and one line on what it does. If the legislature is not in session, say when it next meets and link its bill search instead.\n\n' +
+        '**How to testify**\nHow a resident signs up to testify in person, sends written testimony, or registers a position on a bill in ' + x.state + ', with the official link and any deadline before a hearing.\n\n' +
+        '**Rules open for comment**\nUp to 3 proposed rules from ' + x.state + ' agencies with comment periods open now, each with the deadline and a link to comment.\n\n' +
+        '**Who represents you**\nThe official lookup for my state legislators' + (x.city ? ', and the names of mine if you can place ' + x.city + ' in a single district' : '') + '.\n\n' + RULES;
+    },
+    'hys-local': function (x) {
+      return 'Search the web and brief me on the meetings where I can speak up in ' + x.city + ', ' + x.state + '.\n\n' +
+        '**Coming up**\nThe next meeting of my city or town council, my county board, and my school board in the next 30 days, from posted agendas only: date, time, place, and the agenda items that raise taxes or fees, approve contracts or spending, change zoning, or set police policy. [Agenda](link)\n\n' +
+        '**How to speak**\nFor each body, how public comment works: whether I sign up in advance, the deadline, the time limit, and whether I can comment in writing or online.\n\n' +
+        '**Watch the money**\nThe date of the next public hearing on the city, county, or school budget or the property tax rate, if one is posted.\n\n' + RULES;
+    },
+    'em-local': function (x) {
+      return 'Search the web and list every emergency declaration in force today that covers ' + (x.city ? x.city + ', ' + x.state : x.state) + ': from the governor' + (x.city ? ', my county, and my city' : ' and state agencies') + '.\n\n' +
+        'For each one: who declared it and when, what it covers, which laws or rules it suspends or which powers it invokes, when it expires or was last renewed, and a link to the official order. Skip a level of government with no declaration in force, without comment.\n\n' +
+        'End with one line, from the ' + x.state + ' statute, on how the legislature' + (x.city ? ' or the local council' : '') + ' can end an emergency, with the link.\n\n' + RULES;
+    },
+    'ps-city': function (x) {
+      var job = x.job ? 'a ' + x.job.toLowerCase() + ' business' : 'a small business';
+      return 'Search the web and tell me exactly what ' + x.city + ', ' + x.state + ' requires before I can open ' + job + ', including from my home.\n\n' +
+        '**Before your first sale**\nIn order: the city or county business license or registration and its fee, any state license this work needs, the state sales tax permit if I sell taxable goods, and any health or fire permit. One line each with the cost and the official link.\n\n' +
+        '**Working from home**\nWhat the zoning code says about a home business in ' + x.city + ': whether it needs a permit, and the limits on customers, employees, signs, parking, and deliveries. Quote the section number and link it.\n\n' +
+        '**What you can skip**\nAnything a home business of this kind does not need in ' + x.city + ', if an official page says so.\n\n' + RULES;
+    },
+    'lock-records': function (x) {
+      return 'Search the web and tell me how to keep my home address off public records in ' + x.state + '.\n\n' +
+        '**Voter rolls**\nWhether ' + x.state + ' lets a voter keep the home address on the voter list confidential, who qualifies, and the form, with the official link.\n\n' +
+        '**Motor vehicle records**\nWhether the ' + x.state + ' motor vehicle agency sells or shares driver and vehicle records, and how to opt out, with the official link.\n\n' +
+        '**Property records**\nWhether ' + x.state + ' or my county lets a homeowner shield the name or address on property tax and deed records, who qualifies, and how.\n\n' +
+        '**Address confidentiality**\nThe state\'s address confidentiality program, who qualifies, and how to apply.\n\n' + RULES;
+    }
+  };
+  $$('[data-ask]').forEach(function (box) {
+    var scope = box.closest('[data-area-scope]') || document;
+    var key = box.getAttribute('data-ask'), need = box.getAttribute('data-need');
+    var pick = $('[data-area="state"]', scope), city = $('[data-area="city"]', scope);
+    var hint = $('[data-ask-hint]', box), copy = $('[data-ask-copy]', box);
+    var ctx = function () {
+      var c = pick && pick.value ? pick.options[pick.selectedIndex].text : '';
+      var j = key === 'ps-city' && $('#p-job') ? $('#p-job').value.trim() : '';
+      var saved = store('revere-area') || {};
+      return { state: c, city: city ? city.value.replace(/\s+/g, ' ').trim() : (saved.state === (pick && pick.value) ? saved.city || '' : ''), job: j };
+    };
+    var ready = function () { var x = ctx(); return x.state && (need === 'state' || x.city); };
+    var update = function () {
+      var ok = ready();
+      $$('[data-ai]', box).forEach(function (a) {
+        if (ok) { a.href = AIS[a.getAttribute('data-ai')] + encodeURIComponent(PROMPTS[key](ctx())); a.removeAttribute('aria-disabled'); }
+        else { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); }
+      });
+      copy.disabled = !ok;
+      if (ok) { hint.hidden = true; }
+    };
+    [pick, city, $('#p-job')].forEach(function (el) { if (el) { el.addEventListener('input', update); el.addEventListener('change', update); } });
+    $$('[data-ai]', box).forEach(function (a) { a.addEventListener('click', function (e) { if (!ready()) { e.preventDefault(); hint.hidden = false; } }); });
+    copy.addEventListener('click', function () {
+      if (!ready()) { return; }
+      var done = function () { copy.textContent = 'Copied'; setTimeout(function () { copy.textContent = 'Copy the prompt'; }, 2000); };
+      if (navigator.clipboard) { navigator.clipboard.writeText(PROMPTS[key](ctx())).then(done, function () {}); }
+    });
+    update();
+  });
+
+  // fill every picker from the saved area, then keep them in step
+  var fields = $$('[data-area]');
+  if (fields.length) {
+    var saved = store('revere-area') || {};
+    var fire = function (el) { el.dispatchEvent(new Event('change', { bubbles: true })); el.dispatchEvent(new Event('input', { bubbles: true })); };
+    var syncing = false;
+    fields.forEach(function (el) {
+      var k = el.getAttribute('data-area');
+      var save = function () {
+        if (syncing) { return; }
+        var v = el.value.replace(/\s+/g, ' ').trim(), a = store('revere-area') || {};
+        a[k] = v; store('revere-area', a);
+        syncing = true;
+        fields.forEach(function (o) { if (o !== el && o.getAttribute('data-area') === k && o.value !== el.value) { o.value = el.value; fire(o); } });
+        syncing = false;
+      };
+      el.addEventListener(k === 'city' ? 'input' : 'change', save);
+    });
+    syncing = true;
+    fields.forEach(function (el) {
+      var v = saved[el.getAttribute('data-area')];
+      if (v && !el.value) { el.value = v; if (el.value) { fire(el); } }
+    });
+    syncing = false;
   }
 })();

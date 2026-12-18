@@ -20,9 +20,9 @@ The newsletter, The Midnight Ride, is at https://midnightride.reveresociety.org.
 - [Take Action](https://reveresociety.org/take-action): Freeze your credit, comment on a federal rule, or ask for a public record, then learn who votes on your life where you live.
 - [The Posts](https://reveresociety.org/posts): A member of The Revere Society can keep watch on any of six bodies of power, from a town board to a federal agency. Each one asks about an hour a month.
 - [Lock It Down](https://reveresociety.org/lock-it-down): A credit freeze and an IRS Identity Protection PIN stop anyone holding your Social Security number from opening accounts or filing taxes in your name.
-- [Have Your Say](https://reveresociety.org/have-your-say): See every proposed federal rule open for public comment and send your comment before the deadline.
+- [Have Your Say](https://reveresociety.org/have-your-say): See every proposed federal rule open for public comment, then find your state’s hearings and your town’s next agendas.
 - [Emergencies in Force](https://reveresociety.org/emergencies): See who declared each national emergency still in force, when it was last renewed, and what it lets the government do. The oldest dates to November 14, 1979.
-- [Ask for the Record](https://reveresociety.org/ask-for-the-record): Pick the agency and describe the records, and the letter cites the state law or FOIA that applies. Nothing you type leaves your device.
+- [Ask for the Record](https://reveresociety.org/ask-for-the-record): Pick the agency and describe the records, and the letter cites the state law or FOIA that applies and the deadline it sets. Nothing you type leaves your device.
 - [Permission Slips](https://reveresociety.org/permission-slips): Look up the license and insurance your state requires, get your EIN free, and register only what you have to.
 
 ## The Library
@@ -92,4 +92,5 @@ The newsletter, The Midnight Ride, is at https://midnightride.reveresociety.org.
 - [emergencies.json](https://reveresociety.org/data/emergencies.json): Every national emergency declared under the National Emergencies Act that is still in force. Emergencies in Force runs on it.
 - [comments.json](https://reveresociety.org/data/comments.json): The proposed federal rules open for public comment. Have Your Say runs on it.
 - [records.json](https://reveresociety.org/data/records.json): The public records law of each state and of the federal government, with the deadline each sets. Ask for the Record runs on it.
+- [states.json](https://reveresociety.org/data/states.json): For each state: where it publishes proposed rules, its legislature, its records deadline and appeal, its limits on a governor's emergency, its licensing burden, license recognition, cottage food rules, privacy law, and address confidentiality program. Every tool's state section runs on it.
 - [insurance.json](https://reveresociety.org/data/insurance.json): The insurance each state makes a business carry. Permission Slips runs on it.

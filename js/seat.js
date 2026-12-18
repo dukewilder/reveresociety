@@ -13,6 +13,12 @@
   if (q.get('zip') && /^\d{5}$/.test(q.get('zip'))) zip.value = q.get('zip');
   if (q.get('state')) state.value = q.get('state').toUpperCase();
   var clean = function (s) { return s.replace(/\s+/g, ' ').trim(); };
+  // the city and state every tool shares, kept on this device (Dylan, December 17, 2026)
+  var area = {}; try { area = JSON.parse(localStorage.getItem('revere-area') || '{}') || {}; } catch (e) {}
+  if (!city.value && area.city) city.value = area.city;
+  if (!state.value && area.state) state.value = area.state;
+  var keep = function () { try { area.city = clean(city.value); area.state = state.value; localStorage.setItem('revere-area', JSON.stringify(area)); } catch (e) {} };
+  city.addEventListener('input', keep); state.addEventListener('change', keep);
   var ready = function () { return clean(city.value) && state.value; };
   var prompt = function () {
     var st = state.options[state.selectedIndex].text, place = clean(city.value) + ', ' + st + (clean(zip.value) ? ' ' + clean(zip.value) : '');

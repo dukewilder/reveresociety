@@ -629,6 +629,26 @@ legend.label{padding:0}
 .ins-list li::before{content:'';position:absolute;left:0;top:18px;width:8px;height:1px;background:var(--silver)}
 .ins-note{margin-top:16px;font-size:var(--fs-small)!important;line-height:1.6!important;color:var(--silver)!important}
 .ins-checked{margin-top:18px}
+/* your state: a Midnight band on each tool, its cards filled from /data/states.json, and the searches opened in an assistant */
+.area-band{scroll-margin-top:84px}
+.area-picks{display:grid;grid-template-columns:repeat(2,minmax(0,300px));gap:16px 20px;margin-top:28px}
+.area-picks-in{margin-top:18px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);max-width:560px}
+.area-go{margin-top:12px}
+.area-go a{color:var(--parchment);text-decoration:underline;text-decoration-color:var(--lantern);text-underline-offset:4px}
+.ask{margin-top:22px}
+.ask .seat-actions{margin-top:10px}
+.ask .seat-actions .btn[aria-disabled="true"]{opacity:.4;cursor:not-allowed}
+.ask-foot{margin-top:12px;font-size:var(--fs-small)!important;line-height:1.6!important;color:var(--silver)!important}
+.ins-table.ins-table-sm td{font-family:var(--text);font-size:16.5px;line-height:1.4;white-space:normal;color:var(--parchment)}
+.ins-table.ins-table-sm th,.ins-table.ins-table-sm td{padding:9px 0}
+.ins-card .ins-table+p{margin-top:14px}
+[data-st="job"]:not(:empty){margin-top:26px}
+.ins-cols p+.ins-sub{margin-top:0}
+.steps2-first{margin-top:0}
+.b-due{margin-top:16px;font-size:var(--fs-small);line-height:1.65;color:var(--parchment)}
+.b-due .linkish{margin-top:6px;font-size:var(--fs-small)}
+.b-date{max-width:240px}
+@media (max-width:860px){.area-picks,.area-picks-in{grid-template-columns:1fr}}
 @media (max-width:860px){.ins-grid,.ins-cols,.ins-cols2,.ins-cols-h{grid-template-columns:1fr}.ins-cols-h{gap:22px}.ins-cols2>div+div{margin-top:10px}.ins-card{padding:24px 22px 26px}.ins-table td{font-size:22px}}
 .pushback{border:1px solid var(--rule);padding:32px 36px}
 /* tool callouts on principle pages and the take action tiles */
