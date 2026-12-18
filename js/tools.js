@@ -42,7 +42,8 @@
   // One tab per part of the tool, so nothing sits at the foot of a long page, and one state picker for every tab. The
   // address bar keeps the tab, so a link to /have-your-say#bills opens on the bills. Without this script every part shows.
   var tabBar = $('[data-tabs]');
-  var showPanel = function () {};
+  var showPanel = function () {}, openTab = function () {};
+  var ruleByUrl = {}, billById = {};
   if (tabBar) {
     var tabs = $$('.tt-tab', tabBar), panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
     var ttState = $('[data-tt-state]', tabBar);
@@ -73,6 +74,10 @@
         e.preventDefault(); pick((j + tabs.length) % tabs.length, true, true);
       });
     });
+    openTab = function (id) {
+      var i = panels.indexOf(document.getElementById(id));
+      if (i >= 0) { pick(i, false, true); toTop(); }
+    };
     showPanel = function (el) {
       var p = el && el.closest('.tab-panel'), i = panels.indexOf(p);
       if (i >= 0 && p.hidden) { pick(i, false, false); }
@@ -162,8 +167,9 @@
       $('[data-alert-rss]').href = 'https://www.federalregister.gov/api/v1/documents.rss?' + q;
     };
     var row = function (r) {
-      var act = r.k ? '<a class="btn btn-ghost btn-sm" href="' + esc(r.k) + '" target="_blank" rel="noopener">Comment</a>'
-                    : '<a class="btn btn-ghost btn-sm" href="' + esc(r.u) + '" target="_blank" rel="noopener">How to comment</a>';
+      var act = '<button type="button" class="btn btn-ghost btn-sm" data-write="' + esc(r.u) + '">Write a comment</button>' +
+        (r.k ? '<a class="c-link" href="' + esc(r.k) + '" target="_blank" rel="noopener">Comment form</a>'
+             : '<a class="c-link" href="' + esc(r.u) + '" target="_blank" rel="noopener">How to comment</a>');
       return '<li class="crow"><p class="c-close">Closes ' + longDate(r.c) + '</p>' +
         '<h3><a href="' + esc(r.u) + '" target="_blank" rel="noopener">' + esc(r.t) + '</a></h3>' +
         '<p class="c-meta">' + esc(r.a) + (r.n ? '. ' + r.n.toLocaleString() + (r.n === 1 ? ' comment.' : ' comments.') : '.') + ' ' + (r.s ? '<span class="tag-sig">Significant</span>' : '') + '</p>' +
@@ -185,6 +191,7 @@
     getJSON('/data/comments.json').then(function (d) {
       var now; try { now = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' }); } catch (e) { now = new Date().toISOString().slice(0, 10); }
       all = d.rules.filter(function (r) { return r.c >= now; });
+      all.forEach(function (r) { ruleByUrl[r.u] = r; });
       $('[data-updated]').textContent = longDate(d.updated);
       $('[data-filters]').hidden = false;
       render();
@@ -565,6 +572,132 @@
   });
 
   // ------------------------------------------------------------ bills moving in your legislature, from /data/bills/XX.json
+  // ------------------------------------------------------------ the comment writer on Have Your Say
+  // Press Write a comment on a rule, or Write testimony on a bill, and the form opens filled in. The comment builds as you
+  // type, ticks off what makes a comment count, and says where and by when to send it. Nothing leaves the device.
+  var writer = $('[data-writer]');
+  if (writer) {
+    var W = function (id) { return document.getElementById(id); };
+    var wOut = $('[data-w-letter]'), wText = '', wTarget = null, wStates = null, wDue = null;
+    var wPick = $('[data-tool-state]');
+    var radio = function (n) { var r = $('input[name="' + n + '"]:checked'); return r ? r.value : ''; };
+    var setRadio = function (n, v) { var r = $('input[name="' + n + '"][value="' + v + '"]'); if (r) { r.checked = true; } };
+    var LABELS = {
+      federal: ['The rule', 'Its title, as the agency published it', 'Agency', 'Environmental Protection Agency', 'Docket number', 'EPA-HQ-OAR-2025-0163'],
+      state: ['The rule', 'Its title, as your state’s register printed it', 'Agency', 'Texas Department of Licensing and Regulation', 'Rule number, if it has one', '16 TAC 60.21'],
+      bill: ['The bill’s title', 'Relating to the licensing of hair braiders', 'Committee, if you know it', 'House Committee on Licensing', 'Bill number', 'HB 1531']
+    };
+    var ASK = { against: 'What you want instead', change: 'The changes you want', 'for': 'Anything you want added' };
+    stateData().then(function (d) { wStates = d.states; build(); }).catch(function () {});
+    var build = function () {
+      var kind = radio('w-kind'), stand = radio('w-stand'), L = LABELS[kind];
+      $('[data-w-title-label]').textContent = L[0]; W('w-title').placeholder = L[1];
+      $('[data-w-agency-label]').textContent = L[2]; W('w-agency').placeholder = L[3];
+      $('[data-w-docket-label]').textContent = L[4]; W('w-docket').placeholder = L[5];
+      $('[data-w-ask-label]').textContent = ASK[stand];
+      $('[data-w-out-label]').textContent = kind === 'bill' ? 'Your testimony' : 'Your comment';
+      var v = function (id) { return W(id).value.trim(); };
+      var title = v('w-title'), agency = v('w-agency'), num = v('w-docket'), who = v('w-who'), hit = v('w-hit'), ask = v('w-ask');
+      var name = v('w-name'), city = v('w-city'), sc = wPick ? wPick.value : '', st = wStates && sc ? wStates[sc] : null;
+      var place = [city, st ? st.n : ''].filter(Boolean).join(', ');
+      var sent = function (t) { t = t.trim(); return t && !/[.!?]$/.test(t) ? t + '.' : t; };
+      var lines = [], me = 'My name is ' + (name || '[your name]') + (place ? ', and I live in ' + place + '.' : '.') + (who ? ' ' + sent(who) : '');
+      if (kind === 'bill') {
+        var bill = num || '[the bill number]';
+        lines.push('Written testimony on ' + bill + (title ? '\n' + title : ''), '', 'To the members of the ' + (agency || 'committee') + ':', '', me, '');
+        lines.push(stand === 'for' ? 'I ask you to vote for ' + bill + '.' : stand === 'change' ? 'I ask you to vote against ' + bill + ' unless it is amended.' : 'I ask you to vote against ' + bill + '.');
+        if (hit) { lines.push('', sent(hit)); }
+        if (stand === 'change') { lines.push('', 'I ask the committee to amend it. ' + (sent(ask) || '[Name the changes.]')); }
+        else if (ask) { lines.push('', sent(ask)); }
+        lines.push('', 'Please make this testimony part of the committee’s record.');
+      } else {
+        lines.push((agency || '[The agency]'), 'Re: ' + (title || '[the rule]'));
+        if (num) { lines.push((kind === 'federal' ? 'Docket No. ' : 'Rule ') + num); }
+        lines.push('', 'To the ' + (agency || 'agency') + ':', '', me, '');
+        lines.push(stand === 'for' ? 'I support this proposed rule.' : stand === 'change' ? 'I oppose this proposed rule as written.' : 'I oppose this proposed rule.');
+        if (hit) { lines.push('', sent(hit)); }
+        if (stand === 'change') { lines.push('', 'I ask the agency to make these changes before it adopts the rule. ' + (sent(ask) || '[Name the changes.]')); }
+        else if (stand === 'against') { lines.push('', sent(ask) || 'I ask the agency to withdraw it.'); }
+        else { lines.push('', 'I ask the agency to adopt it as proposed.' + (ask ? ' ' + sent(ask) : '')); }
+        lines.push('', 'Please make this comment part of the public record and consider it before the final rule is adopted.');
+      }
+      lines.push('', name || '[your name]');
+      if (place) { lines.push(place); }
+      wText = lines.join('\n');
+      wOut.textContent = wText;
+      // what makes a comment count, ticked as it is filled in
+      var ok = { who: who.length > 8, hit: /\d/.test(hit) || hit.length > 120, ask: stand !== 'change' || ask.length > 4 };
+      $$('[data-w-check]').forEach(function (li) { li.classList.toggle('on', !!ok[li.getAttribute('data-w-check')]); });
+      var n = wText.length, cnt = $('[data-w-count]');
+      cnt.textContent = kind === 'federal' ? n.toLocaleString() + ' of 5,000 characters, the most the Regulations.gov comment box takes. Anything longer goes in as an attached file.' : '';
+      cnt.classList.toggle('w-over', kind === 'federal' && n > 5000);
+      // where and by when
+      var send = $('[data-w-send]'), where = $('[data-w-where]'), due = $('[data-w-due]'), r = kind === 'federal' && wTarget && wTarget.u ? wTarget : null;
+      wDue = r ? r.c : null; due.hidden = !wDue;
+      if (wDue) { $('[data-w-due-text]').textContent = 'Comments close at the end of ' + longDate(wDue) + ', Eastern time.'; }
+      send.hidden = false;
+      if (kind === 'federal') {
+        send.textContent = r && r.k ? 'Open the comment form' : 'Find it on Regulations.gov';
+        send.href = r && r.k ? r.k : r ? r.u : 'https://www.regulations.gov/search?filter=' + encodeURIComponent(num || title);
+        where.innerHTML = r && r.k ? 'Paste it into the comment box on Regulations.gov, or attach it as a file.'
+          : r ? 'This rule takes comments outside Regulations.gov. Its Federal Register notice says where to send them.'
+          : 'Search Regulations.gov for the docket number, open the rule, and press Comment.';
+      } else if (kind === 'state') {
+        send.hidden = !st; if (st) { send.textContent = 'Open the ' + st.reg[0]; send.href = st.reg[1]; }
+        where.innerHTML = 'Each proposed rule’s notice in the register names the person who takes comments, how to send them, and the last day.' +
+          (st ? '' : ' Choose your state above for the link to its register.');
+      } else {
+        var b = wTarget && wTarget.bill ? wTarget.bill : null;
+        send.hidden = !(b || st); send.textContent = b ? 'Open the bill' : 'Open your legislature’s site';
+        if (b) { send.href = b[6]; } else if (st) { send.href = st.leg; }
+        where.innerHTML = 'Committees take written testimony before they vote, by email or an online form. Your legislature’s site lists each committee’s hearings and how to send it' +
+          (st ? ' (<a href="' + esc(st.leg) + '" target="_blank" rel="noopener">' + esc(st.n) + '</a>).' : '.');
+      }
+    };
+    $$('input, textarea', writer).forEach(function (el) { el.addEventListener('input', build); el.addEventListener('change', build); });
+    if (wPick) { wPick.addEventListener('change', build); }
+    var open = function (kind) { setRadio('w-kind', kind); build(); openTab('write'); setTimeout(function () { W('w-who').focus({ preventScroll: true }); }, 50); };
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-write], [data-write-bill], [data-write-kind]');
+      if (!b) { return; }
+      if (b.hasAttribute('data-write')) {
+        var r = ruleByUrl[b.getAttribute('data-write')]; if (!r) { return; }
+        wTarget = r; W('w-title').value = r.t; W('w-agency').value = r.a; W('w-docket').value = r.d || ''; open('federal');
+      } else if (b.hasAttribute('data-write-bill')) {
+        var bl = billById[b.getAttribute('data-write-bill')]; if (!bl) { return; }
+        wTarget = { bill: bl }; W('w-title').value = bl[1].replace(/^([^a-z]*)$/, function (t) { return t.charAt(0) + t.slice(1).toLowerCase(); });
+        W('w-agency').value = ''; W('w-docket').value = bl[0]; open('bill');
+      } else {
+        e.preventDefault(); wTarget = null; W('w-title').value = ''; W('w-agency').value = ''; W('w-docket').value = ''; open(b.getAttribute('data-write-kind'));
+      }
+    });
+    // typing a different rule by hand lets go of the one that opened the writer
+    ['w-title', 'w-docket'].forEach(function (id) { W(id).addEventListener('input', function () { wTarget = null; build(); }); });
+    $$('input[name="w-kind"]').forEach(function (r) { r.addEventListener('change', function () { wTarget = null; build(); }); });
+    $('[data-w-copy]').addEventListener('click', function (e) {
+      var btn = e.currentTarget, label = btn.textContent;
+      var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = label; }, 2000); };
+      if (navigator.clipboard) { navigator.clipboard.writeText(wText).then(done, function () {}); }
+      else { var rg = document.createRange(); rg.selectNodeContents(wOut); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(rg); document.execCommand('copy'); done(); }
+    });
+    $('[data-w-ics]').addEventListener('click', function () {
+      if (!wDue) { return; }
+      var d = wDue.replace(/-/g, ''), nx = new Date(wDue + 'T12:00:00'); nx.setDate(nx.getDate() + 1);
+      var title = (W('w-title').value.trim() || 'the rule').slice(0, 120).replace(/[,;\\]/g, ' ');
+      var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//The Revere Society//Have Your Say//EN', 'BEGIN:VEVENT',
+        'UID:' + Date.now() + '@reveresociety.org', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z',
+        'DTSTART;VALUE=DATE:' + d, 'DTEND;VALUE=DATE:' + nx.toISOString().slice(0, 10).replace(/-/g, ''),
+        'SUMMARY:Last day to comment on ' + title,
+        'DESCRIPTION:Comments close tonight at 11:59 p.m. Eastern. Write yours at reveresociety.org/have-your-say#write.',
+        'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+      var link = document.createElement('a');
+      link.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+      link.download = 'comment-deadline.ics';
+      document.body.appendChild(link); link.click(); link.remove();
+    });
+    build();
+  }
+
   var billBox = $('[data-bills]');
   if (billBox) {
     var bScope = billBox.closest('[data-area-scope]'), bPick = pickFor(bScope), bQ = $('[data-bills-q]'), bCount = $('[data-bills-count]');
@@ -574,9 +707,11 @@
       var term = (bQ.value || '').trim().toLowerCase();
       var list = bAll.filter(function (b) { return !term || (b[0] + ' ' + b[1] + ' ' + b[3] + ' ' + b[5].join(' ')).toLowerCase().indexOf(term) >= 0; });
       billBox.innerHTML = list.slice(0, bShown).map(function (b) {
+        billById[b[0]] = b;
         return '<li class="bl-row"><p class="bl-when">' + longDate(b[2]) + '. ' + esc(b[3]) + (b[4] ? ' <span class="bl-pass">Passed ' + (b[4] === b[2] ? '' : longDate(b[4])) + '</span>' : '') + '</p>' +
           '<h4><a href="' + esc(b[6]) + '" target="_blank" rel="noopener"><span class="bl-id">' + esc(b[0]) + '</span> ' + esc(caps(b[1])) + '</a></h4>' +
-          (b[5].length ? '<p class="bl-subj">' + esc(b[5].join(', ')) + '</p>' : '') + '</li>';
+          (b[5].length ? '<p class="bl-subj">' + esc(b[5].join(', ')) + '</p>' : '') +
+          '<p class="bl-act"><button type="button" class="linkish" data-write-bill="' + esc(b[0]) + '">Write testimony</button></p></li>';
       }).join('');
       var name = bPick.options[bPick.selectedIndex] ? bPick.options[bPick.selectedIndex].text : '';
       bCount.textContent = !bMeta ? '' : term ? list.length + (list.length === 1 ? ' bill matches.' : ' bills match.')
@@ -603,31 +738,6 @@
     bMore.addEventListener('click', function () { bShown += 20; bRender(); });
   }
 
-  // ------------------------------------------------------------ federal declarations in your state, from /data/fema.json
-  var femaBox = $('[data-fema]');
-  if (femaBox) {
-    var femaP = null, femaPick = pickFor(femaBox.closest('[data-area-scope]'));
-    var femaRender = function () {
-      femaP = femaP || getJSON('/data/fema.json');
-      femaP.then(function (d) {
-        var u = $('[data-fema-updated]'); if (u) { u.textContent = 'Last updated ' + longDate(d.updated) + '.'; }
-        var c = femaPick.value; if (!c) { return; }
-        var list = d.states[c] || [], name = femaPick.options[femaPick.selectedIndex].text;
-        if (!list.length) { femaBox.innerHTML = '<p>No federal declaration for ' + esc(name) + ' in the past year, and none older is still open.</p>'; return; }
-        femaBox.innerHTML = '<ol class="fm-list">' + list.map(function (x, k) {
-          var when = x.end ? 'Incident ' + longDate(x.begin) + ' to ' + longDate(x.end) : 'Incident began ' + longDate(x.begin) + ' and is still open';
-          var areas = x.areas.length > 6 ? '<details class="fm-areas"><summary>' + x.areas.length + ' counties and areas</summary><p>' + esc(x.areas.join(', ')) + '</p></details>'
-                                          : '<p class="fm-meta">' + esc(x.areas.join(', ')) + '</p>';
-                    return '<li class="fm-row"' + (k >= 6 ? ' hidden data-later="1"' : '') + '><p class="fm-kind">'  + esc(x.type) + ', declared ' + longDate(x.declared) + '</p>' +
-            '<h4><a href="https://www.fema.gov/disaster/' + x.n + '" target="_blank" rel="noopener">' + esc(x.title) + '</a></h4>' +
-            '<p class="fm-meta">' + when + '.' + (x.help.length ? ' ' + esc(x.help.join(', ')) + '.' : '') + '</p>' + areas + '</li>';
-        }).join('') + '</ol>' + (list.length > 6 ? '<p class="more-wrap mt-morewrap"><button type="button" class="btn btn-ghost btn-sm" data-fema-more>Show all ' + list.length + '</button></p>' : '');
-        var more = $('[data-fema-more]', femaBox);
-        if (more) { more.addEventListener('click', function () { $$('[data-later]', femaBox).forEach(function (r) { r.hidden = false; }); more.parentNode.remove(); }); }
-      }).catch(function () { femaBox.innerHTML = '<p class="ins-empty">The declarations didn’t load. Reload the page to try again.</p>'; });
-    };
-    femaPick.addEventListener('change', femaRender);
-  }
 
   // fill every picker from the saved area, then keep them in step
   var fields = $$('[data-area]');

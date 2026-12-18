@@ -1,5 +1,5 @@
 # Twice a day: pull the open comment periods, the rule and law counts and the national emergencies 
-# from the Federal Register and Congress.gov, check the insurance minimums, pull the FEMA declarations, the state bills,
+# from the Federal Register and Congress.gov, check the insurance minimums, pull the state bills,
 # and each state's cottage food and license recognition facts,
 # and publish any change to the site.
 name: Refresh the watch
@@ -31,7 +31,7 @@ jobs:
         run: python3 .github/scripts/refresh.py .
       - name: Refresh the state facts (cottage food, license recognition)
         run: python3 .github/scripts/state_watch.py .
-      - name: Refresh the FEMA declarations and the state bills
+      - name: Refresh the state bills
         env:
           OPENSTATES_API_KEY: ${{ secrets.OPENSTATES_API_KEY }}
         run: python3 .github/scripts/local_watch.py .

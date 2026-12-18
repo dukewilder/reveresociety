@@ -1,15 +1,14 @@
-"""Refreshes the FEMA data behind Emergencies in Force. Runs with refresh.py on GitHub, standard library only.
+"""Refreshes the state bills behind Have Your Say. Runs with refresh.py on GitHub, standard library only.
 
 Writes, relative to the site root:
-  data/fema.json  federal disaster and emergency declarations by state: every declaration of the past year, and every
-                  incident still open that was declared in the past two years (OpenFEMA)
   data/bills/XX.json  for each state and D.C., the bills with an action in the past 60 days, newest first (Open States),
                   and data/bills/index.json with each legislature's sessions. Needs OPENSTATES_API_KEY, a repository
                   secret. Open States allows about ten requests a minute and 250 a day, so each run refreshes the states
                   whose files are oldest until it has spent BUDGET (110) requests; two runs a day refresh every state
                   at least every day and a half.
 
-Town meetings were tried here on December 17, 2026 and dropped the same night: Legistar and PrimeGov reach only 72 cities
+FEMA's disaster declarations were listed on Emergencies in Force until December 18, 2026, when Dylan cut them (aid to
+a state is not a seizure of power). Town meetings were tried here on December 17, 2026 and dropped the same night: Legistar and PrimeGov reach only 72 cities
 and counties, and every tool has to work for a reader in any state and any town (Dylan, December 18, 2026)."""
 import json, os, re, sys, time, urllib.parse, urllib.request
 from datetime import date, datetime, timedelta, timezone
@@ -40,51 +39,6 @@ def save(name, obj):
 
 
 KIND = {"DR": "Major disaster", "EM": "Emergency", "FM": "Fire management"}
-
-
-def fema():
-    """Every federal declaration whose incident is still open, declared in the past two years, and every declaration of
-    the past year. Older rows with no end date are records FEMA never closed out, not incidents still under way."""
-    since1, since2 = (date.today() - timedelta(days=365)).isoformat(), (date.today() - timedelta(days=730)).isoformat()
-    sel = "disasterNumber,state,declarationType,declarationDate,incidentType,declarationTitle,incidentBeginDate,incidentEndDate,designatedArea,ihProgramDeclared,iaProgramDeclared,paProgramDeclared,hmProgramDeclared"
-    flt = f"declarationDate ge '{since1}' or (incidentEndDate eq null and declarationDate ge '{since2}')"
-    rows, skip = [], 0
-    while True:
-        q = urllib.parse.urlencode({"$filter": flt, "$select": sel, "$top": 1000, "$skip": skip, "$orderby": "declarationDate desc"})
-        page = get("https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries?" + q)["DisasterDeclarationsSummaries"]
-        rows += page
-        skip += 1000
-        if len(page) < 1000:
-            break
-    by = {}
-    for r in rows:
-        k = (r["state"], r["disasterNumber"])
-        d = by.setdefault(k, {"n": r["disasterNumber"], "type": KIND.get(r["declarationType"], r["declarationType"]),
-                              "title": r["declarationTitle"].title().replace(" And ", " and ").replace(" Of ", " of "),
-                              "incident": r["incidentType"], "declared": r["declarationDate"][:10],
-                              "begin": (r["incidentBeginDate"] or "")[:10], "end": (r["incidentEndDate"] or "")[:10] or None,
-                              "areas": [], "help": set()})
-        area = re.sub(r" \(County\)$", " County", r["designatedArea"] or "")
-        if area and area not in d["areas"]:
-            d["areas"].append(area)
-        for f, label in (("ihProgramDeclared", "Aid to households"), ("iaProgramDeclared", "Aid to households"),
-                         ("paProgramDeclared", "Aid to local governments"), ("hmProgramDeclared", "Hazard mitigation money")):
-            if r.get(f):
-                d["help"].add(label)
-    states = {}
-    for (st, _), d in sorted(by.items(), key=lambda kv: kv[1]["declared"], reverse=True):
-        d["areas"].sort()
-        d["help"] = sorted(d["help"])
-        states.setdefault(st, []).append(d)
-    save("fema.json", {"updated": datetime.now(timezone.utc).isoformat(timespec="minutes"), "states": states})
-    return len(by)
-
-
-
-OS = "https://v3.openstates.org"
-STATES = "al ak az ar ca co ct de dc fl ga hi id il in ia ks ky la me md ma mi mn ms mo mt ne nv nh nj nm ny nc nd oh ok or pa ri sc sd tn tx ut vt va wa wv wi wy".split()
-BUDGET = int(os.environ.get("OPENSTATES_BUDGET", "110"))   # Open States allows 250 requests a day; two runs spend 220
-PAGES = 3   # twenty bills a page, so up to sixty bills a state
 
 
 def os_get(path, params, key):
@@ -167,7 +121,7 @@ def bills():
 
 
 if __name__ == "__main__":
-    for name, fn in (("fema", fema), ("bills", bills)):
+    for name, fn in (("bills", bills),):
         try:
             print(name, fn())
         except Exception as e:

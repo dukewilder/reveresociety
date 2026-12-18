@@ -407,7 +407,7 @@ Power moves when nobody is watching. Most of these steps take an evening.
 
 - Lock It Down Ten steps that protect your identity, your money, and your privacy. Principle I
 
-- Have Your Say Comment on federal and state rules before they become final. Principle II
+- Have Your Say Find the rules and bills open to comment, and write yours. Principle II
 
 - Emergencies in Force Every national emergency still in force, your state’s emergency law, and how to end them. Principle III
 
@@ -653,7 +653,7 @@ https://reveresociety.org/have-your-say
 
 Consent of the Governed
 
-A federal agency has to take public comments before a proposed rule becomes final, and so do most state agencies. Find the rules open now in Washington and in your state, and the bills moving in your legislature.
+A federal agency has to take public comments before a proposed rule becomes final, and so do most state agencies. Find the rules open now in Washington and in your state and the bills moving in your legislature, then write your comment here.
 
 163
 Laws passed by Congress
@@ -668,15 +668,7 @@ Counted since the 119th Congress took office on January 3, 2025. A law passes bo
 
 #### Federal rules open for comment
 
-How to write a comment that counts
-
-- Say who you are and how the rule affects you.
-
-- Name the part of the rule you mean and what you want changed.
-
-- Give a fact, a cost, or an example. Agencies weigh evidence, and they have to answer the significant points when they publish the final rule.
-
-- Press Follow this rule and sign up on the Federal Register for an email when the final rule comes out. Its preamble is where the agency answers the comments.
+Press Write a comment on any rule and the writer opens with it filled in.
 
 16 rated significant, of 206 open for comment.
 
@@ -686,7 +678,7 @@ How to write a comment that counts
 
 Environmental Protection Agency. Significant
 What it doesOn October 29, 2026, the U.S. Environmental Protection Agency (EPA) proposed a rule titled “Additional Reconsideration Standards of Performance for New, Reconstructed, and Modified Sources and Emissions Guidelines for Existing Sources: Oil and Natural Gas Sector Climate Review.” The EPA announced a public hearing for…
-Comment Docket Follow this rule
+Comment form Docket Follow this rule
 
 - Closes December 22, 2026
 
@@ -694,7 +686,7 @@ Comment Docket Follow this rule
 
 Food and Nutrition Administration. 83 comments. Significant
 What it doesThe Food and Nutrition Administration (FNA or the Agency), an agency of the U.S. Department of Agriculture (USDA or the Department), is issuing a rule proposing changes to Supplemental Nutrition Assistance Program (SNAP, the Program) regulations to modernize Electronic Benefit Transfer (EBT) technology and align EBT…
-Comment Docket Follow this rule
+Comment form Docket Follow this rule
 
 - Closes December 24, 2026
 
@@ -702,7 +694,7 @@ Comment Docket Follow this rule
 
 Safety and Environmental Enforcement Bureau. 6 comments. Significant
 What it doesThe Department of the Interior (DOI or Department), through Marine Minerals Administration (MMA), is incorporating by reference a collection of production measurement industry standards and safety industry standards into its regulations governing oil, gas, and sulfur operations on the Outer Continental Shelf (OCS).…
-Comment Docket Follow this rule
+Comment form Docket Follow this rule
 
 - Closes December 30, 2026
 
@@ -710,7 +702,7 @@ Comment Docket Follow this rule
 
 Coast Guard. 13 comments. Significant
 What it doesThe Coast Guard proposes removing six requirements related to endorsements for the International Convention on Standards of Training, Certification, and Watchkeeping for Seafarers, 1978, as amended, and the Seafarer’s Training, Certification, and Watchkeeping Code. Changes would affect Masters and Officers in Charge…
-Comment Docket Follow this rule
+Comment form Docket Follow this rule
 
 - Closes January 4, 2027
 
@@ -718,7 +710,7 @@ Comment Docket Follow this rule
 
 Maritime Administration. 5 comments. Significant
 What it doesThis document proposes procedures for the processing of applications for the licensing of deepwater ports. The proposed rule reflects the transfer of deepwater port license application processing management under the Deepwater Port Act from the United States Coast Guard (USCG) to MARAD. Pursuant to the National…
-Comment Docket Follow this rule
+Comment form Docket Follow this rule
 
 - Closes January 4, 2027
 
@@ -726,7 +718,7 @@ Comment Docket Follow this rule
 
 Pipeline and Hazardous Materials Safety Administration. 12 comments. Significant
 What it doesPHMSA proposes updating its regulations for liquefied natural gas (LNG) facilities to incorporate by reference the most recent industry safety standards and to make other changes to account for more than two decades of improvements and technological advancements. This rulemaking also responds to congressional mandates…
-Comment Docket Follow this rule
+Comment form Docket Follow this rule
 
 - Closes January 4, 2027
 
@@ -734,7 +726,7 @@ Comment Docket Follow this rule
 
 Food and Nutrition Administration. 12,105 comments. Significant
 What it doesThis rulemaking proposes changes to align Child Nutrition Program requirements with the goals of the Dietary Guidelines for Americans, 2025-2030. Several provisions emphasize providing more whole foods, promoting protein foods, limiting highly processed foods, and simplifying Program requirements in the National…
-Comment Docket Follow this rule
+Comment form Docket Follow this rule
 
 - Closes January 4, 2027
 
@@ -742,7 +734,7 @@ Comment Docket Follow this rule
 
 Justice Department. 919 comments. Significant
 What it doesThe Department of Justice (“Department”) proposes to amend regulations setting forth national standards for adult prisons and jails, lockups, community confinement facilities, and juvenile facilities that were issued by the Department in 2012 pursuant to the Prison Rape Elimination Act of 2003. The proposed rule would…
-Comment Docket Follow this rule
+Comment form Docket Follow this rule
 
 - Closes January 8, 2027
 
@@ -758,7 +750,7 @@ How to comment
 
 Pipeline and Hazardous Materials Safety Administration. Significant
 What it doesOn November 3, 2026, PHMSA published a notice of proposed rulemaking (NPRM), titled “Pipeline Safety: Amendments to Liquefied Natural Gas Facilities,” in the Federal Register which proposes updates to regulations for liquefied natural gas (LNG) facilities by incorporating by reference the most recent industry safety…
-Comment Docket Follow this rule
+Comment form Docket Follow this rule
 
 - Closes January 19, 2027
 
@@ -766,7 +758,7 @@ Comment Docket Follow this rule
 
 Food and Drug Administration. 9 comments. Significant
 What it doesThe Food and Drug Administration (FDA or we) is proposing to issue a regulation finding that N-acetyl-L-cysteine (NAC) is not excluded from the dietary supplement definition in the Federal Food, Drug, and Cosmetic Act (FD&C Act). This action, if finalized, would allow products containing NAC to be lawfully marketed as…
-Comment Docket Follow this rule
+Comment form Docket Follow this rule
 
 - Closes January 25, 2027
 
@@ -774,7 +766,7 @@ Comment Docket Follow this rule
 
 Employee Benefits Security Administration. 28 comments. Significant
 What it doesIn this proposed rule, the Department of Labor (Department) clarifies the fiduciary duty of loyalty under the Employee Retirement Income Security Act of 1974 (ERISA). The proposed rule affirms that ERISA’s duty of loyalty requires fiduciaries to act with the exclusive purpose of ensuring retirement security and…
-Comment Docket Follow this rule
+Comment form Docket Follow this rule
 
 - Closes January 25, 2027
 
@@ -790,7 +782,7 @@ How to comment
 
 National Highway Traffic Safety Administration. 23 comments. Significant
 What it doesNHTSA proposes to modify Federal Motor Vehicle Safety Standard No. 127; Automatic emergency braking systems for light vehicles. NHTSA proposes to delay the compliance date by two years so that manufacturers have more time to comply with the standard. NHTSA also proposes test procedures for testing the malfunction…
-Comment Docket Follow this rule
+Comment form Docket Follow this rule
 
 - Closes February 2, 2027
 
@@ -798,7 +790,7 @@ Comment Docket Follow this rule
 
 Food and Drug Administration. 14 comments. Significant
 What it doesThe Food and Drug Administration is proposing to establish requirements for the administrative detention of tobacco products believed to be adulterated or misbranded under the Federal Food, Drug, and Cosmetic Act. This action, if finalized, will allow FDA to detain such products if encountered during inspections of…
-Comment Docket Follow this rule
+Comment form Docket Follow this rule
 
 - Closes February 16, 2027
 
@@ -1535,7 +1527,7 @@ Choose your state above to see where its agencies publish proposed rules.
 The legislature
 Choose your state above to see whether its legislature is in session.
 
-See the bills moving in your legislature
+See the bills moving in your legislature Write a comment on a state rule
 
 ##### Your town
 
@@ -1554,6 +1546,18 @@ Search these bills
 Choose your state above to see its bills.
 
 Bills come every day from Open States, which collects them from every legislature’s own site.
+
+Your comment
+
+- Says who you are
+
+- Gives a number or an example
+
+- Says what you want
+
+Fill in the form and your comment appears here.
+
+Nothing you type here leaves your device. Comments on federal rules are public, with your name, on Regulations.gov. After you send yours, press Follow this rule on the rule’s listing for an email when the final rule comes out; its preamble is where the agency answers the comments.
 
 #### One tool for each principle
 
@@ -2141,13 +2145,7 @@ Every state lets its governor declare an emergency, and each sets its own limit 
 
 Choose your state above to see how long a governor’s emergency lasts and who can end it.
 
-##### Federal declarations in your state
-
-When a governor asks, the president can declare a major disaster or an emergency in the state, and FEMA can approve help with a wildfire. Each declaration opens federal money to the counties it names. These are the declarations of the past year and any older ones whose incident FEMA still lists as under way.
-
-Choose your state above to see its federal declarations.
-
-State limits condensed from the National Conference of State Legislatures’ survey of emergency powers, updated September 22, 2023, with the later limits in Kentucky and Texas taken from the statutes. Federal declarations come every morning from FEMA’s open data.
+State limits condensed from the National Conference of State Legislatures’ survey of emergency powers, updated September 22, 2023, with the later limits in Kentucky and Texas taken from the statutes.
 
 #### One tool for each principle
 
@@ -3212,6 +3210,5 @@ If these terms change, the new version goes on this page with a new date at the 
 - [emergencies.json](https://reveresociety.org/data/emergencies.json): Every national emergency declared under the National Emergencies Act that is still in force. Emergencies in Force runs on it.
 - [comments.json](https://reveresociety.org/data/comments.json): The proposed federal rules open for public comment. Have Your Say runs on it.
 - [records.json](https://reveresociety.org/data/records.json): The public records law of each state and of the federal government, with the deadline each sets. Ask for the Record runs on it.
-- [fema.json](https://reveresociety.org/data/fema.json): Federal disaster and emergency declarations by state, from FEMA's open data. Emergencies in Force runs on it.
 - [states.json](https://reveresociety.org/data/states.json): For each state: where it publishes proposed rules, its legislature, its records deadline and appeal, its limits on a governor's emergency, its licensing burden, license recognition, cottage food rules, privacy law, and address confidentiality program. Every tool's state section runs on it.
 - [insurance.json](https://reveresociety.org/data/insurance.json): The insurance each state makes a business carry. Permission Slips runs on it.
