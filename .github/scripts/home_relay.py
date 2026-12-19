@@ -37,6 +37,17 @@ def git(*a):
     return subprocess.run(["git", "-C", REPO] + list(a), capture_output=True, text=True)
 
 
+def pull():
+    """Pull with rebase. A clash with the nightly job's data drops the local work (the next run redoes it);
+    a pull that fails for any other reason (no network, no key) leaves everything as it is."""
+    if git("pull", "-q", "--rebase").returncode == 0:
+        return True
+    if any(os.path.isdir(os.path.join(REPO, ".git", d)) for d in ("rebase-merge", "rebase-apply")):
+        git("rebase", "--abort"); git("reset", "-q", "--hard", "origin/main")
+        print("dropped after a clash")
+    return False
+
+
 def pad(r, n=15):
     return (r + [""] * n)[:n]
 
@@ -99,8 +110,7 @@ def main():
     args = sys.argv[1:]
     people = "--people" in args or date.today().weekday() == 6
     limit = int(args[args.index("--limit") + 1]) if "--limit" in args else 10 ** 6
-    if git("pull", "-q", "--rebase").returncode:
-        git("rebase", "--abort"); git("fetch", "-q"); git("reset", "-q", "--hard", "origin/main")
+    pull()
     reg = json.load(open(os.path.join(DATA, "seat", "legistar.json")))
     rules = reg.setdefault("r", {})
     files, changed = {}, set()
@@ -123,7 +133,7 @@ def main():
                 rule = rules.get(client)
                 if people or not rule:
                     nr = L.infer(history(client))
-                    if nr and nr != rule:
+                    if nr and nr != rule and (not rule or nr[0] == rule[0]):     # a body chosen by hand stays chosen
                         rules[client], rule = nr, nr; new_rules += 1
                 done[client] = (upcoming(client, (rule or [""])[0], (rule or ["", "", "", "", "", ""])[5]), rule)
             mt, rule = done[client]
@@ -135,7 +145,7 @@ def main():
             ok += 1; streak = 0
         except Exception as e:
             bad += 1; streak += 1
-            print("failed", client, str(e)[:80])
+            print("failed", client, str(e)[:80], flush=True)
             continue
         if mt:
             r[10] = mt
@@ -149,16 +159,17 @@ def main():
     reg["relay"] = {"date": datetime.now(timezone.utc).isoformat(timespec="minutes"), "ok": ok, "failed": bad,
                     "rules": new_rules, "people": got_people}
     open(os.path.join(DATA, "seat", "legistar.json"), "w").write(json.dumps(reg, ensure_ascii=False, separators=(",", ":")) + "\n")
-    print(reg["relay"])
+    print(reg["relay"], flush=True)
+    if "--nogit" in args:
+        return
     git("add", "data")
     if git("diff", "--cached", "--quiet").returncode:
         git("-c", "user.name=The Revere Society", "-c", "user.email=contact@reveresociety.org", "commit", "-q", "-m", "Refresh the watch data")
         for _ in range(4):
             if git("push", "-q").returncode == 0:
                 print("pushed"); break
-            if git("pull", "-q", "--rebase").returncode:      # a clash with the nightly job: drop this run, the next one redoes it
-                git("rebase", "--abort"); git("fetch", "-q"); git("reset", "-q", "--hard", "origin/main")
-                print("dropped after a clash"); break
+            if not pull():
+                break
             time.sleep(5)
 
 
