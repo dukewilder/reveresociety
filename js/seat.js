@@ -62,7 +62,7 @@
       var cb = '__seat' + (++n) + Date.now(), s = document.createElement('script'), done = false;
       var finish = function (fn, v) { if (done) return; done = true; try { delete window[cb]; } catch (e) { window[cb] = undefined; } s.remove(); fn(v); };
       window[cb] = function (d) { finish(resolve, d); };
-      params.benchmark = 'Public_AR_Current'; params.vintage = 'Current_Current'; params.layers = 'all';
+      params.benchmark = 'Public_AR_Current'; params.vintage = params.vintage || 'Current_Current'; params.layers = 'all';
       params.format = 'jsonp'; params.callback = cb;
       s.src = 'https://geocoding.geo.census.gov/geocoder/geographies/' + path + '?' + new URLSearchParams(params);
       s.onerror = function () { down = true; finish(reject, new Error('lookup')); };
@@ -152,6 +152,56 @@
       'Every item needs a working link to the official page. Leave out anything you can\'t confirm. No opinions on politics or parties. Under 450 words, written for a phone, no tables, and no narration of your search.';
   };
 
+  // ------------------------------------------------------------------ who represents the address (data/reps, seat_reps.py)
+  var dkey = function (t) {          // the same key as seat_reps.py's dkey()
+    return String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').replace(/\b(district|and)\b/g, ' ').replace(/\b0+(\d)/g, '$1').replace(/\s+/g, '');
+  };
+  var LOWER = { CA: 'Assembly member', NY: 'Assembly member', NV: 'Assembly member', WI: 'Assembly member', NJ: 'Assembly member',
+                MD: 'Delegate', VA: 'Delegate', WV: 'Delegate' };
+  var showReps = function (reps, geos, approx) {
+    var st = state.value, rows = [];
+    var person = function (label, p, where) {
+      var bits = [];
+      if (p[2]) bits.push('<a href="tel:' + esc(p[2].replace(/[^\d+]/g, '')) + '">' + esc(p[2]) + '</a>');
+      if (p[3]) bits.push('<a href="mailto:' + esc(p[3]) + '">Email</a>');
+      return '<li class="seat-rep"><p class="seat-k">' + esc(label) + '</p><p class="seat-rep-n">' +
+        (p[1] ? '<a href="' + esc(p[1]) + '" target="_blank" rel="noopener">' + esc(p[0]) + ICON + '<span class="visually-hidden"> (opens in a new tab)</span></a>' : esc(p[0])) +
+        '</p>' + (where ? '<p class="seat-rep-d">' + esc(where) + '</p>' : '') + (bits.length ? '<p class="seat-rep-c">' + bits.join('') + '</p>' : '') + '</li>';
+    };
+    var empty = function (label, where) {
+      return '<li class="seat-rep"><p class="seat-k">' + esc(label) + '</p><p class="seat-rep-d">No sitting member is listed for ' + esc(where) + '.</p></li>';
+    };
+    var chamber = function (geo, table, label) {
+      if (!geo || /not defined/i.test(geo.NAME || '')) return;
+      var k = dkey(geo.BASENAME || geo.NAME), ppl = table[k];
+      if (!ppl) {                                   // Idaho and others seat members by A and B within a district
+        ppl = [];
+        Object.keys(table).forEach(function (x) { if (x.length === k.length + 1 && x.indexOf(k) === 0 && /[a-z]$/.test(x)) ppl = ppl.concat(table[x]); });
+      }
+      if (!ppl.length) { rows.push(empty(label, geo.NAME)); return; }
+      ppl.forEach(function (p) { rows.push(person(label, p, geo.NAME)); });
+    };
+    if (geos) {
+      chamber(pick(geos, /State Legislative Districts - Lower/)[0], reps.lower, LOWER[st] || 'State representative');
+      chamber(pick(geos, /State Legislative Districts - Upper/)[0], reps.upper, 'State senator');
+      var cd = pick(geos, /Congressional Districts/)[0];
+      if (cd && !/not defined/i.test(cd.NAME || '')) {
+        var n = /at large/i.test(cd.NAME) ? '0' : String(parseInt(cd.BASENAME, 10));
+        var lab = (st === 'DC' || st === 'PR') ? (st === 'PR' ? 'Resident commissioner in Congress' : 'Delegate to Congress') : 'U.S. representative';
+        var where = n === '0' ? (st === 'DC' || st === 'PR' ? '' : 'At large for ' + stName()) : 'Congressional district ' + n;
+        (reps.house[n] || []).forEach(function (p) { rows.push(person(lab, p, where)); });
+        if (!reps.house[n]) rows.push(empty(lab, where.toLowerCase()));
+      }
+    }
+    reps.senate.forEach(function (p) { rows.push(person('U.S. senator', p, stName())); });
+    if (!rows.length) return;
+    leg.innerHTML = '<h2 class="seat-rep-h">Who represents you</h2>' +
+      (approx && geos ? '<p class="seat-rep-note">The districts at the center of ' + esc(approx) + '. Give your street for your own.</p>' : '') +
+      '<ul class="seat-reps" role="list">' + rows.join('') + '</ul>' +
+      '<p class="seat-rep-foot"><a href="/have-your-say">The bills moving in ' + esc(stName()) + '</a> are on Have Your Say. Names come from Open States and the congress-legislators project and are updated every day.</p>';
+    leg.hidden = false;
+  };
+
   // ------------------------------------------------------------------ the lookup
   var status = out.querySelector('[data-seat-status]'), list = out.querySelector('[data-seat-list]'),
       where = out.querySelector('[data-seat-where]'), leg = out.querySelector('[data-seat-leg]'),
@@ -174,12 +224,13 @@
     say('Looking up the governments over your address…');
     var dataP = getJSON('/data/seat/' + st + '.json');
     var place = cityV + ', ' + st + (zipV ? ' ' + zipV : '');
-    var exact = false, near = '';
+    var exact = false, near = '', pt = null;
+    var repsP = getJSON('/data/reps/' + st + '.json').catch(function () { return null; });
     var geoP;
     if (addr) {
       geoP = census('onelineaddress', { address: addr + ', ' + place }).then(function (d) {
         var m = d && d.result && d.result.addressMatches;
-        if (m && m.length) { exact = true; return m[0].geographies; }
+        if (m && m.length) { exact = true; pt = m[0].coordinates; return m[0].geographies; }
         throw new Error('no match');
       });
     } else geoP = Promise.reject(new Error('no street'));
@@ -195,6 +246,7 @@
         });
       });
       return pt.then(function (ll) {
+        pt = { x: ll[1], y: ll[0] };
         return census('coordinates', { x: ll[1], y: ll[0] }).then(function (d) {
           if (d && d.result && d.result.geographies) return d.result.geographies;
           throw new Error('no geos');
@@ -215,17 +267,6 @@
         pick(g, /^County Subdivisions/).forEach(function (x) { add('m' + x.GEOID, x.BASENAME); });
         pick(g, /^Counties/).forEach(function (x) { if (data.b['c' + x.GEOID]) add('c' + x.GEOID, x.NAME); });
         pick(g, /School Districts/).forEach(function (x) { add('s' + x.GEOID, x.NAME); });
-        var lo = pick(g, /State Legislative Districts - Lower/)[0], up = pick(g, /State Legislative Districts - Upper/)[0],
-            cd = pick(g, /Congressional Districts/)[0];
-        var bits = [];
-        if (lo && !/not defined/i.test(lo.NAME)) bits.push(lo.NAME.replace(/^State /, 'state '));
-        if (up && !/not defined/i.test(up.NAME)) bits.push(up.NAME.replace(/^State /, 'state '));
-        if (cd && !/not defined/i.test(cd.NAME)) bits.push(cd.NAME.replace(/^Congressional District (\d+)/, 'U.S. House district $1').replace('at Large', 'at large'));
-        if (bits.length) {
-          leg.innerHTML = 'In the legislature, your address is in ' + bits.map(esc).join(', ').replace(/, ([^,]*)$/, bits.length > 2 ? ', and $1' : ' and $1') +
-            '. <a href="/have-your-say">The bills moving in ' + esc(stName()) + '</a> are on Have Your Say.';
-          leg.hidden = false;
-        }
       } else {                           // the Census lookup is down: the town, its counties, and the districts based there
         var t = findTown(data, cityV);
         if (t) {
@@ -246,6 +287,14 @@
       }
       say('');
       list.innerHTML = bodies.map(function (b) { return card(b.id, b.rec, b.name); }).join('');
+      repsP.then(function (reps) {
+        if (!reps) return;
+        // members sit for the lines they were elected on until the new term starts (seat_reps.py sets reps.lines)
+        var gp = (g && pt && reps.lines && reps.lines !== 'Current_Current') ?
+          census('coordinates', { x: pt.x, y: pt.y, vintage: reps.lines }, 8000).then(function (d) { return (d && d.result && d.result.geographies) || g; }, function () { return g; }) :
+          Promise.resolve(g);
+        return gp.then(function (geos) { showReps(reps, geos, exact ? '' : (near || cityV)); });
+      });
       var wh = exact ? 'at ' + addr + ', ' + place : 'in ' + place;
       var p = aiPrompt(wh, bodies);
       more.querySelectorAll('[data-ai]').forEach(function (a) { a.href = AIS[a.getAttribute('data-ai')] + encodeURIComponent(p); });

@@ -1,4 +1,4 @@
-"""Refreshes the state bills behind Have Your Say and the local government pages behind Take a Seat. Runs with refresh.py
+"""Refreshes the state bills behind Have Your Say, and the local government pages and the legislators and members of Congress behind Take a Seat. Runs with refresh.py
 on GitHub, standard library only.
 
 Writes, relative to the site root:
@@ -255,8 +255,30 @@ def seats():
     return f"{done} sites checked in {round(time.time() - t0)} s"
 
 
+def reps():
+    """Who represents each address on Take a Seat: state legislators (Open States' daily CSVs) and members of Congress
+    (congress-legislators), once a day. A failed state keeps its old file."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import seat_reps
+    try:
+        if json.load(open(os.path.join(DATA, "reps", "TX.json"))).get("updated") == date.today().isoformat():
+            return "already updated today"
+    except Exception:
+        pass
+    keep = {}
+    for f in os.listdir(os.path.join(DATA, "reps")) if os.path.isdir(os.path.join(DATA, "reps")) else []:
+        keep[f] = open(os.path.join(DATA, "reps", f)).read()
+    msg = seat_reps.build(os.path.join(DATA, "reps"))
+    for f, old in keep.items():                      # a state whose legislators didn't load keeps yesterday's names
+        new = json.load(open(os.path.join(DATA, "reps", f)))
+        if not new["lower"] and not new["upper"] and json.loads(old).get("upper"):
+            o = json.loads(old); o["house"], o["senate"], o["lines"] = new["house"], new["senate"], new["lines"]
+            open(os.path.join(DATA, "reps", f), "w").write(json.dumps(o, separators=(",", ":")))
+    return msg
+
+
 if __name__ == "__main__":
-    for name, fn in (("bills", bills), ("meetings", meetings), ("seats", seats)):
+    for name, fn in (("reps", reps), ("bills", bills), ("meetings", meetings), ("seats", seats)):
         try:
             print(name, fn())
         except Exception as e:

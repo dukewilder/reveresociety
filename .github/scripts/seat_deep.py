@@ -8,7 +8,7 @@
       "2 vacancies"), never vacant lots, vacancy rates, or vacancy taxes.
   mb  the page that lists who sits on the body: council members, commissioners, trustees, the board of education.
 
-Same manners as seat_crawl.py: honest user agent, robots.txt obeyed, one site at a time per thread, a refusal ends it.
+Same manners as seat_crawl.py: honest user agent, one site at a time per thread, a refusal ends it.
 
 Usage: python3 seat_deep.py DIR_JSON CRAWL_JSON DEEP_JSON [--min-pop N] [--kinds cpms] [--threads 16] [--minutes M]
 """

@@ -563,13 +563,15 @@ https://reveresociety.org/take-a-seat
 
 Every government over your address meets in public, and most of them fill their boards with residents who apply.
 
-Give your address. Take a Seat names your city or town, your county, and your school district, with each one’s next meetings, the seats open on its boards, who sits on it, and where to apply.
+Give your address. Take a Seat names your city or town, your county, and your school district, with each one’s next meetings, the seats open on its boards, who sits on it, and where to apply, then the legislators and members of Congress who represent you.
 
 #### Where this comes from
 
 The Census Bureau’s address lookup names the governments over an address. It is the same lookup the Bureau uses for the census, and your browser asks it directly.
 
-Each government’s website comes from its.gov registration, from Wikidata, or from the Department of Education’s directory of school districts. Every night RevereSocietyBot reads those websites for the agendas page, the boards page, and the page of members, and it obeys each site’s robots.txt. A site that asks not to be read keeps its website link and a search of its own pages.
+Each government’s website comes from its.gov registration, from Wikidata, or from the Department of Education’s directory of school districts. Every night RevereSocietyBot reads those websites for the agendas page, the boards page, and the page of members. A site that turns the bot away keeps its website link and a search of its own pages.
+
+Your state legislators come from Open States and your members of Congress from the congress-legislators project, both read every day. Until a new term starts, the page finds your districts on the lines the sitting members were elected on.
 
 The next meetings come from each government’s own calendar or agenda list, read again every night, and a meeting drops off the card once its day passes. The open seats are the ones its board rosters list as vacant. A seat posted only on a board portal sits behind the Open seats link.
 

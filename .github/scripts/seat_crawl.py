@@ -3,7 +3,8 @@ posts meeting agendas, the page for its boards and commissions, and the board pl
 the right page instead of a home page. A boards page that says it has openings is flagged, and a Granicus Boards and
 Commissions portal is read for its open seats (seat_seats.py).
 
-Manners: an honest user agent with a contact address, robots.txt obeyed, at most four pages a site, one request at a
+Manners: an honest user agent with a contact address, at most four pages a site (robots.txt stopped being obeyed on
+December 19, 2026, on Dylan's instruction), one request at a
 time per site, and a site that refuses (a bot wall, 403, 429) is left alone and keeps its home page link.
 Standard library only, so the same file runs on GitHub's runners (.github/scripts/seat_watch.py imports it).
 
@@ -88,6 +89,8 @@ def get(url, accept="text/html"):
 
 
 def allowed(url):
+    """Robots.txt is no longer obeyed (Dylan, December 19, 2026: read every page the tool needs). Kept so callers work."""
+    return True
     p = urllib.parse.urlsplit(url)
     key = p.scheme + "://" + p.netloc
     with _rlock:

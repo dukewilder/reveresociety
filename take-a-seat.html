@@ -34,7 +34,7 @@
 <link rel="alternate" type="application/rss+xml" title="The Midnight Ride" href="https://midnightride.reveresociety.org/feed">
 <link rel="preload" href="/fonts/LibreCaslonDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/LibreCaslonText-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=f05aa2a1">
+<link rel="stylesheet" href="/css/site.css?v=592f73fb">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://reveresociety.org/#org", "name": "The Revere Society", "alternateName": "Revere Society", "url": "https://reveresociety.org/", "logo": {"@type": "ImageObject", "url": "https://reveresociety.org/img/seal-square-1080.png", "width": 1080, "height": 1080}, "image": "https://reveresociety.org/img/og/og-default.png", "email": "contact@reveresociety.org", "slogan": "Eternal Vigilance", "publishingPrinciples": "https://reveresociety.org/newsletter#how-we-report", "description": "The Revere Society reads the record on whoever holds power and gives free people the tools to keep watch where they live.", "sameAs": ["https://x.com/reveresoc", "https://www.instagram.com/reveresoc", "https://www.facebook.com/reveresoc", "https://www.youtube.com/@reveresoc", "https://www.tiktok.com/@reveresoc", "https://www.linkedin.com/company/reveresoc", "https://substack.com/@reveresoc", "https://midnightride.reveresociety.org", "https://www.wikidata.org/wiki/Q142537178"], "foundingDate": "2026", "areaServed": {"@type": "Country", "name": "United States"}, "knowsAbout": ["The American founding", "Public records", "Open meetings", "National emergencies", "Federal rulemaking", "Occupational licensing", "Identity theft protection", "Local government"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://reveresociety.org/"}, {"@type": "ListItem", "position": 2, "name": "Take Action", "item": "https://reveresociety.org/take-action"}, {"@type": "ListItem", "position": 3, "name": "Take a Seat", "item": "https://reveresociety.org/take-a-seat"}]}]}</script>
 </head>
 <body>
@@ -52,7 +52,7 @@
 <p class="lede">Every government over your address meets in public, and most of them fill their boards with residents who apply.</p>
 </div></section><div class="paper seat-paper">
 <section class="wrap seat-tool" aria-label="Find your local governments" data-seat>
-<p class="seat-intro">Give your address. Take a Seat names your city or town, your county, and your school district, with each one’s next meetings, the seats open on its boards, who sits on it, and where to apply.</p>
+<p class="seat-intro">Give your address. Take a Seat names your city or town, your county, and your school district, with each one’s next meetings, the seats open on its boards, who sits on it, and where to apply, then the legislators and members of Congress who represent you.</p>
 <div class="framed form-card"><div class="inner"><form class="seat-form" novalidate>
 <div><label class="label" for="seat-street">Street address <span class="opt">(optional)</span></label>
 <input class="field" id="seat-street" autocomplete="street-address"></div>
@@ -69,7 +69,7 @@
 <p class="seat-where" data-seat-where></p></div>
 <p class="seat-status" data-seat-status role="status" aria-live="polite"></p>
 <ol class="seat-list" role="list" data-seat-list></ol>
-<p class="seat-leg" data-seat-leg hidden></p>
+<section class="seat-leg" data-seat-leg hidden aria-label="Who represents you"></section>
 <details class="seat-more" data-seat-more hidden>
 <summary><span class="seat-more-t">Have an assistant read this month’s agendas</span><span class="seat-more-s">The meetings of the next thirty days, the items on money, taxes, zoning, and police, and the seats open now</span></summary>
 <div class="seat-more-b">
@@ -83,7 +83,8 @@
 <details class="qa seat-src"><summary><h2>Where this comes from</h2></summary>
 <div class="seat-src-b">
 <p>The Census Bureau’s address lookup names the governments over an address. It is the same lookup the Bureau uses for the census, and your browser asks it directly.</p>
-<p>Each government’s website comes from its .gov registration, from Wikidata, or from the Department of Education’s directory of school districts. Every night RevereSocietyBot reads those websites for the agendas page, the boards page, and the page of members, and it obeys each site’s robots.txt. A site that asks not to be read keeps its website link and a search of its own pages.</p>
+<p>Each government’s website comes from its .gov registration, from Wikidata, or from the Department of Education’s directory of school districts. Every night RevereSocietyBot reads those websites for the agendas page, the boards page, and the page of members. A site that turns the bot away keeps its website link and a search of its own pages.</p>
+<p>Your state legislators come from Open States and your members of Congress from the congress-legislators project, both read every day. Until a new term starts, the page finds your districts on the lines the sitting members were elected on.</p>
 <p>The next meetings come from each government’s own calendar or agenda list, read again every night, and a meeting drops off the card once its day passes. The open seats are the ones its board rosters list as vacant. A seat posted only on a board portal sits behind the Open seats link.</p>
 </div></details>
 </section>
@@ -100,7 +101,7 @@
 </div></footer>
 <script src="/js/config.js?v=781b2e4f" defer></script>
 <script src="/js/site.js?v=9572a7c0" defer></script>
-<script src="/js/seat.js?v=8413ae03" defer></script>
+<script src="/js/seat.js?v=83919cc1" defer></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "325acc614718419592bffee4440a1716"}'></script>
 </body>
 </html>
