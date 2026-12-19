@@ -107,8 +107,34 @@ if reg is not None:
     open(lf, "w").write(json.dumps(reg, ensure_ascii=False, separators=(",", ":")) + "\n")
 print(f"{n_v} meeting services from the governments' own pages")
 
-n_mt = 0
+n_g = 0
 import datetime
+today_d = datetime.date.today()
+if opt("--granicus"):
+    import seat_legistar as LG
+    lf = os.path.join(data, "seat", "legistar.json")
+    reg = json.load(open(lf))
+    for f in opt("--granicus"):          # Granicus feeds (seat_granicus.py): link, posted meetings, the body's pattern
+        rows = json.load(open(f)) if f.endswith(".json") else [json.loads(l) for l in open(f)]
+        for o in rows:
+            x = rec(o["k"])
+            if not x:
+                continue
+            st, i, r = x
+            if r[9] or (r[4] in VENDORS and r[4] != "granicus") or o["k"] in reg.get("c", {}):
+                continue
+            r[3], r[4] = o.get("link") or r[3], "granicus"
+            if o.get("rule"):
+                reg.setdefault("s", {})[o["k"]] = o["rule"]
+            mt = o.get("mt") or (LG.project(o["rule"], "", today_d, link=r[3], flag=2) if o.get("rule") else [])
+            real = [m for m in (r[10] or []) if m[0] >= today_d.isoformat() and not (len(m) > 5 and m[5]) and "granicus" not in (m[3] or "")]
+            if mt and not real:
+                r[10] = mt
+            put(st, i, r); n_g += 1
+    open(lf, "w").write(json.dumps(reg, ensure_ascii=False, separators=(",", ":")) + "\n")
+print(f"{n_g} Granicus feeds")
+
+n_mt = 0
 today = datetime.date.today().isoformat()
 for f in opt("--reads"):
     for l in open(f):
