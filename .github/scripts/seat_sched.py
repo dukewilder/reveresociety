@@ -160,6 +160,13 @@ def rank(urls, rx, root):
     return out
 
 
+VEND = re.compile(r"https?://(?:go\.)?boarddocs\.com/[a-z]{2,3}/[\w-]+/Board\.nsf|https?://meetings\.boardbook\.org/Public/Organization/\d+|"
+                  r"https?://simbli\.eboardsolutions\.com/[^\"'\s<>]+|https?://[\w-]+\.(?:civicweb\.net|diligentoneplatform\.com)|"
+                  r"https?://[\w-]+\.legistar\.com|https?://[\w-]+\.primegov\.com|https?://[\w-]+\.(?:portal\.)?civicclerk\.com|"
+                  r"https?://[\w-]+\.granicus\.com/ViewPublisher\.php\?view_id=\d+|https?://[\w-]+\.novusagenda\.com|"
+                  r"https?://[\w-]+\.iqm2\.com|https?://[\w.-]+\.escribemeetings\.com", re.I)
+
+
 def schedule(text, fallback):
     best = None
     for rx, kind in ((MONTHLY, "monthly"), (WEEKLY, "weekly")):
@@ -225,6 +232,10 @@ def _one(item):
         if not final:
             continue
         pages[u] = body
+        if not out.get("vend"):
+            v = VEND.search(body)
+            if v:
+                out["vend"] = v.group(0)
         r = schedule(text_of(body), fallback)
         if r and (not out["rule"] or (GOVSUBJ.search(r[0]) and not GOVSUBJ.search(out["rule"][0]))):
             out["rule"], out["src"] = r, final

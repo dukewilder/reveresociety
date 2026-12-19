@@ -19,7 +19,7 @@ STATES = {"AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas", "C
           "TN": "Tennessee", "TX": "Texas", "UT": "Utah", "VT": "Vermont", "VA": "Virginia", "WA": "Washington",
           "WV": "West Virginia", "WI": "Wisconsin", "WY": "Wyoming"}
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
-PARKED = re.compile(r"domain (is )?for sale|buy this domain|parked|godaddy|hugedomains|sedo|this domain|coming soon|"
+PARKED = re.compile(r"domain registration|domain (is )?for sale|buy this domain|parked|godaddy|hugedomains|sedo|this domain|coming soon|"
                     r"under construction|index of /|default page|welcome to nginx|it works", re.I)
 
 
@@ -94,7 +94,10 @@ def check(url, name, kind, st, county, need_county):
         return None
     if need_county and county and not re.search(r"\b" + re.escape(county) + r"\b", text, re.I):
         return None
-    if re.search(r"(?i)\b(realtor|real estate|hotel|apartments|chamber of commerce|wikipedia|zillow|church)\b", title):
+    if re.search(r"(?i)\b(realtor|real estate|hotel|apartments|chamber of commerce|wikipedia|zillow|church|process servers?|"
+                 r"attorneys?|law firm|insurance|domain|news)\b", title):
+        return None
+    if any(a != st and (re.search(r"\b" + nm + r"\b", title) or re.search(r"[,(]\s*" + a + r"\b", title)) for a, nm in STATES.items()):
         return None
     return final, title
 
