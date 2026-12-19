@@ -296,6 +296,69 @@ def meetings_chicago(url=""):
     return mt
 
 
+def _get_json(url):
+    return json.loads(urllib.request.urlopen(urllib.request.Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (compatible; RevereSocietyBot/1.0; +https://reveresociety.org/take-a-seat)",
+        "Accept": "application/json"}), timeout=20).read().decode("utf-8", "replace"))
+
+
+def meetings_civicweb(url):
+    """CivicWeb and Diligent One portals: their own meetings service, upcoming meetings with time and place."""
+    host = re.match(r"https?://([^/]+)", url or "")
+    if not host:
+        return []
+    t = datetime.date.today()
+    try:
+        ev = _get_json(f"https://{host.group(1)}/Services/MeetingsService.svc/meetings?from={t}&to={t + datetime.timedelta(days=120)}")
+    except Exception:
+        return []
+    out = []
+    for e in sorted(ev or [], key=lambda e: e.get("MeetingDateTime") or ""):
+        name = re.sub(r"\s*[-–]\s*\d{1,2} \w{3} \d{4}$", "", (e.get("Name") or e.get("MeetingTypeName") or "").strip())
+        d = (e.get("MeetingDate") or "")[:10]
+        if not d or d < t.isoformat() or re.search(r"cancel|postpon", name, re.I):
+            continue
+        loc = re.sub(r"\s+", " ", e.get("MeetingLocation") or "").strip()[:90]
+        out.append([d, _ampm(e.get("MeetingTime") or ""), name[:80] or "Meeting",
+                    f"https://{host.group(1)}/Portal/MeetingInformation.aspx?Id={e.get('Id')}"] + ([loc] if loc else []))
+    return out[:6]
+
+
+BB_ROW = re.compile(r"(\w+ \d{1,2}, \d{4}) at (\d{1,2}:\d{2} [AP]M) - ([^<\n]{1,90})\s*</div>.*?<td>\s*<div>(.*?)</div>.*?href=\"(/Public/Agenda/\d+\?meeting=\d+)\"", re.S)
+
+
+def meetings_boardbook(url):
+    """BoardBook (meetings.boardbook.org): the board's posted meetings, else the days its regular meetings fall on."""
+    m = re.search(r"/Public/Organization/(\d+)", url or "")
+    if not m:
+        return []
+    page = f"https://meetings.boardbook.org/Public/Organization/{m.group(1)}"
+    try:
+        body = urllib.request.urlopen(urllib.request.Request(page, headers={"User-Agent": "Mozilla/5.0"}), timeout=25).read().decode("utf-8", "replace")
+    except Exception:
+        return []
+    t, up, hist = datetime.date.today(), [], []
+    for ds, tm, name, loc, href in BB_ROW.findall(body):
+        try:
+            d = datetime.datetime.strptime(ds, "%B %d, %Y").date()
+        except ValueError:
+            continue
+        place = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", loc.split("<br")[0])).strip()[:90]
+        name = html.unescape(name.strip())
+        if d >= t and not re.search(r"cancel", name, re.I):
+            up.append([d.isoformat(), _ampm(tm), name[:80], "https://meetings.boardbook.org" + href] + ([place] if place else []))
+        elif re.search(r"regular", name, re.I):
+            hist.append((d.isoformat(), tm, "School Board", place))
+    if up:
+        return sorted(up)[:6]
+    import seat_legistar
+    rule = seat_legistar.infer(hist)
+    if rule:
+        rule[0] = "Regular meeting"
+        return seat_legistar.project(rule, "", t, link=page, flag=2)
+    return []
+
+
 def meetings_primegov(url):
     """PrimeGov's public portal API (December 19, 2026): the next meetings, or the governing body's pattern from this
     year's archive when nothing is posted yet."""
@@ -831,11 +894,15 @@ def deep_one(b, c):
         mt = meetings_primegov(a)
     elif a and "chicityclerkelms" in a:
         mt = meetings_chicago(a)
+    elif a and re.search(r"civicweb\.net|diligentoneplatform\.com", a):
+        mt = meetings_civicweb(a)
+    elif a and "boardbook.org" in a:
+        mt = meetings_boardbook(a)
     elif a and "escribemeetings.com" in a:
         mt = meetings_escribe(a)
     if not mt and home and (CIVICPLUS.search(a) or CIVICPLUS.search(c.get("b", "")) or c.get("ap") == "civicplus"):
         mt = meetings_civicplus(re.match(r"https?://[^/]+", home).group(0))
-    if not mt and a and not re.search(r"legistar|boarddocs|granicus|primegov|escribemeetings|chicityclerkelms", a, re.I):
+    if not mt and a and not re.search(r"legistar|boarddocs|granicus|primegov|escribemeetings|chicityclerkelms|civicweb|diligentoneplatform|boardbook", a, re.I):
         mt = meetings_from_page(a, school)
     if c.get("h"):
         mb = members_link(c["h"])
