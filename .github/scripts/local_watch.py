@@ -171,7 +171,7 @@ def meetings():
     seat_crawl.TIMEOUT = 12
     files, limit = seat_files(), budget(4)
     queue = sorted((pad(r)[13], st, i) for st, d in files.items() for i, r in d["b"].items()
-                   if re.search(r"civicclerk|agendacenter|iqm2|granicus\.com/(ViewPublisher|AgendaViewer)|primegov\.com|escribemeetings\.com", pad(r)[3], re.I)
+                   if re.search(r"civicclerk|agendacenter|iqm2|granicus\.com/(ViewPublisher|AgendaViewer)|primegov\.com|escribemeetings\.com|chicityclerkelms", pad(r)[3], re.I)
                    or seat_deep.CIVICPLUS.search(pad(r)[3] + " " + pad(r)[5]))
     t0, done, changed = time.time(), 0, set()
 
@@ -191,6 +191,8 @@ def meetings():
             mt = seat_deep.meetings_primegov(a)
         elif "escribemeetings.com" in a.lower():
             mt = seat_deep.meetings_escribe(a)
+        elif "chicityclerkelms" in a.lower():
+            mt = seat_deep.meetings_chicago(a)
         else:
             mt = seat_deep.meetings_civicplus(re.match(r"https?://[^/]+", r[2]).group(0)) if r[2].startswith("http") else []
             if not mt and a:

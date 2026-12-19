@@ -109,7 +109,8 @@ def project(rule, client, today=None, count=3, days=75, link=None, flag=2):
         for w in (wd if isinstance(wd, list) else [wd]):
             d = today + datetime.timedelta(days=(w - today.weekday()) % 7)
             while d <= end:
-                if (kind == "weekly" or ((d - ANCHOR).days // 7) % 2 == parity) and d not in holidays(d.year):
+                winter = (d.month == 12 and d.day >= 21) or (d.month == 1 and d.day <= 3)   # the usual holiday recess
+                if (kind == "weekly" or ((d - ANCHOR).days // 7) % 2 == parity) and d not in holidays(d.year) and not winter:
                     out.append(d)
                 d += datetime.timedelta(days=7)
     return [[d.isoformat(), tidy_time(tm), body, link] + (tail or [""]) + [flag] for d in sorted(set(out))[:count]]

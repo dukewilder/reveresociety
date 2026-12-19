@@ -263,6 +263,39 @@ def _ampm(t):
     return f"{h}{':' + mi if mi != '00' else ''} {'a.m.' if ap == 'A' else 'p.m.'}"
 
 
+def meetings_chicago(url=""):
+    """Chicago's City Clerk eLMS (api.chicityclerkelms.chicago.gov): the next public meetings, City Council kept in view."""
+    import zoneinfo
+    try:
+        d = json.loads(urllib.request.urlopen(urllib.request.Request(
+            "https://api.chicityclerkelms.chicago.gov/meeting?sort=date%20desc&pageSize=60",
+            headers={"User-Agent": "RevereSocietyBot/1.0 (+https://reveresociety.org/take-a-seat)", "Accept": "application/json"}),
+            timeout=20).read().decode("utf-8", "replace"))
+    except Exception:
+        return []
+    now, tz, out = datetime.datetime.now(datetime.timezone.utc), zoneinfo.ZoneInfo("America/Chicago"), []
+    for m in d.get("data") or []:
+        try:
+            t = datetime.datetime.fromisoformat(m["date"])
+        except Exception:
+            continue
+        if t < now or re.search(r"cancel|postpon", m.get("status") or "", re.I):
+            continue
+        lt = t.astimezone(tz)
+        hm = lt.strftime("%I:%M").lstrip("0").replace(":00", "") + (" a.m." if lt.hour < 12 else " p.m.")
+        loc = re.sub(r"\s+", " ", (m.get("location") or "").split(" - ")[0]).strip()[:90]
+        out.append([lt.isoformat(), hm, (m.get("body") or "Meeting")[:80],
+                    f"https://chicityclerkelms.chicago.gov/Meeting/?meetingId={m.get('meetingId', '')}"] + ([loc] if loc else []))
+    out.sort(key=lambda m: m[0])
+    for m in out:
+        m[0] = m[0][:10]
+    mt = out[:6]
+    cc = next((m for m in out if m[2] == "City Council"), None)
+    if cc and cc not in mt[:3]:
+        mt = sorted(mt[:2] + [cc], key=lambda m: m[0])
+    return mt
+
+
 def meetings_primegov(url):
     """PrimeGov's public portal API (December 19, 2026): the next meetings, or the governing body's pattern from this
     year's archive when nothing is posted yet."""
@@ -796,11 +829,13 @@ def deep_one(b, c):
         mt = meetings_granicus(a)
     elif a and "primegov.com" in a:
         mt = meetings_primegov(a)
+    elif a and "chicityclerkelms" in a:
+        mt = meetings_chicago(a)
     elif a and "escribemeetings.com" in a:
         mt = meetings_escribe(a)
     if not mt and home and (CIVICPLUS.search(a) or CIVICPLUS.search(c.get("b", "")) or c.get("ap") == "civicplus"):
         mt = meetings_civicplus(re.match(r"https?://[^/]+", home).group(0))
-    if not mt and a and not re.search(r"legistar|boarddocs|granicus|primegov|escribemeetings", a, re.I):
+    if not mt and a and not re.search(r"legistar|boarddocs|granicus|primegov|escribemeetings|chicityclerkelms", a, re.I):
         mt = meetings_from_page(a, school)
     if c.get("h"):
         mb = members_link(c["h"])
