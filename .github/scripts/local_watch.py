@@ -248,11 +248,26 @@ def legistar():
             r[10], r[13] = mt, date.today().isoformat()
             files[st]["b"][i] = trim(r)
             changed.add(st)
+    today, projected = date.today(), 0           # the regular pattern (reg "r") fills in where no read got through
+    jobs = [(k, c, reg.get("r", {}).get(c)) for k, c in reg["c"].items()] + [(k, "", v) for k, v in reg.get("s", {}).items()]
+    for key, client, rule in jobs:                   # "s": schedules set by hand for a record, by its id
+        st, i = key.split(":", 1)
+        if not rule or st not in files or i not in files[st]["b"]:
+            continue
+        r = pad(files[st]["b"][i])
+        if any(m[0] >= today.isoformat() and not (len(m) > 5 and m[5]) for m in (r[10] or [])):
+            continue                                 # meetings read for real win
+        mt = seat_legistar.project(rule, client, today, link=None if client else (r[3] or r[2]), flag=2 if client else 1)
+        if mt and mt != r[10]:
+            r[10] = mt
+            files[st]["b"][i] = trim(r)
+            changed.add(st)
+            projected += 1
     for st in sorted(changed):
         save(f"seat/{st}.json", files[st])
     reg["probe"] = {"date": datetime.now(timezone.utc).isoformat(timespec="minutes"), "ok": ok, "failed": bad}
     save("seat/legistar.json", reg)
-    return f"{ok} Legistar calendars read, {bad} refused"
+    return f"{ok} Legistar calendars read, {bad} refused, {projected} filled from their regular pattern"
 
 
 def seats():
@@ -291,7 +306,8 @@ def seats():
                 r[2] = c.get("h") or r[2]
                 if not r[9]:
                     r[3], r[4], r[5], r[6], r[7] = c.get("a", ""), c.get("ap", ""), c.get("b", ""), c.get("bo", ""), c.get("gb", "")
-                r[10], r[11], r[12], r[13] = deep.get("mt", ""), deep.get("sv", ""), deep.get("mb", ""), deep.get("dk", "")
+                keep = [m for m in (r[10] or []) if len(m) > 5 and m[5]]     # a regular schedule stays until a read finds dates
+                r[10], r[11], r[12], r[13] = deep.get("mt") or keep or "", deep.get("sv", ""), deep.get("mb", ""), deep.get("dk", "")
                 r[14] = deep.get("pp") or (r[14] if deep.get("mb") == r[12] else "")
             r[8] = c.get("ck", date.today().isoformat())
             files[st]["b"][i] = trim(r)

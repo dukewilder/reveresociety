@@ -112,8 +112,10 @@
     var today = new Date(); today.setHours(0, 0, 0, 0);
     var next = mt.filter(function (m) { return new Date(m[0] + 'T12:00:00') >= today; }).slice(0, 3);
     var regular = next.length && next.every(function (m) { return m[5]; });
+    // 1: the schedule its own pages state; 2: the days it met on all year, from its Legistar calendar (seat_legistar.py)
+    var pattern = regular && next.every(function (m) { return m[5] === 2; });
     var meets = next.length ? '<div class="seat-sec"><p class="seat-sec-h">' + (regular ? 'Regular meetings' : 'Next meetings') + '</p>' +
-      (regular ? '<p class="seat-sec-note">The days its published schedule sets. The agenda goes up a few days before.</p>' : '') +
+      (regular ? '<p class="seat-sec-note">' + (pattern ? 'The days it has met on all year. Its calendar posts each agenda a few days before.' : 'The days its published schedule sets. The agenda goes up a few days before.') + '</p>' : '') +
       '<ul class="seat-meets" role="list">' +
       next.map(function (m) {
         var d = new Date(m[0] + 'T12:00:00');

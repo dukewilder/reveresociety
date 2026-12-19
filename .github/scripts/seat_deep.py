@@ -207,12 +207,35 @@ def meetings_civicclerk(url):
             continue
         if not window(dt.date()) or re.search(r"cancel|postpone", e.get("eventName") or "", re.I):
             continue
-        # CivicClerk stores local wall time with a Z; the date and hour read as written
-        h = dt.hour % 12 or 12
-        tm = f"{h}:{dt.minute:02d} {'a' if dt.hour < 12 else 'p'}.m." if (dt.hour or dt.minute) else ""
-        out.append([dt.date().isoformat(), tm, (e.get("eventName") or e.get("categoryName") or "Meeting")[:80],
+        out.append([dt.date().isoformat(), cc_time(dt), (e.get("eventName") or e.get("categoryName") or "Meeting")[:80],
                     f"https://{t}.portal.civicclerk.com/event/{e['id']}/overview"])
-    return out[:3]
+    if out:
+        return out[:3]
+    # nothing posted yet (December 19, 2026): the days its governing body met on over the last six months
+    import seat_legistar
+    since = (datetime.date.today() - datetime.timedelta(days=200)).isoformat()
+    try:
+        _, body, _ = C.get(f"https://{t}.api.civicclerk.com/v1/Events?$filter=startDateTime+ge+{since}"
+                           f"&$orderby=startDateTime+asc&$top=300", "application/json")
+        past = json.loads(body).get("value", [])
+    except Exception:
+        return []
+    evs = []
+    for e in past:
+        try:
+            dt = datetime.datetime.fromisoformat(e["startDateTime"].replace("Z", "+00:00"))
+        except Exception:
+            continue
+        if not re.search(r"cancel|postpone", e.get("eventName") or "", re.I):
+            evs.append((dt.date().isoformat(), cc_time(dt), e.get("eventName") or "", ""))
+    rule = seat_legistar.infer(evs)
+    return seat_legistar.project(rule, t, link=f"https://{t}.portal.civicclerk.com/") if rule else []
+
+
+def cc_time(dt):
+    """CivicClerk stores local wall time with a Z; the date and hour read as written."""
+    h = dt.hour % 12 or 12
+    return f"{h}:{dt.minute:02d} {'a' if dt.hour < 12 else 'p'}.m." if (dt.hour or dt.minute) else ""
 
 
 def meetings_granicus(url):
@@ -448,7 +471,7 @@ ORD = {"first": 1, "1st": 1, "second": 2, "2nd": 2, "third": 3, "3rd": 3, "fourt
 DAYS = {d: i for i, d in enumerate(["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"])}
 SCHED = re.compile(r"((?:the |regular(?:ly)? |meetings? (?:are|is) held |meets |meet )[^.]{0,40}?)"
                    r"\b(first|second|third|fourth|last|1st|2nd|3rd|4th)(?:\s*(?:,|and|&)\s*(first|second|third|fourth|last|1st|2nd|3rd|4th))?\s+"
-                   r"(monday|tuesday|wednesday|thursday|friday)s?\s+(?:of\s+)?(?:each|every|the|every other)?\s*month"
+                   r"(monday|tuesday|wednesday|thursday|friday)s?(?:\s+(?:evening|morning|night|afternoon)s?)?\s+(?:of\s+)?(?:each|every|the|every other)?\s*month"
                    r"(?:[^.]{0,40}?\b(\d{1,2}(?::\d{2})?\s*[ap]\.?\s*m\.?))?", re.I)
 SUBJ = re.compile(r"((?:the )?(?:[A-Z][\w&'.-]*\s+){0,5}(?:Council|Commission|Board|Committee|Trustees|Selectboard|Commissioners|Court|Aldermen|Supervisors|Assembly))\s+(?:holds|meets|will meet|regularly meets|conducts)", re.S)
 
@@ -464,6 +487,7 @@ def nth_weekday(y, m, wd, n):
 
 def schedule_from_text(text, fallback):
     """The next dates from a stated regular schedule: "meets the first and third Tuesday of each month at 7 p.m." """
+    import seat_legistar
     m = SCHED.search(text)
     if not m:
         return []
@@ -472,12 +496,17 @@ def schedule_from_text(text, fallback):
     tm = find_time(m.group(5) or "")
     subj = SUBJ.search(text[max(0, m.start() - 160): m.end()])
     name = re.sub(r"^the\s+", "", subj.group(1).strip(), flags=re.I) if subj else fallback
+    tail = re.search(r"((?:City|Town|Village|County|Borough|Township|Common|School)\s+)?(?:Council|Commission|Board(?: of \w+)?|"
+                     r"Trustees|Selectboard|Commissioners|Court|Aldermen|Supervisors|Assembly)$", name)
+    if tail and len(name.split()) > 4:          # "Council Overview Council Notices City Council" was a menu run into the name
+        name = tail.group(0)
+    name = re.split(r"\s+The\s+", name)[-1]   # "Meetings The Town Council"
     t, out = datetime.date.today(), []
     for k in range(0, 3):
         y, mo = t.year + (t.month - 1 + k) // 12, (t.month - 1 + k) % 12 + 1
         for n in ns:
             d = nth_weekday(y, mo, wd, n)
-            if d and window(d):
+            if d and window(d) and d not in seat_legistar.holidays(d.year):
                 out.append(d)
     out = sorted(set(out))[:3]
     return [[d.isoformat(), tm, name[:80], "", "", 1] for d in out]
@@ -630,13 +659,18 @@ MEMBERS = re.compile(r"^(meet (the|your) |our |the |your )?(city council|town co
                      r"city commission|town board|township (board|trustees|supervisors)|board of trustees members)$", re.I)
 
 
-def members_link(home):
+# on a body's own page, the link to its roster
+MEMBERS_IN = re.compile(r"^(meet the |our |the )?(members|board members|council members|trustees|commissioners|meet the (board|council)|"
+                        r"elected officials|who we are)$", re.I)
+
+
+def members_link(home, pattern=None):
     g, _ = C.page(home)
     if not g:
         return ""
     best = ""
     for href, t in g[1].links:
-        if MEMBERS.match((t or "").strip()):
+        if (pattern or MEMBERS).match((t or "").strip()):
             u = urllib.parse.urljoin(g[0], html.unescape((href or "").strip()))
             if u.startswith("http") and C.same_site(u, g[0]) and not u.lower().endswith(".pdf"):
                 best = u
@@ -674,6 +708,12 @@ def deep_one(b, c):
             try:
                 import seat_people
                 pp = seat_people.people(mb)
+                if not pp:              # the roster one page further in (Austin ISD: /board, then its Members link)
+                    sub = members_link(mb, MEMBERS_IN)
+                    if sub and sub != mb:
+                        pp = seat_people.people(sub)
+                        if pp:
+                            rec["mb"] = sub
                 if pp:
                     rec["pp"] = pp
             except Exception:
