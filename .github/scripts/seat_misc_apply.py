@@ -28,6 +28,17 @@ def put(st, i, r):
         r.pop()
     files[st]["b"][i] = r
 
+_names = {}
+def same_name(st, i, r):
+    if st not in _names:
+        c = {}
+        for j, q in files[st]["b"].items():
+            if j[0] == "m":
+                key = (q[0], re.sub(r"[^a-z0-9]", "", q[1].lower()))
+                c[key] = c.get(key, 0) + 1
+        _names[st] = c
+    return _names[st].get((r[0], re.sub(r"[^a-z0-9]", "", r[1].lower())), 0) > 1
+
 JUNK = re.compile(r"(?i)process server|attorney|law firm|insurance|realt|domain|hotel|news|wikipedia|for sale|apartments|church|school district")
 n_site = 0
 for f in opt("--sites"):
@@ -44,6 +55,10 @@ for f in opt("--sites"):
         hs = re.search(r"(?:co|twp|township|county|city)(" + "|".join(a.lower() for a in F.STATES) + r")\.(?:gov|org|com|us)$", host)
         if other or JUNK.search(t) or (hs and hs.group(1).upper() != st):
             continue
+        if i[0] == "m" and same_name(st, i, r):     # another town of this name in the state: title or address names the county
+            cn = re.sub(r"[^a-z]", "", re.sub(r"(?i)\b(county|parish)\b", "", (files[st]["b"].get("c" + i[1:6]) or ["", ""])[1]).lower())
+            if not cn or (cn not in host.replace("-", "") and cn not in re.sub(r"[^a-z]", "", t.lower())):
+                continue
         r[2] = o["site"]; put(st, i, r); n_site += 1
 
 VEND = {"civicweb": "civicweb", "primegov": "primegov", "civicclerk": "civicclerk"}
@@ -157,3 +172,6 @@ for f in opt("--reads"):
 for st, d in files.items():
     open(os.path.join(data, "seat", f"{st}.json"), "w").write(json.dumps(d, ensure_ascii=False, separators=(",", ":")) + "\n")
 print(f"{n_site} sites, {n_ten} portals, {n_mt} given meetings")
+if opt("--sites"):                   # a site handed to several same-named towns goes back (seat_site_dedupe.py)
+    import seat_site_dedupe
+    seat_site_dedupe.main(data)

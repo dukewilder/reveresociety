@@ -43,6 +43,8 @@ for k, o in found.items():
     r = (r0 + [""] * 15)[:15]
     if r[9]:
         continue
+    if o.get("src") and not (r[2] or r[3]):
+        continue                         # read from a site this government no longer has (seat_site_dedupe.py took it back)
     if o.get("rule") and re.search(r"(?i)junior|youth|student|teen|senior|planning|zoning", o["rule"][0]):
         o["rule"] = None
     if o.get("rule") and o["rule"][0] in GENERIC and o.get("src"):    # name the body from its own page's address

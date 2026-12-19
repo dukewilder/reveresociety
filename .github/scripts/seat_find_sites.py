@@ -92,8 +92,9 @@ def check(url, name, kind, st, county, need_county):
         return None
     if not (re.search(r"\b" + STATES[st] + r"\b", text, re.I) or re.search(r",?\s" + st + r"\s+\d{5}\b", text)):
         return None
-    if need_county and county and not re.search(r"\b" + re.escape(county) + r"\b", text, re.I):
-        return None
+    if need_county and county and not (re.search(r"\b" + re.escape(county) + r"\s+(County|Parish)\b", title + " " + text[:20000], re.I)
+                                       or re.sub(r"[^a-z]", "", county.lower()) in re.sub(r"[^a-z]", "", final.lower().split("/")[2])):
+        return None                     # a same-named place elsewhere in the state: the page has to name this one's county
     if re.search(r"(?i)\b(realtor|real estate|hotel|apartments|chamber of commerce|wikipedia|zillow|church|process servers?|"
                  r"attorneys?|law firm|insurance|domain|news)\b", title):
         return None
