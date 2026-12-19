@@ -1,19 +1,29 @@
-/* Take a Seat: builds the search prompt for the open seats and the month's public meetings over the reader's address,
-   and opens it in the AI they pick.
-   Nothing typed here leaves the device except in the link the reader opens. */
+/* Take a Seat (rebuilt December 18, 2026). The reader's address goes to the Census Bureau's public address lookup, which
+   names every government over it: city or town, township, county, school district, and the legislative districts. Each
+   government is matched to /data/seat/XX.json, where the nightly crawl keeps its official website, the page where it posts
+   agendas, its boards and commissions page, and its board portal's open seats.
+   When the street can't be placed, the lookup runs on the ZIP's center or the town's center, and says so. When the Census
+   lookup itself is down, the town, its counties, and the school districts based in it come from the data file alone.
+   The address goes only to the Census Bureau, from the reader's own browser.
+
+   On /posts the form only carries the address to /take-a-seat, where the results show. */
 (function () {
   var root = document.querySelector('[data-seat]');
   if (!root) return;
-  var TEMPLATE = "Search the web and brief me on how to show up and get a seat at the table in my local government. I live {WHERE}. I have never served on a board before.\n\nCheck every public body over my address: my city or town council, my county board, my school board, and the appointed boards under them, such as planning and zoning, budget and bond oversight, police oversight, the board that hears property tax appeals, and community college, hospital, transit, and toll authorities. Citizen advisory and oversight committees matter most, because ordinary residents get appointed to them. Search the school district's own site for its citizen committees and their vacancies, by name.\n\nUse official government pages. Check today's date and report only current meetings and seats. Every item needs a working link to the official page. If you can't confirm something, leave it out. Don't write \"not found\" or list what you checked. No opinions on politics or parties.\n\nRank open seats this way. Put first the seats anyone can apply for, with no special credentials and a modest time commitment, on bodies that oversee real money, land, schools, policing or taxes. Put seats that need credentials, notarized forms, interviews or full-time hours after those. Name the dollar amount the body controls whenever an official page states it. Name a specific board, never a general application portal. List a seat only when an official page shows a vacancy, an open application period or a term ending soon.\n\nDon't narrate your search. Answer in this format, under 500 words, with no tables, written for a phone. Start with the first heading, with no intro line.\n\n**Who represents you**\nOne line each for my city or town council member, county board member and school board member, linked, for my exact address. Use the official district lookup or map to place it. Give one name per office. If you can't place my address, give that office's lookup link instead of guessing.\n\n**Meetings this month**\nThe next meeting of my city or town council, my county board, and my school board in the next 30 days, from posted agendas only, plus any budget, tax rate, or bond hearing scheduled in that time. For each:\n**[Body](link)** · date, time, and place\nThe agenda items that raise taxes or fees, spend money or approve contracts, change zoning, or set police policy, one line each with the dollar amount where the agenda states it. [Agenda](link)\nHow to speak: whether I sign up in advance and by when, the time limit, and whether I can comment in writing or online.\nIf an agenda isn't posted yet, give the date and the link to where it will be.\n\n**Apply now**\n3 open seats if that many exist. A seat with a deadline in the next 30 days belongs here. For each:\n**[Board](link)** · deadline or \"open until filled\" · mark ★ Good first seat only if it meets every part of the first-rank rule above\nWhat it controls, with the dollar amount if known.\nWho can apply and the time it takes, in one line.\nHow to apply, in one line. [Apply](link)\n\n**Opening soon**\nUp to 2 seats opening in the next six months, each with a date and a link, in the same format. If a newly elected council member, commissioner or trustee takes office in that window, list it here, because new officials appoint their own board members. Skip this section if nothing is confirmed.\n\n**This week**\nOne sentence on the single best first move.\n\nEnd with: \"Want me to draft your public comment, your application, or an email to the official who appoints it?\"";
-  var AIS = { chatgpt: 'https://chatgpt.com/?q=', claude: 'https://claude.ai/new?q=', grok: 'https://grok.com/?q=' };
   var f = function (id) { return document.getElementById(id); };
   var street = f('seat-street'), city = f('seat-city'), state = f('seat-state'), zip = f('seat-zip');
-  var hint = root.querySelector('[data-seat-hint]'), copyBtn = root.querySelector('[data-seat-copy]');
+  var form = root.querySelector('form'), hint = root.querySelector('[data-seat-hint]');
+  var out = document.querySelector('[data-seat-out]');
+  var clean = function (s) { return (s || '').replace(/\s+/g, ' ').trim(); };
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var q = new URLSearchParams(location.search);
+  // the street never goes in an address bar or a server log: /posts hands it over in this tab's session storage
+  var handed = {}; try { handed = JSON.parse(sessionStorage.getItem('revere-seat') || '{}') || {}; sessionStorage.removeItem('revere-seat'); } catch (e) {}
+  if (handed.street) street.value = handed.street;
+  ['city', 'state', 'zip'].forEach(function (k) { if (handed[k] && !q.get(k)) q.set(k, handed[k]); });
   if (q.get('city')) city.value = q.get('city');
   if (q.get('zip') && /^\d{5}$/.test(q.get('zip'))) zip.value = q.get('zip');
   if (q.get('state')) state.value = q.get('state').toUpperCase();
-  var clean = function (s) { return s.replace(/\s+/g, ' ').trim(); };
   // the city and state every tool shares, kept on this device (Dylan, December 17, 2026)
   var area = {}; try { area = JSON.parse(localStorage.getItem('revere-area') || '{}') || {}; } catch (e) {}
   if (!city.value && area.city) city.value = area.city;
@@ -21,33 +31,226 @@
   var keep = function () { try { area.city = clean(city.value); area.state = state.value; localStorage.setItem('revere-area', JSON.stringify(area)); } catch (e) {} };
   city.addEventListener('input', keep); state.addEventListener('change', keep);
   var ready = function () { return clean(city.value) && state.value; };
-  var prompt = function () {
-    var st = state.options[state.selectedIndex].text, place = clean(city.value) + ', ' + st + (clean(zip.value) ? ' ' + clean(zip.value) : '');
-    var where = clean(street.value) ? 'at ' + clean(street.value) + ', ' + place : 'in ' + place;
-    return TEMPLATE.replace('{WHERE}', where);
-  };
-  var update = function () {
-    var ok = ready();
-    root.querySelectorAll('[data-ai]').forEach(function (a) {
-      if (ok) { a.href = AIS[a.getAttribute('data-ai')] + encodeURIComponent(prompt()); a.removeAttribute('aria-disabled'); }
-      else { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); }
+
+  if (!out) {               // the short form on /posts: carry the address over
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!ready()) { hint.hidden = false; (clean(city.value) ? state : city).focus(); return; }
+      try { sessionStorage.setItem('revere-seat', JSON.stringify({ street: clean(street.value), city: clean(city.value), state: state.value, zip: clean(zip.value) })); } catch (e2) {}
+      location.href = '/take-a-seat';
     });
-    copyBtn.disabled = !ok;
-    if (ok) hint.hidden = true;
+    return;
+  }
+
+  var norm = function (s) {
+    return clean((s || '').toLowerCase().replace(/&/g, 'and').replace(/\bsaint\b/g, 'st').replace(/\bst\.\s/g, 'st ')
+      .replace(/\bmount\b/g, 'mt').replace(/[^a-z0-9 ]/g, ' '));
   };
-  [street, city, state, zip].forEach(function (el) { el.addEventListener('input', update); el.addEventListener('change', update); });
-  root.querySelectorAll('[data-ai]').forEach(function (a) {
-    a.addEventListener('click', function (e) {
-      if (!ready()) { e.preventDefault(); hint.hidden = false; (clean(city.value) ? state : city).focus(); }
+  var host = function (u) { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } };
+  var stName = function () { return state.options[state.selectedIndex].text; };
+
+  // ------------------------------------------------------------------ data
+  var cache = {};
+  var getJSON = function (url) {
+    if (!cache[url]) cache[url] = fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+    return cache[url];
+  };
+  var n = 0, down = false;
+  var census = function (path, params, ms) {          // JSONP: the Census lookup sends no CORS headers
+    return new Promise(function (resolve, reject) {
+      if (down) { reject(new Error('down')); return; }   // it already failed once on this search: don't wait twice
+      var cb = '__seat' + (++n) + Date.now(), s = document.createElement('script'), done = false;
+      var finish = function (fn, v) { if (done) return; done = true; try { delete window[cb]; } catch (e) { window[cb] = undefined; } s.remove(); fn(v); };
+      window[cb] = function (d) { finish(resolve, d); };
+      params.benchmark = 'Public_AR_Current'; params.vintage = 'Current_Current'; params.layers = 'all';
+      params.format = 'jsonp'; params.callback = cb;
+      s.src = 'https://geocoding.geo.census.gov/geocoder/geographies/' + path + '?' + new URLSearchParams(params);
+      s.onerror = function () { down = true; finish(reject, new Error('lookup')); };
+      setTimeout(function () { down = true; finish(reject, new Error('timeout')); }, ms || 10000);
+      document.head.appendChild(s);
     });
+  };
+  var pick = function (geos, re) {
+    var out = [];
+    Object.keys(geos || {}).forEach(function (k) { if (re.test(k)) out = out.concat(geos[k]); });
+    return out;
+  };
+
+  // ------------------------------------------------------------------ cards
+  var LABEL = { c: 'County', p: 'City', m: 'Town', s: 'School district' };
+  var site = function (u, words) {
+    return 'https://www.google.com/search?q=' + encodeURIComponent('site:' + host(u) + ' ' + words);
+  };
+  var ICON = '<svg class="seat-ic" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3h7v7M13 3 5 11" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+  var row = function (label, href, note, main) {
+    return '<li><a class="seat-row' + (main ? ' seat-row-main' : '') + (main === 2 ? ' seat-row-seats' : '') + '" href="' + esc(href) + '" target="_blank" rel="noopener">' +
+      '<span class="seat-row-t">' + esc(label) + ICON + '</span>' + (note ? '<span class="seat-row-n">' + note + '</span>' : '') +
+      '<span class="visually-hidden"> (opens in a new tab)</span></a></li>';
+  };
+  var card = function (id, rec, fallbackName) {
+    var k = id.charAt(0), school = k === 's';
+    rec = rec || [LABEL[k], fallbackName];
+    var kind = rec[0], name = rec[1], web = rec[2] || '', ag = rec[3] || '', bd = rec[5] || '',
+        open = rec[6], gb = rec[7] || '';
+    var rows = '', h = host(web), searchNote = 'A search of ' + esc(h);
+    var agLabel = school ? 'Board meetings and agendas' : 'Meetings and agendas';
+    var bdLabel = school ? 'Citizen committees' : 'Boards and commissions';
+    if (web) {
+      rows += ag ? row(agLabel, ag, '', true) : row(agLabel, site(web, school ? 'board meeting agenda' : 'meeting agenda'), searchNote, true);
+      if (gb) rows += row('Open seats', gb.replace(/\/$/, '') + '/vacancies', 'Every seat open now and every term ending within six months, with the application', 2);
+      rows += bd ? row(bdLabel, bd, open === 1 ? 'This page posts openings' : '', true)
+                 : row(bdLabel, site(web, school ? 'citizen advisory committee' : 'boards commissions apply'), searchNote, true);
+      rows += row('Official website', web, esc(h));
+    } else {
+      var who = name + ' ' + (school ? '' : kind + ' ') + stName();
+      rows += row(agLabel, 'https://www.google.com/search?q=' + encodeURIComponent(who + (school ? ' school board agenda' : ' meeting agenda')), 'A web search', true);
+      rows += row(bdLabel, 'https://www.google.com/search?q=' + encodeURIComponent(who + (school ? ' citizen advisory committee' : ' boards and commissions')), 'A web search', true);
+      rows += row('Official website', 'https://www.google.com/search?q=' + encodeURIComponent(who + ' official website'), 'A web search');
+    }
+    return '<li class="seat-card"><div class="seat-card-h"><p class="seat-k">' + esc(kind) + '</p><h3>' + esc(name) + '</h3></div>' +
+      '<ul class="seat-rows" role="list">' + rows + '</ul></li>';
+  };
+
+  // ------------------------------------------------------------------ the AI step, now told exactly where to look
+  var AIS = { chatgpt: 'https://chatgpt.com/?q=', claude: 'https://claude.ai/new?q=', grok: 'https://grok.com/?q=' };
+  var aiPrompt = function (where, bodies) {
+    var list = bodies.map(function (b) {
+      var r = b.rec || [], parts = ['- ' + (r[1] || b.name) + ' (' + (r[0] || '').toLowerCase() + ')'];
+      if (r[2]) parts.push('website ' + r[2]);
+      if (r[3]) parts.push('agendas ' + r[3]);
+      if (r[5]) parts.push('boards ' + r[5]);
+      if (r[7]) parts.push('open seats ' + r[7].replace(/\/$/, '') + '/vacancies');
+      return parts.join(', ');
+    }).join('\n');
+    return 'I live ' + where + '. These are the local governments over my address, with their official pages:\n' + list +
+      '\n\nRead those pages and brief me on the next 30 days. Check today\'s date first.\n\n' +
+      '**Meetings this month**\nThe next meeting of each body in the next 30 days, from posted agendas only, with the date, time, and place. Under each, the agenda items that raise taxes or fees, spend money or approve contracts, change zoning, or set police policy, one line each with the dollar amount where the agenda states it, and how to sign up to speak. If an agenda isn\'t posted yet, give the date and the page where it will be.\n\n' +
+      '**Open seats**\nUp to five boards, commissions, or citizen committees of these bodies with a seat open now or a term ending in the next six months, from the official pages only. For each, what it decides, who can apply, the deadline, and the link to apply. Put first the seats anyone can apply for that oversee money, land, schools, policing, or taxes.\n\n' +
+      '**This week**\nOne sentence on the best first move.\n\n' +
+      'Every item needs a working link to the official page. Leave out anything you can\'t confirm. No opinions on politics or parties. Under 450 words, written for a phone, no tables, and no narration of your search.';
+  };
+
+  // ------------------------------------------------------------------ the lookup
+  var status = out.querySelector('[data-seat-status]'), list = out.querySelector('[data-seat-list]'),
+      where = out.querySelector('[data-seat-where]'), leg = out.querySelector('[data-seat-leg]'),
+      more = out.querySelector('[data-seat-more]');
+  var say = function (t) { status.textContent = t; status.hidden = !t; };
+
+  var findTown = function (data, name) {
+    var nm = norm(name).replace(/^(city|town|village|borough|township) of /, '').replace(/ (city|town|village|borough|township)$/, '');
+    var hits = data.n.filter(function (x) { return x[0] === nm; });
+    hits.sort(function (a, b) { return 'pmc'.indexOf(a[1].charAt(0)) - 'pmc'.indexOf(b[1].charAt(0)); });
+    return hits[0];
+  };
+
+  var run = function () {
+    var st = state.value, addr = clean(street.value), cityV = clean(city.value), zipV = clean(zip.value);
+    down = false;
+    out.hidden = false; list.innerHTML = ''; leg.hidden = true; more.hidden = true; more.open = false; where.textContent = '';
+    var go = form.querySelector('.seat-go'); go.disabled = true; go.textContent = 'Looking up…';
+    var settle = function () { go.disabled = false; go.textContent = 'Find my local governments'; };
+    say('Looking up the governments over your address…');
+    var dataP = getJSON('/data/seat/' + st + '.json');
+    var place = cityV + ', ' + st + (zipV ? ' ' + zipV : '');
+    var exact = false, near = '';
+    var geoP;
+    if (addr) {
+      geoP = census('onelineaddress', { address: addr + ', ' + place }).then(function (d) {
+        var m = d && d.result && d.result.addressMatches;
+        if (m && m.length) { exact = true; return m[0].geographies; }
+        throw new Error('no match');
+      });
+    } else geoP = Promise.reject(new Error('no street'));
+    geoP = geoP.catch(function () {      // the ZIP's center, else the town's center
+      var pt = zipV ? getJSON('/data/seat/zip/' + zipV.slice(0, 3) + '.json').then(function (z) {
+        if (z[zipV]) { near = 'ZIP ' + zipV; return z[zipV]; } throw new Error('zip');
+      }) : Promise.reject(new Error('no zip'));
+      pt = pt.catch(function () {
+        return dataP.then(function (data) {
+          var t = findTown(data, cityV);
+          if (t) { near = cityV; return [t[2], t[3]]; }
+          throw new Error('town');
+        });
+      });
+      return pt.then(function (ll) {
+        return census('coordinates', { x: ll[1], y: ll[0] }).then(function (d) {
+          if (d && d.result && d.result.geographies) return d.result.geographies;
+          throw new Error('no geos');
+        });
+      });
+    });
+    Promise.all([dataP, geoP.then(function (g) { return { g: g }; }, function (e) { return { e: e }; })]).then(function (res) {
+      var data = res[0], g = res[1].g, bodies = [];
+      var add = function (id, name) {
+        if (bodies.some(function (b) { return b.id === id; })) return;
+        var rec = data.b[id];
+        if (!rec && id.charAt(0) === 'm') return;      // a township with no government of its own
+        if (rec && rec[0] === 'Town' && id.charAt(0) === 'm' && bodies.some(function (b) { return b.rec && b.rec[1] === rec[1]; })) return;
+        bodies.push({ id: id, rec: rec, name: name });
+      };
+      if (g) {
+        pick(g, /^Incorporated Places/).forEach(function (x) { add('p' + x.GEOID, x.BASENAME); });
+        pick(g, /^County Subdivisions/).forEach(function (x) { add('m' + x.GEOID, x.BASENAME); });
+        pick(g, /^Counties/).forEach(function (x) { if (data.b['c' + x.GEOID]) add('c' + x.GEOID, x.NAME); });
+        pick(g, /School Districts/).forEach(function (x) { add('s' + x.GEOID, x.NAME); });
+        var lo = pick(g, /State Legislative Districts - Lower/)[0], up = pick(g, /State Legislative Districts - Upper/)[0],
+            cd = pick(g, /Congressional Districts/)[0];
+        var bits = [];
+        if (lo && !/not defined/i.test(lo.NAME)) bits.push(lo.NAME.replace(/^State /, 'state '));
+        if (up && !/not defined/i.test(up.NAME)) bits.push(up.NAME.replace(/^State /, 'state '));
+        if (cd && !/not defined/i.test(cd.NAME)) bits.push(cd.NAME.replace(/^Congressional District (\d+)/, 'U.S. House district $1').replace('at Large', 'at large'));
+        if (bits.length) {
+          leg.innerHTML = 'In the legislature, your address is in ' + bits.map(esc).join(', ').replace(/, ([^,]*)$/, bits.length > 2 ? ', and $1' : ' and $1') +
+            '. <a href="/have-your-say">The bills moving in ' + esc(stName()) + '</a> are on Have Your Say.';
+          leg.hidden = false;
+        }
+      } else {                           // the Census lookup is down: the town, its counties, and the districts based there
+        var t = findTown(data, cityV);
+        if (t) {
+          add(t[1]);
+          (data.p[t[1]] || []).forEach(function (c) { if (data.b[c]) add(c); });
+        }
+        var nm = norm(cityV);
+        Object.keys(data.sc).forEach(function (s) { if (data.sc[s] === nm) add(s); });
+        near = near || cityV;
+      }
+      if (exact) where.textContent = 'The governments over ' + addr + ', ' + cityV + ', ' + stName() + '.';
+      else if (g) where.textContent = 'The governments over the center of ' + (near || cityV) + ', ' + stName() + '. Add your street to make the school district exact.';
+      else where.textContent = 'The governments of ' + cityV + ', ' + stName() + '. Give your street to place your address exactly.';
+      settle();
+      if (!bodies.length) {
+        say('That town isn’t on the Census Bureau’s list for ' + stName() + '. Check the spelling, or give your ZIP or street.');
+        return;
+      }
+      say('');
+      list.innerHTML = bodies.map(function (b) { return card(b.id, b.rec, b.name); }).join('');
+      var wh = exact ? 'at ' + addr + ', ' + place : 'in ' + place;
+      var p = aiPrompt(wh, bodies);
+      more.querySelectorAll('[data-ai]').forEach(function (a) { a.href = AIS[a.getAttribute('data-ai')] + encodeURIComponent(p); });
+      var copy = more.querySelector('[data-seat-copy]');
+      copy.onclick = function () {
+        if (navigator.clipboard) navigator.clipboard.writeText(p).then(function () {
+          copy.textContent = 'Copied'; setTimeout(function () { copy.textContent = 'Copy the request'; }, 2000);
+        }, function () {});
+      };
+      more.hidden = false;
+      out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, function () {
+      settle();
+      say('The lookup didn’t load. Check your connection and try again.');
+    });
+  };
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!ready()) { hint.hidden = false; (clean(city.value) ? state : city).focus(); return; }
+    hint.hidden = true;
+    var u = new URL(location.href);
+    ['street', 'city', 'state', 'zip'].forEach(function (k) { u.searchParams.delete(k); });
+    u.searchParams.set('city', clean(city.value)); u.searchParams.set('state', state.value);
+    if (clean(zip.value)) u.searchParams.set('zip', clean(zip.value));
+    history.replaceState(null, '', u);
+    run();
   });
-  root.addEventListener('click', function (e) {
-    if (!ready() && e.target.closest('[data-seat-actions]') && e.target.closest('[aria-disabled], [disabled]')) { hint.hidden = false; }
-  });
-  copyBtn.addEventListener('click', function () {
-    if (!ready()) return;
-    var done = function () { copyBtn.textContent = 'Copied'; setTimeout(function () { copyBtn.textContent = 'Copy the prompt'; }, 2000); };
-    if (navigator.clipboard) navigator.clipboard.writeText(prompt()).then(done, function () {});
-  });
-  update();
+  if ((q.get('city') && q.get('state') || handed.city) && ready()) run();
 })();

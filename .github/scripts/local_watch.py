@@ -1,4 +1,5 @@
-"""Refreshes the state bills behind Have Your Say. Runs with refresh.py on GitHub, standard library only.
+"""Refreshes the state bills behind Have Your Say and the local government pages behind Take a Seat. Runs with refresh.py
+on GitHub, standard library only.
 
 Writes, relative to the site root:
   data/bills/XX.json  for each state and D.C., the sixty bills with the latest action, newest first (Open States),
@@ -133,8 +134,56 @@ def bills():
     return f"{len(done)} states, {spent} requests"
 
 
+SEAT_MINUTES = 7      # the share of the 30-minute job this gets (sites in flight finish after it, a minute or two)
+
+
+def seats():
+    """Take a Seat (December 18, 2026): re-reads the official websites whose check is oldest, for up to SEAT_MINUTES, and
+    updates each government's agendas page, boards page, openings flag, and board portal in data/seat/XX.json. With two
+    runs a day the whole country (about 30,000 sites) comes round in about three weeks. A site that fails keeps the
+    links it had and moves to the back of the line."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import seat_crawl
+    from concurrent.futures import ThreadPoolExecutor
+    folder = os.path.join(DATA, "seat")
+    files = {f[:2]: json.load(open(os.path.join(folder, f))) for f in sorted(os.listdir(folder)) if f.endswith(".json") and len(f) == 7}
+    queue = []
+    for st, d in files.items():
+        for i, r in d["b"].items():
+            if len(r) > 2 and r[2]:
+                queue.append((r[8] if len(r) > 8 else "", st, i))
+    queue.sort()
+    t0, done, changed = time.time(), 0, set()
+
+    def one(item):
+        _, st, i = item
+        if time.time() - t0 > SEAT_MINUTES * 60:
+            return None
+        r = files[st]["b"][i]
+        return item, seat_crawl.crawl_one({"id": i, "n": r[1], "w": r[2]})
+
+    with ThreadPoolExecutor(16) as ex:
+        for res in ex.map(one, queue[:4000]):
+            if not res:
+                continue
+            (_, st, i), c = res
+            r = (files[st]["b"][i] + [""] * 10)[:10]
+            if not c.get("e") and not c.get("nm") and not r[9]:      # r[9]: links checked by hand stay
+                r[2] = c.get("h") or r[2]
+                r[3], r[4], r[5], r[6], r[7] = c.get("a", ""), c.get("ap", ""), c.get("b", ""), c.get("bo", ""), c.get("gb", "")
+            r[8] = c.get("ck", date.today().isoformat())
+            while r and r[-1] in ("", None):
+                r.pop()
+            files[st]["b"][i] = r
+            changed.add(st)
+            done += 1
+    for st in sorted(changed):
+        save(f"seat/{st}.json", files[st])
+    return f"{done} sites checked in {round(time.time() - t0)} s"
+
+
 if __name__ == "__main__":
-    for name, fn in (("bills", bills),):
+    for name, fn in (("bills", bills), ("seats", seats)):
         try:
             print(name, fn())
         except Exception as e:
