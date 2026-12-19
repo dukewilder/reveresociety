@@ -26,7 +26,13 @@ def parse(items):
         except ValueError:
             continue
         name = re.sub(r"\s*[-–]\s*(cancel\w*|revised|amended)$", "", m.group("name").strip(), flags=re.I)
-        tm = m.group("t2") or ""
+        mo = re.search(r"\s+on\s+(\d{4}-\d\d-\d\d)\s+(\d{1,2}:\d\d\s*[AP]M)", name)
+        if mo:                          # "City Council on 2026-12-21 5:00 PM - SPECIAL MEETING ..."
+            tm0 = mo.group(2)
+            name = name[:mo.start()].strip()
+        else:
+            tm0 = ""
+        tm = m.group("t2") or tm0
         at = re.search(r"@\s*(\d{1,2}(?::\d\d)?\s*[ap]\.?m\.?)", name, re.I)
         if at:
             tm = tm or at.group(1)
@@ -52,7 +58,8 @@ def from_items(items, link, today=None, school=False):
     if not rows or max(r[0] for r in rows) < today - datetime.timedelta(days=150):
         return [], None
     body = governing(rows, school)
-    up = sorted({(d, n, t) for d, n, t, c in rows if d >= today and not c and not re.search(r"test|training|video", n, re.I)})
+    up = sorted({(d, n, t) for d, n, t, c in rows if today <= d <= today + datetime.timedelta(days=120) and not c
+                 and not re.search(r"test|training|video", n, re.I)})
     mt = [[d.isoformat(), L.tidy_time(t), n[:80], link] for d, n, t in up]
     if body:
         mine = [m for m in mt if m[2] == body]
