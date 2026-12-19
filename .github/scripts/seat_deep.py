@@ -139,6 +139,8 @@ def tidy(mt, kind, school):
             core = core[0].upper() + core[1:]
         if not good_title(core):
             core = "School board" if school else BODY_NAME.get(kind, "Meeting")
+        if any(o[0] == m[0] and o[2].lower() == core[:80].lower() and o[1] == m[1] for o in out):
+            continue
         out.append([m[0], m[1], core[:80]] + list(m[3:]))
     return out[:3]
 
