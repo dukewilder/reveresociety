@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T01:40+00:00",
+ "updated": "2026-12-19T15:35+00:00",
  "days": 365,
  "rules": [
   {
@@ -9,16 +9,16 @@
    "u": "https://www.federalregister.gov/documents/2026/12/07/2026-24778/additional-reconsideration-standards-of-performance-for-new-reconstructed-and-modified-sources-and",
    "n": 0,
    "d": "EPA-HQ-OAR-2025-0163",
-   "r": 1
+   "r": 0
   },
   {
    "t": "Additional Reconsideration Standards of Performance for New, Reconstructed, and Modified Sources and Emissions Guidelines for Existing Sources: Oil and Natural Gas Sector Climate Review",
    "a": "Environmental Protection Agency",
    "c": "2026-12-16",
    "u": "https://www.federalregister.gov/documents/2026/10/29/2026-22082/additional-reconsideration-standards-of-performance-for-new-reconstructed-and-modified-sources-and",
-   "n": 40634,
+   "n": 90737,
    "d": "EPA-HQ-OAR-2025-0163",
-   "r": 1
+   "r": 0
   },
   {
    "t": "Investment Company Cross Trading",
@@ -66,7 +66,7 @@
    "a": "Food and Drug Administration",
    "c": "2026-12-09",
    "u": "https://www.federalregister.gov/documents/2026/08/11/2026-16296/substances-generally-recognized-as-safe",
-   "n": 10644,
+   "n": 10661,
    "d": "FDA-2025-N-3262",
    "r": 1
   },
@@ -486,7 +486,11 @@
    "u": "https://www.federalregister.gov/documents/2026/05/12/2026-09387/revision-of-regulations-for-grazing-administration-exclusive-of-alaska",
    "n": 116848,
    "d": "BLM-2026-0001",
-   "r": 0
+   "r": 0,
+   "f": {
+    "date": "2026-12-21",
+    "url": "https://www.federalregister.gov/documents/2026/12/21/2026-25904/regulations-for-grazing-administration-exclusive-of-alaska"
+   }
   },
   {
    "t": "Fee Adjustment for U.S. Immigration and Customs Enforcement Form I-246, Application for a Stay of Deportation or Removal",
