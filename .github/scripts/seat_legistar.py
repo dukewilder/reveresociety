@@ -19,10 +19,10 @@ def events_url(client, today=None, top=10):
 
 def tidy_time(t):
     t = (t or "").strip().upper().replace(".", "")
-    m = re.match(r"(\d{1,2}):(\d{2})\s*([AP])M?", t)
-    if not m:
+    m = re.match(r"(\d{1,2})(?::(\d{2}))?\s*([AP])M?", t)
+    if not m or (not m.group(2) and not re.match(r"\d{1,2}\s*[AP]M", t)):
         return ""
-    h, mi, ap = int(m.group(1)), m.group(2), m.group(3)
+    h, mi, ap = int(m.group(1)), m.group(2) or "00", m.group(3)
     return f"{h}:{mi} {'a.m.' if ap == 'A' else 'p.m.'}" if mi != "00" else f"{h} {'a.m.' if ap == 'A' else 'p.m.'}"
 
 
@@ -102,7 +102,7 @@ def project(rule, client, today=None, count=3, days=75, link=None, flag=2):
         while len(out) < count and datetime.date(y, m, 1) <= end:
             for n in sorted(ns, key=lambda n: 9 if n == -1 else n):
                 d = _nth(y, m, wd, n)
-                late = flag == 2 and len(ns) > 1 and d and d.month == 12 and d.day >= 22   # twice-monthly boards skip it
+                late = len(ns) > 1 and d and d.month == 12 and d.day >= 22     # twice-monthly boards skip it
                 if d and today <= d <= end and d not in holidays(d.year) and not late:
                     out.append(d)
             y, m = (y + 1, 1) if m == 12 else (y, m + 1)
@@ -121,16 +121,16 @@ GOV = re.compile(r"(council|commission\b|commissioners|supervisors|aldermen|boar
                  r"board of education|school board|board of directors|county board|legislature|commissioners court|county court)", re.I)
 EXC = re.compile(r"(committee|planning|zoning|study|work ?session|workshop|authority|advisory|appeals|adjustment|redevelop|housing|"
                  r"historic|park|library|personnel|budget|retreat|joint|special|hearing|agenda review|briefing|tax|airport|transit|"
-                 r"utilit|youth|arts|human|ethics|pension|retire|civil service|design|landmark|police|fire|water|sewer|port|cra\b|"
+                 r"utilit|youth|arts|human|ethics|pension|retire|civil service|city service|design|landmark|police|fire|water|sewer|port|cra\b|"
                  r"community dev|economic|canvass|town hall|board of review|equalization|executive session|closed session)", re.I)
 
 
-def infer(events, today=None):
+def infer(events, today=None, days=200):
     """The regular pattern of a government's main body from its past meetings, as the December 19 harvest worked it out
     in the browser: events [(YYYY-MM-DD, time, body, place)] from the last six months or so. Returns a rule for project()
     or None when no weekly, every-other-week, or nth-weekday pattern covers half its meetings."""
     today = today or datetime.date.today()
-    start = today - datetime.timedelta(days=200)
+    start = today - datetime.timedelta(days=days)
     cnt = {}
     for d, t, b, _ in events:
         b = (b or "").strip()
@@ -139,7 +139,7 @@ def infer(events, today=None):
     score = lambda n: cnt[n] + (15 if re.search("regular", n, re.I) else 0)
     names = sorted((n for n in cnt if cnt[n] >= 4), key=score, reverse=True)
     if not names:
-        return None
+        return infer(events, today, {200: 120, 120: 70}[days]) if days in (200, 120) else None
     body = names[0]
     mine = [e for e in events if (e[2] or "").strip() == body]
     past = sorted({datetime.date.fromisoformat(e[0]) for e in mine if start.isoformat() <= e[0] <= today.isoformat()})
@@ -167,7 +167,7 @@ def infer(events, today=None):
         for n in (1, 2, 3, 4, -1):
             got = sum(1 for (y, mo) in months if any(d.year == y and d.month == mo and
                       (_nth(y, mo, wd, n) == d) for d in on))
-            if months and got / len(months) >= 0.57:
+            if len(months) >= 2 and got / len(months) >= 0.57:
                 ns.append(n)
         if 4 in ns and -1 in ns:
             ns.remove(-1)
@@ -182,8 +182,8 @@ def infer(events, today=None):
         cov = len([d for d in past if d.weekday() in wk]) / len(past)
         if cov > (best[4] if best else 0) and cov >= 0.6:
             best = ("weekly", wk, None, 0, cov)
-    if not best or best[4] < 0.5:
-        return None
+    if not best or best[4] < 0.5:     # a summer recess can sink six months: try the last four, then the last two
+        return infer(events, today, {200: 120, 120: 70}[days]) if days in (200, 120) else None
     kind, wd, ns, par, _ = best
     if kind == "biweekly":                       # project() counts weeks from ANCHOR
         par = (par + (anchor - ANCHOR).days // 7) % 2
