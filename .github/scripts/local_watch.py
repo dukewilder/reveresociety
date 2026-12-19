@@ -146,6 +146,10 @@ def budget(cap):
     return max(0, min(cap * 60, (JOB_MINUTES - 4) * 60 - (time.time() - T0) - 60))
 
 
+VENDORS = {"legistar", "primegov", "escribe", "escribemeetings", "civicclerk", "granicus", "iqm2", "boarddocs", "eboardsolutions",
+           "boardbook", "diligentoneplatform", "civicweb", "municodemeetings", "destinyhosted", "onbase", "novus", "simbli", "chicago"}
+
+
 def seat_files():
     folder = os.path.join(DATA, "seat")
     return {f[:2]: json.load(open(os.path.join(folder, f))) for f in sorted(os.listdir(folder)) if f.endswith(".json") and len(f) == 7}
@@ -311,10 +315,14 @@ def seats():
             if not c.get("e") and not c.get("nm"):
                 r[2] = c.get("h") or r[2]
                 if not r[9]:
-                    r[3], r[4], r[5], r[6], r[7] = c.get("a", ""), c.get("ap", ""), c.get("b", ""), c.get("bo", ""), c.get("gb", "")
+                    # a meeting service found by the vendor pass or the home relay (December 19, 2026) outranks a plain page
+                    if not (r[3] and r[4] in VENDORS and (not c.get("a") or c.get("ap", "") not in VENDORS)):
+                        r[3], r[4] = c.get("a", ""), c.get("ap", "")
+                    r[5], r[6], r[7] = c.get("b", ""), c.get("bo", ""), c.get("gb", "")
                 keep = [m for m in (r[10] or []) if len(m) > 5 and m[5]]     # a regular schedule stays until a read finds dates
-                r[10], r[11], r[12], r[13] = deep.get("mt") or keep or "", deep.get("sv", ""), deep.get("mb", ""), deep.get("dk", "")
-                r[14] = deep.get("pp") or (r[14] if deep.get("mb") == r[12] else "")
+                r[10], r[11], r[13] = deep.get("mt") or keep or "", deep.get("sv", ""), deep.get("dk", "")
+                if deep.get("pp") or not r[14]:      # members found by another pass stay until this read finds its own
+                    r[12], r[14] = deep.get("mb", "") or r[12], deep.get("pp") or r[14]
             r[8] = c.get("ck", date.today().isoformat())
             files[st]["b"][i] = trim(r)
             changed.add(st)
