@@ -47,7 +47,8 @@ for f in opt("--sites"):
         r[2] = o["site"]; put(st, i, r); n_site += 1
 
 VEND = {"civicweb": "civicweb", "primegov": "primegov", "civicclerk": "civicclerk"}
-VENDORS = {"legistar", "primegov", "escribe", "civicclerk", "granicus", "iqm2", "civicweb", "diligentoneplatform", "boardbook", "chicago"}
+VENDORS = {"legistar", "primegov", "escribe", "civicclerk", "granicus", "iqm2", "civicweb", "diligentoneplatform", "boardbook", "chicago",
+           "boarddocs", "eboardsolutions"}
 n_ten = 0
 for f in opt("--tenants"):
     for v, t, url, c, title, sts in json.load(open(f)):
@@ -58,6 +59,53 @@ for f in opt("--tenants"):
         if r[9] or (r[4] in VENDORS and r[4] != VEND[v]):
             continue
         r[3], r[4] = url, VEND[v]; put(st, i, r); n_ten += 1
+
+n_v = 0
+lf = os.path.join(data, "seat", "legistar.json")
+reg = json.load(open(lf)) if opt("--vend") else None
+for f in opt("--vend"):                 # meeting services the governments' own pages link to (seat_sched.py "vend")
+    for l in open(f):
+        o = json.loads(l)
+        v = o.get("vend") or ""
+        if not v:
+            continue
+        x = rec(o["k"])
+        if not x:
+            continue
+        st, i, r = x
+        if r[9] or r[4] in VENDORS:
+            continue
+        host = re.sub(r"^https?://", "", v).split("/")[0].lower()
+        if "boarddocs" in v:
+            r[3], r[4] = v.rstrip("/") + "/Public", "boarddocs"
+        elif "boardbook" in v:
+            r[3], r[4] = v, "boardbook"
+        elif re.search(r"civicweb\.net|diligentoneplatform", host):
+            r[3], r[4] = f"https://{host}/Portal/", "civicweb"
+        elif host.endswith(".legistar.com"):
+            c = host.split(".")[0]
+            if c in ("www", "webapi") or c in reg.get("c", {}).values():
+                continue
+            r[3], r[4] = f"https://{host}/Calendar.aspx", "legistar"
+            reg.setdefault("c", {})[o["k"]] = c
+        elif host.endswith(".primegov.com"):
+            r[3], r[4] = f"https://{host}/public/portal", "primegov"
+        elif "civicclerk" in host:
+            r[3], r[4] = f"https://{host.replace('.portal.', '.').split('.')[0]}.portal.civicclerk.com/", "civicclerk"
+        elif "granicus.com/ViewPublisher" in v:
+            r[3], r[4] = v, "granicus"
+        elif host.endswith(".iqm2.com"):
+            r[3], r[4] = f"https://{host}/Citizens/Calendar.aspx", "iqm2"
+        elif "escribemeetings" in host:
+            r[3], r[4] = f"https://{host}/", "escribe"
+        elif "eboardsolutions" in host:
+            r[3], r[4] = v, "eboardsolutions"
+        else:
+            continue
+        put(st, i, r); n_v += 1
+if reg is not None:
+    open(lf, "w").write(json.dumps(reg, ensure_ascii=False, separators=(",", ":")) + "\n")
+print(f"{n_v} meeting services from the governments' own pages")
 
 n_mt = 0
 import datetime
@@ -71,8 +119,10 @@ for f in opt("--reads"):
         if not x:
             continue
         st, i, r = x
-        if any(m[0] >= today and not (len(m) > 5 and m[5]) for m in (r[10] or [])):
-            continue
+        host = lambda u: re.sub(r"^https?://", "", u or "").split("/")[0]
+        same = {host(m[3]) for m in o["mt"]}
+        if any(m[0] >= today and not (len(m) > 5 and m[5]) and host(m[3]) not in same for m in (r[10] or [])):
+            continue                     # meetings read from another source stand; the same service's newer read replaces its own
         r[10] = o["mt"]; put(st, i, r); n_mt += 1
 
 for st, d in files.items():
