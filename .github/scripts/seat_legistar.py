@@ -102,7 +102,8 @@ def project(rule, client, today=None, count=3, days=75, link=None, flag=2):
         while len(out) < count and datetime.date(y, m, 1) <= end:
             for n in sorted(ns, key=lambda n: 9 if n == -1 else n):
                 d = _nth(y, m, wd, n)
-                if d and today <= d <= end and d not in holidays(d.year):
+                late = flag == 2 and len(ns) > 1 and d and d.month == 12 and d.day >= 22   # twice-monthly boards skip it
+                if d and today <= d <= end and d not in holidays(d.year) and not late:
                     out.append(d)
             y, m = (y + 1, 1) if m == 12 else (y, m + 1)
     else:

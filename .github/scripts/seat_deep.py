@@ -602,27 +602,41 @@ def seats_granicus_boards(boards_url, cap=160, depth=0):
 
 
 def meetings_iqm2(url):
+    """IQM2 (Accela Meetings): the public calendar for the next four months, each row titled with its date and time,
+    board, type, status and place."""
     m = re.match(r"(https?://[a-z0-9-]+\.iqm2\.com)", url, re.I)
     if not m:
         return []
-    feed = m.group(1) + "/Services/RSS.aspx?Feed=Calendar"
-    if not C.allowed(feed):
+    t0 = datetime.date.today()
+    cal = f"{m.group(1)}/Citizens/Calendar.aspx?From={t0.month}/{t0.day}/{t0.year}&To=" + \
+          (lambda e: f"{e.month}/{e.day}/{e.year}")(t0 + datetime.timedelta(days=120))
+    if not C.allowed(cal):
         return []
     try:
-        _, body, _ = C.get(feed, "application/rss+xml")
+        _, body, _ = C.get(cal)
     except Exception:
         return []
-    out = []
-    for it in re.findall(r"<item>(.*?)</item>", body, re.S):
-        t = re.search(r"<title>(.*?)</title>", it, re.S)
-        l = re.search(r"<link>(.*?)</link>", it, re.S)
-        if not t:
+    rows = []
+    for mid, title in re.findall(r'Detail_Meeting\.aspx\?ID=(\d+)"\s+title="([^"]+)"', body):
+        t = html.unescape(title).replace("\r", "\n")
+        f = dict(re.findall(r"(?m)^(Board|Type|Status):\s*(.+?)\s*$", t))
+        if re.search(r"(?i)cancel|postpon", f.get("Status", "")):
             continue
-        title = html.unescape(re.sub(r"<!\[CDATA\[|\]\]>", "", t.group(1))).strip()
-        ds = [d for d in find_dates(title) if window(d)]
-        if ds:
-            out.append([ds[0].isoformat(), find_time(title), clean_title(title, "Meeting"), (l.group(1).strip() if l else url)])
-    return sorted(out)[:3]
+        ds = [d for d in find_dates(t.split("\n")[0]) if window(d)]
+        if not ds:
+            continue
+        board, kind = f.get("Board", "").strip(), f.get("Type", "").strip()
+        name = board if not kind or re.search(r"(?i)regular", kind) else f"{board} {kind}".strip()
+        place = " ".join(x.strip() for x in t.split("Status:")[-1].split("\n")[1:] if x.strip())[:90]
+        rows.append([ds[0].isoformat(), find_time(t.split("\n")[0]), name or "Meeting",
+                     f"{m.group(1)}/Citizens/Detail_Meeting.aspx?ID={mid}"] + ([place] if place else []))
+    rows.sort()
+    gov = [r for r in rows if re.search(r"(?i)council|supervisors|commissioners|board of (education|trustees)|school board|"
+                                        r"county board|village board|town board|selectmen|aldermen", r[2])
+           and not re.search(r"(?i)committee|subcommittee|work ?shop|study|special", r[2])]
+    if gov and gov[0] not in rows[:3]:
+        rows = sorted(rows[:2] + gov[:1])
+    return rows[:3]
 
 
 # A seat counts only when a roster says so in a short line of its own: "Vacant", "VACANT - term expires 2027",
