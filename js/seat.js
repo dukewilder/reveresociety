@@ -123,14 +123,19 @@
           '<span class="visually-hidden"> (opens in a new tab)</span></a></li>';
       }).join('') + '</ul></div>' : '';
     // open seats its own pages list
-    var seatsOpen = sv.length ? '<div class="seat-sec seat-sec-open"><p class="seat-sec-h">Open seats its site lists</p><ul class="seat-opens" role="list">' +
-      sv.slice(0, 5).map(function (v) {
+    var seatItem = function (v) {
         var label = v[0] || 'Boards and commissions';
         return '<li><a href="' + esc(v[2]) + '" target="_blank" rel="noopener"><span class="seat-what">' + esc(label) + ICON + '</span>' +
           '<span class="seat-count">' + [v[1] ? v[1] + (v[1] === 1 ? ' seat' : ' seats') + ' listed as open' : '',
+            v[3] && v[4] === 'expired' ? v[3] + (v[3] === 1 ? ' term has run out' : ' terms have run out') :
             v[3] && v[4] ? v[3] + (v[3] === 1 ? ' term ends' : ' terms end') + ' by ' + new Date(v[4] + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : ''].filter(Boolean).join(', ') +
           '</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>';
-      }).join('') + '</ul></div>' : '';
+    };
+    // five boards in view, the rest behind a fold (Austin lists more than thirty)
+    var seatsOpen = sv.length ? '<div class="seat-sec seat-sec-open"><p class="seat-sec-h">Open seats its site lists</p><ul class="seat-opens" role="list">' +
+      sv.slice(0, 5).map(seatItem).join('') + '</ul>' +
+      (sv.length > 5 ? '<details class="seat-more"><summary>' + (sv.length - 5) + ' more ' + (sv.length - 5 === 1 ? 'board' : 'boards') + ' with open seats</summary><ul class="seat-opens" role="list">' +
+        sv.slice(5).map(seatItem).join('') + '</ul></details>' : '') + '</div>' : '';
     // the people its members page names (seat_people.py)
     var pp = rec[14] || [];
     var people = pp.length ? '<div class="seat-sec"><p class="seat-sec-h">' + (school ? 'Who sits on the board' : 'Who sits on it') + '</p><ul class="seat-people" role="list">' +

@@ -139,6 +139,8 @@ def tidy(mt, kind, school):
         core = LEAD.sub("", re.sub(r"^\s*(city|town|village|county)\.\s*", "", t, flags=re.I)).strip()
         if core and core[0].islower():
             core = core[0].upper() + core[1:]
+        if re.fullmatch(r"(?i)(next |upcoming )?(scheduled |regular |public )?(meeting|session)s?", core.strip()):
+            core = ""                                 # "Next Scheduled Meeting" names no body: the body's own name serves
         if not good_title(core):
             core = "School board" if school else BODY_NAME.get(kind, "Meeting")
         if any(o[0] == m[0] and o[2].lower() == core[:80].lower() and o[1] == m[1] for o in out):
@@ -290,7 +292,91 @@ def seats_granicus(gb):
             continue
         out.append([name[:90], now, host + html.unescape(h.group(1))] + ([soon, end] if soon and end else []))
     out.sort(key=lambda v: (-v[1], -(v[3] if len(v) > 3 else 0)))
-    return out[:12]
+    return out[:40]
+
+
+def granicus_board(url):
+    """One board's Granicus widget (a /boards/w/HASH page that shows a single board, as Austin's do): [board, seats open
+    now, link, terms expired] or None."""
+    m = re.match(r"(https?://[a-z0-9-]+\.granicus\.com/boards/w/[0-9a-f]+)", url or "", re.I)
+    if not m:
+        return None
+    try:
+        _, body, _ = C.get(m.group(1) + "/vacancies")
+    except Exception:
+        return None
+    if "board-vacancy" in body:                      # a portal of many boards: seats_granicus() reads those
+        return None
+    t = html.unescape(re.sub(r"<[^>]+>", "\n", re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", body)))
+    lines = [ln.strip() for ln in t.split("\n") if ln.strip()]
+    try:
+        name = lines[lines.index("Skip to main content") + 1]
+    except (ValueError, IndexError):
+        tt = re.search(r"<title>([^<]+)</title>", body)
+        name = tt.group(1).split(":")[0].strip() if tt else ""
+    now = re.search(r"(\d+)\s+Current Vacanc", t)
+    exp = re.search(r"(\d+)\s+Terms? Expired", t)
+    n, x = int(now.group(1)) if now else 0, int(exp.group(1)) if exp else 0
+    if not name or name.lower() == "skip to main content":
+        return None
+    return [name[:90], n, m.group(1), x]
+
+
+def seats_granicus_boards(boards_url, cap=160, depth=0):
+    """A city whose boards page lists one page per board, each linking that board's own Granicus widget (Austin): read the
+    list (all its pages), every board page, and every widget. Open seats come back board by board, largest first."""
+    try:
+        final, body, _ = C.get(boards_url)
+    except Exception:
+        return []
+    base = urllib.parse.urlsplit(final)
+    root = base.path.rstrip("/") + "/"
+    pages, boards, seen = [body], [], set()
+    for k in range(1, 20):                            # ?page=1, 2, ... while new boards appear
+        if f"page={k}" not in body and k == 1:
+            break
+        try:
+            _, b2, _ = C.get(f"{base.scheme}://{base.netloc}{base.path}?page={k}")
+        except Exception:
+            break
+        n0 = len(set(re.findall(r'href="([^"]+)"', "".join(pages))))
+        pages.append(b2)
+        if len(set(re.findall(r'href="([^"]+)"', "".join(pages)))) == n0:
+            break
+    for pg in pages:
+        for h in re.findall(r'href="([^"#?]+)"', pg):
+            u = urllib.parse.urljoin(final, html.unescape(h))
+            sp = urllib.parse.urlsplit(u)
+            if sp.netloc == base.netloc and sp.path.startswith(root) and sp.path.rstrip("/") != root.rstrip("/") and u not in seen:
+                seen.add(u); boards.append(u)
+    if depth == 0:                                    # a hub page whose real list sits one level down (/boards-commissions/board)
+        for u in boards:
+            if re.search(r"/(boards?|commissions?|list|directory|all)/?$", urllib.parse.urlsplit(u).path, re.I):
+                got = seats_granicus_boards(u, cap, 1)
+                if got:
+                    return got
+    boards = sorted(boards, key=lambda u: -urllib.parse.urlsplit(u).path.count("/"))[:cap]
+    if not boards:
+        return []
+
+    def widget(u):
+        try:
+            _, b, _ = C.get(u)
+        except Exception:
+            return None
+        g = re.search(r'https?://[a-z0-9-]+\.granicus\.com/boards/w/[0-9a-f]+', b, re.I)
+        return granicus_board(g.group(0)) if g else None
+    from concurrent.futures import ThreadPoolExecutor
+    first = [widget(u) for u in boards[:3]]           # a city that doesn't do this shows it in the first three
+    if not any(first):
+        return []
+    with ThreadPoolExecutor(8) as ex:
+        rest = list(ex.map(widget, boards[3:]))
+    yr = datetime.date.today().year
+    out = [r for r in first + rest if r and (r[1] or r[3])
+           and not (re.match(r"(\d{4})\b", r[0]) and int(re.match(r"(\d{4})", r[0]).group(1)) < yr)]   # a 2024 commission is over
+    out.sort(key=lambda v: (-v[1], -v[3]))
+    return [v[:3] + ([v[3], "expired"] if v[3] else []) for v in out]
 
 
 def meetings_iqm2(url):
@@ -611,6 +697,8 @@ def deep_one(b, c):
             rec["sv"] = sv
     elif c.get("b"):
         sv = seats(c["b"], c.get("h", ""))
+        if not sv:
+            sv = seats_granicus_boards(c["b"])
         if sv:
             rec["sv"] = sv
     return rec
