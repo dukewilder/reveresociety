@@ -245,6 +245,8 @@ def _one(item):
 def main():
     data, outp = sys.argv[1], sys.argv[2]
     threads = int(sys.argv[3]) if len(sys.argv) > 3 else 32
+    shard = [int(x) for x in sys.argv[4].split("/")] if len(sys.argv) > 4 else [0, 1]     # "i/n": this machine's share
+    import zlib as _z
     import datetime
     today = datetime.date.today().isoformat()
     done = set()
@@ -262,7 +264,7 @@ def main():
         for i, r in json.load(open(os.path.join(data, "seat", f)))["b"].items():
             r = (r + [""] * 15)[:15]
             k = f"{st}:{i}"
-            if k in done or not r[2].startswith("http") or r[9]:
+            if k in done or not r[2].startswith("http") or r[9] or _z.crc32(k.encode()) % shard[1] != shard[0]:
                 continue
             has_mt = any(m[0] >= today for m in (r[10] or []))
             if has_mt and r[14]:
