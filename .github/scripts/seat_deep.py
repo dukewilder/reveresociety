@@ -120,8 +120,10 @@ def good_title(t):
             and not re.search(r"\b(for|of|and|the|to|at|on|in|with)\s*$", t.strip(), re.I))
 
 
-DROP = re.compile(r"cancel|postpone|quorum|party|celebration|holiday|closed|no meeting|rescheduled to", re.I)
-LEAD = re.compile(r"^(?:(?:minutes|agendas?|notice|posted|amended|revised|the|of|and|for|re|draft|final|city\.|town\.)\b[.:,;\s-]*)+", re.I)
+DROP = re.compile(r"cancel|postpone|quorum|party|celebration|holiday|closed|no meeting|rescheduled to|"
+                  r"agendas? (?:&|and) minutes|^\d{4} agendas|archive|kids|canvas|paint|santa|tree lighting|story ?time|"
+                  r"concert|movie|festival|parade|camp\b|class\b|yoga|zumba|bingo|craft", re.I)
+LEAD = re.compile(r"^(?:click (?:to|here to) (?:open|view)\s+|(?:minutes|agendas?|notice|posted|amended|revised|the|of|and|for|re|draft|final|city\.|town\.)\b[.:,;\s-]*)+", re.I)
 BODY_NAME = {"City": "City council", "Town": "Town council", "Village": "Village board", "Borough": "Borough council",
              "Township": "Township board", "County": "County commission", "Parish": "Parish council"}
 
@@ -141,7 +143,8 @@ def tidy(mt, kind, school):
             core = "School board" if school else BODY_NAME.get(kind, "Meeting")
         if any(o[0] == m[0] and o[2].lower() == core[:80].lower() and o[1] == m[1] for o in out):
             continue
-        out.append([m[0], m[1], core[:80]] + list(m[3:]))
+        tm = "" if m[1] in ("12:00 a.m.", "12 a.m.") else m[1]      # a midnight time is a calendar with no time set
+        out.append([m[0], tm, core[:80]] + list(m[3:]))
     return out[:3]
 
 
