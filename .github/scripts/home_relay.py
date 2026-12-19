@@ -47,7 +47,7 @@ def trim(r):
     return r
 
 
-def upcoming(client, body):
+def upcoming(client, body, rtime=""):
     today = date.today()
     ev = get(f"{client}/events", {"$filter": f"EventDate ge datetime'{today}' and EventDate lt datetime'{today + timedelta(days=120)}'",
                                   "$orderby": "EventDate asc,EventTime asc", "$top": "60"})
@@ -56,6 +56,13 @@ def upcoming(client, body):
         for m in L.meetings([e], client):
             if (m[0], m[2]) not in seen:
                 seen.add((m[0], m[2])); allm.append(m)
+    if body and rtime:                                   # the governing body's usual hour where the calendar leaves it out
+        m_ = re.match(r"(\d{1,2})(?::(\d\d))?\s*([AP])M", rtime.upper())
+        if m_:
+            hh = f"{m_.group(1)}:{m_.group(2)}" if m_.group(2) and m_.group(2) != "00" else m_.group(1)
+            for m in allm:
+                if not m[1] and m[2].lower() == body.lower():
+                    m[1] = f"{hh} {'a.m.' if m_.group(3) == 'A' else 'p.m.'}"
     mt = allm[:6]
     mine = [m for m in allm if body and m[2].lower() == body.lower()]
     if mine and mine[0] not in mt[:3]:
@@ -118,7 +125,7 @@ def main():
                     nr = L.infer(history(client))
                     if nr and nr != rule:
                         rules[client], rule = nr, nr; new_rules += 1
-                done[client] = (upcoming(client, (rule or [""])[0]), rule)
+                done[client] = (upcoming(client, (rule or [""])[0], (rule or ["", "", "", "", "", ""])[5]), rule)
             mt, rule = done[client]
             if people and rule and not r[9]:
                 pp = members(client, rule[0])
