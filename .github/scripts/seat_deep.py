@@ -140,6 +140,7 @@ def tidy(mt, kind, school):
         if DROP.search(t) or not MEET.search(t):
             continue
         t = re.sub(r"\S+@\S+|https?://\S+", "", t)
+        t = re.sub(r"\s*[-–]\s*(?:[A-Z][a-z]{2,8}\.?\s+\d{1,2},?\s+\d{4}|\d{1,2}/\d{1,2}/\d{2,4})\s*$", "", t)   # "Regular Council - Jan 12 2027"
         core = LEAD.sub("", re.sub(r"^\s*(city|town|village|county)\.\s*", "", t, flags=re.I)).strip()
         if core and core[0].islower():
             core = core[0].upper() + core[1:]

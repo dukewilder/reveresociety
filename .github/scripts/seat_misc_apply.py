@@ -124,6 +124,9 @@ if opt("--granicus"):
             if r[9] or (r[4] in VENDORS and r[4] != "granicus") or o["k"] in reg.get("c", {}):
                 continue
             r[3], r[4] = o.get("link") or r[3], "granicus"
+            if o.get("rule") and re.fullmatch(r"(?i)(regular |city |town |village )*(council |board )?(meeting|session)s?",
+                                              o["rule"][0].strip()):    # "Regular Meeting" names no body: name it by its kind
+                o["rule"][0] = {"c": "County board", "s": "School board"}.get(i[0], "Town board" if i[0] == "m" else "City council")
             if o.get("rule"):
                 reg.setdefault("s", {})[o["k"]] = o["rule"]
             mt = o.get("mt") or (LG.project(o["rule"], "", today_d, link=r[3], flag=2) if o.get("rule") else [])
