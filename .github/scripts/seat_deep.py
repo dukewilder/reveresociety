@@ -338,7 +338,12 @@ def meetings_boardbook(url):
     except Exception:
         return []
     t, up, hist = datetime.date.today(), [], []
-    for ds, tm, name, loc, href in BB_ROW.findall(body):
+    rows = []
+    for chunk in body.split("<tr")[1:]:               # one row at a time: the whole-page pattern backtracked for minutes
+        m2 = BB_ROW.search(chunk[:6000])
+        if m2:
+            rows.append(m2.groups())
+    for ds, tm, name, loc, href in rows:
         try:
             d = datetime.datetime.strptime(ds, "%B %d, %Y").date()
         except ValueError:

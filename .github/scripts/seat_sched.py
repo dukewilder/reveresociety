@@ -282,15 +282,24 @@ def main():
                 continue
             items.append((k, r[0], r[2], i[0] == "s", not r[14]))
     print(len(items), "to read", flush=True)
-    lock, t0, n = threading.Lock(), time.time(), 0
-    with ThreadPoolExecutor(threads) as ex, open(outp, "a") as fo:
-        for res in ex.map(one, items):
-            n += 1
-            with lock:
-                fo.write(json.dumps(res) + "\n"); fo.flush()
-            if n % 250 == 0:
+    from concurrent.futures import wait, FIRST_COMPLETED
+    t0, n = time.time(), 0
+    ex = ThreadPoolExecutor(threads)
+    pending = {ex.submit(one, it) for it in items}
+    with open(outp, "a") as fo:
+        while pending:                  # results as they come; a site that hangs a thread for ten minutes is left behind
+            done, pending = wait(pending, timeout=600, return_when=FIRST_COMPLETED)
+            if not done:
+                print("stalled on", len(pending), flush=True)
+                break
+            for fu in done:
+                n += 1
+                fo.write(json.dumps(fu.result()) + "\n")
+            fo.flush()
+            if n % 250 < len(done):
                 print(n, round(time.time() - t0), flush=True)
     print("done", flush=True)
+    os._exit(0)
 
 
 if __name__ == "__main__":

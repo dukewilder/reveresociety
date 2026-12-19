@@ -149,16 +149,26 @@ def main():
                     return {"k": f"{st}:{i}", "site": got[0], "title": got[1], "pop": p}
         return {"k": f"{st}:{i}", "site": "", "pop": p}
 
+    from concurrent.futures import wait, FIRST_COMPLETED
     n = found = 0
-    with ThreadPoolExecutor(threads) as ex, open(outp, "a") as fo:
-        for res in ex.map(one, recs):
-            n += 1
-            found += bool(res["site"])
-            with lock:
-                fo.write(json.dumps(res) + "\n"); fo.flush()
-            if n % 200 == 0:
+    ex = ThreadPoolExecutor(threads)
+    pending = {ex.submit(one, x) for x in recs}
+    with open(outp, "a") as fo:
+        while pending:
+            done, pending = wait(pending, timeout=600, return_when=FIRST_COMPLETED)
+            if not done:
+                print("stalled on", len(pending), flush=True)
+                break
+            for fu in done:
+                res = fu.result()
+                n += 1
+                found += bool(res["site"])
+                fo.write(json.dumps(res) + "\n")
+            fo.flush()
+            if n % 200 < len(done):
                 print(n, found, round(time.time() - t0), flush=True)
     print("done", n, found, flush=True)
+    os._exit(0)
 
 
 if __name__ == "__main__":
