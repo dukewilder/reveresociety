@@ -2061,3 +2061,5 @@ textarea.field.w-mid{min-height:120px}
 /* A section title that opens its own page (Take Action: Take a Seat and The Posts, December 19, 2026) */
 .h-link{color:inherit;text-decoration:underline;text-decoration-color:var(--lantern);text-decoration-thickness:1.5px;text-underline-offset:.16em}
 .h-link:hover{color:var(--lantern-ink)}
+.posts-sec-mark{display:block;margin:0 auto 22px}
+@media (max-width:860px){.posts-sec-mark{width:72px;height:auto;margin:0 0 12px -4px}}
