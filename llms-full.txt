@@ -552,7 +552,7 @@ Read the proposals that touch you on Have Your Say, and press Comment on one to 
 
 #### Take a Seat
 
-Your city, county, and school district meet in public every month, and most fill their boards with residents who apply. Take a Seat shows each government over your address, where it posts its agendas, and where you apply for a seat.
+Your city, county, and school district meet in public every month, and most fill their boards with residents who apply. Take a Seat shows each government over your address, its next meetings, the seats open on its boards, and where to apply.
 
 Choose what you will watch when you join The Revere Society.
 Join The Revere Society
@@ -563,13 +563,15 @@ https://reveresociety.org/take-a-seat
 
 Every government over your address meets in public, and most of them fill their boards with residents who apply.
 
-Give your address to see your city or town, your county, and your school district, with the page where each posts its agendas and the page where you apply for its boards.
+Give your address. Take a Seat names your city or town, your county, and your school district, with each one’s next meetings, the seats open on its boards, who sits on it, and where to apply.
 
 #### Where this comes from
 
 The Census Bureau’s address lookup names the governments over an address. It is the same lookup the Bureau uses for the census, and your browser asks it directly.
 
-Each government’s website comes from its.gov registration, from Wikidata, or from the Department of Education’s directory of school districts. Every night RevereSocietyBot reads those websites for the agendas page, the boards page, and the board portal, and it obeys each site’s robots.txt. A site that asks not to be read keeps its website link and a search of its own pages.
+Each government’s website comes from its.gov registration, from Wikidata, or from the Department of Education’s directory of school districts. Every night RevereSocietyBot reads those websites for the agendas page, the boards page, and the page of members, and it obeys each site’s robots.txt. A site that asks not to be read keeps its website link and a search of its own pages.
+
+The next meetings come from each government’s own calendar or agenda list, read again every night, and a meeting drops off the card once its day passes. The open seats are the ones its board rosters list as vacant. A seat posted only on a board portal sits behind the Open seats link.
 
 Choose what you will watch when you join The Revere Society.
 Join The Revere Society

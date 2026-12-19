@@ -134,47 +134,120 @@ def bills():
     return f"{len(done)} states, {spent} requests"
 
 
-SEAT_MINUTES = 7      # the share of the 30-minute job this gets (sites in flight finish after it, a minute or two)
+T0 = time.time()
+JOB_MINUTES = 21      # the refresh job stops at 30; refresh.py and state_watch.py run first (about four minutes), and the
+                      # commit after this script needs a minute or two, so Take a Seat gets only what is left of 21;
+                      # pages time out at 12 seconds here, so a slow site can't hold a thread for long
 
 
-def seats():
-    """Take a Seat (December 18, 2026): re-reads the official websites whose check is oldest, for up to SEAT_MINUTES, and
-    updates each government's agendas page, boards page, openings flag, and board portal in data/seat/XX.json. With two
-    runs a day the whole country (about 30,000 sites) comes round in about three weeks. A site that fails keeps the
-    links it had and moves to the back of the line."""
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    import seat_crawl
-    from concurrent.futures import ThreadPoolExecutor
+def budget(cap):
+    """Seconds Take a Seat may spend now: what is left of JOB_MINUTES after the four minutes before this script and
+    what this script has spent, never more than cap minutes. Sites in flight finish after it, up to a minute."""
+    return max(0, min(cap * 60, (JOB_MINUTES - 4) * 60 - (time.time() - T0) - 60))
+
+
+def seat_files():
     folder = os.path.join(DATA, "seat")
-    files = {f[:2]: json.load(open(os.path.join(folder, f))) for f in sorted(os.listdir(folder)) if f.endswith(".json") and len(f) == 7}
-    queue = []
-    for st, d in files.items():
-        for i, r in d["b"].items():
-            if len(r) > 2 and r[2]:
-                queue.append((r[8] if len(r) > 8 else "", st, i))
-    queue.sort()
+    return {f[:2]: json.load(open(os.path.join(folder, f))) for f in sorted(os.listdir(folder)) if f.endswith(".json") and len(f) == 7}
+
+
+def pad(r, n=14):
+    return (r + [""] * n)[:n]
+
+
+def trim(r):
+    while r and r[-1] in ("", None, []):
+        r.pop()
+    return r
+
+
+def meetings():
+    """Take a Seat: the next meetings, refreshed every run for the governments whose meetings come from a calendar this
+    can read in one request (CivicClerk, a CivicPlus calendar or Agenda Center, an IQM2 feed), oldest first, for up to four
+    minutes."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import seat_crawl, seat_deep
+    from concurrent.futures import ThreadPoolExecutor
+    seat_crawl.TIMEOUT = 12
+    files, limit = seat_files(), budget(4)
+    queue = sorted((pad(r)[13], st, i) for st, d in files.items() for i, r in d["b"].items()
+                   if re.search(r"civicclerk|agendacenter|iqm2", pad(r)[3], re.I)
+                   or seat_deep.CIVICPLUS.search(pad(r)[3] + " " + pad(r)[5]))
     t0, done, changed = time.time(), 0, set()
 
     def one(item):
-        _, st, i = item
-        if time.time() - t0 > SEAT_MINUTES * 60:
+        if time.time() - t0 > limit:
             return None
-        r = files[st]["b"][i]
-        return item, seat_crawl.crawl_one({"id": i, "n": r[1], "w": r[2]})
+        _, st, i = item
+        r = pad(files[st]["b"][i])
+        a = r[3]
+        if "civicclerk" in a:
+            mt = seat_deep.meetings_civicclerk(a)
+        elif "iqm2" in a.lower():
+            mt = seat_deep.meetings_iqm2(a)
+        else:
+            mt = seat_deep.meetings_civicplus(re.match(r"https?://[^/]+", r[2]).group(0)) if r[2].startswith("http") else []
+            if not mt and a:
+                mt = seat_deep.meetings_from_page(a, i[0] == "s")
+        mt = seat_deep.tidy(mt, r[0], i[0] == "s")
+        if not mt:
+            mt = [m for m in (r[10] or []) if len(m) > 5 and m[5]]     # a regular schedule stays until the next full read
+        return item, mt
 
     with ThreadPoolExecutor(16) as ex:
-        for res in ex.map(one, queue[:4000]):
+        for res in ex.map(one, queue):
             if not res:
                 continue
-            (_, st, i), c = res
-            r = (files[st]["b"][i] + [""] * 10)[:10]
-            if not c.get("e") and not c.get("nm") and not r[9]:      # r[9]: links checked by hand stay
+            (_, st, i), mt = res
+            r = pad(files[st]["b"][i])
+            r[10], r[13] = mt or "", date.today().isoformat()
+            files[st]["b"][i] = trim(r)
+            changed.add(st)
+            done += 1
+    for st in sorted(changed):
+        save(f"seat/{st}.json", files[st])
+    return f"{done} calendars read in {round(time.time() - t0)} s"
+
+
+def seats():
+    """Take a Seat (December 18, 2026): re-reads the official websites whose check is oldest, as long as the budget
+    allows, and updates each government's agendas page, boards page, openings flag, board portal, next meetings, open
+    seats, and members page in data/seat/XX.json. Sites never read go first. A site that fails keeps the links it had
+    and moves to the back of the line. Links checked by hand (r[9]) stay."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import seat_crawl, seat_deep
+    from concurrent.futures import ThreadPoolExecutor
+    seat_crawl.TIMEOUT = 12
+    files, limit = seat_files(), budget(8)
+    queue = sorted((pad(r)[8], st, i) for st, d in files.items() for i, r in d["b"].items() if pad(r)[2])
+    t0, done, changed = time.time(), 0, set()
+
+    def one(item):
+        if time.time() - t0 > limit:
+            return None
+        _, st, i = item
+        r = pad(files[st]["b"][i])
+        c = seat_crawl.crawl_one({"id": i, "n": r[1], "w": r[2]})
+        deep = {}
+        if not c.get("e") and not c.get("nm"):
+            if r[9]:
+                c.update({k: v for k, v in (("a", r[3]), ("b", r[5])) if v})
+            deep = seat_deep.deep_one({"id": i}, c)
+        return item, c, deep
+
+    with ThreadPoolExecutor(16) as ex:
+        for res in ex.map(one, queue[:5000]):
+            if not res:
+                continue
+            (_, st, i), c, deep = res
+            r = pad(files[st]["b"][i])
+            if not c.get("e") and not c.get("nm"):
                 r[2] = c.get("h") or r[2]
-                r[3], r[4], r[5], r[6], r[7] = c.get("a", ""), c.get("ap", ""), c.get("b", ""), c.get("bo", ""), c.get("gb", "")
+                if not r[9]:
+                    r[3], r[4], r[5], r[6], r[7] = c.get("a", ""), c.get("ap", ""), c.get("b", ""), c.get("bo", ""), c.get("gb", "")
+                r[10], r[11], r[12], r[13] = deep.get("mt", ""), deep.get("sv", ""), deep.get("mb", ""), deep.get("dk", "")
             r[8] = c.get("ck", date.today().isoformat())
-            while r and r[-1] in ("", None):
-                r.pop()
-            files[st]["b"][i] = r
+            files[st]["b"][i] = trim(r)
             changed.add(st)
             done += 1
     for st in sorted(changed):
@@ -183,7 +256,7 @@ def seats():
 
 
 if __name__ == "__main__":
-    for name, fn in (("bills", bills), ("seats", seats)):
+    for name, fn in (("bills", bills), ("meetings", meetings), ("seats", seats)):
         try:
             print(name, fn())
         except Exception as e:

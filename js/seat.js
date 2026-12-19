@@ -91,7 +91,7 @@
     var k = id.charAt(0), school = k === 's';
     rec = rec || [LABEL[k], fallbackName];
     var kind = rec[0], name = rec[1], web = rec[2] || '', ag = rec[3] || '', bd = rec[5] || '',
-        open = rec[6], gb = rec[7] || '';
+        open = rec[6], gb = rec[7] || '', mt = rec[10] || [], sv = rec[11] || [], mb = rec[12] || '';
     var rows = '', h = host(web), searchNote = 'A search of ' + esc(h);
     var agLabel = school ? 'Board meetings and agendas' : 'Meetings and agendas';
     var bdLabel = school ? 'Citizen committees' : 'Boards and commissions';
@@ -100,6 +100,7 @@
       if (gb) rows += row('Open seats', gb.replace(/\/$/, '') + '/vacancies', 'Every seat open now and every term ending within six months, with the application', 2);
       rows += bd ? row(bdLabel, bd, open === 1 ? 'This page posts openings' : '', true)
                  : row(bdLabel, site(web, school ? 'citizen advisory committee' : 'boards commissions apply'), searchNote, true);
+      if (mb) rows += row(school ? 'Who sits on the board' : 'Who sits on it', mb, school ? 'Its trustees and how to reach them' : 'Its members and how to reach them', true);
       rows += row('Official website', web, esc(h));
     } else {
       var who = name + ' ' + (school ? '' : kind + ' ') + stName();
@@ -107,8 +108,29 @@
       rows += row(bdLabel, 'https://www.google.com/search?q=' + encodeURIComponent(who + (school ? ' citizen advisory committee' : ' boards and commissions')), 'A web search', true);
       rows += row('Official website', 'https://www.google.com/search?q=' + encodeURIComponent(who + ' official website'), 'A web search');
     }
+    // the next meetings it has posted, from today on
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var next = mt.filter(function (m) { return new Date(m[0] + 'T12:00:00') >= today; }).slice(0, 3);
+    var regular = next.length && next.every(function (m) { return m[5]; });
+    var meets = next.length ? '<div class="seat-sec"><p class="seat-sec-h">' + (regular ? 'Regular meetings' : 'Next meetings') + '</p>' +
+      (regular ? '<p class="seat-sec-note">The days its published schedule sets. The agenda goes up a few days before.</p>' : '') +
+      '<ul class="seat-meets" role="list">' +
+      next.map(function (m) {
+        var d = new Date(m[0] + 'T12:00:00');
+        var day = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+        return '<li><a href="' + esc(m[3] || ag || web) + '" target="_blank" rel="noopener"><span class="seat-when">' + esc(day) + (m[1] ? ', ' + esc(m[1]) : '') +
+          '</span><span class="seat-what">' + esc(m[2]) + ICON + '</span>' + (m[4] ? '<span class="seat-count">' + esc(m[4]) + '</span>' : '') +
+          '<span class="visually-hidden"> (opens in a new tab)</span></a></li>';
+      }).join('') + '</ul></div>' : '';
+    // open seats its own pages list
+    var seatsOpen = sv.length ? '<div class="seat-sec seat-sec-open"><p class="seat-sec-h">Open seats its site lists</p><ul class="seat-opens" role="list">' +
+      sv.slice(0, 5).map(function (v) {
+        var label = v[0] || 'Boards and commissions';
+        return '<li><a href="' + esc(v[2]) + '" target="_blank" rel="noopener"><span class="seat-what">' + esc(label) + ICON + '</span>' +
+          '<span class="seat-count">' + v[1] + (v[1] === 1 ? ' seat' : ' seats') + ' listed as open</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>';
+      }).join('') + '</ul></div>' : '';
     return '<li class="seat-card"><div class="seat-card-h"><p class="seat-k">' + esc(kind) + '</p><h3>' + esc(name) + '</h3></div>' +
-      '<ul class="seat-rows" role="list">' + rows + '</ul></li>';
+      meets + seatsOpen + '<ul class="seat-rows" role="list">' + rows + '</ul></li>';
   };
 
   // ------------------------------------------------------------------ the AI step, now told exactly where to look

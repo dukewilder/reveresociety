@@ -1,0 +1,566 @@
+"""Take a Seat, the deep pass (December 18, 2026). For each government the crawl already read, it adds:
+
+  mt  the next meetings, up to three: [ISO date, time or "", body name, link]. From CivicClerk's public API, from a
+      CivicPlus Agenda Center (each agenda's link carries its meeting date), from an IQM2 calendar feed, or, on any other
+      agendas page, from the dates printed beside its agenda links. Only dates from today to 75 days out count.
+  sv  open seats the government's own site lists: [board name, seats listed as vacant, link]. Read from the boards page
+      and up to twelve board pages it links, counting roster lines that say a seat is vacant ("Vacant", "Seat 3: Vacant",
+      "2 vacancies"), never vacant lots, vacancy rates, or vacancy taxes.
+  mb  the page that lists who sits on the body: council members, commissioners, trustees, the board of education.
+
+Same manners as seat_crawl.py: honest user agent, robots.txt obeyed, one site at a time per thread, a refusal ends it.
+
+Usage: python3 seat_deep.py DIR_JSON CRAWL_JSON DEEP_JSON [--min-pop N] [--kinds cpms] [--threads 16] [--minutes M]
+"""
+import json, re, sys, os, time, html, datetime, threading, urllib.parse
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from html.parser import HTMLParser
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import seat_crawl as C
+
+MONTHS = {m: i + 1 for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"])}
+DATE_RES = [
+    re.compile(r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(20\d\d)\b", re.I),
+    re.compile(r"\b(\d{1,2})[/.-](\d{1,2})[/.-](20\d\d)\b"),
+    re.compile(r"\b(20\d\d)-(\d{2})-(\d{2})\b"),
+    re.compile(r"_(\d{2})(\d{2})(20\d\d)-\d+"),                    # CivicPlus Agenda Center file names
+]
+TIME_RE = re.compile(r"\b(\d{1,2})(?::(\d{2}))?\s*([ap])\.?\s*m\.?\b", re.I)
+NOT_MEETING = re.compile(r"minutes|packet only|cancel|postponed|notice of (meeting )?cancellation|video|audio|budget book|"
+                         r"annual report|ordinance|resolution no|election results", re.I)
+
+
+def find_dates(s):
+    out = []
+    for k, rx in enumerate(DATE_RES):
+        for m in rx.finditer(s):
+            try:
+                if k == 0:
+                    d = datetime.date(int(m.group(3)), MONTHS[m.group(1)[:3].lower()], int(m.group(2)))
+                elif k == 1 or k == 3:
+                    d = datetime.date(int(m.group(3)), int(m.group(1)), int(m.group(2)))
+                else:
+                    d = datetime.date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+                out.append(d)
+            except Exception:
+                pass
+    return out
+
+
+def find_time(s):
+    m = TIME_RE.search(s)
+    if not m:
+        return ""
+    h, mi, ap = int(m.group(1)), m.group(2) or "00", m.group(3).lower()
+    if not 1 <= h <= 12:
+        return ""
+    return f"{h}:{mi} {ap}.m."
+
+
+class Rows(HTMLParser):
+    """Anchors with their text, aria label, the text just before them, and the last heading above them."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.items, self.buf, self.head, self._a, self._h = [], [], "", None, None
+
+    def handle_starttag(self, tag, attrs):
+        d = dict(attrs)
+        if tag == "a":
+            self._a = {"href": d.get("href") or "", "aria": d.get("aria-label") or d.get("title") or "", "text": [],
+                       "before": re.sub(r"\s+", " ", " ".join(self.buf[-12:]))[-160:], "head": self.head}
+        elif tag in ("h1", "h2", "h3", "h4", "caption", "legend"):
+            self._h = []
+
+    def handle_endtag(self, tag):
+        if tag == "a" and self._a is not None:
+            self._a["text"] = re.sub(r"\s+", " ", " ".join(self._a["text"])).strip()
+            self.items.append(self._a)
+            self._a = None
+        elif tag in ("h1", "h2", "h3", "h4", "caption", "legend") and self._h is not None:
+            t = re.sub(r"\s+", " ", " ".join(self._h)).strip()
+            if t and len(t) < 90 and not find_dates(t):
+                self.head = t
+            self._h = None
+
+    def handle_data(self, data):
+        if self._a is not None:
+            self._a["text"].append(data)
+        if self._h is not None:
+            self._h.append(data)
+        if data.strip():
+            self.buf.append(data.strip())
+            if len(self.buf) > 60:
+                del self.buf[:30]
+
+
+def window(d):
+    t = datetime.date.today()
+    return t - datetime.timedelta(days=0) <= d <= t + datetime.timedelta(days=75)
+
+
+def clean_title(s, body):
+    s = re.sub(r"\.?\s*View Agenda$", "", s, flags=re.I)
+    for rx in DATE_RES:
+        s = rx.sub("", s)
+    s = re.sub(r"\b(agenda|regular|meeting|amended|revised|posted|pdf|html|view|download|final)\b", lambda m: m.group(0) if m.group(0).lower() in ("regular", "meeting") else "", s, flags=re.I)
+    s = re.sub(r"\b\d{1,2}[/.-]\d{1,2}[/.-]\d{2}\b|\(\s*\)", "", s)
+    s = re.sub(r"\s*[-–—|,:]+\s*$|^\s*[-–—|,:]+\s*", "", re.sub(r"\s+", " ", s)).strip()
+    return (s or body)[:80]
+
+
+MONTH_WORDS = re.compile(r"\b(january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|"
+                         r"jun|jul|aug|sep|sept|oct|nov|dec|monday|tuesday|wednesday|thursday|friday|saturday|sunday|mon|tue|wed|thu|fri|sat|sun)\b\.?", re.I)
+
+
+def good_title(t):
+    """A meeting name worth showing: two real words at least, not a bare date, not cut off mid-phrase."""
+    core = re.sub(r"\d+", " ", MONTH_WORDS.sub(" ", t or ""))
+    words = [w for w in re.findall(r"[A-Za-z]{2,}", core)]
+    return (len(words) >= 2 and "@" not in (t or "") and "http" not in (t or "").lower()
+            and not re.search(r"\b(for|of|and|the|to|at|on|in|with)\s*$", t.strip(), re.I))
+
+
+DROP = re.compile(r"cancel|postpone|quorum|party|celebration|holiday|closed|no meeting|rescheduled to", re.I)
+LEAD = re.compile(r"^(?:(?:minutes|agendas?|notice|posted|amended|revised|the|of|and|for|re|draft|final|city\.|town\.)\b[.:,;\s-]*)+", re.I)
+BODY_NAME = {"City": "City council", "Town": "Town council", "Village": "Village board", "Borough": "Borough council",
+             "Township": "Township board", "County": "County commission", "Parish": "Parish council"}
+
+
+def tidy(mt, kind, school):
+    """Meetings fit to show: cancelled ones and parties dropped, names cut to the body and the kind of meeting."""
+    out = []
+    for m in mt or []:
+        t = (m[2] or "").strip()
+        if DROP.search(t):
+            continue
+        t = re.sub(r"\S+@\S+|https?://\S+", "", t)
+        core = LEAD.sub("", re.sub(r"^\s*(city|town|village|county)\.\s*", "", t, flags=re.I)).strip()
+        if core and core[0].islower():
+            core = core[0].upper() + core[1:]
+        if not good_title(core):
+            core = "School board" if school else BODY_NAME.get(kind, "Meeting")
+        out.append([m[0], m[1], core[:80]] + list(m[3:]))
+    return out[:3]
+
+
+def meetings_from_page(url, school):
+    if not C.allowed(url):
+        return []
+    try:
+        final, body, _ = C.get(url)
+    except Exception:
+        return []
+    p = Rows()
+    try:
+        p.feed(body)
+    except Exception:
+        pass
+    found = {}
+    for a in p.items:
+        href = urllib.parse.urljoin(final, html.unescape(a["href"].strip()))
+        blob = " ".join([a["aria"], a["text"], href])
+        ds = [d for d in find_dates(blob) if window(d)]
+        if not ds:
+            ds = [d for d in find_dates(a["before"]) if window(d)] if re.search(r"agenda", a["text"] + a["aria"] + href, re.I) else []
+        if not ds:
+            continue
+        if NOT_MEETING.search(a["text"] + " " + a["aria"]) and "agenda" not in (a["text"] + a["aria"]).lower():
+            continue
+        if not re.search(r"agenda|meeting|session|hearing|council|commission|board|committee|viewfile", blob + " " + a["head"], re.I):
+            continue
+        d = min(ds)
+        name = clean_title(a["aria"] or a["text"], "")
+        if not good_title(name) or re.fullmatch(r"(next|upcoming|scheduled|current|regular|special|\s)*(meetings?)?", name, re.I):
+            name = a["head"] if good_title(a["head"]) else ("Board meeting" if school else "Meeting")
+        key = (d, name.lower()[:30])
+        if key not in found:
+            found[key] = [d.isoformat(), find_time(re.sub(r"posted.*", "", a["aria"] + " " + a["text"], flags=re.I)), name, href]
+    return sorted(found.values())[:3]
+
+
+def meetings_civicclerk(url):
+    m = re.match(r"https?://([a-z0-9-]+)\.(?:portal\.)?civicclerk\.com", url, re.I)
+    if not m:
+        return []
+    t = m.group(1)
+    api = (f"https://{t}.api.civicclerk.com/v1/Events?$filter=startDateTime+ge+{datetime.date.today().isoformat()}"
+           f"&$orderby=startDateTime+asc&$top=6")
+    if not C.allowed(api):
+        return []
+    try:
+        _, body, _ = C.get(api, "application/json")
+        ev = json.loads(body).get("value", [])
+    except Exception:
+        return []
+    out = []
+    for e in ev:
+        try:
+            dt = datetime.datetime.fromisoformat(e["startDateTime"].replace("Z", "+00:00"))
+        except Exception:
+            continue
+        if not window(dt.date()) or re.search(r"cancel|postpone", e.get("eventName") or "", re.I):
+            continue
+        # CivicClerk stores local wall time with a Z; the date and hour read as written
+        h = dt.hour % 12 or 12
+        tm = f"{h}:{dt.minute:02d} {'a' if dt.hour < 12 else 'p'}.m." if (dt.hour or dt.minute) else ""
+        out.append([dt.date().isoformat(), tm, (e.get("eventName") or e.get("categoryName") or "Meeting")[:80],
+                    f"https://{t}.portal.civicclerk.com/event/{e['id']}/overview"])
+    return out[:3]
+
+
+def meetings_iqm2(url):
+    m = re.match(r"(https?://[a-z0-9-]+\.iqm2\.com)", url, re.I)
+    if not m:
+        return []
+    feed = m.group(1) + "/Services/RSS.aspx?Feed=Calendar"
+    if not C.allowed(feed):
+        return []
+    try:
+        _, body, _ = C.get(feed, "application/rss+xml")
+    except Exception:
+        return []
+    out = []
+    for it in re.findall(r"<item>(.*?)</item>", body, re.S):
+        t = re.search(r"<title>(.*?)</title>", it, re.S)
+        l = re.search(r"<link>(.*?)</link>", it, re.S)
+        if not t:
+            continue
+        title = html.unescape(re.sub(r"<!\[CDATA\[|\]\]>", "", t.group(1))).strip()
+        ds = [d for d in find_dates(title) if window(d)]
+        if ds:
+            out.append([ds[0].isoformat(), find_time(title), clean_title(title, "Meeting"), (l.group(1).strip() if l else url)])
+    return sorted(out)[:3]
+
+
+# A seat counts only when a roster says so in a short line of its own: "Vacant", "VACANT - term expires 2027",
+# "Seat 3: Vacant", "Planning Commission (2 vacancies)". Sentences about how vacancies get filled never count.
+CP_NOT = re.compile(r"zumba|yoga|bridge|pickleball|class|camp|story ?time|fitness|tai chi|bingo|craft|club|walk|run\b|race|"
+                    r"concert|movie|festival|market|parade|holiday|closed|closure|trash|recycling|leaf|brush|pickup|registration|"
+                    r"tour|workshop|book|library|senior|lunch|dance|swim|aerobic|zoo|museum|garden", re.I)
+CP_YES = re.compile(r"council|commission|board|committee|authority|trustees|selectboard|select board|hearing|planning|zoning|"
+                    r"meeting|session|assembly|court", re.I)
+
+
+def meetings_civicplus(root):
+    """A CivicPlus site's calendar feed: every event's date, time, and place. Only government meetings count."""
+    feed = root.rstrip("/") + "/RSSFeed.aspx?ModID=58&CID=All-calendar.xml"
+    if not C.allowed(feed):
+        return []
+    try:
+        _, body, ct = C.get(feed, "application/rss+xml")
+    except Exception:
+        return []
+    if "<rss" not in body[:400]:
+        return []
+    out = []
+    for it in re.findall(r"<item>(.*?)</item>", body, re.S):
+        t = re.search(r"<title>(.*?)</title>", it, re.S)
+        dts = re.search(r"<calendarEvent:EventDates>(.*?)</calendarEvent:EventDates>", it, re.S)
+        tm = re.search(r"<calendarEvent:EventTimes>(.*?)</calendarEvent:EventTimes>", it, re.S)
+        loc = re.search(r"<calendarEvent:Location>(.*?)</calendarEvent:Location>", it, re.S)
+        ln = re.search(r"<link>(.*?)</link>", it, re.S)
+        if not (t and dts):
+            continue
+        title = html.unescape(t.group(1)).strip()
+        if CP_NOT.search(title) or not CP_YES.search(title):
+            continue
+        ds = [d for d in find_dates(dts.group(1)) if window(d)]
+        if not ds:
+            continue
+        place = html.unescape(re.sub(r"<[^>]+>", " ", loc.group(1))).strip() if loc else ""
+        place = re.sub(r"\s+", " ", re.sub(r"([a-z])([A-Z0-9])", r"\1, \2", place))[:90]
+        out.append([ds[0].isoformat(), find_time(tm.group(1)) if tm else "", title[:80], ln.group(1).strip() if ln else root, place])
+    return sorted(out)[:3]
+
+
+ORD = {"first": 1, "1st": 1, "second": 2, "2nd": 2, "third": 3, "3rd": 3, "fourth": 4, "4th": 4, "last": -1, "fifth": 5, "5th": 5}
+DAYS = {d: i for i, d in enumerate(["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"])}
+SCHED = re.compile(r"((?:the |regular(?:ly)? |meetings? (?:are|is) held |meets |meet )[^.]{0,40}?)"
+                   r"\b(first|second|third|fourth|last|1st|2nd|3rd|4th)(?:\s*(?:,|and|&)\s*(first|second|third|fourth|last|1st|2nd|3rd|4th))?\s+"
+                   r"(monday|tuesday|wednesday|thursday|friday)s?\s+(?:of\s+)?(?:each|every|the|every other)?\s*month"
+                   r"(?:[^.]{0,40}?\b(\d{1,2}(?::\d{2})?\s*[ap]\.?\s*m\.?))?", re.I)
+SUBJ = re.compile(r"((?:the )?(?:[A-Z][\w&'.-]*\s+){0,5}(?:Council|Commission|Board|Committee|Trustees|Selectboard|Commissioners|Court|Aldermen|Supervisors|Assembly))\s+(?:holds|meets|will meet|regularly meets|conducts)", re.S)
+
+
+def nth_weekday(y, m, wd, n):
+    import calendar
+    days = [d for d in range(1, calendar.monthrange(y, m)[1] + 1) if datetime.date(y, m, d).weekday() == wd]
+    try:
+        return datetime.date(y, m, days[n - 1] if n > 0 else days[-1])
+    except IndexError:
+        return None
+
+
+def schedule_from_text(text, fallback):
+    """The next dates from a stated regular schedule: "meets the first and third Tuesday of each month at 7 p.m." """
+    m = SCHED.search(text)
+    if not m:
+        return []
+    ns = [ORD[m.group(2).lower()]] + ([ORD[m.group(3).lower()]] if m.group(3) else [])
+    wd = DAYS[m.group(4).lower()]
+    tm = find_time(m.group(5) or "")
+    subj = SUBJ.search(text[max(0, m.start() - 160): m.end()])
+    name = re.sub(r"^the\s+", "", subj.group(1).strip(), flags=re.I) if subj else fallback
+    t, out = datetime.date.today(), []
+    for k in range(0, 3):
+        y, mo = t.year + (t.month - 1 + k) // 12, (t.month - 1 + k) % 12 + 1
+        for n in ns:
+            d = nth_weekday(y, mo, wd, n)
+            if d and window(d):
+                out.append(d)
+    out = sorted(set(out))[:3]
+    return [[d.isoformat(), tm, name[:80], "", "", 1] for d in out]
+
+
+VAC_LINE = re.compile(r"^(?:(?:seat|position|district|ward|place|alternate|at[- ]large|member)\s*[#\w-]{0,6}\s*[:.,–—-]?\s*)?"
+                      r"(?:vacant|vacancy|open seat|open position)(?:\s*seat)?\s*(?:$|[(\[,:;–—-]|\s+(?:term|until|exp|thru|through|\d))", re.I)
+VAC_COUNT = re.compile(r"\((\d{1,2})\s+(?:vacancies|vacancy|openings?|open seats?|vacant seats?)\)", re.I)
+
+
+def vacancies_in(chunks):
+    n = 0
+    for c in chunks:
+        c = re.sub(r"\s+", " ", c).strip()
+        if not c or len(c) > 80:
+            continue
+        if VAC_LINE.match(c):
+            n += 1
+        else:
+            m = VAC_COUNT.search(c)
+            if m:
+                n += int(m.group(1))
+    return min(n, 20)
+
+
+class Tables(HTMLParser):
+    """Every table as rows of cell text."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.tables, self._t, self._r, self._c = [], None, None, None
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "table":
+            self._t = []
+        elif tag == "tr" and self._t is not None:
+            self._r = []
+        elif tag in ("td", "th") and self._r is not None:
+            self._c = []
+
+    def handle_endtag(self, tag):
+        if tag in ("td", "th") and self._c is not None and self._r is not None:
+            self._r.append(re.sub(r"\s+", " ", " ".join(self._c)).strip())
+            self._c = None
+        elif tag == "tr" and self._r is not None and self._t is not None:
+            if self._r:
+                self._t.append(self._r)
+            self._r = None
+        elif tag == "table" and self._t is not None:
+            self.tables.append(self._t)
+            self._t = None
+
+    def handle_data(self, data):
+        if self._c is not None:
+            self._c.append(data)
+
+
+FILLED = re.compile(r"(all )?vacancies[^.]{0,60}have been filled|no (current |open )?(vacancies|openings)|there are (currently )?no (vacancies|openings)", re.I)
+
+
+def table_seats(body):
+    """A table with a vacancies column: [board, count] for each row that shows one."""
+    t = Tables()
+    try:
+        t.feed(body)
+    except Exception:
+        return []
+    out = []
+    for rows in t.tables:
+        if len(rows) < 2:
+            continue
+        head = rows[0]
+        col = next((k for k, h in enumerate(head) if re.search(r"vacanc|openings|open seats|positions open", h, re.I)), None)
+        if col is None or col == 0:
+            continue
+        for r in rows[1:]:
+            if len(r) <= col:
+                continue
+            m = re.match(r"\s*(\d{1,2})\b", r[col])
+            if m and int(m.group(1)) > 0 and 3 < len(r[0]) < 90:
+                out.append([r[0], int(m.group(1))])
+    return out[:20]
+
+
+BOARD_LINK = re.compile(r"board|commission|committee|authority|council|panel|task force|trust|agency|district|advisory", re.I)
+BOARD_SKIP = re.compile(r"agenda|minutes|meeting|calendar|apply|application|form|video|news|budget|bid|job|career|pdf|vacancy dashboard|"
+                        r"brand|style guide|previous|archive|history|policy|policies|handbook|"
+                        r"city council|town council|county board|board of (county )?commissioners|school board|board of education|"
+                        r"board of trustees|board of directors|commissioners court|board of supervisors", re.I)
+
+
+GENERIC = re.compile(r"^(\.\.\.\s*)?(more|learn more|read more|view|details|more (committee |board )?details|click here|board members|members|roster|clerk of the board)\b", re.I)
+
+
+def board_name(link_text, page_title):
+    t = re.sub(r"^(learn more about|view full content of:?|more about|about)\s+(the\s+)?", "", link_text.strip(), flags=re.I)
+    if GENERIC.match(t) or len(t) < 4:
+        t = re.split(r"\s+[|–—-]\s+|\s*\|\s*", page_title.strip())[0]
+    return re.sub(r"\s+", " ", t).strip()[:80]
+
+
+def seats(boards_url, home):
+    """Open seats the government's own pages list, board by board."""
+    if not C.allowed(boards_url):
+        return []
+    try:
+        final, body, _ = C.get(boards_url)
+    except Exception:
+        return []
+    p = C.Links()
+    try:
+        p.feed(body)
+    except Exception:
+        pass
+    out = []
+    if FILLED.search(" ".join(p.text)):
+        return []
+    tab = table_seats(body)
+    if tab:
+        return [[name, k, final] for name, k in tab if k <= 12][:8]
+    n = vacancies_in(p.text)
+    subs, seen = [], set()
+    for href, t in p.links:
+        u = urllib.parse.urljoin(final, html.unescape((href or "").strip())).split("#")[0]
+        if not u.startswith("http") or u in seen or u == final or not C.same_site(u, final) or urllib.parse.urlsplit(u).path in ("", "/"):
+            continue
+        if BOARD_LINK.search(t) and not BOARD_SKIP.search(t) and 4 < len(t) < 90 and not u.lower().endswith(".pdf"):
+            seen.add(u)
+            subs.append((t, u))
+    per = []
+    for t, u in subs[:12]:
+        g, _ = C.page(u)
+        if not g:
+            continue
+        if FILLED.search(" ".join(g[1].text)):
+            continue
+        k = vacancies_in(g[1].text)
+        if k and k <= 12:
+            per.append([board_name(t, g[1].title), k, u])
+    if per:
+        out = sorted(per, key=lambda x: -x[1])
+    elif n:
+        out = [["", n, final]]          # the boards page itself lists the openings
+    return out[:8]
+
+
+MEMBERS = re.compile(r"^(meet (the|your) |our |the |your )?(city council|town council|village board|council members?|councilmembers|"
+                     r"mayor (and|&) (city )?council|board of (county )?commissioners|county commissioners|commissioners court|"
+                     r"county board( members)?|board of supervisors|board members|board of (education|trustees|directors)|school board( members)?|"
+                     r"trustees|select ?board|board of selectmen|elected officials|aldermen|board of aldermen|common council|"
+                     r"city commission|town board|township (board|trustees|supervisors)|board of trustees members)$", re.I)
+
+
+def members_link(home):
+    g, _ = C.page(home)
+    if not g:
+        return ""
+    best = ""
+    for href, t in g[1].links:
+        if MEMBERS.match((t or "").strip()):
+            u = urllib.parse.urljoin(g[0], html.unescape((href or "").strip()))
+            if u.startswith("http") and C.same_site(u, g[0]) and not u.lower().endswith(".pdf"):
+                best = u
+                break
+    return best
+
+
+CIVICPLUS = re.compile(r"/agendacenter|/\d{2,5}/[A-Z][\w-]+$|civicplus", re.I)
+
+
+def page_text(u):
+    g, _ = C.page(u) if u else (None, "")
+    return (" ".join(x.strip() for x in g[1].text if x.strip() and len(x) < 1500)) if g else ""
+
+
+def deep_one(b, c):
+    school = b["id"][0] == "s"
+    rec = {"dk": datetime.date.today().isoformat()}
+    a, home = c.get("a", ""), c.get("h", "")
+    mt = []
+    if a and "civicclerk" in a:
+        mt = meetings_civicclerk(a)
+    elif a and "iqm2.com" in a:
+        mt = meetings_iqm2(a)
+    if not mt and home and (CIVICPLUS.search(a) or CIVICPLUS.search(c.get("b", "")) or c.get("ap") == "civicplus"):
+        mt = meetings_civicplus(re.match(r"https?://[^/]+", home).group(0))
+    if not mt and a and not re.search(r"legistar|boarddocs|granicus", a, re.I):
+        mt = meetings_from_page(a, school)
+    if c.get("h"):
+        mb = members_link(c["h"])
+        if mb:
+            rec["mb"] = mb
+    if not mt:                      # a stated regular schedule, on the members page or the agendas page
+        body = {"City": "City council", "Town": "Town council", "Village": "Village board", "Borough": "Borough council",
+                "Township": "Township board", "County": "County commission", "Parish": "Parish council"}.get(b.get("k", ""), "Board" if school else "Council")
+        for u in (rec.get("mb", ""), a if a and not re.search(r"legistar|boarddocs|granicus|civicclerk", a, re.I) else ""):
+            if u:
+                mt = schedule_from_text(page_text(u), body)
+                if mt:
+                    for m in mt:
+                        m[3] = u
+                    break
+    mt = tidy(mt, b.get("k", ""), school)
+    if mt:
+        rec["mt"] = mt
+    if c.get("b") and not c.get("gb"):
+        sv = seats(c["b"], c.get("h", ""))
+        if sv:
+            rec["sv"] = sv
+    return rec
+
+
+def main():
+    a = sys.argv[1:]
+    dirf, crawlfs, dst = a[0], a[1].split(","), a[2]
+    opt = dict(zip(a[3::2], a[4::2]))
+    minpop, kinds = int(opt.get("--min-pop", 0)), opt.get("--kinds", "cpms")
+    threads, minutes = int(opt.get("--threads", 16)), float(opt.get("--minutes", 10 ** 6))
+    d = {b["id"]: b for b in json.load(open(dirf))}
+    crawl = {}
+    for f in crawlfs:
+        crawl.update(json.load(open(f)))
+    try:
+        done = json.load(open(dst))
+    except Exception:
+        done = {}
+    todo = [i for i, c in crawl.items() if i in d and "e" not in c and i not in done and i[0] in kinds
+            and (d[i]["pop"] >= minpop or i[0] == "s") and (c.get("a") or c.get("b"))]
+    todo.sort(key=lambda i: -d[i]["pop"])
+    print(len(todo), "to read,", len(done), "done", flush=True)
+    t0, n, lock, stop = time.time(), 0, threading.Lock(), threading.Event()
+
+    def work(i):
+        if stop.is_set() or time.time() - t0 > minutes * 60:
+            stop.set()
+            return i, None
+        try:
+            return i, deep_one(d[i], crawl[i])
+        except Exception as e:
+            return i, {"dk": datetime.date.today().isoformat(), "de": type(e).__name__}
+
+    with ThreadPoolExecutor(threads) as ex:
+        for f in as_completed([ex.submit(work, i) for i in todo]):
+            i, r = f.result()
+            if r is None:
+                continue
+            with lock:
+                done[i] = r
+                n += 1
+                if n % 200 == 0:
+                    json.dump(done, open(dst, "w"))
+                    print(n, round(time.time() - t0), "s", flush=True)
+    json.dump(done, open(dst, "w"))
+    print("done", n, round(time.time() - t0), "s")
+
+
+if __name__ == "__main__":
+    main()
