@@ -2057,3 +2057,7 @@ textarea.field.w-mid{min-height:120px}
   .ta-seat{grid-template-columns:1fr;gap:30px;padding-top:16px}
   .ta-seat-mark{width:64px;height:auto;margin-bottom:16px}
   .ta-seat .form-card .inner{padding:28px 22px 24px}}
+
+/* A section title that opens its own page (Take Action: Take a Seat and The Posts, December 19, 2026) */
+.h-link{color:inherit;text-decoration:underline;text-decoration-color:var(--lantern);text-decoration-thickness:1.5px;text-underline-offset:.16em}
+.h-link:hover{color:var(--lantern-ink)}
