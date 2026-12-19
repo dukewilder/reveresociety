@@ -307,7 +307,7 @@
           Promise.resolve(g);
         return gp.then(function (geos) { showReps(reps, geos, exact ? '' : (near || cityV)); });
       });
-      var wh = exact ? 'at ' + addr + ', ' + place : 'in ' + place;
+      var wh = 'in ' + place;   // the street address stays out of the assistant's link (no addresses in URLs)
       var p = aiPrompt(wh, bodies);
       more.querySelectorAll('[data-ai]').forEach(function (a) { a.href = AIS[a.getAttribute('data-ai')] + encodeURIComponent(p); });
       var copy = more.querySelector('[data-seat-copy]');
