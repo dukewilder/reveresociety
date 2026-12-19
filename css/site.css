@@ -1421,7 +1421,7 @@ a.shop-card{text-decoration:none}
 
 /* Section titles are set in Caslon's italic, the printers' flourish of the 1770s, so they stand apart from page titles and the text (Dylan, December 8, 2026).
    Item titles (cards, the Library, the posts, the FAQ, steps, the ledger's groups) and the small-capital labels stay roman. */
-.section-head h2,.flow-h,.figure h2,.split h2,.habits-sec>h2,.posts-sec>h2,.seat h2,.prose h2,.hang>h2,.policy h2,.howto h2,.steps2 h2,.ins h2,.pushback h2,.callout h2,.tip-whistle h2,.mark-group h3,.trailer-h{font-family:var(--text);font-style:italic;letter-spacing:-.005em}
+.section-head h2,.flow-h,.figure h2,.split h2,.habits-sec>h2,.posts-sec>h2,.seat h2,.ta-seat h2,.prose h2,.hang>h2,.policy h2,.howto h2,.steps2 h2,.ins h2,.pushback h2,.callout h2,.tip-whistle h2,.mark-group h3,.trailer-h{font-family:var(--text);font-style:italic;letter-spacing:-.005em}
 .prose .first-letter h2,.prose .letters h2,.post-h h2,.ritem h2,.three h2,.lgroup-head h2,.principle-prose h2.label-h,.closer-in h2,.card-missing h2{font-family:var(--display);font-style:normal;letter-spacing:0}
 
 /* a work in the Library read in full: the title page and what the work did on Midnight, the text on parchment in the
@@ -2032,3 +2032,28 @@ textarea.field.w-mid{min-height:120px}
 .seat-people+.seat-sec-note{padding:0 18px 10px}
 @media (max-width:860px){.seat-people li{padding:6px 14px}}
 @media (max-width:860px){.seat-sec-note{padding:9px 14px 0}}
+
+
+/* Take Action design pass (December 19, 2026). Take a Seat leads the page as its own feature, set apart from the five
+   tools: its chair, title, and three lines beside the address form, one hairline below. Links under the head reach
+   each part of the page. */
+.jump{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 30px;margin:30px auto 0;max-width:640px}
+.jump a{font-family:var(--text);font-size:12.5px;line-height:1.6;letter-spacing:.22em;text-indent:.22em;text-transform:uppercase;color:var(--parchment);
+  text-decoration:underline;text-decoration-color:var(--lantern);text-decoration-thickness:1px;text-underline-offset:6px}
+.jump a:hover{color:var(--lantern)}
+.ta-seat{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px;align-items:center;
+  padding-top:40px;padding-bottom:calc(var(--sec) * .75);scroll-margin-top:84px}
+.ta-seat-mark{display:block;margin:0 0 22px}
+.ta-seat h2{font-size:var(--fs-h2-prose);line-height:1.1;margin:0;text-align:left}
+.ta-seat-lede{font-size:var(--fs-body);line-height:1.65;margin:20px 0 0}
+.ta-seat-note{font-size:var(--fs-small);line-height:1.6;color:var(--silver);margin:16px 0 0}
+.ta-seat .form-card .inner{padding:36px 36px 30px}
+.ta-seat+.tools-row{border-top:1px solid var(--rule-soft);padding-top:calc(var(--sec) * .6);scroll-margin-top:60px}
+.tools-row,#habits,#posts-h{scroll-margin-top:84px}
+@media (max-width:980px){.ta-seat{gap:44px}}
+@media (max-width:860px){
+  .jump{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;max-width:340px}
+  .jump a{font-size:12px;letter-spacing:.16em;text-indent:0}
+  .ta-seat{grid-template-columns:1fr;gap:30px;padding-top:16px}
+  .ta-seat-mark{width:64px;height:auto;margin-bottom:16px}
+  .ta-seat .form-card .inner{padding:28px 22px 24px}}
