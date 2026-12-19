@@ -11,7 +11,7 @@ of the site repository, and does for every registered Legistar government what t
 It writes data/seat/*.json and data/seat/legistar.json, commits as The Revere Society and pushes. Standard library only.
 Run: python3 .github/scripts/home_relay.py [--people] [--limit N]
 """
-import json, os, re, subprocess, sys, time, urllib.parse, urllib.request
+import json, os, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import date, datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -81,6 +81,35 @@ def upcoming(client, body, rtime=""):
     return mt
 
 
+def calendar_html(client):
+    """For governments whose web API wants a token (New York City, Lake County IL and others): the public Calendar.aspx
+    page, which lists meetings ahead as well as behind."""
+    import html as H
+    time.sleep(PACE)
+    req = urllib.request.Request(f"https://{client}.legistar.com/Calendar.aspx", headers={"User-Agent": HEAD["User-Agent"]})
+    t = urllib.request.urlopen(req, timeout=40).read().decode("utf-8", "replace")
+    today, out, seen = date.today(), [], set()
+    for row in re.findall(r'<tr[^>]*class="rg(?:Alt)?Row"[^>]*>(.*?)</tr>', t, re.S):
+        cells = [re.sub(r"\s+", " ", H.unescape(re.sub(r"<[^>]+>", " ", x))).strip() for x in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)]
+        if len(cells) < 5:
+            continue
+        m = re.match(r"(\d{1,2})/(\d{1,2})/(\d{4})", cells[1])
+        if not m:
+            continue
+        d = date(int(m.group(3)), int(m.group(1)), int(m.group(2)))
+        loc = cells[4]
+        if d < today or re.search(r"cancel|postpon|deferred", " ".join(cells[2:5]), re.I):
+            continue
+        link = re.search(r'href="(MeetingDetail\.aspx[^"]+)"', row)
+        url = f"https://{client}.legistar.com/" + H.unescape(link.group(1)) if link else f"https://{client}.legistar.com/Calendar.aspx"
+        key = (d, cells[0])
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append([d.isoformat(), L.tidy_time(cells[3]), cells[0][:80], url] + ([loc[:90]] if loc else []))
+    return sorted(out)
+
+
 def history(client):
     today = date.today()
     ev = get(f"{client}/events", {"$filter": f"EventDate ge datetime'{today - timedelta(days=200)}' and EventDate lt datetime'{today}'",
@@ -132,13 +161,28 @@ def main():
             if client not in done:
                 rule = rules.get(client)
                 if people or not rule:
-                    nr = L.infer(history(client))
+                    try:
+                        hist = history(client)
+                    except urllib.error.HTTPError:
+                        hist = []
+                    nr = L.infer(hist)
                     if nr and nr != rule and (not rule or nr[0] == rule[0]):     # a body chosen by hand stays chosen
                         rules[client], rule = nr, nr; new_rules += 1
-                done[client] = (upcoming(client, (rule or [""])[0], (rule or ["", "", "", "", "", ""])[5]), rule)
+                try:
+                    mt0 = upcoming(client, (rule or [""])[0], (rule or ["", "", "", "", "", ""])[5])
+                except urllib.error.HTTPError as e:
+                    if e.code not in (400, 401, 403):
+                        raise
+                    allm = calendar_html(client)              # the API wants a token: the public calendar page instead
+                    gov = [m for m in allm if L.GOV.search(m[2]) and not L.EXC.search(m[2])]
+                    mt0 = sorted(allm[:2] + gov[:1], key=lambda m: m[0]) if gov and gov[0] not in allm[:3] else allm[:6]
+                done[client] = (mt0, rule)
             mt, rule = done[client]
             if people and rule and not r[9]:
-                pp = members(client, rule[0])
+                try:
+                    pp = members(client, rule[0])
+                except urllib.error.HTTPError:
+                    pp = None
                 if pp and pp != r[14]:
                     r[14] = pp; got_people += 1
                     r[12] = r[12] or f"https://{client}.legistar.com/People.aspx"
