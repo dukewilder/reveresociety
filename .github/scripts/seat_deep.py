@@ -12,7 +12,7 @@ Same manners as seat_crawl.py: honest user agent, one site at a time per thread,
 
 Usage: python3 seat_deep.py DIR_JSON CRAWL_JSON DEEP_JSON [--min-pop N] [--kinds cpms] [--threads 16] [--minutes M]
 """
-import json, re, sys, os, time, html, datetime, threading, urllib.parse
+import json, re, sys, os, time, html, datetime, threading, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from html.parser import HTMLParser
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -122,8 +122,12 @@ def good_title(t):
 
 DROP = re.compile(r"cancel|postpone|quorum|party|celebration|holiday|closed|no meeting|rescheduled to|"
                   r"agendas? (?:&|and) minutes|^\d{4} agendas|archive|kids|canvas|paint|santa|tree lighting|story ?time|"
-                  r"concert|movie|festival|parade|camp\b|class\b|yoga|zumba|bingo|craft", re.I)
+                  r"juror|jury duty|concert|movie|festival|parade|camp\b|class\b|yoga|zumba|bingo|craft", re.I)
 LEAD = re.compile(r"^(?:click (?:to|here to) (?:open|view)\s+|(?:minutes|agendas?|notice|posted|amended|revised|the|of|and|for|re|draft|final|city\.|town\.)\b[.:,;\s-]*)+", re.I)
+MEET = re.compile(r"council|board|commission|meeting|session|court|trustee|assembly|selectm|select ?board|hearing|committee|authority|"
+                  r"agency|supervisor|legislat|alder|workshop|budget|freeholder|caucus|zoning|planning|p ?& ?z|regular|special|"
+                  r"\bbo[estc]+\b|\bbot\b|mayor|vestry|annual town|town meeting|forum|panel|task force|advisory|appeals|review|"
+                  r"conference|retreat|work ?shop|study", re.I)    # a row that names none of these is page furniture or an event
 BODY_NAME = {"City": "City council", "Town": "Town council", "Village": "Village board", "Borough": "Borough council",
              "Township": "Township board", "County": "County commission", "Parish": "Parish council"}
 
@@ -133,7 +137,7 @@ def tidy(mt, kind, school):
     out = []
     for m in mt or []:
         t = (m[2] or "").strip()
-        if DROP.search(t):
+        if DROP.search(t) or not MEET.search(t):
             continue
         t = re.sub(r"\S+@\S+|https?://\S+", "", t)
         core = LEAD.sub("", re.sub(r"^\s*(city|town|village|county)\.\s*", "", t, flags=re.I)).strip()
@@ -230,6 +234,99 @@ def meetings_civicclerk(url):
             evs.append((dt.date().isoformat(), cc_time(dt), e.get("eventName") or "", ""))
     rule = seat_legistar.infer(evs)
     return seat_legistar.project(rule, t, link=f"https://{t}.portal.civicclerk.com/") if rule else []
+
+
+def _hist_project(evs, tenant, link):
+    """The pattern's next dates, leaving out any that fall where the body took a break at the same time last year
+    (a winter or summer recess) when the history reaches back that far."""
+    import seat_legistar
+    rule = seat_legistar.infer(evs)
+    if not rule:
+        return []
+    mine = sorted(datetime.date.fromisoformat(e[0]) for e in evs if (e[2] or "").strip() == rule[0])
+    out = []
+    for m in seat_legistar.project(rule, tenant, link=link, count=8):
+        d = datetime.date.fromisoformat(m[0])
+        ago = d - datetime.timedelta(days=364)
+        if mine and mine[0] <= ago - datetime.timedelta(days=14) and \
+                not any(abs((x - ago).days) <= 10 for x in mine):
+            continue
+        out.append(m[:4] + [m[4].strip(" ,")] + m[5:])
+    return out[:3]
+
+
+def _ampm(t):
+    m = re.match(r"(\d{1,2}):(\d\d)\s*([AP])", (t or "").upper())
+    if not m:
+        return ""
+    h, mi, ap = int(m.group(1)), m.group(2), m.group(3)
+    return f"{h}{':' + mi if mi != '00' else ''} {'a.m.' if ap == 'A' else 'p.m.'}"
+
+
+def meetings_primegov(url):
+    """PrimeGov's public portal API (December 19, 2026): the next meetings, or the governing body's pattern from this
+    year's archive when nothing is posted yet."""
+    m = re.match(r"https?://([a-z0-9-]+)\.primegov\.com", url or "", re.I)
+    if not m:
+        return []
+    t = m.group(1).lower()
+    base, link = f"https://{t}.primegov.com/api/v2/PublicPortal", f"https://{t}.primegov.com/public/portal"
+    out = []
+    try:
+        _, body, _ = C.get(f"{base}/ListUpcomingMeetings", "application/json")
+        for e in json.loads(body):
+            d = (e.get("dateTime") or "")[:10]
+            if re.match(r"\d{4}-\d\d-\d\d", d) and window(datetime.date.fromisoformat(d)) and not re.search(r"cancel", e.get("title") or "", re.I):
+                loc = re.sub(r"\s+", " ", e.get("location") or "").strip()[:90]
+                out.append([d, _ampm(e.get("time")), (e.get("title") or "Meeting")[:80], link] + ([loc] if loc else []))
+    except Exception:
+        pass
+    if out:
+        return sorted(out)[:3]
+    evs, y = [], datetime.date.today().year
+    for yr in (y, y - 1):
+        try:
+            _, body, _ = C.get(f"{base}/ListArchivedMeetings?year={yr}", "application/json")
+            evs += [((e.get("dateTime") or "")[:10], _ampm(e.get("time")), e.get("title") or "",
+                     re.sub(r"\s+", " ", e.get("location") or "").strip()[:90]) for e in json.loads(body)]
+        except Exception:
+            pass
+    return _hist_project([e for e in evs if re.match(r"\d{4}-\d\d-\d\d", e[0])], t, link)
+
+
+def meetings_escribe(url):
+    """eScribe's public calendar (December 19, 2026): the next sixty days, or the pattern of the last two hundred."""
+    m = re.match(r"https?://pub-([a-z0-9-]+)\.escribemeetings\.com", url or "", re.I)
+    if not m:
+        return []
+    t = m.group(1).lower()
+    root = f"https://pub-{t}.escribemeetings.com"
+    today = datetime.date.today()
+
+    def cal(a, b):
+        req = urllib.request.Request(f"{root}/MeetingsCalendarView.aspx/GetCalendarMeetings",
+                                     data=json.dumps({"calendarStartDate": a.isoformat(), "calendarEndDate": b.isoformat()}).encode(),
+                                     headers={"User-Agent": C.UA, "Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=C.TIMEOUT) as r:
+            return json.loads(r.read().decode("utf-8", "replace")).get("d") or []
+
+    def row(e):
+        d, _, tm = (e.get("StartDate") or "").partition(" ")
+        d = d.replace("/", "-")
+        h = tm[:5]
+        t12 = ""
+        if re.match(r"\d\d:\d\d", h):
+            hh, mm = int(h[:2]), h[3:5]
+            t12 = f"{hh % 12 or 12}{':' + mm if mm != '00' else ''} {'a.m.' if hh < 12 else 'p.m.'}" if (hh or mm != '00') else ""
+        return d, t12, (e.get("MeetingName") or "Meeting")[:80], re.sub(r"\s+", " ", e.get("Location") or "").strip()[:90]
+    try:
+        up = [row(e) for e in cal(today, today + datetime.timedelta(days=60)) if not re.search(r"cancel", e.get("MeetingName") or "", re.I)]
+        out = [[d, tm, n, root] + ([l] if l else []) for d, tm, n, l in sorted(up) if re.match(r"\d{4}-\d\d-\d\d", d) and d >= today.isoformat()]
+        if out:
+            return out[:3]
+        return _hist_project([row(e) for e in cal(today - datetime.timedelta(days=200), today)], t, root)
+    except Exception:
+        return []
 
 
 def cc_time(dt):
@@ -697,9 +794,13 @@ def deep_one(b, c):
         mt = meetings_iqm2(a)
     elif a and "granicus.com" in a:
         mt = meetings_granicus(a)
+    elif a and "primegov.com" in a:
+        mt = meetings_primegov(a)
+    elif a and "escribemeetings.com" in a:
+        mt = meetings_escribe(a)
     if not mt and home and (CIVICPLUS.search(a) or CIVICPLUS.search(c.get("b", "")) or c.get("ap") == "civicplus"):
         mt = meetings_civicplus(re.match(r"https?://[^/]+", home).group(0))
-    if not mt and a and not re.search(r"legistar|boarddocs|granicus", a, re.I):
+    if not mt and a and not re.search(r"legistar|boarddocs|granicus|primegov|escribemeetings", a, re.I):
         mt = meetings_from_page(a, school)
     if c.get("h"):
         mb = members_link(c["h"])

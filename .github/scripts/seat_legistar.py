@@ -106,11 +106,12 @@ def project(rule, client, today=None, count=3, days=75, link=None, flag=2):
                     out.append(d)
             y, m = (y + 1, 1) if m == 12 else (y, m + 1)
     else:
-        d = today + datetime.timedelta(days=(wd - today.weekday()) % 7)
-        while d <= end and len(out) < count:
-            if (kind == "weekly" or ((d - ANCHOR).days // 7) % 2 == parity) and d not in holidays(d.year):
-                out.append(d)
-            d += datetime.timedelta(days=7)
+        for w in (wd if isinstance(wd, list) else [wd]):
+            d = today + datetime.timedelta(days=(w - today.weekday()) % 7)
+            while d <= end:
+                if (kind == "weekly" or ((d - ANCHOR).days // 7) % 2 == parity) and d not in holidays(d.year):
+                    out.append(d)
+                d += datetime.timedelta(days=7)
     return [[d.isoformat(), tidy_time(tm), body, link] + (tail or [""]) + [flag] for d in sorted(set(out))[:count]]
 
 
@@ -174,11 +175,17 @@ def infer(events, today=None):
         for kind, n_, par, sc in cands:
             if not best or sc > best[4]:
                 best = (kind, wd, n_, par, sc)
+    wk = [wd for wd in range(7) if len({(d - anchor).days // 7 for d in past if d.weekday() == wd}) / nweeks >= 0.7]
+    if len(wk) > 1:
+        cov = len([d for d in past if d.weekday() in wk]) / len(past)
+        if cov > (best[4] if best else 0) and cov >= 0.6:
+            best = ("weekly", wk, None, 0, cov)
     if not best or best[4] < 0.5:
         return None
     kind, wd, ns, par, _ = best
     if kind == "biweekly":                       # project() counts weeks from ANCHOR
         par = (par + (anchor - ANCHOR).days // 7) % 2
-    sel = [e for e in mine if e[0] >= start.isoformat() and datetime.date.fromisoformat(e[0]).weekday() == wd][-12:]
+    wds = wd if isinstance(wd, list) else [wd]
+    sel = [e for e in mine if e[0] >= start.isoformat() and datetime.date.fromisoformat(e[0]).weekday() in wds][-12:]
     mode = lambda xs: max(set(xs), key=xs.count) if xs else ""
     return [body, kind, wd, ns or [], par, mode([e[1] for e in sel if e[1]]), mode([e[3] for e in sel if e[3]]), []]

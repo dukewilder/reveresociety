@@ -425,7 +425,7 @@ Power moves when nobody is watching. Most of these steps take an evening.
 
 #### Take a Seat
 
-Give your address and see every government over it, with each one’s next meetings, the seats open on its boards, the people who sit on it, and the legislators and members of Congress who represent you.
+Give your address and see every government over it, where each one meets and fills its boards, and the legislators and members of Congress who represent you.
 
 #### One tool for each principle
 
@@ -467,7 +467,7 @@ Primaries decide who is on the ballot in November, local elections decide who go
 
 #### The Posts
 
-A member can keep watch on any of these six bodies of power, and each one asks about an hour a month. Many of them also appoint residents to their boards, and Take a Seat shows which seats are open.
+A member can keep watch on any of these six bodies of power, and each one asks about an hour a month. Many of them also appoint residents to their boards, and Take a Seat leads you to where each one lists its open seats.
 
 - I
 
@@ -583,7 +583,7 @@ https://reveresociety.org/take-a-seat
 
 Every government over your address meets in public, and most of them fill their boards with residents who apply.
 
-Give your address. Take a Seat names your city or town, your county, and your school district, with each one’s next meetings, the seats open on its boards, who sits on it, and where to apply, then the legislators and members of Congress who represent you.
+Give your address. Take a Seat names your city or town, your county, and your school district, and links where each one meets and fills its boards. Wherever their own pages post them, it adds the next meetings, the seats open now, and who sits on each, then the legislators and members of Congress who represent you.
 
 #### Where this comes from
 
@@ -2839,7 +2839,7 @@ We answer to those five principles alone, and anyone who holds the five is welco
 
 The Midnight Ride is our newsletter. It comes by email and takes up liberty and self-government wherever they lead, from the arguments of the founding to the record of the people in power today. You can also follow the Society on social media as @reveresoc.
 
-Each principle has a tool on Take Action. Lock It Down takes you through ten steps that put your accounts and your identity back in your own hands. Have Your Say lists the federal rules open for public comment and the bills in your legislature, and writes your comment or your testimony. Emergencies in Force tracks every national emergency still in force and every vote in Congress to end one. Ask for the Record drafts a public records request to any agency in the country under the law that governs it. Permission Slips finds the license your line of work needs in your state and the insurance the law makes you carry, and shows how to push back on a license. The posts page shows where each body of power keeps its records and how to keep watch on it from your own town. Take a Seat takes your address and shows the next meetings of your city, county, and school district, the seats open on their boards, and who represents you.
+Each principle has a tool on Take Action. Lock It Down takes you through ten steps that put your accounts and your identity back in your own hands. Have Your Say lists the federal rules open for public comment and the bills in your legislature, and writes your comment or your testimony. Emergencies in Force tracks every national emergency still in force and every vote in Congress to end one. Ask for the Record drafts a public records request to any agency in the country under the law that governs it. Permission Slips finds the license your line of work needs in your state and the insurance the law makes you carry, and shows how to push back on a license. The posts page shows where each body of power keeps its records and how to keep watch on it from your own town. Take a Seat takes your address and finds your city, county, and school district, where each one meets and fills its boards, and who represents you.
 
 The Library gathers the books, letters, and speeches behind the five principles in their authors’ own words, each linked to a full text you can read.
 
@@ -2953,7 +2953,7 @@ Members hold the five principles, take our pledge, and choose what they will do 
 
 #### How do I find out when my city council, county, or school board meets?
 
-Give your address to Take a Seat. It names your city or town, your county, and your school district, with each one’s next meetings, the seats open on its boards and where to apply, and who sits on it, then your state legislators and members of Congress. Your browser sends the address to the Census Bureau’s lookup, and it never reaches us. The posts page explains what to watch for at each one.
+Give your address to Take a Seat. It names your city or town, your county, and your school district, links where each one meets and fills its boards, and shows the next meetings, the open seats, and who sits on each wherever their own pages post them. Then it names your state legislators and members of Congress. Your browser sends the address to the Census Bureau’s lookup, and it never reaches us. The posts page explains what to watch for at each one.
 
 #### What is The Midnight Ride?
 
@@ -2990,7 +2990,7 @@ The watch Revere and his neighbors set in the fall of 1774 was never stood down,
 
 #### Membership
 
-Each member chooses what they will do from the list on this page. Some keep watch on a body of power where they live, such as the school board or their members of Congress, and the posts page explains where each one keeps its records and what to watch for. Take a Seat shows when the ones over your address meet next. Others lock down their own accounts, comment on federal rules, or vote in every election. Choose as much as you can keep up.
+Each member chooses what they will do from the list on this page. Some keep watch on a body of power where they live, such as the school board or their members of Congress, and the posts page explains where each one keeps its records and what to watch for. Take a Seat finds the meeting calendars of the ones over your address. Others lock down their own accounts, comment on federal rules, or vote in every election. Choose as much as you can keep up.
 
 Every April 18, the night of the ride, members answer the roll on this site and renew the pledge for another year.
 
