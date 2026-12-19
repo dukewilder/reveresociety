@@ -151,7 +151,7 @@ def seat_files():
     return {f[:2]: json.load(open(os.path.join(folder, f))) for f in sorted(os.listdir(folder)) if f.endswith(".json") and len(f) == 7}
 
 
-def pad(r, n=14):
+def pad(r, n=15):
     return (r + [""] * n)[:n]
 
 
@@ -171,7 +171,7 @@ def meetings():
     seat_crawl.TIMEOUT = 12
     files, limit = seat_files(), budget(4)
     queue = sorted((pad(r)[13], st, i) for st, d in files.items() for i, r in d["b"].items()
-                   if re.search(r"civicclerk|agendacenter|iqm2", pad(r)[3], re.I)
+                   if re.search(r"civicclerk|agendacenter|iqm2|granicus\.com/(ViewPublisher|AgendaViewer)", pad(r)[3], re.I)
                    or seat_deep.CIVICPLUS.search(pad(r)[3] + " " + pad(r)[5]))
     t0, done, changed = time.time(), 0, set()
 
@@ -185,6 +185,8 @@ def meetings():
             mt = seat_deep.meetings_civicclerk(a)
         elif "iqm2" in a.lower():
             mt = seat_deep.meetings_iqm2(a)
+        elif "granicus.com" in a.lower():
+            mt = seat_deep.meetings_granicus(a)
         else:
             mt = seat_deep.meetings_civicplus(re.match(r"https?://[^/]+", r[2]).group(0)) if r[2].startswith("http") else []
             if not mt and a:
@@ -207,6 +209,50 @@ def meetings():
     for st in sorted(changed):
         save(f"seat/{st}.json", files[st])
     return f"{done} calendars read in {round(time.time() - t0)} s"
+
+
+def legistar():
+    """Take a Seat: next meetings from Legistar's web API for the governments that keep their calendar there
+    (data/seat/legistar.json "c": record id to Legistar client). Legistar turns many datacenters away, so the run stops
+    after five refusals in a row and records the result in "probe"; meetings already on file stay until a read succeeds."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import seat_legistar
+    path = os.path.join(DATA, "seat", "legistar.json")
+    try:
+        reg = json.load(open(path))
+    except Exception:
+        reg = {"c": {}}
+    files = seat_files()
+    for st, d in files.items():                     # clients named in agendas links join the register
+        for i, r in d["b"].items():
+            c = seat_legistar.client_of(pad(r)[3])
+            if c:
+                reg["c"].setdefault(f"{st}:{i}", c)
+    ok = bad = streak = 0
+    changed = set()
+    limit, t0 = budget(3), time.time()
+    for key, client in sorted(reg["c"].items()):
+        if time.time() - t0 > limit or streak >= 5:
+            break
+        st, i = key.split(":", 1)
+        if st not in files or i not in files[st]["b"]:
+            continue
+        try:
+            mt = seat_legistar.meetings(seat_legistar.fetch(client), client)
+            ok += 1; streak = 0
+        except Exception:
+            bad += 1; streak += 1
+            continue
+        if mt:
+            r = pad(files[st]["b"][i])
+            r[10], r[13] = mt, date.today().isoformat()
+            files[st]["b"][i] = trim(r)
+            changed.add(st)
+    for st in sorted(changed):
+        save(f"seat/{st}.json", files[st])
+    reg["probe"] = {"date": datetime.now(timezone.utc).isoformat(timespec="minutes"), "ok": ok, "failed": bad}
+    save("seat/legistar.json", reg)
+    return f"{ok} Legistar calendars read, {bad} refused"
 
 
 def seats():
@@ -246,6 +292,7 @@ def seats():
                 if not r[9]:
                     r[3], r[4], r[5], r[6], r[7] = c.get("a", ""), c.get("ap", ""), c.get("b", ""), c.get("bo", ""), c.get("gb", "")
                 r[10], r[11], r[12], r[13] = deep.get("mt", ""), deep.get("sv", ""), deep.get("mb", ""), deep.get("dk", "")
+                r[14] = deep.get("pp") or (r[14] if deep.get("mb") == r[12] else "")
             r[8] = c.get("ck", date.today().isoformat())
             files[st]["b"][i] = trim(r)
             changed.add(st)
@@ -278,7 +325,7 @@ def reps():
 
 
 if __name__ == "__main__":
-    for name, fn in (("reps", reps), ("bills", bills), ("meetings", meetings), ("seats", seats)):
+    for name, fn in (("reps", reps), ("bills", bills), ("meetings", meetings), ("legistar", legistar), ("seats", seats)):
         try:
             print(name, fn())
         except Exception as e:

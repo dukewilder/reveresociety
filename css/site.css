@@ -2025,4 +2025,10 @@ textarea.field.w-mid{min-height:120px}
 .seat-meets a:hover .seat-what,.seat-opens a:hover .seat-what{color:var(--lantern-ink)}
 @media (max-width:860px){.seat-sec-h{padding:11px 14px 9px}.seat-meets a,.seat-opens a{padding:11px 14px 10px}}
 .seat-sec-note{font-size:14px;line-height:1.5;color:var(--ink-muted);margin:0;padding:10px 18px 0}
+.seat-people{list-style:none;margin:0;padding:6px 0}
+.seat-people li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;padding:6px 18px}
+.seat-pn{font-size:16.5px;line-height:1.35;font-weight:700}
+.seat-pt{font-size:var(--fs-small);line-height:1.35;color:var(--ink-muted)}
+.seat-people+.seat-sec-note{padding:0 18px 10px}
+@media (max-width:860px){.seat-people li{padding:6px 14px}}
 @media (max-width:860px){.seat-sec-note{padding:9px 14px 0}}

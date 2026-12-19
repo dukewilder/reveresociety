@@ -210,6 +210,86 @@ def meetings_civicclerk(url):
     return out[:3]
 
 
+def meetings_granicus(url):
+    """A Granicus ViewPublisher page's Upcoming Events table (December 19, 2026)."""
+    m = re.match(r"(https?://[a-z0-9-]+\.granicus\.com)/(?:ViewPublisher|ViewPublisher\.php)", url, re.I)
+    if not m:
+        m = re.match(r"(https?://[a-z0-9-]+\.granicus\.com)/", url, re.I)
+        if not m or not re.search(r"view_id=\d+", url):
+            return []
+        url = m.group(1) + "/ViewPublisher.php?" + re.search(r"view_id=\d+", url).group(0)
+    try:
+        final, body, _ = C.get(url)
+    except Exception:
+        return []
+    i = body.find('id="upcoming-events-heading"')
+    if i < 0:
+        return []
+    seg = body[i:body.find("</table>", i)]
+    out = []
+    for row in re.findall(r'<tr class="listingRow">(.*?)</tr>', seg, re.S):
+        cells = [re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", c))).replace("\xa0", " ").strip()
+                 for c in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)]
+        if len(cells) < 2:
+            continue
+        name = re.sub(r"^Event,\s*", "", cells[0]).strip()
+        name = re.sub(r"^\d{1,2}/\d{1,2}/\d{2,4}\s+", "", name)
+        dm = re.search(r"([A-Z][a-z]{2})\s*(\d{1,2}),\s*(\d{4})(?:\s*-\s*(\d{1,2}):(\d{2})\s*([AP])M)?", cells[1])
+        if not dm or re.search(r"cancel|postpone", name, re.I):
+            continue
+        try:
+            d = datetime.datetime.strptime(f"{dm.group(1)} {dm.group(2)} {dm.group(3)}", "%b %d %Y").date()
+        except ValueError:
+            continue
+        if not window(d):
+            continue
+        tm = ""
+        if dm.group(4):
+            h, mi = int(dm.group(4)), dm.group(5)
+            tm = f"{h}{':' + mi if mi != '00' else ''} {'a' if dm.group(6) == 'A' else 'p'}.m."
+        link = re.search(r'href="([^"]*AgendaViewer[^"]*)"', row)
+        lk = urllib.parse.urljoin(final, html.unescape(link.group(1))) if link else url
+        out.append([d.isoformat(), tm, name[:80], lk])
+    return out[:6]
+
+
+def seats_granicus(gb):
+    """Open seats from a Granicus Boards and Commissions portal's Vacancies page: [board, seats open now, link,
+    terms ending by the date that closes the page's window, that date] (December 19, 2026)."""
+    m = re.match(r"(https?://[a-z0-9-]+\.granicus\.com/boards/w/[0-9a-f]+)", gb or "", re.I)
+    if not m:
+        return []
+    base = m.group(1)
+    try:
+        _, body, _ = C.get(base + "/vacancies")
+    except Exception:
+        return []
+    host = re.match(r"https?://[^/]+", base).group(0)
+    end = ""
+    w = re.search(r"<h2>\s*[A-Z][a-z]{2} \d{1,2}, \d{4} to ([A-Z][a-z]{2} \d{1,2}, \d{4})\s*</h2>", body)
+    if w:
+        try:
+            end = datetime.datetime.strptime(w.group(1), "%b %d, %Y").date().isoformat()
+        except ValueError:
+            pass
+    out = []
+    for blk in body.split("<div class='board-vacancy'>")[1:]:
+        h = re.search(r"<h3>\s*<a[^>]*href=\"([^\"]+)\"[^>]*>(.*?)</a>", blk, re.S)
+        if not h:
+            continue
+        name = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", h.group(2)))).strip()
+        now = len(re.findall(r"<b>\s*Immediate Vacancy\s*</b>", blk))
+        n2 = re.search(r"Immediate Vacancies:\s*</b>\s*(?:<br>)?\s*(\d+)", blk)
+        if n2:
+            now = max(now, int(n2.group(1)))
+        soon = len(re.findall(r"<b>\s*Term Ending Soon\s*</b>", blk))
+        if not now and not soon:
+            continue
+        out.append([name[:90], now, host + html.unescape(h.group(1))] + ([soon, end] if soon and end else []))
+    out.sort(key=lambda v: (-v[1], -(v[3] if len(v) > 3 else 0)))
+    return out[:12]
+
+
 def meetings_iqm2(url):
     m = re.match(r"(https?://[a-z0-9-]+\.iqm2\.com)", url, re.I)
     if not m:
@@ -492,6 +572,8 @@ def deep_one(b, c):
         mt = meetings_civicclerk(a)
     elif a and "iqm2.com" in a:
         mt = meetings_iqm2(a)
+    elif a and "granicus.com" in a:
+        mt = meetings_granicus(a)
     if not mt and home and (CIVICPLUS.search(a) or CIVICPLUS.search(c.get("b", "")) or c.get("ap") == "civicplus"):
         mt = meetings_civicplus(re.match(r"https?://[^/]+", home).group(0))
     if not mt and a and not re.search(r"legistar|boarddocs|granicus", a, re.I):
@@ -500,6 +582,13 @@ def deep_one(b, c):
         mb = members_link(c["h"])
         if mb:
             rec["mb"] = mb
+            try:
+                import seat_people
+                pp = seat_people.people(mb)
+                if pp:
+                    rec["pp"] = pp
+            except Exception:
+                pass
     if not mt:                      # a stated regular schedule, on the members page or the agendas page
         body = {"City": "City council", "Town": "Town council", "Village": "Village board", "Borough": "Borough council",
                 "Township": "Township board", "County": "County commission", "Parish": "Parish council"}.get(b.get("k", ""), "Board" if school else "Council")
@@ -513,7 +602,11 @@ def deep_one(b, c):
     mt = tidy(mt, b.get("k", ""), school)
     if mt:
         rec["mt"] = mt
-    if c.get("b") and not c.get("gb"):
+    if c.get("gb"):
+        sv = seats_granicus(c["gb"])
+        if sv:
+            rec["sv"] = sv
+    elif c.get("b"):
         sv = seats(c["b"], c.get("h", ""))
         if sv:
             rec["sv"] = sv

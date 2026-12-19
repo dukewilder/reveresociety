@@ -100,7 +100,7 @@
       if (gb) rows += row('Open seats', gb.replace(/\/$/, '') + '/vacancies', 'Every seat open now and every term ending within six months, with the application', 2);
       rows += bd ? row(bdLabel, bd, open === 1 ? 'This page posts openings' : '', true)
                  : row(bdLabel, site(web, school ? 'citizen advisory committee' : 'boards commissions apply'), searchNote, true);
-      if (mb) rows += row(school ? 'Who sits on the board' : 'Who sits on it', mb, school ? 'Its trustees and how to reach them' : 'Its members and how to reach them', true);
+      if (mb) rows += row(school ? 'Who sits on the board' : 'Who sits on it', mb, (rec[14] && rec[14].length) ? 'How to reach each one' : (school ? 'Its trustees and how to reach them' : 'Its members and how to reach them'), true);
       rows += row('Official website', web, esc(h));
     } else {
       var who = name + ' ' + (school ? '' : kind + ' ') + stName();
@@ -127,10 +127,17 @@
       sv.slice(0, 5).map(function (v) {
         var label = v[0] || 'Boards and commissions';
         return '<li><a href="' + esc(v[2]) + '" target="_blank" rel="noopener"><span class="seat-what">' + esc(label) + ICON + '</span>' +
-          '<span class="seat-count">' + v[1] + (v[1] === 1 ? ' seat' : ' seats') + ' listed as open</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>';
+          '<span class="seat-count">' + [v[1] ? v[1] + (v[1] === 1 ? ' seat' : ' seats') + ' listed as open' : '',
+            v[3] && v[4] ? v[3] + (v[3] === 1 ? ' term ends' : ' terms end') + ' by ' + new Date(v[4] + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : ''].filter(Boolean).join(', ') +
+          '</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>';
       }).join('') + '</ul></div>' : '';
+    // the people its members page names (seat_people.py)
+    var pp = rec[14] || [];
+    var people = pp.length ? '<div class="seat-sec"><p class="seat-sec-h">' + (school ? 'Who sits on the board' : 'Who sits on it') + '</p><ul class="seat-people" role="list">' +
+      pp.slice(0, 9).map(function (p) { return '<li><span class="seat-pn">' + esc(p[0]) + '</span><span class="seat-pt">' + esc(p[1]) + '</span></li>'; }).join('') +
+      '</ul>' + (pp.length > 9 ? '<p class="seat-sec-note">And ' + (pp.length - 9) + ' more on its members page.</p>' : '') + '</div>' : '';
     return '<li class="seat-card"><div class="seat-card-h"><p class="seat-k">' + esc(kind) + '</p><h3>' + esc(name) + '</h3></div>' +
-      meets + seatsOpen + '<ul class="seat-rows" role="list">' + rows + '</ul></li>';
+      meets + seatsOpen + people + '<ul class="seat-rows" role="list">' + rows + '</ul></li>';
   };
 
   // ------------------------------------------------------------------ the AI step, now told exactly where to look
