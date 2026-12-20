@@ -3287,7 +3287,7 @@ Orders are made and shipped by Fourthwall, which takes payment, charges any sale
 ### Privacy policy
 https://reveresociety.org/privacy
 
-Last updated December 19, 2026.
+Last updated December 20, 2026.
 
 #### What we collect and why
 
@@ -3299,7 +3299,7 @@ When you send a tip, we collect what you write and any name, email address, or l
 
 We never sell, rent, or trade your information, or share it with a campaign, a party, or an advertiser. This site is hosted on GitHub Pages. The roll is kept in a private Google Sheet that only the Society can open, and the emails we send members go out through Resend. Our other forms are delivered to us by Web3Forms. Each of them handles your information on our behalf and uses it for nothing else. The Midnight Ride runs on Substack, and Substack’s own privacy policy covers what it does with your address. Like any web host, GitHub may record visitors’ IP addresses to keep the site secure. Orders from the shop are placed on Fourthwall’s checkout page, and Fourthwall takes payment, ships the order, and handles returns under its own privacy policy. Your cart is kept in your browser until you check out.
 
-The site sets no advertising or tracking cookies. It counts visits with Cloudflare Web Analytics, which uses no cookies and does not identify or follow visitors, so we see which pages people read and how they found them. The tools on this site keep their work in your browser, so the steps you tick in Lock It Down and the letter you build in Ask for the Record stay on your device. Take a Seat sends the address you give from your browser straight to the Census Bureau’s address lookup, which names the governments over it, and the address never reaches us. It remembers your city and state in your browser for your next visit. The video on the home page is YouTube’s player. It loads from youtube-nocookie.com only when you press play, and from then on Google’s privacy policy covers what YouTube collects.
+The site sets no advertising or tracking cookies. It counts visits with Cloudflare Web Analytics, which uses no cookies and does not identify or follow visitors, so we see which pages people read and how they found them. The tools on this site keep their work in your browser, so the steps you tick in Lock It Down and the letter you build in Ask for the Record stay on your device. Take a Seat sends the address you give from your browser straight to the Census Bureau’s address lookup, which names the governments over it, and the address never reaches us. It remembers your city and state in your browser for your next visit. A correction you send from one of its cards reaches us through Web3Forms with the card it came from and what you write, and never your address. The video on the home page is YouTube’s player. It loads from youtube-nocookie.com only when you press play, and from then on Google’s privacy policy covers what YouTube collects.
 
 #### Your choices
 

@@ -140,12 +140,46 @@
         sv.slice(5).map(seatItem).join('') + '</ul></details>' : '') + '</div>' : '';
     // the people its members page names (seat_people.py)
     var pp = rec[14] || [];
-    var people = pp.length ? '<div class="seat-sec"><p class="seat-sec-h">' + (school ? 'Who sits on the board' : 'Who sits on it') + '</p><ul class="seat-people" role="list">' +
+    var lead = pp.length === 1 && /mayor|president|supervisor|chair|executive|judge/i.test(pp[0][1]);   // one officer, not the whole board
+    var people = pp.length ? '<div class="seat-sec"><p class="seat-sec-h">' + (lead ? 'Who leads it' : school ? 'Who sits on the board' : 'Who sits on it') + '</p><ul class="seat-people" role="list">' +
       pp.slice(0, 9).map(function (p) { return '<li><span class="seat-pn">' + esc(p[0]) + '</span><span class="seat-pt">' + esc(p[1]) + '</span></li>'; }).join('') +
       '</ul>' + (pp.length > 9 ? '<p class="seat-sec-note">And ' + (pp.length - 9) + ' more on its members page.</p>' : '') + '</div>' : '';
     return '<li class="seat-card"><div class="seat-card-h"><p class="seat-k">' + esc(kind) + '</p><h3>' + esc(name) + '</h3></div>' +
-      meets + seatsOpen + people + '<ul class="seat-rows" role="list">' + rows + '</ul></li>';
+      meets + seatsOpen + people + '<ul class="seat-rows" role="list">' + rows + '</ul>' + fix(id, kind, name) + '</li>';
   };
+
+  // ------------------------------------------------------------------ "wrong or missing": a correction for the review queue
+  var nfix = 0;
+  var fix = function (id, kind, name) {
+    var f = 'sf' + (++nfix);
+    return '<details class="seat-fix"><summary>Something wrong or missing on this card?</summary>' +
+      '<form class="seat-fix-f" data-seat-fix data-k="' + esc(state.value + ':' + id) + '" data-n="' + esc(name + ' (' + kind + ')') + '">' +
+      '<label class="label" for="' + f + 'w">What it is about</label><select class="field" id="' + f + 'w" name="about">' +
+      ['The meetings', 'Who sits on it', 'Open seats', 'A link', 'Something else'].map(function (o) { return '<option>' + o + '</option>'; }).join('') + '</select>' +
+      '<label class="label" for="' + f + 'n">What it should say</label><textarea class="field" id="' + f + 'n" name="note" required maxlength="1500"></textarea>' +
+      '<label class="label" for="' + f + 'l">A page that shows it <span class="opt">(optional)</span></label><input class="field" id="' + f + 'l" name="link" inputmode="url">' +
+      '<input type="checkbox" name="botcheck" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+      '<button class="btn" type="submit">Send the correction</button>' +
+      '<p class="seat-fix-s" role="status" aria-live="polite"></p></form></details>';
+  };
+  document.addEventListener('submit', function (e) {
+    var fm = e.target;
+    if (!fm.matches || !fm.matches('[data-seat-fix]')) return;
+    e.preventDefault();
+    var say = fm.querySelector('.seat-fix-s'), btn = fm.querySelector('button');
+    if (fm.botcheck.checked) return;
+    btn.disabled = true; say.textContent = 'Sending…';
+    fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ access_key: window.REVERE_FORMS_KEY, form: 'seat-fix', subject: 'Take a Seat correction: ' + fm.dataset.n,
+        from_name: 'reveresociety.org', record: fm.dataset.k, government: fm.dataset.n, about: fm.about.value,
+        what_it_should_say: fm.note.value, page: fm.link.value }) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d.success) throw new Error('no');
+        fm.innerHTML = '<p class="seat-fix-s">Thank you. We check every correction against the government’s own pages, and the card changes once it holds up.</p>';
+      })
+      .catch(function () { btn.disabled = false; say.textContent = 'It didn’t go through. Try again, or use the contact form.'; });
+  });
 
   // ------------------------------------------------------------------ the AI step, now told exactly where to look
   var AIS = { chatgpt: 'https://chatgpt.com/?q=', claude: 'https://claude.ai/new?q=', grok: 'https://grok.com/?q=' };

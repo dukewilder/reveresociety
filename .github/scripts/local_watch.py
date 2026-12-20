@@ -207,7 +207,8 @@ def meetings():
                 mt = seat_deep.meetings_from_page(a, i[0] == "s")
         mt = seat_deep.tidy(mt, r[0], i[0] == "s")
         if not mt:
-            mt = [m for m in (r[10] or []) if len(m) > 5 and m[5]]     # a regular schedule stays until the next full read
+            mt = [m for m in (r[10] or []) if (len(m) > 5 and m[5]) or m[0] >= date.today().isoformat()]
+            # a regular schedule, and meetings a calendar feed gave that are still ahead, stay until the next full read
         return item, mt
 
     with ThreadPoolExecutor(16) as ex:
@@ -263,7 +264,8 @@ def legistar():
             files[st]["b"][i] = trim(r)
             changed.add(st)
     today, projected = date.today(), 0           # the regular pattern (reg "r") fills in where no read got through
-    jobs = [(k, c, reg.get("r", {}).get(c)) for k, c in reg["c"].items()] + [(k, "", v) for k, v in reg.get("s", {}).items()]
+    jobs = [(k, "", v) for k, v in reg.get("h", {}).items() if k not in reg.get("s", {})]     # "h": patterns from past meetings
+    jobs += [(k, c, reg.get("r", {}).get(c)) for k, c in reg["c"].items()] + [(k, "", v) for k, v in reg.get("s", {}).items()]
     for key, client, rule in jobs:                   # "s": schedules set by hand for a record, by its id
         st, i = key.split(":", 1)
         if not rule or st not in files or i not in files[st]["b"]:
@@ -271,7 +273,8 @@ def legistar():
         r = pad(files[st]["b"][i])
         if any(m[0] >= today.isoformat() and not (len(m) > 5 and m[5]) for m in (r[10] or [])):
             continue                                 # meetings read for real win
-        mt = seat_legistar.project(rule, client, today, link=None if client else (r[3] or r[2]), flag=2 if client else 1)
+        hist = key in reg.get("h", {}) and key not in reg.get("s", {}) and not client
+        mt = seat_legistar.project(rule, client, today, link=None if client else (r[3] or r[2]), flag=2 if client or hist else 1)
         if mt and mt != r[10]:
             r[10] = mt
             files[st]["b"][i] = trim(r)
@@ -323,7 +326,8 @@ def seats():
                     if not (r[3] and r[4] in VENDORS and (not c.get("a") or c.get("ap", "") not in VENDORS)):
                         r[3], r[4] = c.get("a", ""), c.get("ap", "")
                     r[5], r[6], r[7] = c.get("b", ""), c.get("bo", ""), c.get("gb", "")
-                keep = [m for m in (r[10] or []) if len(m) > 5 and m[5]]     # a regular schedule stays until a read finds dates
+                keep = [m for m in (r[10] or []) if (len(m) > 5 and m[5]) or m[0] >= date.today().isoformat()]
+                # a regular schedule, and meetings another reader found that are still ahead, stay until this read finds dates
                 r[10], r[11], r[13] = deep.get("mt") or keep or "", deep.get("sv", ""), deep.get("dk", "")
                 if deep.get("pp") or not r[14]:      # members found by another pass stay until this read finds its own
                     r[12], r[14] = deep.get("mb", "") or r[12], deep.get("pp") or r[14]

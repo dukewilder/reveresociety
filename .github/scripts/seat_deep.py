@@ -322,7 +322,23 @@ def meetings_civicweb(url):
         loc = re.sub(r"\s+", " ", e.get("MeetingLocation") or "").strip()[:90]
         out.append([d, _ampm(e.get("MeetingTime") or ""), name[:80] or "Meeting",
                     f"https://{host.group(1)}/Portal/MeetingInformation.aspx?Id={e.get('Id')}"] + ([loc] if loc else []))
-    return out[:6]
+    if out:
+        return out[:6]
+    # nothing posted ahead (December 20, 2026): the governing body's pattern from its last six months
+    try:
+        past = _get_json(f"https://{host.group(1)}/Services/MeetingsService.svc/meetings?from={t - datetime.timedelta(days=200)}&to={t}")
+    except Exception:
+        return []
+    evs = []
+    for e in past or []:
+        name = re.sub(r"\s*[-–]\s*\d{1,2} \w{3} \d{4}$", "", (e.get("Name") or e.get("MeetingTypeName") or "").strip())
+        d = (e.get("MeetingDate") or "")[:10]
+        if re.search(r"regular", name, re.I) and not re.search(r"council|commission|supervisors|trustees|board of", name, re.I):
+            name = "Regular board of education"           # "Regular Board Meeting": the governing body under a name the finder knows
+        if d and not re.search(r"cancel|postpon", name, re.I):
+            evs.append((d, (e.get("MeetingTime") or "").upper(), name, re.sub(r"\s+", " ", e.get("MeetingLocation") or "").strip()[:90]))
+    out = _hist_project(evs, "", f"https://{host.group(1)}/Portal/MeetingTypeList.aspx") if evs else []
+    return [m[:2] + ["Regular board meeting" if m[2] == "Regular board of education" else m[2]] + m[3:] for m in out]
 
 
 BB_ROW = re.compile(r"(\w+ \d{1,2}, \d{4}) at (\d{1,2}:\d{2} [AP]M) - ([^<\n]{1,90})\s*</div>.*?<td>\s*<div>(.*?)</div>.*?href=\"(/Public/Agenda/\d+\?meeting=\d+)\"", re.S)
