@@ -409,7 +409,36 @@ def read_agendalist(ref, st):
     return out
 
 
-READERS = {"agendacenter": read_agendacenter, "agendalist": read_agendalist, "ics": read_ics, "gcal": read_gcal, "apptegy": read_apptegy, "tribe": read_tribe, "jsonld": read_jsonld}
+RI_OM = "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID="
+
+
+def read_riom(ref, st):
+    """Rhode Island's Open Meetings portal, where every public body in the state posts its notices: one body's meetings."""
+    eid, _, name = ref.partition("|")
+    _, body = _get(RI_OM + eid, "text/html")
+    out = []
+    for row in re.findall(r"<tr[^>]*>(.*?)</tr>", body, re.S):
+        cells = [re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", c))).strip() for c in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)]
+        txt = " ".join(cells)
+        m = re.match(r"(20\d{6})\d{6}\b", txt)
+        t = re.search(r"\b(\d{1,2}):(\d{2})\s*([AP]M)\b", txt)
+        if not m:
+            continue
+        try:
+            d = datetime.datetime.strptime(m.group(1), "%Y%m%d").date()
+        except ValueError:
+            continue
+        tm = ""
+        if t:
+            h = int(t.group(1)) % 12 + (12 if t.group(3) == "PM" else 0)
+            tm = fmt_time(h, int(t.group(2)))
+        if re.search(r"cancel", txt, re.I) or (d.month == 1 and d.day == 1):
+            continue                                 # notices dated New Year's Day are the year's calendars
+        out.append((d, tm, name, "", RI_OM + eid))
+    return out
+
+
+READERS = {"riom": read_riom, "agendacenter": read_agendacenter, "agendalist": read_agendalist, "ics": read_ics, "gcal": read_gcal, "apptegy": read_apptegy, "tribe": read_tribe, "jsonld": read_jsonld}
 
 
 # ------------------------------------------------------------------ from events to the card's meetings and a pattern
@@ -695,6 +724,12 @@ def run_read(data, out, threads=16):
     with open(out, "w") as fo, ThreadPoolExecutor(threads) as ex:
         for row in ex.map(one, jobs):
             fo.write(json.dumps(row, default=str) + "\n")
+    try:                                             # Rhode Island's portal names new bodies as their meetings come up
+        run_ri(data, out + ".ri")
+        with open(out, "a") as fo, open(out + ".ri") as fi:
+            fo.write(fi.read())
+    except Exception as e:
+        print("Rhode Island portal:", e)
 
 
 def run_apply(data, paths):
@@ -790,9 +825,45 @@ def run_people(data):
     print(f"{n} councils given members from their own registers (New York City's Legistar People page, Chicago's eLMS)")
 
 
+def _ri_key(n):
+    n = html.unescape(n).lower().replace("-", " ")
+    n = re.sub(r"\b(town|city|council|regional|school|committee|district|elementary|public|schools?|of|the)\b", " ", n)
+    return re.sub(r"\s+", " ", n).strip()
+
+
+def run_ri(data, out):
+    """Find the Rhode Island councils and school committees on the Open Meetings portal's list of upcoming meetings,
+    register each as a feed, and read it. The portal lists only bodies with a meeting coming up, so this runs nightly."""
+    p = os.path.join(data, "seat", "RI.json")
+    if not os.path.exists(p):
+        return
+    b = json.load(open(p))["b"]
+    towns = {_ri_key(r[1]): i for i, r in b.items() if i[0] in "pm" and r[0] in ("City", "Town")}
+    schools = {_ri_key(r[1]): i for i, r in b.items() if i[0] == "s"}
+    _, page = _get("https://opengov.sos.ri.gov/openmeetings", "text/html")
+    seen = {}
+    for eid, name in re.findall(r"EntityID=(\d+)&(?:amp;)?MeetingID=\d+'><span>([^<]+)</span>", page):
+        name = html.unescape(name).strip()
+        m = re.fullmatch(r"(.+?) (?:Town|City) Council", name)
+        s = re.fullmatch(r"(.+?) (?:Regional )?School Committee", name)
+        i = towns.get(_ri_key(m.group(1))) if m else schools.get(_ri_key(s.group(1))) if s else None
+        if i and i not in seen:
+            seen[i] = (eid, name)
+    with open(out, "w") as fo:
+        for i, (eid, name) in seen.items():
+            r = b[i]
+            kind, school = r[0], i[0] == "s"
+            f = ["riom", f"{eid}|{name}"]
+            evs = read_riom(f[1], "RI")
+            fo.write(json.dumps(_row(f"RI:{i}", r, [f], evs), default=str) + "\n")
+    print(f"{len(seen)} Rhode Island councils and school committees found on the Open Meetings portal")
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1]
-    if cmd == "discover":
+    if cmd == "ri":
+        run_ri(sys.argv[2], sys.argv[3])
+    elif cmd == "discover":
         run_discover(sys.argv[2], sys.argv[3], int(sys.argv[4]) if len(sys.argv) > 4 else 24)
     elif cmd == "probe":
         run_probe(sys.argv[2], sys.argv[3], int(sys.argv[4]) if len(sys.argv) > 4 else 32)
