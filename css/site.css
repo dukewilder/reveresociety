@@ -2085,3 +2085,22 @@ textarea.field.w-mid{min-height:120px}
 .pr-tool-t{margin:0;font-family:var(--display);font-size:34px;line-height:1.2}
 .pr-tool-t a{color:var(--parchment);text-decoration:underline;text-decoration-color:var(--lantern);text-underline-offset:6px;text-decoration-thickness:1px}
 .pr-tool-l{margin:12px auto 0;max-width:40ch;font-style:italic;color:var(--text-soft);text-wrap:balance}
+
+/* Start a Watch (December 19, 2026): the steps reuse the posts grid, the kit reuses the press tiles */
+.sw-steps{padding-top:24px}
+.kit{padding-top:96px}
+.kit-h{font-family:var(--text);font-style:italic;font-size:var(--fs-h2-prose);text-align:center;margin:0 0 14px}
+.kit-lede{text-align:center;color:var(--text-soft);max-width:52ch;margin:0 auto 44px;font-size:var(--fs-body);line-height:1.65}
+.kit-tile .lp{min-height:280px}
+.kit-tile .lp img{max-height:240px}
+.kit-tile.wide .lp{min-height:220px}
+.kit-tile.wide .lp img{max-height:200px}
+.kit-tile .ln-note{color:var(--text-soft)}
+.kit-tile .ln-note a{color:inherit;text-decoration:underline;text-decoration-color:var(--lantern);text-underline-offset:3px}
+.dl-size{margin-left:8px;font-size:11.5px;letter-spacing:.12em;color:var(--silver)}
+.sw-rules .prose ul{margin:18px 0 22px}
+.sw-rules .prose li{margin:6px 0}
+.kit .zip .btn{white-space:normal;height:auto;min-height:50px;padding:14px 22px;line-height:1.4;max-width:100%}
+.home-links{display:flex;flex-wrap:wrap;gap:12px 34px;margin-top:8px}
+@media (max-width:860px){.kit{padding-top:64px}.kit-h{text-align:left}.kit-lede{text-align:left;margin:0 0 32px}.kit-tile .lp{min-height:220px}.kit-tile .lp img{max-height:190px}}
+.kit-tile .lp img.kit-edge{outline:1px solid var(--rule)}
