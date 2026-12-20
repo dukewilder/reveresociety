@@ -136,7 +136,6 @@ select.field option{background:var(--midnight)}
 .nav a.link:hover,.nav a.link[aria-current="page"]{color:var(--parchment);border-bottom-color:var(--rule)}
 .nav .btn{height:42px;padding:0 18px;font-size:12px;letter-spacing:.2em;text-indent:.2em}
 .nav .nav-more,.nav .nav-social{display:none}
-@media (max-width:1359px){.nav ul{gap:20px}.nav a.link{letter-spacing:.16em}}
 .nav-join{display:none}
 .menu-btn{display:none;background:none;border:1px solid var(--field);color:var(--parchment);height:40px;padding:0 16px;font-family:var(--text);font-size:12px;letter-spacing:.28em;text-indent:.28em;text-transform:uppercase;cursor:pointer}
 
@@ -774,6 +773,7 @@ footer{padding:64px 0 32px;margin-top:auto}
 .habits-grid p{font-size:var(--fs-body);line-height:1.7;color:var(--text-soft)}
 .habits-sec+.closer{padding-top:104px}
 .posts-sec{max-width:1040px;margin:0 auto}
+
 .posts-sec>h2{font-size:var(--fs-h2-prose);text-align:center;margin:0 0 14px}
 .posts-sec-lede{text-align:center;color:var(--text-soft);max-width:46ch;margin:0 auto 56px;font-size:var(--fs-body);line-height:1.65}
 .posts-grid{grid-template-columns:repeat(3,1fr);gap:48px 48px}
@@ -1422,7 +1422,7 @@ a.shop-card{text-decoration:none}
 
 /* Section titles are set in Caslon's italic, the printers' flourish of the 1770s, so they stand apart from page titles and the text (Dylan, December 8, 2026).
    Item titles (cards, the Library, the posts, the FAQ, steps, the ledger's groups) and the small-capital labels stay roman. */
-.section-head h2,.flow-h,.figure h2,.split h2,.habits-sec>h2,.posts-sec>h2,.seat h2,.ta-seat h2,.prose h2,.hang>h2,.policy h2,.howto h2,.steps2 h2,.ins h2,.pushback h2,.callout h2,.tip-whistle h2,.mark-group h3,.trailer-h{font-family:var(--text);font-style:italic;letter-spacing:-.005em}
+.section-head h2,.flow-h,.figure h2,.split h2,.habits-sec>h2,.posts-sec>h2,.ta-watch h2,.seat h2,.ta-seat h2,.prose h2,.hang>h2,.policy h2,.howto h2,.steps2 h2,.ins h2,.pushback h2,.callout h2,.tip-whistle h2,.mark-group h3,.trailer-h{font-family:var(--text);font-style:italic;letter-spacing:-.005em}
 .prose .first-letter h2,.prose .letters h2,.post-h h2,.ritem h2,.three h2,.lgroup-head h2,.principle-prose h2.label-h,.closer-in h2,.card-missing h2{font-family:var(--display);font-style:normal;letter-spacing:0}
 
 /* a work in the Library read in full: the title page and what the work did on Midnight, the text on parchment in the
@@ -2050,7 +2050,6 @@ textarea.field.w-mid{min-height:120px}
 .ta-seat-lede{font-size:var(--fs-body);line-height:1.65;margin:20px 0 0}
 .ta-seat-note{font-size:var(--fs-small);line-height:1.6;color:var(--silver);margin:16px 0 0}
 .ta-seat .form-card .inner{padding:36px 36px 30px}
-.ta-seat+.tools-row{border-top:1px solid var(--rule-soft);padding-top:calc(var(--sec) * .6);scroll-margin-top:60px}
 .tools-row,#habits,#posts-h{scroll-margin-top:84px}
 @media (max-width:980px){.ta-seat{gap:44px}}
 @media (max-width:860px){
@@ -2161,7 +2160,11 @@ textarea.field.w-mid{min-height:120px}
 .letter .home-watch{margin-top:72px;text-align:left}
 @media (max-width:620px){.letter .home-watch{text-align:center;margin-top:56px}}
 .letter .home-watch .home-seat-t p:not(.home-seat-go){font-size:18px;line-height:1.55;color:var(--text-soft);margin:0}
-.ta-watch{padding:var(--sec) 0}
+.ta-watch+.closer{padding-top:104px}
+.ta-seat{padding-bottom:var(--sec)}
+.tools-night .tools-row{padding-bottom:0}
+.ta-habits{padding-bottom:112px}
+@media (max-width:860px){.ta-habits{padding-bottom:76px}}
 .ta-watch-in{max-width:1040px;text-align:center}
 .ta-watch-mark{display:block;width:104px;height:104px;margin:0 auto 26px}
 .ta-watch h2{font-size:var(--fs-h2-prose);margin:0 0 14px}
