@@ -1283,10 +1283,10 @@ html.menu-open{overflow:hidden}
   font-size:calc(var(--u)*var(--fs));line-height:1.1;color:var(--ink)}
 .mcard .mc-name.wrap{white-space:normal}
 .mc-name::after{content:"";display:block;width:calc(var(--u)*460);max-width:100%;height:1px;margin:calc(var(--u)*14) auto 0;background:var(--gold)}
-.mc-stmt{margin-top:calc(var(--u)*14);max-width:calc(var(--u)*640);font-size:calc(var(--u)*20);line-height:1.5}
-.mc-pledge{margin:auto 0 calc(var(--u)*26);padding:calc(var(--u)*12) calc(var(--u)*24);max-width:calc(var(--u)*600);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.mc-pledge p{font-style:italic;font-size:calc(var(--u)*17);line-height:1.6;color:var(--muted)}
-.mc-emblems{list-style:none;display:flex;justify-content:center;gap:calc(var(--u)*64);margin:0 0 auto;padding:0}
+.mc-pledge{margin:calc(var(--u)*34) 0 0;padding:0;max-width:calc(var(--u)*660)}
+.mc-pledge p{font-style:italic;font-size:calc(var(--u)*27);line-height:1.5;color:var(--ink)}
+.mc-date{margin-top:calc(var(--u)*18);max-width:calc(var(--u)*640);font-size:calc(var(--u)*16);line-height:1.5;color:var(--ink)}
+.mc-emblems{list-style:none;display:flex;justify-content:center;gap:calc(var(--u)*64);margin:auto 0;padding:0}
 .mc-emblems li{display:flex;flex-direction:column;align-items:center}
 .mc-emblems img{height:calc(var(--u)*58);width:auto}
 .mc-emblems span{margin-top:calc(var(--u)*9);font-size:calc(var(--u)*13);letter-spacing:.2em;text-indent:.2em;color:var(--muted)}
@@ -1297,7 +1297,7 @@ html.menu-open{overflow:hidden}
 @container (max-width:679px){.mc-seal{display:none}.mc-rider{display:block}}
 .mc-lamp{width:calc(var(--u)*120);height:calc(var(--u)*150);flex:none;display:flex;align-items:center;justify-content:center}
 .mc-lamp img{width:100%;height:100%;object-fit:contain}
-.mc-lamp-off{opacity:.2}.mc-lamp-on{display:none}
+.mc-lamp-on{display:none}
 .mc-signal.lit .mc-lamp-off{display:none}.mc-signal.lit .mc-lamp-on{display:block}
 .mc-years{margin:calc(var(--u)*10) 0 0;max-width:calc(var(--u)*600);font-size:calc(var(--u)*10);letter-spacing:.24em;text-indent:.24em;text-transform:uppercase;line-height:1.6;color:var(--muted)}
 .mc-found{margin:calc(var(--u)*10) 0 0;max-width:calc(var(--u)*690);font-style:italic;font-size:calc(var(--u)*14);line-height:1.5;color:var(--ink)}
@@ -1748,10 +1748,10 @@ a.shop-card{text-decoration:none}
   .mc-known{margin-top:14px;font-size:15px}
   .mcard .mc-name{margin-top:4px}
   .mc-name::after{margin-top:10px}
-  .mc-stmt{margin-top:12px;font-size:14px;max-width:none}
-  .mc-pledge{margin:22px 0 22px;padding:10px 6px;max-width:none}
-  .mc-pledge p{font-size:13px}
-  .mc-emblems{gap:22px;margin:0 0 20px}
+  .mc-pledge{margin:20px 0 0;max-width:none}
+  .mc-pledge p{font-size:17px}
+  .mc-date{margin-top:12px;font-size:12px;max-width:none}
+  .mc-emblems{gap:22px;margin:22px 0 20px}
   .mc-emblems img{height:30px}
   .mc-emblems span{margin-top:6px;font-size:9px}
   .mc-seal{width:120px}.mc-rider{width:112px}
