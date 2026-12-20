@@ -47,6 +47,10 @@ for k, o in found.items():
         continue                         # read from a site this government no longer has (seat_site_dedupe.py took it back)
     if o.get("rule") and re.search(r"(?i)junior|youth|student|teen|senior|planning|zoning", o["rule"][0]):
         o["rule"] = None
+    if o.get("rule") and isinstance(o["rule"][2], int) and o["rule"][2] >= 5:
+        o["rule"] = None                     # a weekend: an event read as a meeting, not the body's schedule
+    if o.get("rule") and "\n" in o["rule"][0]:
+        o["rule"][0] = [x.strip() for x in o["rule"][0].split("\n") if x.strip()][-1]
     if o.get("rule") and o["rule"][0] in GENERIC and o.get("src"):    # name the body from its own page's address
         u = BODY_URL.search(urllib.parse.urlsplit(o["src"]).path)
         if u:

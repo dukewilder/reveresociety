@@ -32,7 +32,8 @@ SECTION = re.compile(r"^=+\s*(current\s+)?(members(hip)?|composition|commissione
                      r"current legislature|current members and districts|districts|current officeholders)\b", re.I)
 NOTNAME = re.compile(r"\b(vacant|tbd|tba|district|ward|precinct|seat|position|democrat(ic)?|republican|independent|nonpartisan|party|"
                      r"at[- ]large|chair|mayor|judge|president|county|city|elected|term|since|incumbent|socialists?|aligned|"
-                     r"members?|council|board|commission(er)?s?|supervisors?)\b|^\d", re.I)
+                     r"members?|council|board|commission(er)?s?|supervisors?|areas?|represented|unincorporated|cities|towns|population|"
+                     r"total|seats?)\b|^\d", re.I)
 
 
 def api(params):
@@ -134,12 +135,30 @@ def tables(wt):
     return out
 
 
+YEAR_NOW = __import__("datetime").date.today().year
+
+
+def current(head, hdr, t):
+    """A table of the members sitting now, not of everyone who has sat: its heading says current, or its years run
+    to now (a next election or term end still ahead, or recent start years and no closed terms)."""
+    if re.search(r"\bcurrent\b|\bpresent\b|\bincumbent", head, re.I):
+        return True
+    years = [int(y) for y in re.findall(r"\b(19\d\d|20\d\d)\b", re.sub(r"\[\[(?:File|Image):[^\]]*\]\]|<ref.*?</ref>", "", t, flags=re.S))]
+    if any(re.search(r"next election|term (ends|expires)|up for (re-?)?election|end of term", h, re.I) for h in hdr):
+        return bool(years) and max(years) >= YEAR_NOW
+    if any(re.search(r"took office|since|assumed office|first elected|term (began|start)|start|elected", h, re.I) for h in hdr):
+        return bool(years) and max(years) >= YEAR_NOW - 4 and min(years) >= YEAR_NOW - 40
+    return False                                     # no years at all: roster() accepts it only with one person a seat
+
+
 def roster(wt):
     best = None
     for head, t in tables(wt):
         if "wikitable" not in t[:200]:
             continue
         if head and not SECTION.match(head) and not re.search(r"member|composition|current", head, re.I):
+            continue
+        if re.search(r"past|former|previous|history|historical|list of", head, re.I):
             continue
         rows = re.split(r"\n\|-[^\n]*", t)
         hdr = []
@@ -197,6 +216,10 @@ def roster(wt):
                 title = f"{role.capitalize()}, {title}" if title else role.capitalize()
             if name not in [f[0] for f in found]:
                 found.append([name, title or "Member"])
+        seats = [f[1] for f in found if f[1] != "Member"]
+        unique = bool(seats) and len(seats) == len(set(seats)) and len(seats) * 10 >= len(found) * 8
+        if not current(head, hdr, t) and not (unique and not re.search(r"\b(19|20)\d\d\b", " ".join(hdr))):
+            continue
         seated = sum(1 for f in found if f[1] != "Member")
         score = (seated * 2 >= len(found), len(found))
         if 3 <= len(found) <= 60 and (not best or score > best[0]):
@@ -230,7 +253,8 @@ def run_read(data, out, minpop=100000):
                 if t not in found:
                     continue
                 title = found[t]
-                if re.search(r"election|district|list of|history", title, re.I):
+                if re.search(r"election|district|list of|history", title, re.I) or not re.search(
+                        r"council|board|commission|court|legislature|supervisors|aldermen|commissioners|freeholders|selectmen", title, re.I):
                     continue
                 try:
                     wt = api({"action": "parse", "page": title, "prop": "wikitext", "redirects": 1})["parse"]["wikitext"]
@@ -268,8 +292,24 @@ def run_apply(data, path):
     print(f"{n} rosters from Wikipedia articles")
 
 
+def run_reparse(prev, out):
+    """Read again the articles an earlier run found, with the current rules."""
+    with open(out, "w") as fo:
+        for l in open(prev):
+            o = json.loads(l)
+            try:
+                wt = api({"action": "parse", "page": o["title"], "prop": "wikitext", "redirects": 1})["parse"]["wikitext"]
+            except Exception:
+                continue
+            pp = roster(wt)
+            if pp:
+                fo.write(json.dumps({"k": o["k"], "title": o["title"], "pp": pp}, ensure_ascii=False) + "\n")
+
+
 if __name__ == "__main__":
-    if sys.argv[1] == "read":
+    if sys.argv[1] == "reparse":
+        run_reparse(sys.argv[2], sys.argv[3])
+    elif sys.argv[1] == "read":
         run_read(sys.argv[2], sys.argv[3], int(sys.argv[4]) if len(sys.argv) > 4 else 100000)
     else:
         run_apply(sys.argv[2], sys.argv[3])

@@ -220,7 +220,8 @@ def _one(item):
     out = {"k": k, "rule": None, "src": "", "mb": "", "pp": [], "n": len(urls)}
     cands = rank(urls, SCHED_URL, root)[:5]
     pages = {}
-    for u in [site] + cands:
+    extra = list(item[5]) if len(item) > 5 else []      # the card's own members and agendas pages often say when it meets
+    for u in list(dict.fromkeys([site] + extra + cands)):
         final, body = fetch(u)
         if not final:
             continue
@@ -273,7 +274,9 @@ def main():
             has_mt = any(m[0] >= today for m in (r[10] or []))
             if has_mt and r[14]:
                 continue
-            items.append((k, r[0], r[2], i[0] == "s", not r[14]))
+            extra = [u for u in (r[12], r[3]) if isinstance(u, str) and u.startswith("http") and not re.search(
+                r"\.pdf$|legistar|granicus|boarddocs|simbli|civicclerk|primegov|iqm2|novusagenda|municode", u, re.I)]
+            items.append((k, r[0], r[2], i[0] == "s", not r[14], extra))
     print(len(items), "to read", flush=True)
     from concurrent.futures import wait, FIRST_COMPLETED
     t0, n = time.time(), 0
