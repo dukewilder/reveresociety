@@ -17,3 +17,7 @@ window.REVERE_SHOP = {
   order: ["the-revere-society-tee-2", "the-revere-society-polo-2", "the-revere-society-sweatshirt", "the-revere-society-cap",
           "the-revere-society-beanie", "the-revere-society-business-cards", "the-revere-society-flyers", "the-revere-society-sticker"]
 };
+
+// The action counter (counter/worker.js, a Cloudflare Worker). Empty turns counting off.
+// It receives an event name and a few fixed labels (a state code, a kind), never anything a reader typed.
+window.REVERE_COUNT_URL = "";

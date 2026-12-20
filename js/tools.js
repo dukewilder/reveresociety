@@ -126,7 +126,7 @@
     };
     boxes.forEach(function (b) {
       b.checked = !!saved[b.getAttribute('data-step')];
-      b.addEventListener('change', function () { saved[b.getAttribute('data-step')] = b.checked; store('revere-lock', saved); update(); });
+      b.addEventListener('change', function () { saved[b.getAttribute('data-step')] = b.checked; store('revere-lock', saved); update(); if (b.checked && window.rsCount) { rsCount('lock-step', { step: b.getAttribute('data-step') }); } });
     });
     if (bar) { bar.hidden = false; }
     $('[data-reset]').addEventListener('click', function () { saved = {}; store('revere-lock', saved); boxes.forEach(function (b) { b.checked = false; }); update(); });
@@ -290,6 +290,12 @@
       while (n > 0) { x.setDate(x.getDate() + 1); if (unit !== 'b' || (x.getDay() !== 0 && x.getDay() !== 6)) { n--; } }
       return x;
     };
+    // a letter counted by its kind, level and state, never its words
+    var recCount = function (how) {
+      if (!window.rsCount) { return; }
+      var fed = radio('level') === 'federal', sel = $('[data-state-row] select');
+      rsCount('records-letter', { kind: radio('kind'), level: fed ? 'federal' : 'state', state: fed || !sel ? '' : sel.value, how: how });
+    };
     var sentDate = function () { var v = f('b-sent').value; if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) { return null; } var p = v.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); };
     var build = function () {
       var fed = radio('level') === 'federal', kind = radio('kind');
@@ -373,6 +379,7 @@
     });
     $('[data-copy]').addEventListener('click', function (e) {
       var btn = e.currentTarget;
+      recCount('copy');
       var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy the letter'; }, 2000); };
       if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done, function () {}); }
       else { var r = document.createRange(); r.selectNodeContents(letterEl); var s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); done(); }
@@ -385,8 +392,10 @@
         setTimeout(function () { f('b-sent').focus({ preventScroll: true }); }, 500);
       });
     });
+    mail.addEventListener('click', function () { recCount('email'); });
     $('[data-ics]').addEventListener('click', function () {
       if (!dueDate) { return; }
+      if (window.rsCount) { rsCount('records-calendar'); }
       var ymd = function (d) { return d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2); };
       var next = new Date(dueDate.getFullYear(), dueDate.getMonth(), dueDate.getDate() + 1);
       var agency = (f('b-agency').value.trim() || 'the agency').replace(/[,;\\]/g, ' ');
@@ -410,7 +419,8 @@
   if (finder) {
     // the License Finder needs the state chosen in the tab bar
     finder.addEventListener('submit', function (e) {
-      if (!$('#p-state').value) { e.preventDefault(); var t = $('#t-state'); t.focus(); t.classList.add('tt-need'); setTimeout(function () { t.classList.remove('tt-need'); }, 1600); }
+      if (!$('#p-state').value) { e.preventDefault(); var t = $('#t-state'); t.focus(); t.classList.add('tt-need'); setTimeout(function () { t.classList.remove('tt-need'); }, 1600); return; }
+      if (window.rsCount) { rsCount('license-search', { state: $('#p-state').value }); }
     });
     $$('[data-job]').forEach(function (b) {
       b.addEventListener('click', function () { $('#p-job').value = b.getAttribute('data-job'); if (!$('#p-state').value) { $('#t-state').focus(); } });
@@ -672,6 +682,7 @@
     $('[data-w-copy]').addEventListener('click', function (e) { var b = e.currentTarget; copy(function () { flash(b, 'Copied'); }); });
     $('[data-w-go]').addEventListener('click', function (e) {
       var b = e.currentTarget;
+      if (window.rsCount) { rsCount('comment-sent', { kind: wKind, state: wKind === 'federal' ? '' : (wPick ? wPick.value : '') }); }
       // open the window inside the click so no browser blocks it, then copy
       var win = wGo ? window.open(wGo, '_blank') : null;
       if (win) { try { win.opener = null; } catch (err) {} }

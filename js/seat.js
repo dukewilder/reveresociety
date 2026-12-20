@@ -334,6 +334,7 @@
         return;
       }
       say('');
+      if (window.rsCount) window.rsCount('seat-lookup', { state: st || '', exact: exact ? 'street' : 'town' });
       list.innerHTML = bodies.map(function (b) { return card(b.id, b.rec, b.name); }).join('');
       repsP.then(function (reps) {
         if (!reps) return;

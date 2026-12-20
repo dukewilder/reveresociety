@@ -107,6 +107,50 @@
     window.addEventListener('pageshow', sync);
     sync();
   });
+
+  // ------------------------------------------------------------ the action counter
+  // Counts what readers finish (a letter written, a comment sent, a meeting calendar found), never who did it. A count
+  // carries the event, the page, a state code or kind where the tool already has one, and the campaign tag of the post
+  // that brought the visit. No name, address, text, cookie, or ID that follows a reader. Off with Global Privacy Control
+  // or Do Not Track, and off entirely while REVERE_COUNT_URL is empty.
+  var SOCIAL = { 'x.com': 'x', 't.co': 'x', 'twitter.com': 'x', 'facebook.com': 'facebook', 'l.facebook.com': 'facebook', 'm.facebook.com': 'facebook',
+    'instagram.com': 'instagram', 'l.instagram.com': 'instagram', 'youtube.com': 'youtube', 'tiktok.com': 'tiktok', 'linkedin.com': 'linkedin',
+    'lnkd.in': 'linkedin', 'substack.com': 'substack', 'midnightride.reveresociety.org': 'substack', 'google.com': 'google', 'bing.com': 'bing', 'duckduckgo.com': 'duckduckgo' };
+  try {
+    var qs = new URLSearchParams(location.search), utm = (qs.get('utm_source') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 30);
+    if (utm) { sessionStorage.setItem('revere-src', utm); }
+    else if (!sessionStorage.getItem('revere-src') && document.referrer) {
+      var rh = new URL(document.referrer).hostname.replace(/^www\./, '');
+      if (rh !== location.hostname.replace(/^www\./, '')) { sessionStorage.setItem('revere-src', SOCIAL[rh] || 'other'); }
+    }
+  } catch (err) {}
+  window.rsCount = function (event, dims) {
+    try {
+      var url = window.REVERE_COUNT_URL;
+      if (!url || navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
+      var src = ''; try { src = sessionStorage.getItem('revere-src') || ''; } catch (err) {}
+      var body = JSON.stringify({ e: event, d: dims || {}, p: location.pathname, s: src });
+      if (navigator.sendBeacon) { navigator.sendBeacon(url, new Blob([body], { type: 'text/plain' })); }
+      else { fetch(url, { method: 'POST', body: body, mode: 'no-cors', keepalive: true }).catch(function () {}); }
+    } catch (err) {}
+  };
+  // links that count themselves: data-count="event" with data-count-* labels, the watch kit's files, and the
+  // Library's links to the original scans
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a, button');
+    if (!a) return;
+    var ev = a.getAttribute('data-count');
+    if (ev) {
+      var d = {};
+      [].forEach.call(a.attributes, function (at) { if (at.name.indexOf('data-count-') === 0) d[at.name.slice(11)] = at.value; });
+      window.rsCount(ev, d);
+      return;
+    }
+    var href = a.getAttribute('href') || '';
+    if (/^\/kit\/[^?#]+\.[a-z0-9]+$/i.test(href)) { window.rsCount('kit-file', { file: href.split('/').pop().replace(/\.[a-z0-9]+$/i, '').toLowerCase().slice(0, 40) }); }
+    else if (/^https:\/\/archive\.org\/details\//.test(href) && /^\/library\/[a-z0-9-]+$/.test(location.pathname)) { window.rsCount('scan-open', { work: location.pathname.split('/').pop() }); }
+  }, true);
+
   document.querySelectorAll('form[data-thanks]').forEach(function (f) {
     var k = f.querySelector('input[name="access_key"]');
     if (k && key) { k.value = key; }
@@ -126,6 +170,7 @@
         // The choices go to the welcome page in sessionStorage, never in the address.
         try { sessionStorage.setItem('revere-choices', JSON.stringify(picked)); } catch (err) {}
       }
+      var formName = ({ '/tip-received': 'tip', '/message-sent': 'contact' })[f.getAttribute('data-thanks')] || 'form';
       if (!live) { e.preventDefault(); location.href = f.getAttribute('data-thanks'); return; }
       // A member who ticks the newsletter box is signed up to The Midnight Ride in the same step.
       var ride = f.querySelector('input[name="midnight_ride"]');
@@ -136,6 +181,7 @@
       var b = f.querySelector('button[type="submit"]');
       if (b) { b.disabled = true; b.textContent = 'Sending'; }
       var kind = f.getAttribute('data-roll');
+      if (!kind) { window.rsCount('form-sent', { form: formName }); }
       if (!kind || !rollUrl) { return; }
       e.preventDefault();
       var data = rollData(f, kind);
@@ -148,6 +194,7 @@
           return;
         }
         save('revere-member', res);
+        window.rsCount(kind === 'roll' ? 'roll-answered' : 'joined');
         location.href = f.getAttribute('data-thanks');
       }).catch(function () {
         // The roll could not be reached. Web3Forms emails the submission instead, and the welcome page tries the roll again.
@@ -173,7 +220,7 @@
       e.preventDefault();
       var b = f.querySelector('button[type="submit"]');
       if (b) { b.disabled = true; b.textContent = 'Sending'; }
-      rideSignup(mail.value.trim()).then(function () { location.href = '/subscribed'; }, function () { f.submit(); });
+      rideSignup(mail.value.trim()).then(function () { window.rsCount('ride-signup'); location.href = '/subscribed'; }, function () { f.submit(); });
     });
   });
   // The welcome page lists where to start on each thing the new member chose.
