@@ -2157,9 +2157,9 @@ textarea.field.w-mid{min-height:120px}
   .ta-watch{flex-direction:column;text-align:center;gap:18px;padding-top:64px}
   .ta-watch-mark{width:80px;height:80px}
 }
-.home-watch{text-align:center}
-.home-watch-mark{display:block;width:104px;height:104px;margin:0 auto 22px}
-.home-watch .section-head{margin-bottom:26px}
-.home-watch .lede{max-width:46ch;margin-left:auto;margin-right:auto}
-@media (max-width:620px){.home-watch-mark{width:84px;height:84px}}
-.home-watch .section-head h2,.home-watch .section-head .lede{text-align:center}
+.sw-paper{padding-bottom:var(--sec)}
+.kit{padding-bottom:0}
+.kit+.closer{padding-top:96px}
+.letter .home-watch{margin-top:72px;text-align:left}
+@media (max-width:620px){.letter .home-watch{text-align:center;margin-top:56px}}
+.letter .home-watch .home-seat-t p:not(.home-seat-go){font-size:18px;line-height:1.55;color:var(--text-soft);margin:0}
