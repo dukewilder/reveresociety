@@ -117,6 +117,8 @@ def person(c, sortname=False):
     {{sortname}}), not a neighborhood, a header or a committee."""
     if not c or len(c) > 45 or NOTNAME.search(c) or not re.match(r"^[A-ZÀ-Ý]", c):
         return False
+    if re.search(r",(?!\s*(Jr|Sr|II|III|IV)\b)", c):
+        return False                                 # "Shelby Township, Utica": a list of places
     w = c.replace(",", " ").split()
     if not (2 <= len(w) <= 5 and all(re.match(r"^[A-ZÀ-Ýa-z][\w.'’\-]*$", x) for x in w)):
         return False
@@ -281,6 +283,8 @@ def run_read(data, out, minpop=100000):
                     continue
                 if STATES[st] not in wt and st not in wt:
                     continue
+                if (i[0] == "p") == bool(re.search(r"(?<!City-)\b(county|parish|borough)\b", title, re.I)):
+                    continue                             # a city's card given its county's board, or the reverse
                 pp = roster(wt)
                 if pp:
                     fo.write(json.dumps({"k": f"{st}:{i}", "title": title, "pp": pp}, ensure_ascii=False) + "\n")
