@@ -99,16 +99,28 @@ def clean(cell):
     c = re.sub(r"\[\[([^|\]]+)\|([^\]]+)\]\]", r"\2", c)
     c = re.sub(r"\[\[([^\]]+)\]\]", r"\1", c)
     c = re.sub(r"\{\{[^{}]*\}\}", "", c)
+    c = re.sub(r"(?i)<br\s*/?>", " ", c)
     c = re.sub(r"'{2,}|<[^>]+>", "", c)
     c = re.sub(r"^\s*(?:[a-z\-]+\s*=\s*(?:\"[^\"]*\"|[^\s|]+)\s*)+\|", "", c, flags=re.I)   # cell attributes
     return html.unescape(re.sub(r"\s+", " ", c)).strip(" |*")
 
 
-def person(c):
+try:
+    FIRST = {l.strip() for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "first_names.txt"))
+             if l.strip() and not l.startswith("#")}
+except OSError:
+    FIRST = set()
+
+
+def person(c, sortname=False):
+    """A person's name: a first name on the Census Bureau's list (or a name the article marks as a person with
+    {{sortname}}), not a neighborhood, a header or a committee."""
     if not c or len(c) > 45 or NOTNAME.search(c) or not re.match(r"^[A-ZÀ-Ý]", c):
         return False
     w = c.replace(",", " ").split()
-    return 2 <= len(w) <= 5 and all(re.match(r"^[A-ZÀ-Ýa-z][\w.'’\-]*$", x) for x in w)
+    if not (2 <= len(w) <= 5 and all(re.match(r"^[A-ZÀ-Ýa-z][\w.'’\-]*$", x) for x in w)):
+        return False
+    return sortname or not FIRST or w[0].lower().strip(".") in FIRST or (len(w[0]) <= 2 and w[0].endswith("."))
 
 
 def tables(wt):
@@ -174,7 +186,7 @@ def roster(wt):
             continue                                     # a table of years, not of seats
         label = next((h for h in hdr if re.match(r"(district|ward|precinct|seat|position|area|zone)\b", h, re.I)), "")
         label = re.match(r"\w+", label).group(0).title() if label else ""
-        found = []
+        found, data_rows = [], 0
         for r in rows:
             if re.search(r"^!", r, re.M) and not re.search(r"^\|", r, re.M):
                 continue
@@ -188,7 +200,12 @@ def roster(wt):
             joined = " ".join(cells)
             if re.search(r"\b(19|20)\d{2}\s*[–\-]\s*(19|20)?\d{2}\b", joined) and not re.search(r"present|incumbent", joined, re.I):
                 continue                                 # a former member: a closed term
-            name = next((c for c in cells if person(c)), None)
+            if sum(1 for c in cells if c) < 2:
+                continue
+            data_rows += 1
+            name = next((c for c, rc in zip(cells, raw) if person(c, bool(re.search(r"\{\{\s*sort ?name", rc, re.I)))), None)
+            if name:
+                name = name.rstrip(",.") if not re.search(r"\b(Jr|Sr)\.$", name) else name.rstrip(",")
             if not name:
                 continue
             seat = ""
@@ -216,6 +233,8 @@ def roster(wt):
                 title = f"{role.capitalize()}, {title}" if title else role.capitalize()
             if name not in [f[0] for f in found]:
                 found.append([name, title or "Member"])
+        if len(found) * 10 < data_rows * 8:
+            continue                                     # too many rows read as no one: a partial or a muddled table
         seats = [f[1] for f in found if f[1] != "Member"]
         unique = bool(seats) and len(seats) == len(set(seats)) and len(seats) * 10 >= len(found) * 8
         if not current(head, hdr, t) and not (unique and not re.search(r"\b(19|20)\d\d\b", " ".join(hdr))):
