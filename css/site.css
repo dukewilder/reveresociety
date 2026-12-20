@@ -2076,12 +2076,6 @@ textarea.field.w-mid{min-height:120px}
 @media (max-width:860px){.seat-more summary{padding:12px 14px}}
 
 /* Take a Seat under the home principles (December 19, 2026): one hairline, quieter than the cards */
-.home-seat{display:flex;align-items:center;gap:28px;max-width:720px;margin:56px auto 0;padding:24px 32px;border:1px solid var(--rule)}
-.home-seat-mark{flex:none;width:64px;height:64px}
-.home-seat-t p{margin:0;font-size:18px;line-height:1.55;color:var(--text-soft)}
-.home-seat .home-seat-go{align-items:flex-start;padding-top:12px}
-.home-seat .home-seat-go a{text-indent:0}
-@media (max-width:620px){.home-seat{flex-direction:column;text-align:center;gap:16px;padding:24px 22px;margin-top:40px}.home-seat .home-seat-go{align-items:center}}
 /* each principle page names its tool under the essay */
 .pr-tool{text-align:center;padding-bottom:var(--sec)}
 .pr-tool .kicker{margin:0 auto 10px;text-indent:.32em}
@@ -2157,9 +2151,6 @@ textarea.field.w-mid{min-height:120px}
 .sw-paper{padding-bottom:var(--sec)}
 .kit{padding-bottom:0}
 .kit+.closer{padding-top:96px}
-.letter .home-watch{margin-top:72px;text-align:left}
-@media (max-width:620px){.letter .home-watch{text-align:center;margin-top:56px}}
-.letter .home-watch .home-seat-t p:not(.home-seat-go){font-size:18px;line-height:1.55;color:var(--text-soft);margin:0}
 .ta-watch+.closer{padding-top:104px}
 .ta-seat{padding-bottom:var(--sec)}
 .tools-night .tools-row{padding-bottom:0}
