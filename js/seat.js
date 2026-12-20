@@ -100,7 +100,7 @@
       if (gb) rows += row('Open seats', gb.replace(/\/$/, '') + '/vacancies', 'Every seat open now and every term ending within six months, with the application', 2);
       rows += bd ? row(bdLabel, bd, open === 1 ? 'This page posts openings' : '', true)
                  : row(bdLabel, site(web, school ? 'citizen advisory committee' : 'boards commissions apply'), searchNote, true);
-      if (mb) rows += row(school ? 'Who sits on the board' : 'Who sits on it', mb, (rec[14] && rec[14].length) ? 'How to reach each one' : (school ? 'Its trustees and how to reach them' : 'Its members and how to reach them'), true);
+      if (mb) rows += row(school ? 'Who sits on the board' : 'Who sits on it', mb, /wikipedia\.org/.test(mb) ? 'The members as its Wikipedia article lists them' : (rec[14] && rec[14].length) ? 'How to reach each one' : (school ? 'Its trustees and how to reach them' : 'Its members and how to reach them'), true);
       rows += row('Official website', web, esc(h));
     } else {
       var who = name + ' ' + (school ? '' : kind + ' ') + stName();

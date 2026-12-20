@@ -617,7 +617,7 @@ Each government’s website comes from its.gov registration, from Wikidata, or f
 
 Your state legislators come from Open States and your members of Congress from the congress-legislators project, both read every day. Until a new term starts, the page finds your districts on the lines the sitting members were elected on.
 
-The next meetings come from each government’s own calendar or agenda list, read again every night, and a meeting drops off the card once its day passes. Where nothing is posted yet, the card shows the days its board has met on all year. The open seats are the ones its board rosters list as vacant, and every seat a Granicus boards portal lists as open, with the terms ending soon. The names under Who sits on it come from its own members page, or from the register its state keeps, as Pennsylvania and Illinois do.
+The next meetings come from each government’s own calendar or agenda list, read again every night, and a meeting drops off the card once its day passes. Where nothing is posted yet, the card shows the days its board has met on all year. The open seats are the ones its board rosters list as vacant, and every seat a Granicus boards portal lists as open, with the terms ending soon. The names under Who sits on it come from its own members page or from the register its state keeps, as Pennsylvania and Illinois do. For some of the largest councils and boards they come from the members table of the body’s Wikipedia article, and the card links that article. Rhode Island’s meetings also come from the state’s Open Meetings portal, where every public body posts its notices.
 
 See something wrong or missing? Each card ends with a short form, and we check every correction against the government’s own pages.
 
