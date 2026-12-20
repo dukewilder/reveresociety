@@ -7,7 +7,7 @@ import datetime, html, re, sys, os, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import seat_legistar as L
 
-UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+UA = "RevereSocietyBot/1.0 (+https://reveresociety.org/take-a-seat; contact@reveresociety.org)"
 ITEM = re.compile(r"^(?P<name>.*?)(?:\s+on\s+(?P<d2>\d{4}-\d\d-\d\d)\s+(?P<t2>\d{1,2}:\d\d\s*[AP]M))?\s+-\s+(?P<d>[A-Z][a-z]{2} \d{1,2}, \d{4})$")
 GOVB = re.compile(r"city council|town council|village board|board of trustees|board of supervisors|county council|board of commissioners|"
                   r"county commission|commissioners court|common council|board of aldermen|select ?board|borough council|metro council|"

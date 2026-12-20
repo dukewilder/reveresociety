@@ -19,7 +19,7 @@ AUTO_SOURCES = {
     "CarInsurance.com": "https://www.carinsurance.com/Articles/minimum-liability-car-insurance-requirements-by-state.aspx",
 }
 WC_SOURCE = ("StartBusinessByState", "https://startbusinessbystate.com/workers-comp-requirements-by-state/")
-BROWSER = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+BROWSER = {"User-Agent": "RevereSocietyBot/1.0 (+https://reveresociety.org/insurance; contact@reveresociety.org)",
            "Accept": "text/html,application/xhtml+xml", "Accept-Language": "en-US,en;q=0.9"}
 ALIASES = {"Washington, D.C.": "District of Columbia", "Washington D.C.": "District of Columbia", "D.C.": "District of Columbia",
            "Washington DC": "District of Columbia", "Hawaiʻi": "Hawaii", "Hawai'i": "Hawaii"}

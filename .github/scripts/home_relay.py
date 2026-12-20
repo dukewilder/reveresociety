@@ -20,7 +20,7 @@ DATA = os.path.join(REPO, "data")
 sys.path.insert(0, HERE)
 import seat_legistar as L
 
-HEAD = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+HEAD = {"User-Agent": "RevereSocietyBot/1.0 (+https://reveresociety.org/take-a-seat; contact@reveresociety.org)",
         "Accept": "application/json"}
 STAFF = re.compile(r"attorney|clerk|manager|assistant|administrator|secretary|treasurer|director|staff|alternate|auditor|engineer", re.I)
 PACE = 0.6
@@ -118,12 +118,30 @@ def history(client):
              e.get("EventBodyName") or "", re.sub(r"\s+", " ", e.get("EventLocation") or "").strip()[:90]) for e in ev]
 
 
+GOVERNING = re.compile(r"^(?:[\w.' -]{0,40}\s)?(board of (?:supervisors|legislators|commissioners|county commissioners|aldermen|trustees|"
+                       r"selectmen|education)|county board|city council|common council|county council|county commission|"
+                       r"commissioners'? court|county legislature|legislature|metropolitan council|town council|village board|"
+                       r"city commission|board of mayor and aldermen|council)$", re.I)
+
+
 def members(client, body):
+    """The sitting members of the governing body: the rule's body when it is one, else the body whose name says it governs
+    (December 20, 2026: Milwaukee County's pattern had settled on its Commission on Aging)."""
     bodies = get(f"{client}/bodies", {"$select": "BodyId,BodyName,BodyActiveFlag"})
-    b = next((x for x in bodies if (x.get("BodyName") or "").strip().lower() == (body or "").lower()), None)
-    if not b:
-        return None
+    named = lambda x: (x.get("BodyName") or "").strip()
+    cands = [x for x in bodies if named(x).lower() == (body or "").lower() and GOVERNING.search(named(x))]
+    cands += sorted((x for x in bodies if GOVERNING.search(named(x)) and x not in cands and
+                     not re.search(r"committee|special|joint|workshop|session|retreat|hearing|budget", named(x), re.I)),
+                    key=lambda x: (x.get("BodyActiveFlag") != 1, x.get("BodyId") or 0))
     today = date.today().isoformat()
+    for b in cands[:3]:
+        out = _sitting(client, b, today)
+        if out:
+            return out
+    return None
+
+
+def _sitting(client, b, today):
     recs = get(f"{client}/officerecords", {"$filter": f"OfficeRecordBodyId eq {b['BodyId']} and OfficeRecordEndDate ge datetime'{today}' "
                                                       f"and OfficeRecordStartDate le datetime'{today}'"})
     out, seen = [], set()
@@ -178,9 +196,9 @@ def main():
                     mt0 = sorted(allm[:2] + gov[:1], key=lambda m: m[0]) if gov and gov[0] not in allm[:3] else allm[:6]
                 done[client] = (mt0, rule)
             mt, rule = done[client]
-            if people and rule and not r[9]:
+            if people and not r[9] and not (rule is None and r[14]):
                 try:
-                    pp = members(client, rule[0])
+                    pp = members(client, rule[0] if rule else "")
                 except urllib.error.HTTPError:
                     pp = None
                 if pp and pp != r[14]:

@@ -759,9 +759,35 @@ def run_people(data):
         r[14], r[12] = names, r[12] or url
         files[st]["b"][i] = r
         n += 1
+    # Chicago: the City Clerk's eLMS API names every sitting alderperson by ward
+    pp = []
+    for skip in (0, 100, 200):
+        _, body = _get(f"https://api.chicityclerkelms.chicago.gov/person?size=100&skip={skip}", "application/json")
+        try:
+            rows = json.loads(body).get("data", [])
+        except Exception:
+            rows = []
+        for x in rows:
+            w, nm = (x.get("ward") or "").strip(), re.sub(r"\s+", " ", x.get("displayName") or "").strip()
+            if not x.get("isActive") or not nm or not (w.isdigit() or w == "Mayor"):
+                continue
+            last, _, first = nm.partition(", ")
+            if re.fullmatch(r"(Jr|Sr|II|III)\.?, .*", first):
+                sfx, _, first = first.partition(", "); last = f"{last} {sfx}"
+            pp.append((0 if w == "Mayor" else int(w), [f"{first} {last}".strip(), "Mayor" if w == "Mayor" else f"Alderperson, Ward {int(w)}"]))
+        if len(rows) < 100:
+            break
+    if 30 <= len(pp) <= 60:
+        if "IL" not in files:
+            files["IL"] = json.load(open(os.path.join(data, "seat", "IL.json")))
+        r = (files["IL"]["b"]["p1714000"] + [""] * 15)[:15]
+        r[14] = [x for _, x in sorted(pp)]
+        r[12] = r[12] or "https://www.chicago.gov/city/en/about/wards.html"
+        files["IL"]["b"]["p1714000"] = r
+        n += 1
     for st, d in files.items():
         open(os.path.join(data, "seat", f"{st}.json"), "w").write(json.dumps(d, ensure_ascii=False, separators=(",", ":")) + "\n")
-    print(f"{n} councils given members from their Legistar People page")
+    print(f"{n} councils given members from their own registers (New York City's Legistar People page, Chicago's eLMS)")
 
 
 if __name__ == "__main__":

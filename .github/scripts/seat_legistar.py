@@ -125,6 +125,11 @@ EXC = re.compile(r"(committee|planning|zoning|study|work ?session|workshop|autho
                  r"community dev|economic|canvass|town hall|board of review|equalization|executive session|closed session)", re.I)
 
 
+STRONG = re.compile(r"board of (supervisors|legislators|commissioners|county commissioners|aldermen|education|trustees|selectmen)|"
+                    r"county board|city council|common council|county council|commissioners'? court|legislature|town council|"
+                    r"village board|school board|select ?board|fiscal court|quorum court|county commission", re.I)
+
+
 def infer(events, today=None, days=200):
     """The regular pattern of a government's main body from its past meetings, as the December 19 harvest worked it out
     in the browser: events [(YYYY-MM-DD, time, body, place)] from the last six months or so. Returns a rule for project()
@@ -136,7 +141,7 @@ def infer(events, today=None, days=200):
         b = (b or "").strip()
         if GOV.search(b) and not EXC.search(b) and start.isoformat() <= d <= today.isoformat():
             cnt[b] = cnt.get(b, 0) + 1
-    score = lambda n: cnt[n] + (15 if re.search("regular", n, re.I) else 0)
+    score = lambda n: cnt[n] + (15 if re.search("regular", n, re.I) else 0) + (25 if STRONG.search(n) else 0)
     names = sorted((n for n in cnt if cnt[n] >= 4), key=score, reverse=True)
     if not names:
         return infer(events, today, {200: 120, 120: 70}[days]) if days in (200, 120) else None

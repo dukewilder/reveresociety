@@ -17,7 +17,6 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import seat_crawl as C
 import seat_people as P
 
-BROWSER = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 MAXB = 900_000
 ORD = {"first": 1, "1st": 1, "second": 2, "2nd": 2, "third": 3, "3rd": 3, "fourth": 4, "4th": 4, "last": -1, "fifth": 5, "5th": 5}
 DAYS = {d: i for i, d in enumerate(["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"])}
@@ -55,7 +54,7 @@ SKIP_URL = re.compile(r"\.(pdf|docx?|xlsx?|jpe?g|png|gif|mp4|mp3|zip)(\?|$)|/new
 
 
 def get(url, browser=False):
-    h = {"User-Agent": BROWSER if browser else C.UA, "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    h = {"User-Agent": C.UA, "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
          "Accept-Encoding": "gzip, deflate", "Accept-Language": "en-US,en;q=0.9"}
     with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=15) as r:
         raw = r.read(MAXB)
@@ -69,21 +68,15 @@ def get(url, browser=False):
 
 
 def fetch(url):
-    """The page, as RevereSocietyBot first and as a browser when the site turns the bot away."""
-    for browser in (False, True):
-        try:
-            final, body = get(url, browser)
-        except urllib.error.HTTPError as e:
-            if e.code in (401, 403, 406, 429, 503) and not browser:
-                continue
-            return None, ""
-        except Exception:
-            return None, ""
-        low = body[:20000].lower()
-        if not browser and ("just a moment" in low or "attention required" in low or "access denied" in low or "captcha" in low):
-            continue
-        return final, body
-    return None, ""
+    """The page, as RevereSocietyBot. A site that turns the bot away is left alone (December 20, 2026)."""
+    try:
+        final, body = get(url, False)
+    except Exception:
+        return None, ""
+    low = body[:20000].lower()
+    if "just a moment" in low or "attention required" in low or "access denied" in low or "captcha" in low:
+        return None, ""
+    return final, body
 
 
 def text_of(body):

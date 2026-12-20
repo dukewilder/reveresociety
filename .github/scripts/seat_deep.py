@@ -351,7 +351,7 @@ def meetings_boardbook(url):
         return []
     page = f"https://meetings.boardbook.org/Public/Organization/{m.group(1)}"
     try:
-        body = urllib.request.urlopen(urllib.request.Request(page, headers={"User-Agent": "Mozilla/5.0"}), timeout=25).read().decode("utf-8", "replace")
+        body = urllib.request.urlopen(urllib.request.Request(page, headers={"User-Agent": "RevereSocietyBot/1.0 (+https://reveresociety.org/take-a-seat; contact@reveresociety.org)"}), timeout=25).read().decode("utf-8", "replace")
     except Exception:
         return []
     t, up, hist = datetime.date.today(), [], []

@@ -4,7 +4,7 @@ meetings(base) -> rows [date, time, name, link, flag?]; base is https://go.board
 import json, re, datetime, urllib.request
 import seat_legistar as L
 
-UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+UA = "RevereSocietyBot/1.0 (+https://reveresociety.org/take-a-seat; contact@reveresociety.org)"
 LINK = re.compile(r"https?://(?:go\.|www\.)?boarddocs\.com/([a-z]{2,3})/([\w-]+)/Board\.nsf", re.I)
 TIME = re.compile(r"\b(\d{1,2})(?::(\d\d))?\s*([ap])\.?\s*m\b\.?", re.I)
 DATE = re.compile(r"(?i)\b(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+\d{1,2}(st|nd|rd|th)?,?\s*(\d{4})?|"
