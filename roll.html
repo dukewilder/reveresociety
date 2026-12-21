@@ -34,7 +34,7 @@
 <link rel="alternate" type="application/rss+xml" title="The Midnight Ride" href="https://midnightride.reveresociety.org/feed">
 <link rel="preload" href="/fonts/LibreCaslonDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/LibreCaslonText-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=e075201e">
+<link rel="stylesheet" href="/css/site.css?v=0ad684f7">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://reveresociety.org/#org", "name": "The Revere Society", "alternateName": "Revere Society", "url": "https://reveresociety.org/", "logo": {"@type": "ImageObject", "url": "https://reveresociety.org/img/seal-square-1080.png", "width": 1080, "height": 1080}, "image": "https://reveresociety.org/img/og/og-default.png", "email": "contact@reveresociety.org", "slogan": "Eternal Vigilance", "publishingPrinciples": "https://reveresociety.org/newsletter#how-we-report", "description": "The Revere Society reads the record on whoever holds power and gives free people the tools to keep watch where they live.", "sameAs": ["https://x.com/reveresoc", "https://www.instagram.com/reveresoc", "https://www.facebook.com/reveresoc", "https://www.youtube.com/@reveresoc", "https://www.tiktok.com/@reveresoc", "https://www.linkedin.com/company/reveresoc", "https://substack.com/@reveresoc", "https://midnightride.reveresociety.org", "https://www.wikidata.org/wiki/Q142537178"], "foundingDate": "2026", "areaServed": {"@type": "Country", "name": "United States"}, "knowsAbout": ["The American founding", "Public records", "Open meetings", "National emergencies", "Federal rulemaking", "Occupational licensing", "Identity theft protection", "Local government"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://reveresociety.org/"}, {"@type": "ListItem", "position": 2, "name": "Answer the roll", "item": "https://reveresociety.org/roll"}]}]}</script>
 </head>
 <body>
@@ -64,12 +64,12 @@
 <input type="hidden" name="redirect" value="https://reveresociety.org/roll-answered">
 <input type="checkbox" name="botcheck" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="form-grid">
-<div><label class="label" for="roll-first">First name</label><input class="field" id="roll-first" name="first_name" autocomplete="given-name" required></div>
-<div><label class="label" for="roll-last">Last name</label><input class="field" id="roll-last" name="last_name" autocomplete="family-name" required></div>
-<div class="full"><label class="label" for="roll-email">Email</label><input class="field" id="roll-email" type="email" name="email" autocomplete="email" required></div>
+<div><label class="label" for="roll-first">First name<span class="req" aria-hidden="true">*</span></label><input class="field" id="roll-first" name="first_name" autocomplete="given-name" required></div>
+<div><label class="label" for="roll-last">Last name<span class="req" aria-hidden="true">*</span></label><input class="field" id="roll-last" name="last_name" autocomplete="family-name" required></div>
+<div class="full"><label class="label" for="roll-email">Email<span class="req" aria-hidden="true">*</span></label><input class="field" id="roll-email" type="email" name="email" autocomplete="email" required></div>
 <div class="full"><label class="label" for="roll-year">What did you keep watch on this year? <span class="opt">(optional)</span></label><textarea class="field" id="roll-year" name="this_year" rows="4"></textarea></div>
 <div class="full pledge"><p class="kicker">The pledge</p><p class="pledge-text">I hold the five principles of The Revere Society as my own. I will keep the watch I have chosen, read the record before I judge it, and raise the alarm when I see power taken that was never given.</p></div>
-<label class="check full"><input type="checkbox" id="roll-pledge" name="pledge" value="renewed" required><span>I renew the pledge.</span></label>
+<label class="check full"><input type="checkbox" id="roll-pledge" name="pledge" value="renewed" required><span>I renew the pledge.<span class="req" aria-hidden="true">*</span></span></label>
 <div class="full"><p class="need-one" data-roll-missing role="alert" hidden>That email is not on the roll. Use the address you joined with, or <a href="/join">join The Revere Society</a>.</p>
 <button class="btn" type="submit">Answer the roll</button></div>
 </div>

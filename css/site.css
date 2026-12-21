@@ -2176,3 +2176,5 @@ textarea.field.w-mid{min-height:120px}
 .ta-watch-grid h3 a{color:inherit}
 .ta-watch-in>.text-link{display:table;margin:48px auto 0}
 @media (max-width:860px){.ta-watch-in{text-align:left}.ta-watch-mark{margin-left:0;width:84px;height:84px}.ta-watch-lede{margin:0 0 36px}.ta-watch-in>.text-link{margin:36px 0 0}}
+
+.req{color:#E0574C;margin-left:3px;font-weight:400}
