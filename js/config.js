@@ -20,4 +20,4 @@ window.REVERE_SHOP = {
 
 // The action counter (counter/worker.js, a Cloudflare Worker). Empty turns counting off.
 // It receives an event name and a few fixed labels (a state code, a kind), never anything a reader typed.
-window.REVERE_COUNT_URL = "";
+window.REVERE_COUNT_URL = "https://revere-counter.reveresoc.workers.dev/";
