@@ -155,19 +155,11 @@
     var k = f.querySelector('input[name="access_key"]');
     if (k && key) { k.value = key; }
     f.addEventListener('submit', function (e) {
-      // The join form needs at least one thing the member will do.
-      var group = f.querySelector('[data-need-one]');
+      // The join form's choices go to the welcome page in sessionStorage, never in the address. A member may join
+      // with the pledge alone (Dylan, December 20, 2026); the welcome page then shows its general start.
+      var group = f.querySelector('[data-choices]');
       if (group) {
         var picked = [].map.call(group.querySelectorAll('input[data-choice]:checked'), function (c) { return c.getAttribute('data-choice'); });
-        var msg = group.querySelector('[data-need-one-msg]');
-        if (!picked.length) {
-          e.preventDefault();
-          if (msg) msg.hidden = false;
-          group.querySelector('input').focus();
-          return;
-        }
-        if (msg) msg.hidden = true;
-        // The choices go to the welcome page in sessionStorage, never in the address.
         try { sessionStorage.setItem('revere-choices', JSON.stringify(picked)); } catch (err) {}
       }
       var formName = ({ '/tip-received': 'tip', '/message-sent': 'contact' })[f.getAttribute('data-thanks')] || 'form';
