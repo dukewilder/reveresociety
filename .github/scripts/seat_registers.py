@@ -182,6 +182,7 @@ def la(data):
         for r in rows:
             r = {(k or "").strip(): (x or "").strip() for k, x in r.items() if isinstance(x, str)}
             of, de = re.sub(r"\s+", " ", r.get("OfficeTitle", "")).lower(), re.sub(r"\s+", " ", r.get("OfficeTitleDescription", ""))
+            of = re.sub(r"council ?(?:member|man|woman|person)s?\b", "council member", of)
             nick = re.search(r"'([^']+)'", r.get("FirstName", ""))
             name = f"{nick.group(1) if nick else r.get('FirstName', '')} {r.get('LastName', '')} {r.get('Suffix', '')}".strip()
             name = re.sub(r"\s+", " ", name)
