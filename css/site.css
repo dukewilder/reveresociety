@@ -186,8 +186,8 @@ select.field option{background:var(--midnight)}
 .station .kicker{margin:0}
 .station h3{font-size:var(--fs-item);line-height:1.15;margin:10px 0 14px}
 /* each name is the link to its principle's page, underlined in Lantern like every other link */
-.station h3 a{text-decoration:none}
-/* The whole row opens the principle. The button says so, and the title stays plain so the row shows one link. */
+.station h3 a{text-decoration:underline;text-decoration-color:var(--lantern);text-underline-offset:7px;text-decoration-thickness:1px}
+/* The whole row opens the principle, and the button says so. */
 .st-go{margin-top:calc((var(--m) - 40px) / 2)}
 .st-link::after{content:"";position:absolute;top:0;left:0;right:0;bottom:var(--gap)}
 .station:last-child .st-link::after{bottom:0}
@@ -197,7 +197,7 @@ select.field option{background:var(--midnight)}
 .to-key{--next:.36}.to-quill,.to-crown{--next:.22}.to-lantern{--next:.2}.to-anvil{--next:.25}
 .station:not(:last-child)::before{content:"";position:absolute;left:calc(var(--m) / 2);top:calc(var(--m) * var(--bot) + 10px);bottom:calc(10px - var(--m) * var(--next));width:1px;background:var(--line-hover)}
 .station:not(:last-child)::after{content:"";position:absolute;left:calc(var(--m) / 2 - 4px);bottom:calc(11px - var(--m) * var(--next));width:8px;height:8px;border-right:1px solid var(--line-hover);border-bottom:1px solid var(--line-hover);transform:rotate(45deg)}
-@media (hover:hover){.station:hover .st-go{background:var(--tint);border-color:var(--line-hover)}}
+@media (hover:hover){.station:hover h3 a{text-decoration-thickness:2px}.station:hover .st-go{background:var(--tint);border-color:var(--line-hover)}}
 .st-link:focus-visible{outline:0}
 .st-link:focus-visible::after{outline:2px solid var(--parchment);outline-offset:8px}
 @media (max-width:860px){.flow-sec{padding-bottom:56px}.flow-h{text-align:left;margin-bottom:32px}.station{--m:80px;--gap:30px;column-gap:18px}.station h3{margin:6px 0 11px}.st-line{font-size:16.5px;line-height:1.5}.station{grid-template-columns:var(--m) 1fr}.st-go.btn{grid-column:2;justify-self:start;margin-top:14px;height:38px;font-size:12px}}
