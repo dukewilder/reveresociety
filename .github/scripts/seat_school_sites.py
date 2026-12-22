@@ -135,6 +135,10 @@ def run(data, out, threads=32):
 
 def apply(data, path):
     files, n, seen = {}, 0, {}
+    try:
+        GONE = json.load(open(os.path.join(data, "seat", "gone.json")))["gone"]
+    except Exception:
+        GONE = {}
     rows = [json.loads(l) for l in open(path)]
     for o in rows:                                   # one site for one district: a site two districts claim goes to neither
         seen[o["site"]] = seen.get(o["site"], 0) + 1
@@ -146,6 +150,9 @@ def apply(data, path):
             files[st] = json.load(open(os.path.join(data, "seat", f"{st}.json")))
         r = files[st]["b"].get(i)
         if r is None or (len(r) > 2 and r[2]):
+            continue
+        host = lambda u: re.sub(r"^https?://(www\.)?", "", u.lower()).split("/")[0]
+        if host(o["site"]) == host((GONE.get(o["k"]) or [""])[0]):      # taken off as dead or hijacked
             continue
         r = (r + [""] * 3)
         r[2] = o["site"]

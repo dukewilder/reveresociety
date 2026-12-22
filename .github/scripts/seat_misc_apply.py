@@ -40,6 +40,10 @@ def same_name(st, i, r):
     return _names[st].get((r[0], re.sub(r"[^a-z0-9]", "", r[1].lower())), 0) > 1
 
 JUNK = re.compile(r"(?i)process server|attorney|law firm|insurance|realt|domain|hotel|news|wikipedia|for sale|apartments|church|school district")
+try:
+    GONE = json.load(open(os.path.join(data, "seat", "gone.json")))["gone"]      # sites taken off: dead, hijacked, or someone else's
+except Exception:
+    GONE = {}
 n_site = 0
 for f in opt("--sites"):
     for l in open(f):
@@ -59,6 +63,8 @@ for f in opt("--sites"):
             cn = re.sub(r"[^a-z]", "", re.sub(r"(?i)\b(county|parish)\b", "", (files[st]["b"].get("c" + i[1:6]) or ["", ""])[1]).lower())
             if not cn or (cn not in host.replace("-", "") and cn not in re.sub(r"[^a-z]", "", t.lower())):
                 continue
+        if host.removeprefix("www.") == re.sub(r"^https?://(www\.)?", "", (GONE.get(o["k"]) or [""])[0].lower()).split("/")[0]:
+            continue
         r[2] = o["site"]; put(st, i, r); n_site += 1
 
 VEND = {"civicweb": "civicweb", "primegov": "primegov", "civicclerk": "civicclerk"}

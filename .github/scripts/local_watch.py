@@ -12,7 +12,7 @@ FEMA's declarations were listed on Emergencies in Force until December 18, 2026.
 mostly fire grants never closed out, not emergencies in force, and no source lists the governors' own proclamations, so
 the state side of Emergencies came off. Town meetings were tried here on December 17, 2026 and dropped the same night: Legistar and PrimeGov reach only 72 cities
 and counties, and every tool has to work for a reader in any state and any town (Dylan, December 18, 2026)."""
-import json, os, re, sys, time, urllib.parse, urllib.request
+import json, os, re, socket, sys, time, urllib.parse, urllib.request
 from datetime import date, datetime, timedelta, timezone
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -287,6 +287,41 @@ def legistar():
     return f"{ok} Legistar calendars read, {bad} refused, {projected} filled from their regular pattern"
 
 
+REGISTERED = {"LA"}     # states whose names come from the state's register (seat_registers.py), not from each website
+
+
+def registers():
+    """Take a Seat (December 22, 2026): the registers a whole state keeps. Rhode Island's posted meetings every run, Utah's once a
+    day, and Louisiana's elected officials once a week (seat_registers.py)."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import seat_registers
+    return seat_registers.main(DATA)
+
+
+def gone(files, key, err, log):
+    """A website whose name no longer exists comes off the card after four reads over at least three weeks. The log keeps the address."""
+    if err != "URLError" and err != "gaierror":
+        log["n"].pop(key, None)
+        return
+    st, i = key.split(":", 1); r = pad(files[st]["b"][i])
+    host = (re.match(r"https?://([^/:]+)", r[2]) or ["", ""])[1]
+    try:
+        socket.getaddrinfo(host, 443)
+        log["n"].pop(key, None)
+        return
+    except Exception:
+        pass
+    first, n = log["n"].get(key, [date.today().isoformat(), 0])
+    log["n"][key] = [first, n + 1]
+    if n + 1 >= 4 and (date.today() - date.fromisoformat(first)).days >= 21 and not r[9]:
+        log["gone"][key] = [r[2], date.today().isoformat()]; log["n"].pop(key)
+        for k in (2, 3, 5, 6, 7, 11, 12):
+            if not isinstance(r[k], str) or host in r[k]:
+                r[k] = ""
+        r[4] = r[4] if r[3] else ""
+        files[st]["b"][i] = trim(r)
+
+
 def seats():
     """Take a Seat (December 18, 2026): re-reads the official websites whose check is oldest, as long as the budget
     allows, and updates each government's agendas page, boards page, openings flag, board portal, next meetings, open
@@ -299,6 +334,10 @@ def seats():
     files, limit = seat_files(), budget(8)
     queue = sorted((pad(r)[8], st, i) for st, d in files.items() for i, r in d["b"].items() if pad(r)[2])
     t0, done, changed = time.time(), 0, set()
+    try:
+        log = json.load(open(os.path.join(DATA, "seat", "gone.json")))
+    except Exception:
+        log = {"n": {}, "gone": {}}
 
     def one(item):
         if time.time() - t0 > limit:
@@ -329,14 +368,18 @@ def seats():
                 keep = [m for m in (r[10] or []) if (len(m) > 5 and m[5]) or m[0] >= date.today().isoformat()]
                 # a regular schedule, and meetings another reader found that are still ahead, stay until this read finds dates
                 r[10], r[11], r[13] = deep.get("mt") or keep or "", deep.get("sv", ""), deep.get("dk", "")
-                if deep.get("pp") or not r[14]:      # members found by another pass stay until this read finds its own
+                if st in REGISTERED and len(r[14] or []) > 1:
+                    r[12] = deep.get("mb", "") or r[12]                 # the state's own list of officials is on file
+                elif deep.get("pp") or not r[14]:      # members found by another pass stay until this read finds its own
                     r[12], r[14] = deep.get("mb", "") or r[12], deep.get("pp") or r[14]
             r[8] = c.get("ck", date.today().isoformat())
             files[st]["b"][i] = trim(r)
+            gone(files, f"{st}:{i}", c.get("e", ""), log)
             changed.add(st)
             done += 1
     for st in sorted(changed):
         save(f"seat/{st}.json", files[st])
+    save("seat/gone.json", log)
     return f"{done} sites checked in {round(time.time() - t0)} s"
 
 
@@ -362,8 +405,16 @@ def reps():
     return msg
 
 
+def tidy():
+    """Clean the names on every roster after the readers have run (seat_tidy.py)."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import seat_tidy
+    seat_tidy.main(DATA)
+    return "done"
+
+
 if __name__ == "__main__":
-    for name, fn in (("reps", reps), ("bills", bills), ("meetings", meetings), ("legistar", legistar), ("seats", seats)):
+    for name, fn in (("reps", reps), ("bills", bills), ("meetings", meetings), ("legistar", legistar), ("registers", registers), ("seats", seats), ("tidy", tidy)):
         try:
             print(name, fn())
         except Exception as e:

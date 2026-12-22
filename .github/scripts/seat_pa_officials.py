@@ -96,7 +96,9 @@ def main(data, text):
             rec[14] = mem
             nm += 1
         site = sites.get(key, "")
-        if not rec[2] and re.match(r"(https?://)?[\w-]+(\.[\w-]+)+(/\S*)?$", site) and not re.search(r"facebook|google|yahoo|gmail", site, re.I):
+        # the state's list often gives the engineer's, accountant's, or code inspector's address; the site has to carry the name (December 22, 2026)
+        own = re.sub(r"[^a-z]", "", rec[1].lower())[:6] in re.sub(r"[^a-z]", "", re.sub(r"^https?://", "", site.lower()).split("/")[0])
+        if own and not rec[2] and re.match(r"(https?://)?[\w-]+(\.[\w-]+)+(/\S*)?$", site) and not re.search(r"facebook|google|yahoo|gmail", site, re.I):
             rec[2] = site if site.startswith("http") else "https://" + site.lower()
             ns += 1
         while rec and rec[-1] in ("", None, []):
