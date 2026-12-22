@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-22T17:39+00:00",
- "count": 211,
+ "updated": "2026-12-22T23:25+00:00",
+ "count": 212,
  "rules": [
   {
    "t": "Action Levels for Cadmium in Processed Food Intended for Babies and Young Children; Draft Guidance for Industry; Availability",
@@ -8,12 +8,10 @@
    "c": "2026-12-22",
    "s": 0,
    "u": "https://www.federalregister.gov/documents/2026/10/23/2026-21670/action-levels-for-cadmium-in-processed-food-intended-for-babies-and-young-children-draft-guidance",
-   "k": "https://www.regulations.gov/commenton/FDA-2025-D-4023-0001",
+   "k": "",
    "x": "The Food and Drug Administration (FDA, the Agency, or we) is announcing the availability of a draft guidance for industry entitled \"Action Levels for Cadmium in Processed Food Intended for Babies and Young Children.\" The draft guidance, when finalized, will establish action levels for cadmium in certain processed…",
    "n": 1,
-   "p": "2026-10-23",
-   "d": "FDA-2025-D-4023",
-   "r": 1
+   "p": "2026-10-23"
   },
   {
    "t": "Supplemental Nutrition Assistance Program: Electronic Benefits Transfer Card Security Measures",
@@ -1401,12 +1399,12 @@
    "c": "2027-01-15",
    "s": 0,
    "u": "https://www.federalregister.gov/documents/2026/11/27/2026-24149/heightened-import-disclosures-for-supply-chain-visibility-extension-of-comment-period",
-   "k": "https://www.regulations.gov/commenton/USCBP-2026-1058-0113",
+   "k": "",
    "x": "This document announces that U.S. Customs and Border Protection (CBP) will extend the comment period for an additional 45 days for interested parties to submit comments on the advance notice of proposed rulemaking (ANPRM) regarding supply chain visibility. The ANPRM was published in the Federal Register on September…",
    "n": 0,
    "p": "2026-11-27",
    "d": "USCBP-2026-1058",
-   "r": 1
+   "r": 0
   },
   {
    "t": "Petition for Rulemaking of Joseph William Ramirez",
@@ -1665,6 +1663,19 @@
    "r": 1
   },
   {
+   "t": "Trump Accounts",
+   "a": "Internal Revenue Service",
+   "c": "2027-01-19",
+   "s": 0,
+   "u": "https://www.federalregister.gov/documents/2026/12/18/2026-25927/trump-accounts",
+   "k": "https://www.regulations.gov/commenton/IRS-2026-1321-0206",
+   "x": "This document reopens the period to submit comments for a notice of proposed rulemaking (CC-00226466-26), which was published in the Federal Register on Wednesday, September 30, 2026. The proposed regulations are regarding general requirements for Trump accounts, the establishment of an initial Trump account…",
+   "n": 8,
+   "p": "2026-12-18",
+   "d": "IRS-2026-1321",
+   "r": 1
+  },
+  {
    "t": "Veteran Readiness and Employment Program: Update to Reduced Work Tolerance and Basic Eligibility Period",
    "a": "Veterans Affairs Department",
    "c": "2027-01-19",
@@ -1772,12 +1783,10 @@
    "c": "2027-01-21",
    "s": 0,
    "u": "https://www.federalregister.gov/documents/2026/10/23/2026-21669/hazard-analysis-and-risk-based-preventive-controls-for-human-food-draft-guidance-for-industry",
-   "k": "https://www.regulations.gov/commenton/FDA-2016-D-2343-3655",
+   "k": "",
    "x": "The Food and Drug Administration (FDA, the Agency, or we) is announcing the availability of one additional draft chapter of a multichapter draft guidance for industry titled \"Hazard Analysis and Risk-Based Preventive Controls for Human Food.\" This multichapter draft guidance, when finalized, will explain FDA's current…",
    "n": 1,
-   "p": "2026-10-23",
-   "d": "FDA-2016-D-2343",
-   "r": 1
+   "p": "2026-10-23"
   },
   {
    "t": "Qualification and Certification of Locomotive Engineers; Guest Locomotive Engineer Programs",
@@ -2597,11 +2606,11 @@
    "c": "2027-02-22",
    "s": 0,
    "u": "https://www.federalregister.gov/documents/2026/12/22/2026-26076/revisions-to-the-safety-and-environmental-management-systems-regulations",
-   "k": "https://www.regulations.gov/commenton/BSEE_FRDOC_0001-0332",
+   "k": "https://www.regulations.gov/commenton/MMA-2026-0174-0001",
    "x": "The Department of the Interior (DOI), through the Marine Minerals Administration (MMA), is proposing to update the Safety and Environmental Management Systems (SEMS) regulations. This includes updating four documents previously incorporated by reference (IBR) and adding two new IBR documents, along with modifications…",
    "n": 0,
    "p": "2026-12-22",
-   "d": "BSEE_FRDOC_0001",
+   "d": "MMA-2026-0174",
    "r": 1
   },
   {
