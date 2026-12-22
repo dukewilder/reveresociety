@@ -287,12 +287,12 @@ def legistar():
     return f"{ok} Legistar calendars read, {bad} refused, {projected} filled from their regular pattern"
 
 
-REGISTERED = {"LA"}     # states whose names come from the state's register (seat_registers.py), not from each website
+REGISTERED = {"LA": "cps", "PA": "cpm"}     # whose names come from the state's register (seat_registers.py), not from each website, by kind
 
 
 def registers():
     """Take a Seat (December 22, 2026): the registers a whole state keeps. Rhode Island's posted meetings every run, Utah's once a
-    day, and Louisiana's elected officials once a week (seat_registers.py)."""
+    day, Louisiana's elected officials once a week, and Pennsylvania's every two weeks (seat_registers.py)."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import seat_registers
     return seat_registers.main(DATA)
@@ -379,7 +379,7 @@ def seats():
                 keep = [m for m in (r[10] or []) if (len(m) > 5 and m[5]) or m[0] >= date.today().isoformat()]
                 # a regular schedule, and meetings another reader found that are still ahead, stay until this read finds dates
                 r[10], r[11], r[13] = deep.get("mt") or keep or "", deep.get("sv", ""), deep.get("dk", "")
-                if st in REGISTERED and len(r[14] or []) > 1:
+                if i[0] in REGISTERED.get(st, "") and len(r[14] or []) > 1:
                     r[12] = deep.get("mb", "") or r[12]                 # the state's own list of officials is on file
                 elif deep.get("pp") or not r[14]:      # members found by another pass stay until this read finds its own
                     r[12], r[14] = deep.get("mb", "") or r[12], deep.get("pp") or r[14]
@@ -420,8 +420,9 @@ def tidy():
     """Clean the names on every roster after the readers have run (seat_tidy.py)."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import seat_tidy
+    import seat_whose
     seat_tidy.main(DATA)
-    return "done"
+    return seat_whose.main(DATA)                    # then take names off the governments they don't govern (seat_whose.py)
 
 
 if __name__ == "__main__":

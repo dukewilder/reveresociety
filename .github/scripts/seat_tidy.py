@@ -10,7 +10,10 @@ import glob, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIRST = {w.strip().lower() for w in open(os.path.join(HERE, "first_names.txt")) if w.strip()}
-ROLE = (r"(?:Mayor Pro[- ]?Tem(?:pore)?|Mayor Protempore|Vice[- ]Mayor|Deputy Mayor|Mayor|Council ?(?:wo)?(?:man|member|person)|Council Member|"
+_NOT = [w.strip().lower() for w in open(os.path.join(HERE, "not_names.txt"), encoding="utf-8") if w.strip() and w[0] != "#"]
+NOT_WORD, NOT_NAME = {w for w in _NOT if " " not in w}, {w for w in _NOT if " " in w}      # "Solid Waste", "Area Maps", "Visit Website"
+SUFFIX = re.compile(r"^(?:jr|sr|ii|iii|iv|v|esq|md|do|dds|dmd|dvm|phd|edd|rn|cpa|pe|mba|jd|od|dc|dpm|psyd|mpa)\b", re.I)
+ROLE = (r"(?:Mayor Pro[- ]?Tem(?:pore)?|Mayor Protempore|Vice[- ]Mayor|Deputy Mayor|Mayor|Council ?(?:wo)?(?:man|member|person)|Council Member|Councill?or|"
         r"Alder(?:wo)?(?:man|person)?|Commissioner|Vice[- ]Chair(?:man|woman|person)?|Chair(?:man|woman|person)?|Vice[- ]President|President|Trustee|"
         r"Supervisor|Director|Clerk|Treasurer|Secretary|Board Member|Judge|Roadmaster|Non[- ]Working)")
 LEAD = re.compile(rf"^(?:{ROLE}[,:]?\s+)+", re.I)
@@ -46,6 +49,29 @@ def tidy(i, pp, st=""):
             n = n[:m.start()]
             t = t if re.search(re.escape(m.group(1)), t, re.I) else (f"{t}, {m.group(1)}" if t else m.group(1))
         n = re.sub(r"^Meet\s+(?=\S+\s+\S+)", "", n)
+        n = re.sub(r"\s*(?:-\s*Elected|\bHeadshot)$|^Call\s+(?=\S+\s+\S+)", "", n)
+        if re.match(r"(?:Senator|Representative|State (?:Senator|Representative))\s", n):       # the state legislator's box on a town page
+            continue
+        if i[0] in "pm" and re.search(r"\bcounty (?:legislator|commissioner|executive|judge|supervisor|clerk|council)", t, re.I):      # the county's box on a town page
+            continue
+        m = re.search(r"\s*\((?:(?:[A-Z]|Dist(?:rict|\.)?)[- ]\s?(\d+))\)$", n)                       # "Tammy Hawkins (D-1)", "Bob Fisher (Dist. 6)"
+        if m:
+            n = n[:m.start()]
+            t = t if re.search(r"district", t, re.I) else f"{t}, District {m.group(1)}" if t else f"District {m.group(1)}"
+        n = re.sub(r"^/\s*|\s*/\s*(?:Vice|Member|Chair\w*|Secretary|Treasurer)?$|\s+(?:President|Secretary)/(?:Chairperson|Treasurer)$", "", n)
+        if "," in n:
+            a, b = [x.strip() for x in n.split(",", 1)]
+            if not SUFFIX.match(b.replace(".", "")):
+                if re.search(r"\s\w$", a):                                            # "James R, Martin"
+                    n = a + " " + b
+                elif " " in a:                                                        # "Sara Innamorato, County Executive"
+                    b = re.sub(r"\bCouncil (?=District|At[- ]Large)|\s*\([A-Z]\)$", "", b, flags=re.I)
+                    b = re.sub(r"\bVice-Pres\b|^V\.? ?P\.?$", "Vice President", b, flags=re.I).strip()
+                    if re.search(r"executive", b, re.I) or (re.search(r"president|chair|district|ward|at[- ]large", b, re.I) and not RANK.search(t)):
+                        t = b
+                    n = a
+                elif b.split()[0].lower() in FIRST or len(b.split()) == 1:                # "Shields, Hillary"
+                    n = b + " " + a
         if " " not in n:
             n = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", n)                                # "JimWertz"
         if n.isupper() and len(n) > 6:                                                # "THOMAS E DONAHOO"
@@ -63,6 +89,8 @@ def tidy(i, pp, st=""):
         w = words(n)
         # a name needs two words, and one of them has to be more than a title or a page's own word
         if len(w) < 2 or all(x in JUNK or x.isdigit() for x in w) or re.search(r"\b(?:at[- ]large|vacan\w*|related pages|management)\b", n, re.I) or w[0] == "meet":
+            continue
+        if " ".join(w) in NOT_NAME or n.lower() in NOT_NAME or n.lower() in NOT_WORD or any(x in NOT_WORD for x in w):
             continue
         if sum(x in JUNK for x in w) >= len(w) - 1 and LEAD.match(n + " "):      # "Mayor Ochoa", "Council Member Pullen"
             continue

@@ -7,9 +7,15 @@ Government Official Information). This reads that report as CSV and fills the me
 (mayor, president or chair, council members, supervisors, commissioners) by name and title, and the official website
 where a record has none. Home addresses, phones and emails in the report are never kept.
 
+The register wins over names read off a website: town sites list the county commissioners, the governor, and the president
+beside their own council, and New Hope's card once carried all three. It wins only while it is current. Every row says when
+the government last touched it, and Pennsylvania seats its local boards in January of even years, so a government that has
+filed nothing since the last such January shows no names from it (Montgomery County's still named people out of office since 2023).
+
 Run: python3 seat_pa_officials.py <data dir> [report.csv]    (fetches the report when no file is given)
+seat_registers.py runs it every two weeks.
 """
-import csv, html, http.cookiejar, io, json, os, re, sys, urllib.parse, urllib.request
+import csv, datetime, html, http.cookiejar, io, json, os, re, sys, urllib.parse, urllib.request
 
 UA = "RevereSocietyBot/1.0 (+https://reveresociety.org/take-a-seat; contact@reveresociety.org)"
 URL = "https://apps.dced.pa.gov/munstats-public/ReportInformation2.aspx?report=LocalOfficial_Excel"
@@ -35,18 +41,35 @@ def fetch():
     b2 = op.open(urllib.request.Request(URL, data=data), timeout=600).read().decode("utf-8", "replace")
     m = re.search(r'"ExportUrlBase":"([^"]+)"', b2)
     if not m:
-        raise SystemExit("no export link in the report page")
+        raise RuntimeError("no export link in the report page")
     exp = html.unescape(m.group(1).replace("\\u0026", "&"))
     return op.open(urllib.parse.urljoin(URL, exp + "CSV"), timeout=900).read().decode("utf-8-sig", "replace")
 
 
+def works(u, name):
+    """An address from the register goes on a card only when it opens today and the page names the place as a government."""
+    from seat_crawl import TAKEN
+    try:
+        t = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA}), timeout=20).read(400000).decode("utf-8", "replace")
+    except Exception:
+        return False
+    t = re.sub(r"<(script|style).*?</\1>|<[^>]+>", " ", t, flags=re.S | re.I)
+    return bool(not TAKEN.search(t[:3000]) and re.search(re.escape(name), t, re.I) and re.search(r"borough|township|council|supervisors|city of|commissioners", t, re.I))
+
+
 def norm(s):
-    s = s.lower().replace("&", "and")
+    s = re.sub(r"^mt\b", "mount", s.lower().replace("&", "and").replace("'", "")).replace(" mt ", " mount ")
     s = re.sub(r"\b(boro|borough|twp|township|city|town|county|of|the|charter)\b|[^a-z0-9 ]", " ", s)
     return re.sub(r"\s+", " ", s).strip()
 
 
-def title(code, t, cls):
+# the home rule counties that elect a council, and an executive or a hired manager, in place of three commissioners
+COUNCIL = {"42003", "42045", "42049", "42077", "42079", "42095"}
+
+
+def title(code, t, cls, council=False):
+    if council:
+        return {"01": "County Executive", "02": "County Council Chair"}.get(code, "County Council Member")
     if code == "01":
         return "Mayor" if cls != "Counties" else "County Executive"
     if code == "02":
@@ -55,7 +78,7 @@ def title(code, t, cls):
     return {"Council Member": "Council Member", "Supervisor": "Supervisor", "Commissioner": "Commissioner"}.get(t, t)
 
 
-def main(data, text):
+def main(data, text, check=works):
     rows = list(csv.DictReader(io.StringIO(text)))
     path = os.path.join(data, "seat", "PA.json")
     d = json.load(open(path))
@@ -69,14 +92,20 @@ def main(data, text):
         elif i[0] == "p":
             for c in d["p"].get(i, []):
                 idx[("Place", norm(r[1]), c[1:])] = i
-    people, sites, units = {}, {}, set()
+    today = datetime.date.today()
+    turn = lambda n: datetime.date(today.year - today.year % n - (n if today.year % n == 0 and today.month < 4 else 0), 1, 1)     # April gives everyone time to file
+    people, sites, units, last = {}, {}, set(), {}
+    squash = lambda x: x.replace(" ", "")
+    for k, v in list(idx.items()):
+        idx.setdefault((k[0], squash(k[1]), k[2]), v)
     for r in rows:
         code, cls = r["OFFICIAL_CODE"], r["MUNICIPALITY_CLASS"]
         c = cnty.get(norm(r["COUNTY_NAME"]))
         if not c:
             continue
         kind = "Counties" if cls == "Counties" else "Township" if "Township" in cls else "Place"
-        key = idx.get((kind, norm(r["MUNICIPALITY_NAME"]) if kind != "Counties" else norm(r["COUNTY_NAME"]), c))
+        n = norm(r["MUNICIPALITY_NAME"]) if kind != "Counties" else norm(r["COUNTY_NAME"])
+        key = idx.get((kind, n, c)) or idx.get((kind, squash(n), c))
         if not key:
             continue
         units.add(key)
@@ -87,27 +116,51 @@ def main(data, text):
         name = re.sub(r"\s+", " ", r["NAME"]).strip()
         if name.isupper() or name.islower():
             name = name.title()
-        people.setdefault(key, []).append((code, [name, title(code, r["TITLE"].strip(), cls)]))
-    nm = ns = 0
+        try:
+            when = datetime.datetime.strptime(r["LAST_UPDATED_DATE"].split()[0], "%m/%d/%Y").date()
+        except (KeyError, IndexError, ValueError):
+            when = datetime.date(2000, 1, 1)
+        last[key] = max(last.get(key, when), when)
+        council = key[1:] in COUNCIL
+        t = title(code, r["TITLE"].strip(), cls, council)
+        people.setdefault(key, []).append((code, [name, t]))
+    if len(people) < 2000:
+        raise RuntimeError(f"only {len(people)} governments with officials; nothing changed")
+    nm = ns = old = 0
+    p = os.path.join(data, "seat", "gone.json")
+    host = lambda u: re.sub(r"^www\.", "", re.sub(r"^https?://", "", u.lower()).split("/")[0])
+    gone = {k[3:]: host(v[0]) for k, v in json.load(open(p))["gone"].items() if k[:3] == "PA:"} if os.path.exists(p) else {}
+    fam = lambda x: re.sub(r"[^a-z]", "", re.sub(r"(,.*|\b(jr|sr|i+v?)\b\.?)", "", x.lower()))[-6:]
     for key, pp in people.items():
         rec = (d["b"][key] + [""] * 15)[:15]
-        mem = [p for _, p in sorted(pp, key=lambda x: x[0])][:12]
-        if mem and not rec[14]:              # a roster read from the government's own pages stands
-            rec[14] = mem
-            nm += 1
+        mem = [p for _, p in sorted(pp, key=lambda x: x[0])][:20]
+        seated = turn(4 if key[0] == "c" and key[1:] not in COUNCIL else 2)        # county commissioners all start together, in leap years
+        if last[key] >= seated and len(mem) > 1:
+            if rec[14] != mem:
+                rec[14] = mem
+                rec[12] = rec[12] if host(rec[12]) == host(rec[2]) else ""        # a members page left from another site
+                nm += 1
+        elif rec[14]:
+            theirs = {fam(m[0]) for m in mem}
+            ours = {"Mayor", "Council President", "Council Member", "Supervisor", "Commissioner", "Chair, Board of Commissioners", "Chair, Board of Supervisors", "President, Board of Commissioners"}
+            if all(p[1] in ours for p in rec[14]) and sum(fam(p[0]) in theirs for p in rec[14]) * 2 >= len(rec[14]):      # the old register's names; a roster read from the site stays
+                rec[14] = ""
+                old += 1
         site = sites.get(key, "")
         # the state's list often gives the engineer's, accountant's, or code inspector's address; the site has to carry the name (December 22, 2026)
         own = re.sub(r"[^a-z]", "", rec[1].lower())[:6] in re.sub(r"[^a-z]", "", re.sub(r"^https?://", "", site.lower()).split("/")[0])
-        if own and not rec[2] and re.match(r"(https?://)?[\w-]+(\.[\w-]+)+(/\S*)?$", site) and not re.search(r"facebook|google|yahoo|gmail", site, re.I):
-            rec[2] = site if site.startswith("http") else "https://" + site.lower()
-            ns += 1
+        if own and not rec[2] and re.match(r"(https?://)?[\w-]+(\.[\w-]+)+(/\S*)?$", site) and not re.search(r"facebook|google|yahoo|gmail", site, re.I) and host(site) != gone.get(key):
+            site = site if site.startswith("http") else "https://" + site.lower()
+            if check(site, rec[1]):
+                rec[2] = site
+                ns += 1
         while rec and rec[-1] in ("", None, []):
             rec.pop()
         d["b"][key] = rec
     open(path, "w").write(json.dumps(d, ensure_ascii=False, separators=(",", ":")) + "\n")
-    print(f"{len(units)} Pennsylvania governments matched, {nm} given members, {ns} given a website")
+    return f"{len(units)} governments matched, {nm} rosters changed, {old} out of date and taken off, {ns} given a website"
 
 
 if __name__ == "__main__":
     text = open(sys.argv[2], encoding="utf-8-sig").read() if len(sys.argv) > 2 else fetch()
-    main(sys.argv[1], text)
+    print(main(sys.argv[1], text))

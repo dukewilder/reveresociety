@@ -6,7 +6,11 @@
       aldermen and city councils, and school boards. Only the name, the office, and the district are used. The file's home addresses,
       phone numbers, and personal details are never kept.
 
-  python3 seat_registers.py <data dir> [ri] [ut] [la]      no names runs ri and ut every time, and la when its last read is a week old
+  pa  Pennsylvania's Department of Community and Economic Development keeps the officials every county, city, borough, and township files
+      with it (seat_pa_officials.py). Names and titles only.
+
+  python3 seat_registers.py <data dir> [ri] [ut] [la] [pa]      no names runs ri and ut every time, la when its last read is a week old,
+                                                                and pa when its last read is two weeks old
 """
 import csv, datetime, html, io, json, os, re, sys, time, urllib.parse, urllib.request
 
@@ -183,9 +187,9 @@ def la(data):
             r = {(k or "").strip(): (x or "").strip() for k, x in r.items() if isinstance(x, str)}
             of, de = re.sub(r"\s+", " ", r.get("OfficeTitle", "")).lower(), re.sub(r"\s+", " ", r.get("OfficeTitleDescription", ""))
             of = re.sub(r"council ?(?:member|man|woman|person)s?\b", "council member", of)
-            nick = re.search(r"'([^']+)'", r.get("FirstName", ""))
+            nick = re.search(r"'([A-Za-z. -]{3,})'", r.get("FirstName", ""))
             name = f"{nick.group(1) if nick else r.get('FirstName', '')} {r.get('LastName', '')} {r.get('Suffix', '')}".strip()
-            name = re.sub(r"\s+", " ", name)
+            name = re.sub(r"\s+", " ", re.sub(r"'[^']*\d[^']*'", "", name)).strip()
             if len(name.split()) < 2:
                 continue
             role = next((ROLE[k] for k in ROLE if of == k or of.startswith(k)), "")
@@ -218,11 +222,20 @@ def la(data):
     return f"{files} parishes, {sum(map(len, got.values()))} officials on {len(got)} governments"
 
 
+def pa(data):
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import seat_pa_officials
+    msg = seat_pa_officials.main(data, seat_pa_officials.fetch())
+    reg = os.path.join(data, "seat", "registers.json"); s = json.load(open(reg)) if os.path.exists(reg) else {}
+    s["pa"] = TODAY.isoformat(); json.dump(s, open(reg, "w"))
+    return msg
+
+
 def main(data, only=()):
-    reg = os.path.join(data, "seat", "registers.json"); last = (json.load(open(reg)) if os.path.exists(reg) else {}).get("la", "2000-01-01")
-    due = (TODAY - datetime.date.fromisoformat(last)).days >= 7
+    reg = os.path.join(data, "seat", "registers.json"); last = json.load(open(reg)) if os.path.exists(reg) else {}
+    due = lambda k, days: (TODAY - datetime.date.fromisoformat(last.get(k, "2000-01-01"))).days >= days
     out = []
-    for n, fn, go in (("ri", ri, True), ("ut", ut, True), ("la", la, due)):
+    for n, fn, go in (("ri", ri, True), ("ut", ut, True), ("la", la, due("la", 7)), ("pa", pa, due("pa", 14))):
         if (only and n not in only) or (not only and not go):
             continue
         try:
