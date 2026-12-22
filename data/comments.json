@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-22T03:29+00:00",
- "count": 194,
+ "updated": "2026-12-22T17:39+00:00",
+ "count": 211,
  "rules": [
   {
    "t": "Action Levels for Cadmium in Processed Food Intended for Babies and Young Children; Draft Guidance for Industry; Availability",
@@ -23,7 +23,7 @@
    "u": "https://www.federalregister.gov/documents/2026/10/23/2026-21658/supplemental-nutrition-assistance-program-electronic-benefits-transfer-card-security-measures",
    "k": "https://www.regulations.gov/commenton/FNA-2026-0496-0001",
    "x": "The Food and Nutrition Administration (FNA or the Agency), an agency of the U.S. Department of Agriculture (USDA or the Department), is issuing a rule proposing changes to Supplemental Nutrition Assistance Program (SNAP, the Program) regulations to modernize Electronic Benefit Transfer (EBT) technology and align EBT…",
-   "n": 100,
+   "n": 117,
    "p": "2026-10-23",
    "d": "FNA-2026-0496",
    "r": 1
@@ -134,7 +134,7 @@
    "u": "https://www.federalregister.gov/documents/2026/11/10/2026-22919/airworthiness-directives-airbus-canada-limited-partnership-type-certificate-previously-held-by-c",
    "k": "https://www.regulations.gov/commenton/FAA-2026-13807-0001",
    "x": "The FAA proposes to supersede Airworthiness Directive (AD) 2021-13-20, which applies to certain Airbus Canada Limited Partnership Model BD-500-1A10 and BD-500-1A11 airplanes. AD 2021-13-20 requires inspecting the waste box, waste access doubler, and waste service door for corrosion, and doing applicable on-condition…",
-   "n": 1,
+   "n": 2,
    "p": "2026-11-10",
    "d": "FAA-2026-13807",
    "r": 1
@@ -225,7 +225,7 @@
    "u": "https://www.federalregister.gov/documents/2026/11/13/2026-23134/airworthiness-directives-the-boeing-company-airplanes",
    "k": "https://www.regulations.gov/commenton/FAA-2026-13810-0001",
    "x": "The FAA proposes to adopt a new airworthiness directive (AD) for all The Boeing Company Model 747-400 and 747-400F series airplanes. This proposed AD was prompted by a report of an overheated alternating current motor pump (ACMP) that caused a fire in the main landing gear (MLG) wheel well. This proposed AD would…",
-   "n": 2,
+   "n": 4,
    "p": "2026-11-13",
    "d": "FAA-2026-13810",
    "r": 1
@@ -238,7 +238,7 @@
    "u": "https://www.federalregister.gov/documents/2026/11/13/2026-23198/airworthiness-directives-the-boeing-company-airplanes",
    "k": "https://www.regulations.gov/commenton/FAA-2026-13802-0001",
    "x": "The FAA proposes to adopt a new airworthiness directive (AD) for certain The Boeing Company Model 787-8 airplanes. This proposed AD was prompted by a report that certain wing skin outer mold line (OML) penetrating fasteners installed using threaded nuts without cap seals do not provide reliable protection against…",
-   "n": 1,
+   "n": 2,
    "p": "2026-11-13",
    "d": "FAA-2026-13802",
    "r": 1
@@ -288,7 +288,7 @@
    "u": "https://www.federalregister.gov/documents/2026/10/27/2026-21922/hazardous-materials-harmonization-with-international-standards",
    "k": "https://www.regulations.gov/commenton/PHMSA-2025-0048-0001",
    "x": "PHMSA proposes to update the Hazardous Materials Regulations to adopt certain international regulations and standards related to proper shipping names, hazard classes, packing groups, special provisions, packaging authorizations, air transport quantity limitations, and vessel stowage requirements. These proposed…",
-   "n": 22,
+   "n": 24,
    "p": "2026-10-27",
    "d": "PHMSA-2025-0048",
    "r": 1
@@ -301,7 +301,7 @@
    "u": "https://www.federalregister.gov/documents/2026/10/29/2026-22121/mandatory-guidelines-for-federal-workplace-drug-testing-programs-using-oral-fluid-ofmg",
    "k": "https://www.regulations.gov/commenton/SAMHSA-2026-0001-0001",
    "x": "The Department of Health and Human Services (\"HHS\" or \"Department\") is proposing to revise the Mandatory Guidelines for Federal Workplace Drug Testing Programs using Oral Fluid (OFMG) published on October 12, 2023.",
-   "n": 12,
+   "n": 13,
    "p": "2026-10-29",
    "d": "SAMHSA-2026-0001",
    "r": 1
@@ -314,7 +314,7 @@
    "u": "https://www.federalregister.gov/documents/2026/10/29/2026-22122/mandatory-guidelines-for-federal-workplace-drug-testing-programs-using-urine-urmg",
    "k": "https://www.regulations.gov/commenton/SAMHSA-2026-0002-0001",
    "x": "The Department of Health and Human Services (\"HHS\" or \"Department\") is proposing to revise the Mandatory Guidelines for Federal Workplace Drug Testing Programs using Urine (UrMG), published in the Federal Register on October 12, 2023).",
-   "n": 21,
+   "n": 22,
    "p": "2026-10-29",
    "d": "SAMHSA-2026-0002",
    "r": 1
@@ -353,7 +353,7 @@
    "u": "https://www.federalregister.gov/documents/2026/11/27/2026-24084/technical-updates-to-the-rcra-hazardous-waste-permitting-regulations-permitting-technical-updates",
    "k": "https://www.regulations.gov/commenton/EPA-HQ-OLEM-2024-0124-0001",
    "x": "The Environmental Protection Agency (EPA) is proposing technical updates to the regulations implementing the Resource Conservation and Recovery Act (RCRA) governing hazardous waste treatment, storage, and disposal facilities (TSDFs), as well as associated permitting requirements. The proposal also includes a few…",
-   "n": 19,
+   "n": 21,
    "p": "2026-11-27",
    "d": "EPA-HQ-OLEM-2024-0124",
    "r": 1
@@ -418,7 +418,7 @@
    "u": "https://www.federalregister.gov/documents/2026/11/30/2026-24239/further-reducing-bureaucracy-and-burden-in-part-1370",
    "k": "https://www.regulations.gov/commenton/ACF-2026-0793-0001",
    "x": "The Department of Health and Human Services, Administration for Children and Families proposes to further remove and replace the Family Violence Prevention and Services Program regulations to streamline, reduce duplication with statutory language, and establish a regulatory process for de-designating organizations…",
-   "n": 66,
+   "n": 81,
    "p": "2026-11-30",
    "d": "ACF-2026-0793",
    "r": 1
@@ -483,7 +483,7 @@
    "u": "https://www.federalregister.gov/documents/2026/12/01/2026-24348/coastal-zone-management-act-regulations-governing-the-review-of-state-coastal-zone-management",
    "k": "https://www.regulations.gov/commenton/NOAA-NOS-2026-1718-0001",
    "x": "NOAA proposes to amend its regulations governing its review of state coastal zone management programs and National Estuarine Research Reserves and its regulations governing the Federal consistency requirement of the Coastal Zone Management Act. Regarding review, the proposed amendments would remove certain regulatory…",
-   "n": 4176,
+   "n": 4518,
    "p": "2026-12-01",
    "d": "NOAA-NOS-2026-1718",
    "r": 1
@@ -678,7 +678,7 @@
    "u": "https://www.federalregister.gov/documents/2026/11/05/2026-22617/deepwater-port-application-processing-and-licensing",
    "k": "https://www.regulations.gov/commenton/MARAD-2026-0728-0001",
    "x": "This document proposes procedures for the processing of applications for the licensing of deepwater ports. The proposed rule reflects the transfer of deepwater port license application processing management under the Deepwater Port Act from the United States Coast Guard (USCG) to MARAD. Pursuant to the National…",
-   "n": 59,
+   "n": 60,
    "p": "2026-11-05",
    "d": "MARAD-2026-0728",
    "r": 1
@@ -754,7 +754,7 @@
    "u": "https://www.federalregister.gov/documents/2026/11/03/2026-22396/pipeline-safety-amendments-to-liquefied-natural-gas-facilities",
    "k": "https://www.regulations.gov/commenton/PHMSA-2019-0091-7632",
    "x": "PHMSA proposes updating its regulations for liquefied natural gas (LNG) facilities to incorporate by reference the most recent industry safety standards and to make other changes to account for more than two decades of improvements and technological advancements. This rulemaking also responds to congressional mandates…",
-   "n": 15,
+   "n": 17,
    "p": "2026-11-03",
    "d": "PHMSA-2019-0091",
    "r": 1
@@ -780,7 +780,7 @@
    "u": "https://www.federalregister.gov/documents/2026/12/04/2026-24643/proposed-rule-child-nutrition-programs-aligning-program-requirements-with-the-2025-2030-dietary",
    "k": "https://www.regulations.gov/commenton/FNA-2026-0859-0001",
    "x": "This rulemaking proposes changes to align Child Nutrition Program requirements with the goals of the Dietary Guidelines for Americans, 2025-2030. Several provisions emphasize providing more whole foods, promoting protein foods, limiting highly processed foods, and simplifying Program requirements in the National…",
-   "n": 20769,
+   "n": 22910,
    "p": "2026-12-04",
    "d": "FNA-2026-0859",
    "r": 1
@@ -793,7 +793,7 @@
    "u": "https://www.federalregister.gov/documents/2026/12/03/2026-24581/removing-gender-ideology-from-national-standards-to-prevent-detect-and-respond-to-prison-rape",
    "k": "https://www.regulations.gov/commenton/DOJ-OAG-2026-0232-0001",
    "x": "The Department of Justice (\"Department\") proposes to amend regulations setting forth national standards for adult prisons and jails, lockups, community confinement facilities, and juvenile facilities that were issued by the Department in 2012 pursuant to the Prison Rape Elimination Act of 2003. The proposed rule would…",
-   "n": 1457,
+   "n": 1831,
    "p": "2026-12-03",
    "d": "DOJ-OAG-2026-0232",
    "r": 1
@@ -843,7 +843,7 @@
    "u": "https://www.federalregister.gov/documents/2026/12/07/2026-24726/certain-existing-chemicals-request-to-submit-unpublished-health-and-safety-data-under-the-toxic",
    "k": "https://www.regulations.gov/commenton/EPA-HQ-OPPT-2023-0360-0088",
    "x": "The U.S. Environmental Protection Agency (EPA or Agency) is proposing amendments to the Toxic Substances Control Act (TSCA) Health and Safety Data Reporting rule. This rule requires manufacturers (including importers) of 16 specified chemical substances to submit lists and copies of certain unpublished health and…",
-   "n": 5,
+   "n": 6,
    "p": "2026-12-07",
    "d": "EPA-HQ-OPPT-2023-0360",
    "r": 1
@@ -856,7 +856,7 @@
    "u": "https://www.federalregister.gov/documents/2026/12/07/2026-24780/restricted-area-fort-mcnair",
    "k": "https://www.regulations.gov/commenton/COE-2026-0100-0001",
    "x": "The Corps is proposing to amend regulations to establish a permanent restricted area in the Washington Channel and Anacostia River, in the vicinity of Joint Base Myer Henderson Hall (JBM-HH) Fort McNair, Washington, DC. The restricted area is necessary to fulfill security needs at Fort McNair; to include an imminent…",
-   "n": 3,
+   "n": 4,
    "p": "2026-12-07",
    "d": "COE-2026-0100",
    "r": 1
@@ -958,7 +958,7 @@
    "u": "https://www.federalregister.gov/documents/2026/12/08/2026-24884/population-exposure-analysis-burden-reducing-clarification",
    "k": "https://www.regulations.gov/commenton/FAA-2026-9939-0001",
    "x": "FAA proposes to amend its commercial space launch and reentry licensing regulations to streamline the licensing process and reduce regulatory burden for license applicants. Specifically, FAA proposes to clarify that the population exposure analysis required for a vehicle license application only needs to account for…",
-   "n": 9,
+   "n": 10,
    "p": "2026-12-08",
    "d": "FAA-2026-9939",
    "r": 1
@@ -1021,7 +1021,7 @@
    "u": "https://www.federalregister.gov/documents/2026/12/09/2026-24946/process-for-establishing-commodity-inspection-service-rates-other-than-rice-and-grain-and-removal-of",
    "k": "https://www.regulations.gov/commenton/AMS_FRDOC_0001-2786",
    "x": "The Agricultural Marketing Service (AMS), Federal Grain Inspection Service (FGIS or Service) invites comments on a proposal to amend its pulse and other commodity inspection user fee regulations to adopt standardized AMS user-fee calculations beginning in FY 2028. This proposed rulemaking would also make specified…",
-   "n": 1,
+   "n": 2,
    "p": "2026-12-09",
    "d": "AMS_FRDOC_0001",
    "r": 1
@@ -1097,7 +1097,7 @@
    "u": "https://www.federalregister.gov/documents/2026/11/25/2026-23979/airworthiness-directives-the-boeing-company-airplanes",
    "k": "https://www.regulations.gov/commenton/FAA-2026-13824-0001",
    "x": "The FAA proposes to adopt a new airworthiness directive (AD) for certain The Boeing Company Model 757-200 and -300 series airplanes. This proposed AD was prompted by a report of missing and/or incorrectly installed lockwire on backshells found during engineering validation tests in the wing leading edge and engine…",
-   "n": 3,
+   "n": 4,
    "p": "2026-11-25",
    "d": "FAA-2026-13824",
    "r": 1
@@ -1134,7 +1134,7 @@
    "u": "https://www.federalregister.gov/documents/2026/12/11/2026-25211/ensuring-program-integrity-for-head-start-programs",
    "k": "https://www.regulations.gov/commenton/ACF-2026-0958-0001",
    "x": "This NPRM proposes to add citizenship and immigration status verification requirements for program recipients to the Head Start Program Performance Standards (Performance Standards), last revised in 2026. The proposed Performance Standards ensure that only U.S. citizens, U.S. nationals, and qualified aliens receive…",
-   "n": 328,
+   "n": 364,
    "p": "2026-12-11",
    "d": "ACF-2026-0958",
    "r": 1
@@ -1186,7 +1186,7 @@
    "u": "https://www.federalregister.gov/documents/2026/11/10/2026-22812/medicare-and-medicaid-programs-cutting-administrative-requirements-for-excellence-in-patient-care",
    "k": "https://www.regulations.gov/commenton/CMS-2026-3631-0001",
    "x": "This proposed rule would reform Medicare and Medicaid regulations deemed obsolete or excessively burdensome on healthcare providers and suppliers, with the objective of reducing costs, enhancing flexibility in delivering innovative care, and streamlining existing regulations. This reform seeks to enable healthcare…",
-   "n": 29827,
+   "n": 31433,
    "p": "2026-11-10",
    "d": "CMS-2026-3631",
    "r": 1
@@ -1212,7 +1212,7 @@
    "u": "https://www.federalregister.gov/documents/2026/11/12/2026-23048/respirable-crystalline-silica-and-respiratory-protection",
    "k": "https://www.regulations.gov/commenton/MSHA-2026-0200-0001",
    "x": "This proposed rule clarifies and modifies provisions of the respirable crystalline silica and respiratory protection standards that were established in MSHA's 2024 final rule titled \"Lowering Miners' Exposure to Respirable Crystalline Silica and Improving Respiratory Protection.\" The changes provide clarity and make…",
-   "n": 46,
+   "n": 48,
    "p": "2026-11-12",
    "d": "MSHA-2026-0200",
    "r": 1
@@ -1251,7 +1251,7 @@
    "u": "https://www.federalregister.gov/documents/2026/11/10/2026-22903/unemployment-insurance-program-national-minimum-weekly-work-search-requirements",
    "k": "https://www.regulations.gov/commenton/ETA-2026-0100-0001",
    "x": "The U.S. Department of Labor (Department), through the Employment and Training Administration (ETA), is proposing to amend 20 CFR part 604 both to reflect a 2012 update in Federal law in which Congress, by amending section 303(a) of the Social Security Act (SSA), established a Federal work search requirement; and to…",
-   "n": 70,
+   "n": 73,
    "p": "2026-11-10",
    "d": "ETA-2026-0100",
    "r": 1
@@ -1481,7 +1481,7 @@
    "u": "https://www.federalregister.gov/documents/2026/12/03/2026-24560/amendment-of-class-d-and-class-e-airspace-minneapolis-mn-and-st-paul-mn",
    "k": "https://www.regulations.gov/commenton/FAA-2026-15412-0001",
    "x": "This action proposes to amend the Class D and Class E airspace at multiple airports in Minneapolis, MN, and St, Paul, MN. The FAA is proposing this action due to an airspace review conducted due to the decommissioning of the Minneapolis very high frequency omnidirectional range (VOR) as part of the VOR Minimum…",
-   "n": 30,
+   "n": 32,
    "p": "2026-12-03",
    "d": "FAA-2026-15412",
    "r": 1
@@ -1518,7 +1518,7 @@
    "u": "https://www.federalregister.gov/documents/2026/11/19/2026-23614/customer-due-diligence-requirements-for-covered-financial-institutions",
    "k": "https://www.regulations.gov/commenton/FINCEN-2026-0298-0001",
    "x": "FinCEN is issuing this proposed rule to strengthen customer due diligence requirements under the Customer Due Diligence Rule consistent with the policy goals of, and as directed by, Executive Order 14406, Restoring Integrity to America's Financial System. Specifically, the proposal ensures financial institutions…",
-   "n": 38,
+   "n": 42,
    "p": "2026-11-19",
    "d": "FINCEN-2026-0298",
    "r": 1
@@ -1531,7 +1531,7 @@
    "u": "https://www.federalregister.gov/documents/2026/11/20/2026-23706/endangered-and-threatened-wildlife-and-plants-endangered-species-status-for-mazama-newt",
    "k": "https://www.regulations.gov/commenton/FWS-R8-ES-2026-2938-0001",
    "x": "We, the U.S. Fish and Wildlife Service (Service), propose to list the Mazama newt (Taricha granulosa mazamae), an amphibian species from the Crater Lake caldera in Crater Lake National Park in Klamath County, Oregon, as an endangered species under the Endangered Species Act of 1973, as amended (Act). This…",
-   "n": 2943,
+   "n": 2960,
    "p": "2026-11-20",
    "d": "FWS-R8-ES-2026-2938",
    "r": 1
@@ -1559,6 +1559,19 @@
    "x": "The Securities and Exchange Commission (\"Commission\") is proposing amendments to its executive and director compensation disclosure rules to make the requirements more principles-based and to reduce compliance burdens for registrants, while maintaining the disclosure of material information to investors. The proposed…",
    "n": 0,
    "p": "2026-11-19"
+  },
+  {
+   "t": "Federal Sector Labor Arbitration; Correction and Extension of Comment Period",
+   "a": "Federal Mediation and Conciliation Service",
+   "c": "2027-01-19",
+   "s": 0,
+   "u": "https://www.federalregister.gov/documents/2026/12/22/2026-25981/federal-sector-labor-arbitration-correction-and-extension-of-comment-period",
+   "k": "https://www.regulations.gov/commenton/FMCS_FRDOC_0001-0005",
+   "x": "On December 4, 2026, the Federal Mediation and Conciliation Service (FMCS) published in the Federal Register a proposed rule to establish a Roster of Federal Arbitrators for Federal sector labor disputes and to make related amendments to its arbitration services regulations. This document corrects errors in the…",
+   "n": 0,
+   "p": "2026-12-22",
+   "d": "FMCS_FRDOC_0001",
+   "r": 1
   },
   {
    "t": "Medicare Program; Contract Year 2028 Policy and Technical Changes to the Medicare Advantage Program, Medicare Prescription Drug Benefit Program, and Programs of All-Inclusive Care for the Elderly",
@@ -1594,7 +1607,7 @@
    "u": "https://www.federalregister.gov/documents/2026/11/17/2026-23370/modernizing-the-labor-market-test-and-improving-protections-for-us-workers-in-the-perm-immigrant",
    "k": "https://www.regulations.gov/commenton/ETA-2026-0133-0002",
    "x": "The Department of Labor (Department or DOL) proposes to amend its regulations regarding the certification of job opportunities offered by employers seeking to employ aliens on a permanent basis in the United States. This Notice of Proposed Rulemaking (NPRM or proposed rule) strengthens the standards by which the…",
-   "n": 1250,
+   "n": 1253,
    "p": "2026-11-17",
    "d": "ETA-2026-0133",
    "r": 1
@@ -1633,7 +1646,7 @@
    "u": "https://www.federalregister.gov/documents/2026/12/17/2026-25645/proposed-rescission-of-2022-charter-schools-program-priorities-requirements-definitions-assurances",
    "k": "https://www.regulations.gov/commenton/ED-2026-OESE-3303-0001",
    "x": "The Department of Education (Department) proposes to rescind the final priorities, requirements, definitions, assurances, and selection criteria that were established in the July 6, 2022 notice (87 FR 40406) for the Charter Schools Program State Entity, Developer, and Charter Management Organization grant programs…",
-   "n": 5,
+   "n": 7,
    "p": "2026-12-17",
    "d": "ED-2026-OESE-3303",
    "r": 1
@@ -1683,7 +1696,7 @@
    "u": "https://www.federalregister.gov/documents/2026/12/21/2026-25965/fisheries-of-the-northeastern-united-states-framework-adjustments-to-northeast-multispecies-monkfish",
    "k": "https://www.regulations.gov/commenton/NOAA-NMFS-2026-0694-0001",
    "x": "This action proposes implementing the New England Fishery Management Council's Framework Adjustment to revise Essential Fish Habitat designations for all life history stages of Atlantic herring, monkfish, Atlantic cod, smooth skate, thorny skate, barndoor skate, little skate, winter skate, clearnose skate, and rosette…",
-   "n": 0,
+   "n": 1,
    "p": "2026-12-21",
    "d": "NOAA-NMFS-2026-0694",
    "r": 1
@@ -1696,7 +1709,7 @@
    "u": "https://www.federalregister.gov/documents/2026/12/21/2026-25906/revisions-to-occupational-radiation-protection-requirements-to-support-reform-of-nuclear-reactor",
    "k": "https://www.regulations.gov/commenton/DOE_FRDOC_0001-5496",
    "x": "The Department of Energy (\"DOE\" or in context, \"the Department\") proposes to update its regulations for occupational radiation protection to enable risk-informed, mission-driven radiation protection. The revisions would ensure that DOE's occupational radiation protection program continues to protect workers and…",
-   "n": 0,
+   "n": 2,
    "p": "2026-12-21",
    "d": "DOE_FRDOC_0001",
    "r": 1
@@ -1715,6 +1728,45 @@
    "r": 1
   },
   {
+   "t": "Amendments to Safety Glazing Standards Incorporating a Longstanding Waiver for Rail Equipment Movers",
+   "a": "Federal Railroad Administration",
+   "c": "2027-01-21",
+   "s": 0,
+   "u": "https://www.federalregister.gov/documents/2026/12/22/2026-26026/amendments-to-safety-glazing-standards-incorporating-a-longstanding-waiver-for-rail-equipment-movers",
+   "k": "https://www.regulations.gov/commenton/FRA-2026-3340-0001",
+   "x": "FRA proposes to amend the Federal railroad safety glazing standards to exclude Rail Equipment Movers when used at only low speeds for short distances. Currently, these vehicles may be operated without certified railroad glazing under a waiver. Incorporating this exclusion would eliminate the administrative burden of…",
+   "n": 0,
+   "p": "2026-12-22",
+   "d": "FRA-2026-3340",
+   "r": 1
+  },
+  {
+   "t": "Amendments to Signal and Train Control Rules To Codify Longstanding Waivers",
+   "a": "Federal Railroad Administration",
+   "c": "2027-01-21",
+   "s": 0,
+   "u": "https://www.federalregister.gov/documents/2026/12/22/2026-26025/amendments-to-signal-and-train-control-rules-to-codify-longstanding-waivers",
+   "k": "https://www.regulations.gov/commenton/FRA-2026-3339-0001",
+   "x": "FRA proposes to amend its signal and train control rules. The proposed changes focus on the incorporation of longstanding waivers for audible indicators on cab signal systems and the scheduling of periodic tests. The amendments are consistent with the mandates of the Infrastructure Investment and Jobs Act (IIJA),…",
+   "n": 0,
+   "p": "2026-12-22",
+   "d": "FRA-2026-3339",
+   "r": 1
+  },
+  {
+   "t": "Amendments to the Statement of Agency Policy and Certain Railroad Safety Regulations To Codify Longstanding Waivers for Shared Use of Rail Fixed Guideway Systems That Feature Temporal Separation",
+   "a": "Federal Railroad Administration",
+   "c": "2027-01-21",
+   "s": 0,
+   "u": "https://www.federalregister.gov/documents/2026/12/22/2026-26022/amendments-to-the-statement-of-agency-policy-and-certain-railroad-safety-regulations-to-codify",
+   "k": "https://www.regulations.gov/commenton/FRA-2026-3336-0001",
+   "x": "FRA proposes to amend its Statement of Agency Policy Concerning Waivers Related to Shared Use of Trackage or Rights-of-Way by Light Rail and Conventional Operations (Policy) and to revise certain railroad safety regulations to codify regulatory relief granted to rail transit agencies that operate pursuant to…",
+   "n": 0,
+   "p": "2026-12-22",
+   "d": "FRA-2026-3336",
+   "r": 1
+  },
+  {
    "t": "Hazard Analysis and Risk-Based Preventive Controls for Human Food; Draft Guidance for Industry; Availability",
    "a": "Food and Drug Administration",
    "c": "2027-01-21",
@@ -1725,6 +1777,71 @@
    "n": 1,
    "p": "2026-10-23",
    "d": "FDA-2016-D-2343",
+   "r": 1
+  },
+  {
+   "t": "Qualification and Certification of Locomotive Engineers; Guest Locomotive Engineer Programs",
+   "a": "Federal Railroad Administration",
+   "c": "2027-01-21",
+   "s": 0,
+   "u": "https://www.federalregister.gov/documents/2026/12/22/2026-26023/qualification-and-certification-of-locomotive-engineers-guest-locomotive-engineer-programs",
+   "k": "https://www.regulations.gov/commenton/FRA-2026-3337-0001",
+   "x": "FRA proposes to amend its regulations for the qualification and certification of locomotive engineers as they relate to guest locomotive engineer programs conducted by tourist, scenic, historic, or excursion railroads and museums. This proposed regulation would incorporate the safety requirements in longstanding…",
+   "n": 0,
+   "p": "2026-12-22",
+   "d": "FRA-2026-3337",
+   "r": 1
+  },
+  {
+   "t": "Rail Seat Deterioration Inspection Requirements",
+   "a": "Federal Railroad Administration",
+   "c": "2027-01-21",
+   "s": 0,
+   "u": "https://www.federalregister.gov/documents/2026/12/22/2026-26021/rail-seat-deterioration-inspection-requirements",
+   "k": "https://www.regulations.gov/commenton/FRA-2026-3334-0001",
+   "x": "FRA proposes to amend its Track Safety Standards to provide railroads with greater flexibility in inspecting concrete crossties for rail seat deterioration (RSD). The proposed changes focus on the incorporation of a longstanding waiver for RSD inspection requirements. The amendments are consistent with the mandates of…",
+   "n": 0,
+   "p": "2026-12-22",
+   "d": "FRA-2026-3334",
+   "r": 1
+  },
+  {
+   "t": "Removing the Freight Car Wheel Discoloration Defect and the Accompanying “H” Stencil Requirement",
+   "a": "Federal Railroad Administration",
+   "c": "2027-01-21",
+   "s": 0,
+   "u": "https://www.federalregister.gov/documents/2026/12/22/2026-26027/removing-the-freight-car-wheel-discoloration-defect-and-the-accompanying-h-stencil-requirement",
+   "k": "https://www.regulations.gov/commenton/FRA-2026-3341-0001",
+   "x": "FRA proposes removing the outdated use of discoloration to identify defective freight car wheels. Although discoloration indicates thermal damage in older-style straight-plate (SP) wheels, these are no longer used on railroad freight cars. Consequently, FRA also proposes eliminating the 1-inch \"H\" stencil requirement,…",
+   "n": 0,
+   "p": "2026-12-22",
+   "d": "FRA-2026-3341",
+   "r": 1
+  },
+  {
+   "t": "Substantive Hours of Service Requirements for Train Employees Engaged in Commuter or Intercity Rail Passenger Transportation: Removal of Requirement To Perform a Work Schedule Analysis",
+   "a": "Federal Railroad Administration",
+   "c": "2027-01-21",
+   "s": 0,
+   "u": "https://www.federalregister.gov/documents/2026/12/22/2026-26024/substantive-hours-of-service-requirements-for-train-employees-engaged-in-commuter-or-intercity-rail",
+   "k": "https://www.regulations.gov/commenton/FRA-2026-3338-0001",
+   "x": "FRA proposes to amend its hours of service regulations to remove the requirement that railroads perform a work schedule analysis for train employees engaged in commuter or intercity rail passenger transportation. FRA has tentatively determined that this requirement is redundant for most railroads with train employees…",
+   "n": 0,
+   "p": "2026-12-22",
+   "d": "FRA-2026-3338",
+   "r": 1
+  },
+  {
+   "t": "Updating Docket Clerk Address and Other Miscellaneous Revisions",
+   "a": "Federal Railroad Administration",
+   "c": "2027-01-21",
+   "s": 0,
+   "u": "https://www.federalregister.gov/documents/2026/12/22/2026-26037/updating-docket-clerk-address-and-other-miscellaneous-revisions",
+   "k": "https://www.regulations.gov/commenton/FRA-2026-3335-0001",
+   "x": "FRA proposes to revise sections throughout its regulations to update the address of the DOT Docket Clerk, make non-substantive, conforming edits in sections to reference correctly \"Class I\" and \"Class IA\" brake tests and ensure regulatory uniformity, and make other miscellaneous revisions.",
+   "n": 0,
+   "p": "2026-12-22",
+   "d": "FRA-2026-3335",
    "r": 1
   },
   {
@@ -1813,7 +1930,7 @@
    "u": "https://www.federalregister.gov/documents/2026/11/24/2026-23936/loyalty-and-the-exclusive-purpose-rule-in-selecting-plan-investments-and-exercising-shareholder",
    "k": "https://www.regulations.gov/commenton/EBSA-2026-0463-0001",
    "x": "In this proposed rule, the Department of Labor (Department) clarifies the fiduciary duty of loyalty under the Employee Retirement Income Security Act of 1974 (ERISA). The proposed rule affirms that ERISA's duty of loyalty requires fiduciaries to act with the exclusive purpose of ensuring retirement security and…",
-   "n": 1501,
+   "n": 1540,
    "p": "2026-11-24",
    "d": "EBSA-2026-0463",
    "r": 1
@@ -1937,7 +2054,7 @@
    "u": "https://www.federalregister.gov/documents/2026/11/30/2026-24218/endangered-and-threatened-wildlife-and-plants-endangered-species-status-for-tharps-bluestar",
    "k": "https://www.regulations.gov/commenton/FWS-R2-ES-2023-0254-0001",
    "x": "We, the U.S. Fish and Wildlife Service (Service), propose to list the Tharp's bluestar (Amsonia tharpii), a plant species in New Mexico and Texas, as an endangered species under the Endangered Species Act of 1973, as amended (Act). This determination also serves as our 12-month finding on a petition to list Tharp's…",
-   "n": 6,
+   "n": 7,
    "p": "2026-11-30",
    "d": "FWS-R2-ES-2023-0254",
    "r": 1
@@ -1989,7 +2106,7 @@
    "u": "https://www.federalregister.gov/documents/2026/11/30/2026-24221/endangered-and-threatened-wildlife-and-plants-threatened-species-status-with-a-section-4d-rule-for",
    "k": "https://www.regulations.gov/commenton/FWS-R3-ES-2026-4390-0001",
    "x": "We, the U.S. Fish and Wildlife Service (Service), propose to list the Blanding's turtle (Emydoidea blandingii), a reptile species from 14 States in the midwestern and eastern regions of the United States and 3 Provinces in eastern Canada, as a threatened species under the Endangered Species Act of 1973, as amended…",
-   "n": 63,
+   "n": 65,
    "p": "2026-11-30",
    "d": "FWS-R3-ES-2026-4390",
    "r": 1
@@ -2018,6 +2135,19 @@
    "n": 3,
    "p": "2026-11-30",
    "d": "PBGC-2026-0199",
+   "r": 1
+  },
+  {
+   "t": "Safety Management Safety Data, Designating Certain Safety Management System (SMS) Related Reports, Data, and Information Protected From Public Disclosure When Voluntarily Submitted to FAA",
+   "a": "Federal Aviation Administration",
+   "c": "2027-01-29",
+   "s": 0,
+   "u": "https://www.federalregister.gov/documents/2026/12/22/2026-26084/safety-management-safety-data-designating-certain-safety-management-system-sms-related-reports-data",
+   "k": "https://www.regulations.gov/commenton/FAA-2026-2732-0001",
+   "x": "The FAA proposes to designate certain Safety Management System (SMS) reports, data, and information as protected from public disclosure when an aviation organization voluntarily provides the information to the agency. Specifically, the FAA proposes to expand information protections under the United States Code…",
+   "n": 0,
+   "p": "2026-12-22",
+   "d": "FAA-2026-2732",
    "r": 1
   },
   {
@@ -2119,7 +2249,7 @@
    "u": "https://www.federalregister.gov/documents/2026/12/02/2026-24434/annual-financial-and-actuarial-information-reporting",
    "k": "https://www.regulations.gov/commenton/PBGC-2026-0232-0001",
    "x": "The Pension Benefit Guaranty Corporation (PBGC) is proposing to amend its regulation on Annual Financial and Actuarial Information Reporting to add a new reporting waiver for companies that present a low risk to the pension insurance system because they have adequate capacity to meet their financial obligations. The…",
-   "n": 1,
+   "n": 2,
    "p": "2026-12-02",
    "d": "PBGC-2026-0232",
    "r": 1
@@ -2132,7 +2262,7 @@
    "u": "https://www.federalregister.gov/documents/2026/12/04/2026-24659/administrative-detention-of-tobacco-products",
    "k": "https://www.regulations.gov/commenton/FDA-2026-N-3565-0001",
    "x": "The Food and Drug Administration is proposing to establish requirements for the administrative detention of tobacco products believed to be adulterated or misbranded under the Federal Food, Drug, and Cosmetic Act. This action, if finalized, will allow FDA to detain such products if encountered during inspections of…",
-   "n": 16,
+   "n": 17,
    "p": "2026-12-04",
    "d": "FDA-2026-N-3565",
    "r": 1
@@ -2145,7 +2275,7 @@
    "u": "https://www.federalregister.gov/documents/2026/12/21/2026-25892/child-nutrition-programs-aligning-program-requirements-with-the-2025-2030-dietary-guidelines-for",
    "k": "https://www.regulations.gov/commenton/FNA-2026-0892-0001",
    "x": "The USDA Food and Nutrition Administration is extending the public comment period for the proposed rule, \"Child Nutrition Programs: Aligning Program Requirements With the 2025-2030 Dietary Guidelines for Americans,\" which was published in the Federal Register on December 4, 2026, at 91 FR 79788. This action extends…",
-   "n": 0,
+   "n": 1,
    "p": "2026-12-21",
    "d": "FNA-2026-0892",
    "r": 1
@@ -2185,6 +2315,19 @@
    "n": 0,
    "p": "2026-12-21",
    "d": "FAA-2026-15486",
+   "r": 1
+  },
+  {
+   "t": "Airworthiness Directives; Safran Electronics & Defense Beacons SAS Emergency Locator Transmitters",
+   "a": "Federal Aviation Administration",
+   "c": "2027-02-05",
+   "s": 0,
+   "u": "https://www.federalregister.gov/documents/2026/12/22/2026-26029/airworthiness-directives-safran-electronics-and-defense-beacons-sas-emergency-locator-transmitters",
+   "k": "https://www.regulations.gov/commenton/FAA-2026-15319-0001",
+   "x": "The FAA proposes to adopt a new airworthiness directive (AD) for certain Safran Electronics & Defense Beacons SAS Model Kannad 406 AF-Compact emergency locator transmitters (ELTs). This proposed AD was prompted by reports of the ELT transmitting random bursts in maintenance code during valid distress transmissions,…",
+   "n": 0,
+   "p": "2026-12-22",
+   "d": "FAA-2026-15319",
    "r": 1
   },
   {
@@ -2297,7 +2440,7 @@
    "u": "https://www.federalregister.gov/documents/2026/12/10/2026-25048/transparency-in-property-broker-transactions",
    "k": "https://www.regulations.gov/commenton/FMCSA-2023-0257-7032",
    "x": "FMCSA supplements its November 20, 2024, notice of proposed rulemaking (NPRM), which proposed to amend the Agency's property broker rules in response to petitions for rulemaking from the Owner-Operator Independent Drivers Association (OOIDA) and the Small Business in Transportation Coalition (SBTC). In this SNPRM,…",
-   "n": 125,
+   "n": 135,
    "p": "2026-12-10",
    "d": "FMCSA-2023-0257",
    "r": 1
@@ -2321,7 +2464,7 @@
    "u": "https://www.federalregister.gov/documents/2026/12/15/2026-25482/amending-the-premium-processing-timeframe",
    "k": "https://www.regulations.gov/commenton/USCIS-2026-0562-0001",
    "x": "The Department of Homeland Security proposes to amend its premium processing regulations to increase the integrity of USCIS' premium processing program. This rule proposes to require certain conditions be met before starting the premium processing timeframe; expand the scenarios under which the timeframe will stop and…",
-   "n": 51,
+   "n": 52,
    "p": "2026-12-15",
    "d": "USCIS-2026-0562",
    "r": 1
@@ -2334,7 +2477,7 @@
    "u": "https://www.federalregister.gov/documents/2026/12/15/2026-25439/amendments-to-the-final-rule-regarding-the-list-of-bulk-drug-substances-that-can-be-used-to-compound",
    "k": "https://www.regulations.gov/commenton/FDA-2018-N-4845-1375",
    "x": "The Food and Drug Administration (FDA, the Agency, or we) is proposing to amend the list of bulk drug substances that can be used in compounding under section 503A of the Federal Food, Drug, and Cosmetic Act (FD&C Act) (the 503A Bulks List). Based on the results of FDA's scientific evaluations of information available…",
-   "n": 54,
+   "n": 55,
    "p": "2026-12-15",
    "d": "FDA-2018-N-4845",
    "r": 1
@@ -2406,7 +2549,7 @@
    "u": "https://www.federalregister.gov/documents/2026/12/21/2026-26064/removal-of-needs-based-refugee-act-assistance-from-the-list-of-public-income-maintenance-payments-in",
    "k": "https://www.regulations.gov/commenton/SSA-2026-1123-0001",
    "x": "We propose to revise our Supplemental Security Income (SSI) regulations to remove needs-based payments under the Refugee Act of 1980 (Refugee Act) from the list of public income-maintenance (PIM) payments under our definition of a Public Assistance (PA) household. We are proposing this change to our regulations due…",
-   "n": 0,
+   "n": 1,
    "p": "2026-12-21",
    "d": "SSA-2026-1123",
    "r": 1
@@ -2421,6 +2564,82 @@
    "x": "In this document, the Federal Communications Commission (Commission) proposes to modernize rules for direct-to-device (D2D) over licensed spectrum. The proposals would update the Supplemental Coverage from Space (SCS) framework and harmonize SCS and Mobile Satellite Spectrum (MSS) rules. This Notice of Proposed…",
    "n": 0,
    "p": "2026-12-21"
+  },
+  {
+   "t": "Association Health Plans Under ERISA",
+   "a": "Employee Benefits Security Administration",
+   "c": "2027-02-22",
+   "s": 0,
+   "u": "https://www.federalregister.gov/documents/2026/12/22/2026-26032/association-health-plans-under-erisa",
+   "k": "https://www.regulations.gov/commenton/EBSA-2026-0529-0001",
+   "x": "This document contains a proposed regulation under Title I of the Employee Retirement Income Security Act (ERISA) that would clarify the criteria under ERISA section 3(5) for determining when employers who have joined together constitute a \"group or association of employers\" that is treated as the sole \"employer\"…",
+   "n": 0,
+   "p": "2026-12-22",
+   "d": "EBSA-2026-0529",
+   "r": 1
+  },
+  {
+   "t": "Reducing Bureaucracy and Burden in the Child Care and Development Fund (CCDF)",
+   "a": "Health and Human Services Department",
+   "c": "2027-02-22",
+   "s": 0,
+   "u": "https://www.federalregister.gov/documents/2026/12/22/2026-26074/reducing-bureaucracy-and-burden-in-the-child-care-and-development-fund-ccdf",
+   "k": "https://www.regulations.gov/commenton/HHS_FRDOC_0001-1060",
+   "x": "This NPRM proposes to remove and replace the Child Care and Development Fund (CCDF) Regulations, last revised in May 2026. If finalized, the revised CCDF Regulations would significantly reduce Federal bureaucratic burden on States, Territories, and Tribes; reduce unnecessary duplication of CCDF regulations with…",
+   "n": 0,
+   "p": "2026-12-22",
+   "d": "HHS_FRDOC_0001",
+   "r": 1
+  },
+  {
+   "t": "Revisions to the Safety and Environmental Management Systems Regulations",
+   "a": "Safety and Environmental Enforcement Bureau",
+   "c": "2027-02-22",
+   "s": 0,
+   "u": "https://www.federalregister.gov/documents/2026/12/22/2026-26076/revisions-to-the-safety-and-environmental-management-systems-regulations",
+   "k": "https://www.regulations.gov/commenton/BSEE_FRDOC_0001-0332",
+   "x": "The Department of the Interior (DOI), through the Marine Minerals Administration (MMA), is proposing to update the Safety and Environmental Management Systems (SEMS) regulations. This includes updating four documents previously incorporated by reference (IBR) and adding two new IBR documents, along with modifications…",
+   "n": 0,
+   "p": "2026-12-22",
+   "d": "BSEE_FRDOC_0001",
+   "r": 1
+  },
+  {
+   "t": "Solicitation of Proposals for New and Modified Safe Harbors and Special Fraud Alerts",
+   "a": "Health and Human Services Department",
+   "c": "2027-02-22",
+   "s": 0,
+   "u": "https://www.federalregister.gov/documents/2026/12/22/2026-26079/solicitation-of-proposals-for-new-and-modified-safe-harbors-and-special-fraud-alerts",
+   "k": "https://www.regulations.gov/commenton/HHSIG_FRDOC_0001-0467",
+   "x": "In accordance with section 205 of the Health Insurance Portability and Accountability Act of 1996 (HIPAA), this annual notification solicits proposals and recommendations for developing new, or modifying existing, safe harbor provisions under section 1128B(b) of the Social Security Act (the Act), the Federal…",
+   "n": 0,
+   "p": "2026-12-22",
+   "d": "HHSIG_FRDOC_0001",
+   "r": 1
+  },
+  {
+   "t": "Strengthening Integrity and Reducing Retailer Fraud in the Supplemental Nutrition Assistance Program (SNAP)",
+   "a": "Food and Nutrition Administration",
+   "c": "2027-02-22",
+   "s": 1,
+   "u": "https://www.federalregister.gov/documents/2026/12/22/2026-26010/strengthening-integrity-and-reducing-retailer-fraud-in-the-supplemental-nutrition-assistance-program",
+   "k": "https://www.regulations.gov/commenton/FNA-2026-0727-0001",
+   "x": "This rule proposes to improve SNAP integrity by updating regulations for SNAP retailer eligibility, participation, and compliance through new eligibility criteria for nonfood stores and greater retailer eligibility verification measures at application as well as increased disqualification periods and civil money…",
+   "n": 0,
+   "p": "2026-12-22",
+   "d": "FNA-2026-0727",
+   "r": 1
+  },
+  {
+   "t": "Updates to Regulatory Thresholds",
+   "a": "Federal Reserve System",
+   "c": "2027-02-22",
+   "s": 0,
+   "u": "https://www.federalregister.gov/documents/2026/12/22/2026-25986/updates-to-regulatory-thresholds",
+   "k": "",
+   "x": "The Board of Governors of the Federal Reserve System (Board) is seeking comment on a proposed rule that would update certain non- statutory, fixed-dollar thresholds in its regulations for depository institutions and depository institution holding companies to account for past inflation and real economic growth, and…",
+   "n": 0,
+   "p": "2026-12-22"
   },
   {
    "t": "Firearms License Processes When Changing Control",
@@ -2443,7 +2662,7 @@
    "u": "https://www.federalregister.gov/documents/2026/11/02/2026-22273/infant-formula-nutrient-requirements",
    "k": "https://www.regulations.gov/commenton/FDA-2026-N-10832-0001",
    "x": "The Food and Drug Administration (FDA or we) proposes to amend the regulations on nutrient specifications and labeling for infant formula as part of its phased, comprehensive review of infant formula nutrients. This action, if finalized, would amend the minimum and/or maximum levels of four required nutrients, change…",
-   "n": 36,
+   "n": 37,
    "p": "2026-11-02",
    "d": "FDA-2026-N-10832",
    "r": 1
@@ -2456,7 +2675,7 @@
    "u": "https://www.federalregister.gov/documents/2026/12/16/2026-25562/request-for-information-related-to-recordkeeping-for-tax-return-and-operational-report-requirements",
    "k": "https://www.regulations.gov/commenton/TTB-2026-0007-0001",
    "x": "The Alcohol and Tobacco Tax and Trade Bureau (TTB) is issuing this Request for Information (RFI) to solicit input on opportunities to reduce operational and tax-related recordkeeping burdens on alcohol industry members, while still obtaining information necessary to comply with Federal law and ensure appropriate tax…",
-   "n": 2,
+   "n": 3,
    "p": "2026-12-16",
    "d": "TTB-2026-0007",
    "r": 1
@@ -2469,7 +2688,7 @@
    "u": "https://www.federalregister.gov/documents/2026/12/21/2026-25972/responsibilities-of-sponsors-and-investigators-for-clinical-investigations-of-drugs-and-biological",
    "k": "https://www.regulations.gov/commenton/FDA-2026-N-14105-0001",
    "x": "The Food and Drug Administration (FDA, Agency, or we) is proposing to amend the regulations governing the conduct of clinical investigations of drugs and biological products. If finalized, the proposed rule will revise the responsibilities of sponsors and clinical investigators to reflect the modern clinical research…",
-   "n": 0,
+   "n": 6,
    "p": "2026-12-21",
    "d": "FDA-2026-N-14105",
    "r": 1

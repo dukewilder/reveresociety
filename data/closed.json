@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T03:30+00:00",
+ "updated": "2026-12-22T17:39+00:00",
  "days": 365,
  "rules": [
   {
@@ -16,7 +16,7 @@
    "a": "Environmental Protection Agency",
    "c": "2026-12-16",
    "u": "https://www.federalregister.gov/documents/2026/10/29/2026-22082/additional-reconsideration-standards-of-performance-for-new-reconstructed-and-modified-sources-and",
-   "n": 90737,
+   "n": 108262,
    "d": "EPA-HQ-OAR-2025-0163",
    "r": 0
   },
@@ -66,7 +66,7 @@
    "a": "Food and Drug Administration",
    "c": "2026-12-09",
    "u": "https://www.federalregister.gov/documents/2026/08/11/2026-16296/substances-generally-recognized-as-safe",
-   "n": 10696,
+   "n": 10707,
    "d": "FDA-2025-N-3262",
    "r": 1
   },
