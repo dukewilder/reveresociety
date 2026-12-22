@@ -391,7 +391,7 @@ main:has(> .solo:last-child)+footer{border-top:1px solid var(--rule-soft)}
 .ritem .actions{margin-top:24px}
 
 /* join */
-.join{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:start;padding-bottom:var(--sec)}
+.join{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:64px;align-items:start;padding-bottom:var(--sec)}
 .roll{list-style:none;margin-top:18px}
 .roll li{display:grid;grid-template-columns:56px 1fr;gap:20px;align-items:center;padding:12px 0}
 .roll img{width:56px;height:56px}
@@ -677,7 +677,7 @@ footer{padding:64px 0 32px;margin-top:auto}
 .foot-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
 .foot-h{font-size:14px;letter-spacing:.28em;text-transform:uppercase;color:var(--silver);margin-bottom:16px}
 .foot-cols ul{list-style:none}
-.foot-cols li{margin-bottom:10px;line-height:1.35}
+.foot-cols li{margin-bottom:8px;line-height:1.5}
 .foot-cols a{font-size:16px;color:var(--text-soft);text-decoration:none}
 .foot-cols a:hover{color:var(--parchment);text-decoration:underline;text-decoration-color:var(--lantern);text-underline-offset:4px}
 /* the platforms' marks, in the color of the text around them */
@@ -687,7 +687,7 @@ footer{padding:64px 0 32px;margin-top:auto}
 .motto{text-align:center;margin-top:56px}
 .motto img{display:block;height:13px;width:auto;margin:0 auto}
 .legal{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 28px;font-size:14.5px;color:var(--silver);letter-spacing:.05em;margin-top:20px}
-.legal a{color:var(--silver);text-decoration:none}
+.legal a{color:var(--silver);text-decoration:none;line-height:24px}
 .legal a:hover{color:var(--parchment);text-decoration:underline;text-decoration-color:var(--lantern);text-underline-offset:3px}
 
 /* ---------------------------------------------------------------- design pass, December 2026 */
@@ -1014,7 +1014,7 @@ footer{padding:64px 0 32px;margin-top:auto}
   .t-name{font-size:21px;margin-top:2px}
   .t-line{margin:4px 0 0}
   .t-k{margin-top:10px;padding-top:0;border-top:0}
-  .join{grid-template-columns:1fr;gap:48px}
+  .join{grid-template-columns:minmax(0,1fr);gap:48px}
   .join .form-card{order:-1}
   .form-card .inner{padding:30px 20px 26px}
   .first-letter .inner{padding:30px 20px 26px}
@@ -2183,3 +2183,5 @@ textarea.field.w-mid{min-height:120px}
 @media (max-width:860px){.ta-watch-in{text-align:left}.ta-watch-mark{margin-left:0;width:84px;height:84px}.ta-watch-lede{margin:0 0 36px}.ta-watch-in>.text-link{margin:36px 0 0}}
 
 .req{color:#E0574C;margin-left:3px;font-weight:400}
+/* a long button wraps on the narrowest phones instead of pushing the page sideways */
+@media (max-width:380px){.btn{letter-spacing:.16em;text-indent:.16em;padding:0 18px}}

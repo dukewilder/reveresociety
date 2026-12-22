@@ -272,19 +272,27 @@
     say('Looking up the governments over your address…');
     var dataP = getJSON('/data/seat/' + st + '.json');
     var place = cityV + ', ' + st + (zipV ? ' ' + zipV : '');
-    var exact = false, near = '', pt = null;
+    var exact = false, near = '', pt = null, zctr = null, added = '';
     var repsP = getJSON('/data/reps/' + st + '.json').catch(function () { return null; });
     var geoP;
     if (addr) {
-      geoP = census('onelineaddress', { address: addr + ', ' + place }).then(function (d) {
-        var m = d && d.result && d.result.addressMatches;
-        if (m && m.length) { exact = true; pt = m[0].coordinates; return m[0].geographies; }
-        throw new Error('no match');
+      var ask = function (line) {
+        return census('onelineaddress', { address: line }).then(function (d) {
+          var m = d && d.result && d.result.addressMatches;
+          if (m && m.length) { exact = true; pt = m[0].coordinates; return m[0].geographies; }
+          throw new Error('no match');
+        });
+      };
+      // a suite or apartment number can trip the lookup
+      var plain = clean(addr.replace(/[,\s]*(#|\b(suite|ste|unit|apt|apartment|floor|fl|rm|room)\b).*$/i, ''));
+      geoP = ask(addr + ', ' + place).catch(function (e) {
+        if (down || !plain || plain === addr) throw e;
+        return ask(plain + ', ' + place);
       });
     } else geoP = Promise.reject(new Error('no street'));
     geoP = geoP.catch(function () {      // the ZIP's center, else the town's center
       var pt = zipV ? getJSON('/data/seat/zip/' + zipV.slice(0, 3) + '.json').then(function (z) {
-        if (z[zipV]) { near = 'ZIP ' + zipV; return z[zipV]; } throw new Error('zip');
+        if (z[zipV]) { near = 'ZIP ' + zipV; zctr = z[zipV]; return z[zipV]; } throw new Error('zip');
       }) : Promise.reject(new Error('no zip'));
       pt = pt.catch(function () {
         return dataP.then(function (data) {
@@ -307,7 +315,7 @@
         if (bodies.some(function (b) { return b.id === id; })) return;
         var rec = data.b[id];
         if (!rec && id.charAt(0) === 'm') return;      // a township with no government of its own
-        if (rec && rec[0] === 'Town' && id.charAt(0) === 'm' && bodies.some(function (b) { return b.rec && b.rec[1] === rec[1]; })) return;
+        if (rec && rec[0] === 'Town' && id.charAt(0) === 'm' && bodies.some(function (b) { return b.rec && b.rec[0] === 'Town' && b.rec[1] === rec[1]; })) return;
         bodies.push({ id: id, rec: rec, name: name });
       };
       if (g) {
@@ -315,6 +323,13 @@
         pick(g, /^County Subdivisions/).forEach(function (x) { add('m' + x.GEOID, x.BASENAME); });
         pick(g, /^Counties/).forEach(function (x) { if (data.b['c' + x.GEOID]) add('c' + x.GEOID, x.NAME); });
         pick(g, /School Districts/).forEach(function (x) { add('s' + x.GEOID, x.NAME); });
+        if (!exact) {
+          var named = findTown(data, cityV), zc = zctr;
+          if (named && !bodies.some(function (b) { return b.id === named[1]; }) &&
+              (!zc || Math.abs(zc[0] - named[2]) + Math.abs(zc[1] - named[3]) < 0.5)) {      // within about 25 miles
+            bodies.unshift({ id: named[1], rec: data.b[named[1]], name: named[0] }); added = data.b[named[1]] ? data.b[named[1]][1] : cityV;
+          }
+        }
       } else {                           // the Census lookup is down: the town, its counties, and the districts based there
         var t = findTown(data, cityV);
         if (t) {
@@ -326,7 +341,8 @@
         near = near || cityV;
       }
       if (exact) where.textContent = 'The governments over ' + addr + ', ' + cityV + ', ' + stName() + '.';
-      else if (g) where.textContent = 'The governments over the center of ' + (near || cityV) + ', ' + stName() + '. Add your street to make the school district exact.';
+      else if (g) where.textContent = (addr ? 'The Census Bureau couldn’t place ' + addr + ', so these are the governments over the center of ' : 'The governments over the center of ') +
+        (near || cityV) + (added ? ' and of ' + added : '') + ', ' + stName() + '. ' + (addr ? 'Check the street for a typo to get yours exactly.' : 'Add your street to get yours exactly.');
       else where.textContent = 'The governments of ' + cityV + ', ' + stName() + '. Give your street to place your address exactly.';
       settle();
       if (!bodies.length) {
