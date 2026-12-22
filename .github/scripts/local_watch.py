@@ -298,6 +298,17 @@ def registers():
     return seat_registers.main(DATA)
 
 
+def off(r, log, key, why):
+    """Take a website off a card with every link that sits on it. The log keeps the address, so no reader brings it back."""
+    host = (re.match(r"https?://(?:www\.)?([^/:]+)", r[2]) or ["", ""])[1]
+    log["gone"][key] = [r[2], date.today().isoformat(), why]
+    for k in (2, 3, 5, 6, 7, 11, 12):
+        if k == 2 or not isinstance(r[k], str) or host and host in r[k]:
+            r[k] = ""
+    r[4] = r[4] if r[3] else ""
+    r[10] = [m for m in (r[10] or []) if not (host and host in (m[3] or ""))] or ""
+
+
 def gone(files, key, err, log):
     """A website whose name no longer exists comes off the card after four reads over at least three weeks. The log keeps the address."""
     if err != "URLError" and err != "gaierror":
@@ -314,11 +325,7 @@ def gone(files, key, err, log):
     first, n = log["n"].get(key, [date.today().isoformat(), 0])
     log["n"][key] = [first, n + 1]
     if n + 1 >= 4 and (date.today() - date.fromisoformat(first)).days >= 21 and not r[9]:
-        log["gone"][key] = [r[2], date.today().isoformat()]; log["n"].pop(key)
-        for k in (2, 3, 5, 6, 7, 11, 12):
-            if not isinstance(r[k], str) or host in r[k]:
-                r[k] = ""
-        r[4] = r[4] if r[3] else ""
+        log["n"].pop(key); off(r, log, key, "no such site")
         files[st]["b"][i] = trim(r)
 
 
@@ -346,6 +353,8 @@ def seats():
         r = pad(files[st]["b"][i])
         c = seat_crawl.crawl_one({"id": i, "n": r[1], "w": r[2]})
         deep = {}
+        if c.get("tk"):
+            return item, c, deep
         if not c.get("e") and not c.get("nm"):
             if r[9]:
                 c.update({k: v for k, v in (("a", r[3]), ("b", r[5])) if v})
@@ -358,7 +367,9 @@ def seats():
                 continue
             (_, st, i), c, deep = res
             r = pad(files[st]["b"][i])
-            if not c.get("e") and not c.get("nm"):
+            if c.get("tk"):                                # someone else owns the address now: off the card today
+                off(r, log, f"{st}:{i}", "taken over: " + c["tk"])
+            elif not c.get("e") and not c.get("nm"):
                 r[2] = c.get("h") or r[2]
                 if not r[9]:
                     # a meeting service found by the vendor pass or the home relay (December 19, 2026) outranks a plain page

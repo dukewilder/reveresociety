@@ -206,6 +206,12 @@ def best(cands):
     return cands[0]
 
 
+# a lapsed domain bought by a casino, a pornographer, or a reseller, by its title or where it lands (101 were on cards on December 22, 2026)
+TAKEN = re.compile(r"[\u1ea0-\u1ef9].*[\u1ea0-\u1ef9].*[\u1ea0-\u1ef9]|\bsitus\b|toto 4d|(online|offshore|gamstop|crypto|payout) casino|casinos? (sites?|login|bonus|online|greece|canada|games)|casino\b.{0,40}(bonus|pokies|login)|slot (gacor|online|depo)|gacor|togel|judi\b|poker|escort|sbobet|betting sites?|sportsbook|porn|viagra|nhà cái|bóng đá|"
+                   r"[\u0400-\u04ff\u0e00-\u0e7f\u3040-\u30ff\u4e00-\u9fff]{3}|domain (names? )?(is )?for sale|domain is parked|website expired|this site is not published", re.I)
+TAKEN_URL = re.compile(r"hugedomains\.com|sedoparking|premiumdomains\.com|dan\.com/|afternic\.com|city-data\.com|uschamber\.com", re.I)
+
+
 def crawl_one(b):
     """Returns the record for one body."""
     school = b["id"][0] == "s"
@@ -227,6 +233,9 @@ def crawl_one(b):
             got, err = page(home.replace("://www.", "://", 1))        # some sites answer only without www
         elif not got and home.startswith("https://") and home.count(".") == 1:
             got, err = page(home.replace("https://", "https://www.", 1))
+        if got and (TAKEN.search(got[1].title or "") or TAKEN_URL.search(got[0])):
+            rec["tk"] = (got[1].title or got[0])[:120]
+            return rec
         if got:
             # the page should name the government; a site that doesn't is the wrong one or a dead domain
             stop = ("county", "parish", "city", "town", "school", "district", "of", "the", "public", "schools", "unified", "independent",
