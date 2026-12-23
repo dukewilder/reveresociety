@@ -2291,3 +2291,6 @@ textarea.field.w-mid{min-height:120px}
 .welcome h2:not(:first-child){margin-top:56px}
 @media (max-width:860px){.welcome h2:not(:first-child){margin-top:44px}}
 .prose .starts{padding-left:0;margin-left:0}.prose .starts>li{padding-left:0;margin:0}.prose .starts>li::before{content:none}
+.starts>li>strong{display:block;font-family:var(--display);font-weight:400;font-size:22px;line-height:1.25}
+.starts span a{color:var(--parchment);text-decoration:underline;text-decoration-color:var(--lantern);text-underline-offset:3px;text-decoration-thickness:1px}
+.ans-plate{margin-top:72px;padding-bottom:0}
