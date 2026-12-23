@@ -392,6 +392,64 @@
     });
   }
 
+  // The Library: a cover opens its card, the arrows walk the shelf, and the address keeps the work, so a link to
+  // /library#locke opens Locke and the back button closes the card.
+  var shelf = document.querySelector('.books');
+  if (shelf && window.HTMLDialogElement) {
+    var works = [].slice.call(shelf.children);
+    var cardOf = function (li) { return li.querySelector('.bk-card'); };
+    var openWork = function () { return works.filter(function (li) { return cardOf(li).open; })[0]; };
+    var pushed = false;
+    var showWork = function (li, rise) {
+      var was = openWork();
+      if (was === li) return;
+      if (was) cardOf(was).close();
+      var c = cardOf(li);
+      if (rise) c.setAttribute('data-rise', ''); else c.removeAttribute('data-rise');
+      c.showModal(); c.scrollTop = 0;
+    };
+    var bare = location.pathname + location.search;
+    var closeWork = function () {
+      var li = openWork();
+      if (!li) return;
+      if (pushed) { history.back(); return; }
+      cardOf(li).close(); history.replaceState(null, '', bare);
+      li.querySelector('.bk-open').focus();
+    };
+    var fromAddress = function () {
+      var li = works.filter(function (w) { return '#' + w.id === location.hash; })[0], was = openWork();
+      if (li) { showWork(li, true); return; }
+      pushed = false;
+      if (was) { cardOf(was).close(); was.querySelector('.bk-open').focus(); }
+    };
+    works.forEach(function (li, i) {
+      li.querySelector('.bk-open').addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button > 0) return;
+        e.preventDefault();
+        history.pushState(null, '', '#' + li.id); pushed = true;
+        showWork(li, true);
+      });
+      var c = cardOf(li);
+      var step = function (by) {
+        var to = works[(i + by + works.length) % works.length];
+        history.replaceState(null, '', '#' + to.id);
+        showWork(to, false);
+        cardOf(to).querySelector('[data-step="' + by + '"]').focus({ preventScroll: true });
+      };
+      c.addEventListener('click', function (e) {
+        var s = e.target.closest('[data-step]');
+        if (s) { step(+s.getAttribute('data-step')); } else if (e.target === c || e.target.closest('[data-close]')) { closeWork(); }
+      });
+      c.addEventListener('cancel', function (e) { e.preventDefault(); closeWork(); });
+      c.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') { step(1); } else if (e.key === 'ArrowLeft') { step(-1); }
+      });
+    });
+    window.addEventListener('popstate', fromAddress);
+    window.addEventListener('hashchange', fromAddress);
+    fromAddress();
+  }
+
   // A confirmation page dates itself in words, like a receipt: Received this fourteenth day of December, 2026.
   var receipt = document.querySelector('[data-receipt]');
   if (receipt) {
