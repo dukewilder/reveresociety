@@ -1,6 +1,6 @@
 {
  "since_days": 365,
- "checked": "2026-12-22",
+ "checked": "2026-12-23",
  "powers": {
   "E.O. 12170": {
    "acts": [
@@ -348,7 +348,7 @@
     "Immigration and Nationality Act, sec. 212(f)"
    ],
    "effect": "Freezes the U.S. property of those it names and bars Americans from dealing with them, and keeps them out of the country, for harmful foreign activity by the Russian government.",
-   "cites": 13,
+   "cites": 12,
    "term": "Executive Order 14024",
    "votes": []
   },
