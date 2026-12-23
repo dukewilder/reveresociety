@@ -227,7 +227,7 @@ select.field option{background:var(--midnight)}
 .card{grid-column:span 2;display:block;padding:10px;border:1.5px solid var(--rule);transition:border-color .15s;position:relative}
 .card:nth-child(4){grid-column:2 / span 2}
 .card:hover{border-color:var(--line-hover)}
-.card .inner{border:1px solid var(--rule);padding:42px 28px 34px;height:100%;text-align:center;display:flex;flex-direction:column;align-items:center}
+.card .inner{border:1px solid var(--rule);padding:42px 28px 44px;height:100%;text-align:center;display:flex;flex-direction:column;align-items:center}
 .card img{width:112px;height:112px;margin-bottom:20px}
 .card .kicker{text-indent:.32em}
 .card h3{font-size:var(--fs-card);margin:12px 0 14px}
@@ -235,10 +235,7 @@ select.field option{background:var(--midnight)}
 .card h3 a{text-decoration:underline;text-decoration-color:var(--lantern);text-decoration-thickness:1px;text-underline-offset:6px}
 .card-link::after{content:'';position:absolute;inset:0}
 .card:hover h3 a{text-decoration-thickness:2px}
-.card-tool{position:relative;z-index:1;margin-top:auto;padding-top:20px;width:100%;display:flex;flex-direction:column;align-items:center;gap:6px}
-.card-tool a{font-size:14.5px;letter-spacing:.2em;text-indent:.2em;text-transform:uppercase;color:var(--parchment);text-decoration:underline;text-decoration-color:var(--lantern);text-underline-offset:6px;text-decoration-thickness:1px}
-.card-tool a:hover{color:var(--lantern-ink)}
-.card p:not(.kicker):not(.card-tool){margin-bottom:22px}
+.card p:not(.kicker){margin-bottom:0}
 .after-grid{text-align:center;margin-top:48px}
 
 /* statement band */
@@ -927,13 +924,10 @@ footer{padding:64px 0 32px;margin-top:auto}
   .grid{display:block;border-bottom:1px solid var(--rule-soft)}
   .card,.card:nth-child(4),.card:nth-child(5){display:block;max-width:none;margin:0;padding:0;border:0;border-top:1px solid var(--rule-soft)}
   .card .inner{border:0;padding:22px 0;display:grid;grid-template-columns:64px 1fr;column-gap:18px;text-align:left;align-items:start}
-  .card img{width:64px;height:64px;margin:0;grid-row:1 / span 4}
+  .card img{width:64px;height:64px;margin:0;grid-row:1 / span 3}
   .card .kicker{text-indent:0;margin-top:2px}
   .card h3{margin:6px 0 6px}
   .card p:not(.kicker){max-width:none;font-size:16.5px}
-  .card p:not(.kicker):not(.card-tool){margin-bottom:0}
-  .card-tool{align-items:flex-start;gap:6px;border-top:0;padding-top:12px;margin:0}
-  .card-tool a{text-indent:0;letter-spacing:.16em;font-size:14px}
   .after-grid{text-align:left;margin-top:32px}
 
   .band blockquote{max-width:16ch}
@@ -1709,6 +1703,7 @@ a.shop-card{text-decoration:none}
 .alm-home .alm-home-in{max-width:var(--list);margin:0 auto}
 .alm-home .band-link{text-align:center;margin:48px 0 0}
 #principles .band-link{text-align:center;margin:56px 0 0}   /* home: under the five cards, centered like them (Dylan, December 20, 2026) */
+@media (max-width:480px){#principles .band-link{margin-top:40px}#principles .band-link .text-link{font-size:13px;letter-spacing:.1em;white-space:nowrap}}
 @media (max-width:1100px){.alm-year{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){
   .alm-year{grid-template-columns:1fr;gap:44px}
