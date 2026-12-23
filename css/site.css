@@ -1955,6 +1955,7 @@ textarea.field.w-mid{min-height:120px}
 .seat-where{font-size:var(--fs-body);line-height:1.6;margin:14px 0 0;color:var(--text-soft)}
 .seat-status{font-size:var(--fs-body);line-height:1.6;margin:28px auto 0;max-width:760px;text-align:center}
 .seat-status:empty{display:none}
+.seat-word{font-size:var(--fs-body);line-height:1.6;margin:32px auto 0;max-width:760px;text-align:center;color:var(--text-soft)}
 .seat-list{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;align-items:start}
 .seat-card{border:1.5px solid var(--rule);padding:10px}
 .seat-card-h{padding:22px 22px 16px}
