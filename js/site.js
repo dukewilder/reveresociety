@@ -539,12 +539,16 @@
       if (hdTouch && !e.target.closest('.hd-plate')) { hdSel = null; hdLight(null); }
     });
     hd.classList.add('hd-js');
-    // on a phone the tree opens on the first line's earliest work
+    // on a phone the tree's window opens on the chosen line's earliest work, and returns there when the line changes
     var hdDesk = hd.querySelector('.hd-desk');
-    if (hdDesk && hdDesk.scrollWidth > hdDesk.clientWidth + 1) {
-      var hdFirst = hd.querySelector('.hd-plate.gold');
-      if (hdFirst) hdDesk.scrollLeft = Math.max(0, hdFirst.offsetLeft * (parseFloat(getComputedStyle(hdChart).zoom) || 1) - hdDesk.clientWidth / 2 + 90);
-    }
+    var hdHome = function () {
+      if (!hdDesk || hdDesk.scrollWidth <= hdDesk.clientWidth + 1) return;
+      var first = hdPlates.filter(function (pl) { return pl.classList.contains('gold') && pl.querySelector('.hd-n').textContent === 'I'; })[0];
+      hdDesk.scrollTop = 0;
+      if (first) hdDesk.scrollLeft = Math.max(0, first.offsetLeft * (parseFloat(getComputedStyle(hdChart).zoom) || 1) - hdDesk.clientWidth / 2 + 90);
+    };
+    hdHome();
+    hdTabs.forEach(function (b) { b.addEventListener('click', function () { hdSel = null; hdLight(null); hdHome(); }); });
     var hdHash = location.hash.match(/^#tree-([a-z0-9-]+)$/);
     var hdTarget = hdHash && document.getElementById('tree-' + hdHash[1]);
     if (hdTarget) {

@@ -1184,6 +1184,7 @@ html.menu-open{overflow:hidden}
 .hd-regs{max-width:1000px;margin:44px auto 0}
 .hd-line+.hd-line{margin-top:80px}
 .hd-js .hd-line:not(.on){display:none}
+.hd-js .hd-line+.hd-line{margin-top:0}
 .hd-line-h{margin-bottom:26px;font-family:var(--display);font-size:var(--fs-card);text-align:center}
 .hd-js .hd-line-h{display:none}
 .hd-gens{list-style:none;position:relative}
@@ -1216,25 +1217,24 @@ html.menu-open{overflow:hidden}
 .hd-plate.gold{border-color:var(--lantern);outline-color:rgba(201,149,47,.4)}
 .hd-plate.near,.hd-plate:hover,.hd-plate:focus-visible{border-color:var(--parchment);outline-color:rgba(239,231,214,.35)}
 .hd-plate:focus-visible{outline-style:solid}
+.hd-plate[id]{scroll-margin-top:42vh}
 @media (max-width:1183px){.hd-chart{zoom:.9}}
 .hd-hint{display:none}
-/* below 1,080 px the registers stand one under another, then the lines' tabs and the whole tree in a window the
-   reader drags around (Dylan, December 14, 2026: the tree must show on a phone) */
+/* below 1,080 px the tabs come first, then the tree in a window the reader drags around, then the chosen line's
+   quotations (Dylan, December 23, 2026: both lines in full stood between a phone reader and the tree) */
 @media (max-width:1079px){
   .hd-body{display:flex;flex-direction:column}
-  .hd-regs{order:1}
-  .hd-js .hd-tabs{order:2;margin:72px auto 0;width:100%}
-  .hd-hint{display:block;order:3;max-width:30em;margin:22px auto 0;text-align:center;font-style:italic;font-size:15px;line-height:1.5;color:var(--silver);text-wrap:balance}
-  .hd-desk{order:4;margin:22px calc(var(--gutter) * -1) 0;overflow:auto;max-height:76vh;overscroll-behavior:contain;
+  .hd-regs{order:4}
+  .hd-js .hd-tabs{order:1;margin:44px auto 0;width:100%}
+  .hd-hint{display:block;order:2;max-width:30em;margin:22px auto 0;text-align:center;font-style:italic;font-size:15px;line-height:1.5;color:var(--silver);text-wrap:balance}
+  .hd-desk{order:3;margin:22px calc(var(--gutter) * -1) 0;overflow:auto;max-height:68vh;overscroll-behavior:contain auto;
     -webkit-overflow-scrolling:touch;border-top:1px solid var(--rule-soft);border-bottom:1px solid var(--rule-soft);touch-action:pan-x pan-y}
   .hd-desk .hd-chart{margin:28px 32px}
   .hd-t{padding:0 10px 16px}
   .hd-tn{font-size:22px}
   .hd-te{font-size:13.5px}
   .hd-js .hd-point{display:none}
-  .hd-js .hd-line:not(.on){display:block}
   .hd-js .hd-line-h{display:block}
-  .hd-js .hd-line+.hd-line{margin-top:72px}
   .hd-regs{margin-top:56px;max-width:640px}
   .hd-gen::after{left:18px}
   .hd-gen:first-child::after{top:26px}
