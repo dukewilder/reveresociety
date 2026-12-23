@@ -86,6 +86,17 @@
     }
     return d;
   };
+  // The join form's three rows: a closed row names what was ticked inside it.
+  [].forEach.call(document.querySelectorAll('.pick'), function (row) {
+    var line = row.querySelector('.pick-s');
+    var say = function () {
+      var on = [].map.call(row.querySelectorAll('input:checked'), function (c) { return c.parentNode.textContent.trim(); });
+      line.textContent = on.length ? on.join(', ') : line.getAttribute('data-line');
+      row.classList.toggle('has', on.length > 0);
+    };
+    row.addEventListener('change', say); say();
+    window.addEventListener('pageshow', say);
+  });
   // Joining and answering the roll wait on the pledge. The button stays greyed out until the box is ticked;
   // without the script the box is still required, so the form never goes through without it.
   document.querySelectorAll('form').forEach(function (f) {
