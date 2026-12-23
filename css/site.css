@@ -1104,7 +1104,7 @@ footer{padding:64px 0 32px;margin-top:auto}
 .starts{list-style:none;margin:0 0 28px;padding:0}
 .starts li{padding:14px 0;border-top:1px solid var(--rule-soft)}
 .starts li:last-child{border-bottom:1px solid var(--rule-soft)}
-.starts a{display:block;font-family:var(--display);font-size:22px;line-height:1.25}
+.starts>li>a{display:table;font-family:var(--display);font-size:22px;line-height:1.25}
 .starts span{display:block;color:var(--text-soft);font-size:16px;margin-top:4px}
 /* the roll call */
 .roll-call{max-width:640px;margin:0 auto}
@@ -2241,3 +2241,6 @@ textarea.field.w-mid{min-height:120px}
   .join-hold .roll .t{margin-top:0}
   .join-more{grid-template-columns:minmax(0,1fr);gap:48px;margin-top:56px;padding-top:56px}
 }
+.welcome h2:not(:first-child){margin-top:56px}
+@media (max-width:860px){.welcome h2:not(:first-child){margin-top:44px}}
+.prose .starts{padding-left:0;margin-left:0}.prose .starts>li{padding-left:0;margin:0}.prose .starts>li::before{content:none}
