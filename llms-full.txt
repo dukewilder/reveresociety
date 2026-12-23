@@ -3117,9 +3117,9 @@ Revere was a Boston silversmith who never held high office. In the winter of 177
 
 That free people keep their freedom by watching those who hold power over them, closely and all the time. Power that goes unwatched grows, and what it takes is hard to win back. We sign every issue with it because keeping that watch is the work of the Society.
 
-#### How do I send a tip or reach The Revere Society?
+#### How do I reach The Revere Society?
 
-Use the tip form to tell us about a government near you. Your name is optional, and a tipster’s name stays private unless the tipster says otherwise. For anything else, use the contact form or write to contact@reveresociety.org. Reporters will find our description and logos on the press page.
+Members can send word of what they did in their own town. For anything else, use the contact form or write to contact@reveresociety.org. Reporters will find our description and logos on the press page.
 
 If you hold all five principles, join us.
 Join The Revere Society
@@ -3222,7 +3222,7 @@ Download every logo (ZIP)
 ### Contact
 https://reveresociety.org/contact
 
-Questions, press requests, questions about the shop, and partnership ideas all come here. Tips have a form of their own.
+Questions, press requests, questions about the shop, and partnership ideas all come here.
 
 You can also write to contact@reveresociety.org.
 
@@ -3232,50 +3232,33 @@ The press page has our description, name style, and logos. Choose Press as the t
 - The Shop
 Choose The Shop as the topic for questions about an item or an order, and give the order number if you have one.
 
-- Tips
-A tip about a government near you goes through Send a Tip, where you can stay anonymous.
+- Members
+If you spoke at a meeting, got a record, or took a seat, tell us through Send Word.
 
 
-### Send a Tip
-https://reveresociety.org/tip
+### Send Word
+https://reveresociety.org/send-word
 
-Tell us what you are seeing from a government near you. You can send it anonymously.
+Tell us what you did in your town. With your permission, we pass it on to members in other towns who can do the same.
 
-Anything other than a tip goes through the contact form.
+Lost votes and refused requests are worth sending too.
 
-#### Sending a tip anonymously
+#### If you found something wrong
 
-##### Leave your name and email blank
+Your neighbors and your local paper can act on it soonest, and you can put it in front of them yourself.
 
-Both are optional. Without them we receive only what you write, and we never share a tipster’s name without permission.
+- Get the record
+Your state’s records law lets you request the document behind it. Ask for the Record writes the letter.
 
-##### Use your own device and connection
+- Say it at the meeting
+Take a Seat looks up when your city, county, and school board meet and where to find the agenda.
 
-Send the tip from your own phone or computer on your own internet, never a work device or office Wi-Fi. An employer can see what passes through its network and what its own machines visit.
+- Take it to the paper
+Give a local reporter the document along with your account of it. An editor can print what a record says.
 
-##### Hide where you are sending from
+#### If you learned it at work
 
-The form travels through Web3Forms to our inbox, and the services that carry it can see the internet address you send from. Open this page in Tor Browser, and that address stays hidden from us and from everyone in between.
-
-##### Point to the record instead of copying it
-
-Tell us where the record lives or describe what you saw. A copied file can carry the name of the person who made it and the machine it was made on, and a photo can carry the place it was taken.
-
-##### Leave out what only you would know
-
-A detail only a handful of people could know points to you as surely as a name. Tell us what happened and leave out how you came to know it.
-
-##### Get a reply without giving your name
-
-To hear back, make a new email address with a service such as Proton Mail, use it only for this, and put it in the email field.
-
-##### Keep it to yourself
-
-Tell nobody you sent it.
-
-#### Whistleblower protections
-
-Federal employees are protected from retaliation when they report a violation of law, gross mismanagement, a gross waste of funds, an abuse of authority, or a substantial and specific danger to public health or safety. The protection covers telling the press or a group like ours, except where the information is classified or another law forbids its release. Classified disclosures, and those another law forbids, are protected only when made to an inspector general, the Office of Special Counsel, or Congress.
+Federal employees are protected from retaliation when they report a violation of law, gross mismanagement, a gross waste of funds, an abuse of authority, or a substantial and specific danger to public health or safety. The protection covers telling the press, except where the information is classified or another law forbids its release. Classified disclosures, and those another law forbids, are protected only when made to an inspector general, the Office of Special Counsel, or Congress.
 In private companies, OSHA enforces the whistleblower protections in more than twenty federal laws, which protect workers who report violations in workplace safety, aviation, trucking, consumer products, the environment, finance, and food safety to their employer or the government. State and local employees fall under their own state’s whistleblower law. A lawyer who handles whistleblower cases can tell you which protections reach your situation before you act.
 
 
@@ -3315,7 +3298,7 @@ Last updated December 22, 2026.
 
 When you join, we collect your first and last name, your email address, what you choose to do, and your ZIP code if you give it. We use them to keep the roll, give you a member key, send you your member card, and send you The Midnight Ride if you asked for it. About an hour after you join, we send a guide to the watch you chose, then a short letter two weeks later and at three, six, and nine months, and none after that. Your ZIP code tells us where members are keeping watch, and we record the city and state it belongs to. When you answer the roll, we collect your name, your email address, and anything you write, and we record the year on the roll. Your card shows your name, your member key, and the date you joined to anyone who has its link, and that link goes only to you. When you subscribe to The Midnight Ride, your email address goes to Substack, which publishes the newsletter, sends each issue, and keeps the subscriber list. If you leave the box for it ticked when you join, we add your address to that list.
 
-When you send a tip, we collect what you write and any name, email address, or link you add, and we use it to answer you if you left a way to reach you. We never share a tipster’s name without permission. When you write to us, we collect your name, email address, and message and use them to answer you.
+When you send word, we collect what you write, where it happened, and any name, email address, or link you add. We share your account only the way you choose on the form, and we use your email address only to write back to you about it. When you write to us, we collect your name, email address, and message and use them to answer you.
 
 #### Who handles it
 
@@ -3371,7 +3354,7 @@ Links on this site lead to archives, government offices, and other sites, and ea
 
 #### What you send us
 
-Send us only what you believe to be true and have the right to share. We never share a tipster’s name without permission. The privacy policy explains what we do with your information.
+Send us only what you believe to be true and have the right to share. What you tell us through Send Word is shared only the way you choose on the form, and we may shorten it. The privacy policy explains what we do with your information.
 
 If these terms change, the new version goes on this page with a new date at the top. Questions go to contact@reveresociety.org.
 

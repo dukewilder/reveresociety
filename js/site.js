@@ -162,7 +162,7 @@
         var picked = [].map.call(group.querySelectorAll('input[data-choice]:checked'), function (c) { return c.getAttribute('data-choice'); });
         try { sessionStorage.setItem('revere-choices', JSON.stringify(picked)); } catch (err) {}
       }
-      var formName = ({ '/tip-received': 'tip', '/message-sent': 'contact' })[f.getAttribute('data-thanks')] || 'form';
+      var formName = ({ '/word-received': 'word', '/message-sent': 'contact' })[f.getAttribute('data-thanks')] || 'form';
       if (!live) { e.preventDefault(); location.href = f.getAttribute('data-thanks'); return; }
       // A member who ticks the newsletter box is signed up to The Midnight Ride in the same step.
       var ride = f.querySelector('input[name="midnight_ride"]');

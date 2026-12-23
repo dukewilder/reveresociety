@@ -295,11 +295,12 @@ select.field option{background:var(--midnight)}
 .prose .letters .lt-text p:last-child{margin-bottom:0}
 @media (max-width:640px){.letters{grid-template-columns:1fr;gap:20px}}
 
-/* how the Society reports, under the tip form */
-.tip-anon{margin-top:72px;scroll-margin-top:96px}
-.tip-whistle{margin-top:64px}
-.tip-whistle p{font-size:var(--fs-body);line-height:1.65;color:var(--text-soft);margin-top:14px}
-.tip-whistle a,.tip-anon .ls-body a{color:inherit;text-decoration:underline;text-decoration-color:var(--lantern);text-underline-offset:3px;text-decoration-thickness:1px}
+/* Send Word, under the form */
+.word-wrong{margin-top:64px}
+.word-wrong p:not(.kicker){font-size:var(--fs-body);line-height:1.65;color:var(--text-soft);margin-top:14px}
+.word-wrong .contact-ways{margin-top:28px;border-top:0;padding-top:0}
+.word-wrong .contact-ways p:not(.kicker){font-size:var(--fs-small);line-height:1.6;margin:0}
+.word-wrong a{color:inherit;text-decoration:underline;text-decoration-color:var(--lantern);text-underline-offset:3px;text-decoration-thickness:1px}
 
 /* long-form */
 .prose{max-width:var(--measure);margin:0 auto;padding-bottom:var(--sec)}
@@ -516,7 +517,7 @@ fieldset{border:0}
 legend.label{padding:0}
 .tally-note{max-width:var(--measure);margin:22px auto 0;font-size:16px;line-height:1.65;color:var(--text-soft)}
 .callout{border:1px solid var(--rule);padding:32px 36px;margin-top:56px}
-.callout h2,.howto h2,.steps2 h2,.pushback h2,.ins h2,.tip-whistle h2{font-size:clamp(24px,2.2vw,30px);line-height:1.15;margin-bottom:14px}
+.callout h2,.howto h2,.steps2 h2,.pushback h2,.ins h2,.word-wrong h2{font-size:clamp(24px,2.2vw,30px);line-height:1.15;margin-bottom:14px}
 .callout p,.pushback p:not(.b-hint){font-size:var(--fs-body);line-height:1.65;color:var(--text-soft)}
 .callout .actions,.pushback .actions{margin-top:22px}
 /* lock it down */
@@ -1421,7 +1422,7 @@ a.shop-card{text-decoration:none}
 
 /* Section titles are set in Caslon's italic, the printers' flourish of the 1770s, so they stand apart from page titles and the text (Dylan, December 8, 2026).
    Item titles (cards, the Library, the posts, the FAQ, steps, the ledger's groups) and the small-capital labels stay roman. */
-.section-head h2,.flow-h,.figure h2,.split h2,.habits-sec>h2,.posts-sec>h2,.ta-watch h2,.seat h2,.ta-seat h2,.prose h2,.hang>h2,.policy h2,.howto h2,.steps2 h2,.ins h2,.pushback h2,.callout h2,.tip-whistle h2,.mark-group h3,.trailer-h{font-family:var(--text);font-style:italic;letter-spacing:-.005em}
+.section-head h2,.flow-h,.figure h2,.split h2,.habits-sec>h2,.posts-sec>h2,.ta-watch h2,.seat h2,.ta-seat h2,.prose h2,.hang>h2,.policy h2,.howto h2,.steps2 h2,.ins h2,.pushback h2,.callout h2,.word-wrong h2,.mark-group h3,.trailer-h{font-family:var(--text);font-style:italic;letter-spacing:-.005em}
 .prose .first-letter h2,.prose .letters h2,.post-h h2,.ritem h2,.three h2,.lgroup-head h2,.principle-prose h2.label-h,.closer-in h2,.card-missing h2{font-family:var(--display);font-style:normal;letter-spacing:0}
 
 /* a work in the Library read in full: the title page and what the work did on Midnight, the text on parchment in the
@@ -1624,7 +1625,7 @@ a.shop-card{text-decoration:none}
 .prose p.signature{margin:56px 0 0;text-align:center}
 .prose p.signature img{width:260px;height:auto;display:inline-block}
 
-/* contact page: where reporters, buyers, and tipsters go (December 15, 2026) */
+/* contact page: where reporters, buyers, and members go (December 15, 2026) */
 .contact-ways{list-style:none;margin:56px 0 0;padding:32px 0 0;border-top:1px solid var(--rule-soft);display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
 .contact-ways li{margin:0}
 .contact-ways .kicker{margin:0 0 10px}
