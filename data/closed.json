@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T02:55+00:00",
+ "updated": "2026-12-24T17:26+00:00",
  "days": 365,
  "rules": [
   {
@@ -7,7 +7,7 @@
    "a": "Food and Nutrition Administration",
    "c": "2026-12-22",
    "u": "https://www.federalregister.gov/documents/2026/10/23/2026-21658/supplemental-nutrition-assistance-program-electronic-benefits-transfer-card-security-measures",
-   "n": 156,
+   "n": 158,
    "d": "FNS-2025-0137",
    "r": 0
   },
@@ -25,7 +25,7 @@
    "a": "Environmental Protection Agency",
    "c": "2026-12-16",
    "u": "https://www.federalregister.gov/documents/2026/10/29/2026-22082/additional-reconsideration-standards-of-performance-for-new-reconstructed-and-modified-sources-and",
-   "n": 106602,
+   "n": 106604,
    "d": "EPA-HQ-OAR-2025-0163",
    "r": 0
   },
@@ -75,7 +75,7 @@
    "a": "Food and Drug Administration",
    "c": "2026-12-09",
    "u": "https://www.federalregister.gov/documents/2026/08/11/2026-16296/substances-generally-recognized-as-safe",
-   "n": 10718,
+   "n": 10728,
    "d": "FDA-2025-N-3262",
    "r": 1
   },
@@ -1022,7 +1022,7 @@
    "a": "Environmental Protection Agency",
    "c": "2026-03-09",
    "u": "https://www.federalregister.gov/documents/2026/01/06/2026-00021/national-primary-drinking-water-regulation-for-perchlorate",
-   "n": 28232,
+   "n": 28233,
    "d": "EPA-HQ-OW-2024-0592",
    "r": 0
   },
