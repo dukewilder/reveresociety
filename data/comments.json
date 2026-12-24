@@ -1,29 +1,7 @@
 {
- "updated": "2026-12-23T17:31+00:00",
- "count": 218,
+ "updated": "2026-12-24T02:54+00:00",
+ "count": 217,
  "rules": [
-  {
-   "t": "Connect America Fund; A National Broadband Plan for Our Future High-Cost Universal Support, Reforming the High-Cost Program for an All-IP Future, Safeguarding Universal Service Funding Through Effective Applicant Vetting",
-   "a": "Federal Communications Commission",
-   "c": "2026-12-23",
-   "s": 0,
-   "u": "https://www.federalregister.gov/documents/2026/11/23/2026-23830/connect-america-fund-a-national-broadband-plan-for-our-future-high-cost-universal-support-reforming",
-   "k": "",
-   "x": "In this document, the Federal Communications Commission (FCC or Commission) initiates a rulemaking to establish a vetting process for applicants for, and other recipients of, certain new funding awards of high-cost Universal Service Fund (USF) support.",
-   "n": 0,
-   "p": "2026-11-23"
-  },
-  {
-   "t": "Regulations Implementing the Privacy Act",
-   "a": "Occupational Safety and Health Review Commission",
-   "c": "2026-12-23",
-   "s": 0,
-   "u": "https://www.federalregister.gov/documents/2026/11/23/2026-23762/regulations-implementing-the-privacy-act",
-   "k": "",
-   "x": "The Occupational Safety and Health Review Commission (OSHRC) is proposing revisions to its regulations implementing the Privacy Act of 1974. The proposed amendments to the Privacy Act regulations provide additional information on how to submit a Privacy Act request and revise the requirements for verifying a…",
-   "n": 0,
-   "p": "2026-11-23"
-  },
   {
    "t": "Oil and Gas and Sulfur Operations in the Outer Continental Shelf-Documents Incorporated by Reference",
    "a": "Safety and Environmental Enforcement Bureau",
@@ -1833,12 +1811,12 @@
    "c": "2027-01-22",
    "s": 0,
    "u": "https://www.federalregister.gov/documents/2026/12/23/2026-26223/air-plan-approval-pennsylvania-revisions-to-allegheny-county-article-xxi-permitting-fees",
-   "k": "",
+   "k": "https://www.regulations.gov/commenton/EPA-R03-OAR-2026-8086-0001",
    "x": "The Environmental Protection Agency (EPA) is proposing to approve revisions to the Allegheny County portion of the Pennsylvania state implementation plan (SIP) for the attainment and maintenance of the national ambient air quality standards (NAAQS). This proposed revision amends multiple sections of Allegheny County…",
-   "n": null,
+   "n": 0,
    "p": "2026-12-23",
    "d": "EPA-R03-OAR-2026-8086",
-   "r": 0
+   "r": 1
   },
   {
    "t": "Air Quality State Implementation Plan Approval; Arizona; Infrastructure Requirements for the 2010 Sulfur Dioxide National Ambient Air Quality Standard",
@@ -1846,12 +1824,12 @@
    "c": "2027-01-22",
    "s": 0,
    "u": "https://www.federalregister.gov/documents/2026/12/23/2026-26221/air-quality-state-implementation-plan-approval-arizona-infrastructure-requirements-for-the-2010",
-   "k": "",
+   "k": "https://www.regulations.gov/commenton/EPA-R09-OAR-2022-0979-0006",
    "x": "Pursuant to the Federal Clean Air Act (CAA or the Act), the U.S. Environmental Protection Agency (EPA or \"the Agency\") is proposing to approve the portion of the State Implementation Plan (SIP) submittal from the State of Arizona demonstrating that the State satisfies the interstate transport requirements of CAA…",
-   "n": null,
+   "n": 0,
    "p": "2026-12-23",
    "d": "EPA-R09-OAR-2022-0979",
-   "r": 0
+   "r": 1
   },
   {
    "t": "Approval and Promulgation of State Air Quality Plans for Designated Facilities and Pollutants; Albuquerque-Bernalillo County, New Mexico; Control of Emissions From Existing Other Solid Waste Incineration Units",
@@ -1859,12 +1837,12 @@
    "c": "2027-01-22",
    "s": 0,
    "u": "https://www.federalregister.gov/documents/2026/12/23/2026-26215/approval-and-promulgation-of-state-air-quality-plans-for-designated-facilities-and-pollutants",
-   "k": "",
+   "k": "https://www.regulations.gov/commenton/EPA-R06-OAR-2026-10726-0001",
    "x": "Pursuant to the Federal Clean Air Act (CAA or the Act), the Environmental Protection Agency (EPA) is notifying the public that we have received a CAA section 111(d)/129 negative declaration from Albuquerque-Bernalillo County in New Mexico for existing incinerators subject to the Other Solid Waste Incineration units…",
-   "n": null,
+   "n": 0,
    "p": "2026-12-23",
    "d": "EPA-R06-OAR-2026-10726",
-   "r": 0
+   "r": 1
   },
   {
    "t": "Designation of Areas for Air Quality Planning Purposes; California; Sacramento Metro Ozone Nonattainment Area; Reclassification to Severe",
@@ -1872,12 +1850,12 @@
    "c": "2027-01-22",
    "s": 0,
    "u": "https://www.federalregister.gov/documents/2026/12/23/2026-26218/designation-of-areas-for-air-quality-planning-purposes-california-sacramento-metro-ozone",
-   "k": "",
+   "k": "https://www.regulations.gov/commenton/EPA-R09-OAR-2026-4456-0001",
    "x": "Under the Clean Air Act (CAA or \"Act\"), the U.S. Environmental Protection Agency (EPA or \"Agency\") is proposing to approve a request from the State of California to reclassify the Sacramento Metro, California ozone nonattainment area from \"Serious\" to \"Severe\" for the 2015 ozone national ambient air quality standards…",
-   "n": null,
+   "n": 0,
    "p": "2026-12-23",
    "d": "EPA-R09-OAR-2026-4456",
-   "r": 0
+   "r": 1
   },
   {
    "t": "Premium Tax Credit; Correction",
@@ -1885,10 +1863,12 @@
    "c": "2027-01-22",
    "s": 0,
    "u": "https://www.federalregister.gov/documents/2026/12/23/2026-26176/premium-tax-credit-correction",
-   "k": "",
+   "k": "https://www.regulations.gov/commenton/IRS-2026-1420-0059",
    "x": "This document corrects a notice of proposed rulemaking (REG- 101576-26) published in the Federal Register on October 15, 2026, modifying regulations applicable to the premium tax credit (PTC) in order to reflect statutory changes.",
-   "n": null,
-   "p": "2026-12-23"
+   "n": 0,
+   "p": "2026-12-23",
+   "d": "IRS-2026-1420",
+   "r": 1
   },
   {
    "t": "Reconsideration of Reclassification of Areas in Illinois, Indiana, Michigan, and Wisconsin to Serious for the 2015 Ozone National Ambient Air Quality Standards",
@@ -1896,12 +1876,12 @@
    "c": "2027-01-22",
    "s": 0,
    "u": "https://www.federalregister.gov/documents/2026/12/23/2026-26227/reconsideration-of-reclassification-of-areas-in-illinois-indiana-michigan-and-wisconsin-to-serious",
-   "k": "",
+   "k": "https://www.regulations.gov/commenton/EPA-R05-OAR-2024-0546-0015",
    "x": "The U.S. Environmental Protection Agency (EPA) is seeking comment on a determination that the Allegan County, Michigan (MI); Berrien County, MI; Chicago, Illinois-Indiana-Wisconsin (IL-IN-WI); Milwaukee, WI; Muskegon County, MI; Sheboygan County, WI; and the Illinois portion of the St. Louis, Missouri (MO)-IL areas…",
-   "n": null,
+   "n": 0,
    "p": "2026-12-23",
    "d": "EPA-R05-OAR-2024-0546",
-   "r": 0
+   "r": 1
   },
   {
    "t": "Airworthiness Directives; Airbus SAS Airplanes",
@@ -2395,10 +2375,12 @@
    "c": "2027-02-08",
    "s": 0,
    "u": "https://www.federalregister.gov/documents/2026/12/23/2026-26181/dairy-products-mandatory-cost-of-manufacturing-survey",
-   "k": "",
+   "k": "https://www.regulations.gov/commenton/AMS_FRDOC_0001-2791",
    "x": "The Secretary of Agriculture is authorized by section 1614(c)(5) of the Agricultural Act of 2014 as amended (Act) to conduct mandatory surveys of dairy product manufacturing costs and dairy product yield information and publish the results biennially. This proposed rule offers procedures for the U.S. Department of…",
-   "n": null,
-   "p": "2026-12-23"
+   "n": 0,
+   "p": "2026-12-23",
+   "d": "AMS_FRDOC_0001",
+   "r": 1
   },
   {
    "t": "Nebraska: Approval of State Coal Combustion Residuals Permit Program",
@@ -2497,12 +2479,12 @@
    "c": "2027-02-08",
    "s": 0,
    "u": "https://www.federalregister.gov/documents/2026/12/23/2026-26200/rescinding-the-2024-rule-regarding-tribal-reserved-rights-under-the-clean-water-act",
-   "k": "",
+   "k": "https://www.regulations.gov/commenton/EPA-HQ-OW-2021-0791-0368",
    "x": "The U.S. Environmental Protection Agency (EPA) is proposing to rescind the May 2, 2024, regulation entitled Water Quality Standards Regulatory Revisions to Protect Tribal Reserved Rights (2024 Final Rule). The 2024 Final Rule revised the EPA's Clean Water Act (CWA) water quality standards (WQS) regulations to add…",
-   "n": null,
+   "n": 0,
    "p": "2026-12-23",
    "d": "EPA-HQ-OW-2021-0791",
-   "r": 0
+   "r": 1
   },
   {
    "t": "Satellite Spectrum Abundance; Spectrum Abundance for Weird Space Stuff",
@@ -2659,6 +2641,19 @@
    "n": 2,
    "p": "2026-12-22",
    "d": "EBSA-2026-0529",
+   "r": 1
+  },
+  {
+   "t": "Proposed Exemption for Relationship Banking and Brokerage",
+   "a": "Employee Benefits Security Administration",
+   "c": "2027-02-22",
+   "s": 0,
+   "u": "https://www.federalregister.gov/documents/2026/12/23/2026-26192/proposed-exemption-for-relationship-banking-and-brokerage",
+   "k": "https://www.regulations.gov/commenton/EBSA-2026-0562-0001",
+   "x": "This document gives notice of a proposed prohibited transaction class exemption. The exemption would allow an individual (and certain family members) to receive benefits from a bank or broker- dealer through a program that takes into account the individual's IRA or similar account to determine the amount or type of…",
+   "n": 0,
+   "p": "2026-12-23",
+   "d": "EBSA-2026-0562",
    "r": 1
   },
   {
