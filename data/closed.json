@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T02:45+00:00",
+ "updated": "2026-12-25T17:22+00:00",
  "days": 365,
  "rules": [
   {
@@ -7,9 +7,9 @@
    "a": "Safety and Environmental Enforcement Bureau",
    "c": "2026-12-24",
    "u": "https://www.federalregister.gov/documents/2026/11/24/2026-23859/oil-and-gas-and-sulfur-operations-in-the-outer-continental-shelf-documents-incorporated-by-reference",
-   "n": 10,
+   "n": 14,
    "d": "MMA-2026-0166",
-   "r": 1
+   "r": 0
   },
   {
    "t": "Supplemental Nutrition Assistance Program: Electronic Benefits Transfer Card Security Measures",
@@ -84,7 +84,7 @@
    "a": "Food and Drug Administration",
    "c": "2026-12-09",
    "u": "https://www.federalregister.gov/documents/2026/08/11/2026-16296/substances-generally-recognized-as-safe",
-   "n": 10728,
+   "n": 10737,
    "d": "FDA-2025-N-3262",
    "r": 1
   },
