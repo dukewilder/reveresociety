@@ -1,7 +1,16 @@
 {
- "updated": "2026-12-24T17:26+00:00",
+ "updated": "2026-12-25T02:45+00:00",
  "days": 365,
  "rules": [
+  {
+   "t": "Oil and Gas and Sulfur Operations in the Outer Continental Shelf-Documents Incorporated by Reference",
+   "a": "Safety and Environmental Enforcement Bureau",
+   "c": "2026-12-24",
+   "u": "https://www.federalregister.gov/documents/2026/11/24/2026-23859/oil-and-gas-and-sulfur-operations-in-the-outer-continental-shelf-documents-incorporated-by-reference",
+   "n": 10,
+   "d": "MMA-2026-0166",
+   "r": 1
+  },
   {
    "t": "Supplemental Nutrition Assistance Program: Electronic Benefits Transfer Card Security Measures",
    "a": "Food and Nutrition Administration",
