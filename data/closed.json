@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T02:37+00:00",
+ "updated": "2026-12-26T16:38+00:00",
  "days": 365,
  "rules": [
   {
@@ -84,7 +84,7 @@
    "a": "Food and Drug Administration",
    "c": "2026-12-09",
    "u": "https://www.federalregister.gov/documents/2026/08/11/2026-16296/substances-generally-recognized-as-safe",
-   "n": 10737,
+   "n": 10741,
    "d": "FDA-2025-N-3262",
    "r": 1
   },
