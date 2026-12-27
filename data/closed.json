@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T16:38+00:00",
+ "updated": "2026-12-27T01:54+00:00",
  "days": 365,
  "rules": [
   {
@@ -1199,19 +1199,6 @@
    "f": {
     "date": "2026-04-13",
     "url": "https://www.federalregister.gov/documents/2026/04/13/2026-07062/modification-to-the-start-of-the-submission-period-for-perfluoroalkyl-and-polyfluoroalkyl-substances"
-   }
-  },
-  {
-   "t": "National Emission Standards for Hazardous Air Pollutants From Hazardous Waste Combustors: Residual Risk and Technology Review; Withdrawal of Proposed Revisions to Standards for Periods of Malfunction",
-   "a": "Environmental Protection Agency",
-   "c": "2025-12-26",
-   "u": "https://www.federalregister.gov/documents/2025/11/10/2025-19815/national-emission-standards-for-hazardous-air-pollutants-from-hazardous-waste-combustors-residual",
-   "n": 349,
-   "d": "EPA-HQ-OAR-2004-0022",
-   "r": 0,
-   "f": {
-    "date": "2026-06-03",
-    "url": "https://www.federalregister.gov/documents/2026/06/03/2026-11047/national-emission-standards-for-hazardous-air-pollutants-from-hazardous-waste-combustors-residual"
    }
   }
  ]
