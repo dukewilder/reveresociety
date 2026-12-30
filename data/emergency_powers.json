@@ -1,6 +1,6 @@
 {
  "since_days": 365,
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "powers": {
   "E.O. 12170": {
    "acts": [
@@ -617,7 +617,7 @@
     "National Emergencies Act"
    ],
    "effect": "Bars buying or installing foreign-made power-grid equipment where the Energy Department finds a risk, and lets it order such equipment replaced.",
-   "cites": 2,
+   "cites": 3,
    "term": "Executive Order 14421",
    "votes": []
   }

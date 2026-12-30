@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T18:16+00:00",
+ "updated": "2026-12-30T02:59+00:00",
  "days": 365,
  "rules": [
   {
@@ -616,7 +616,11 @@
    "u": "https://www.federalregister.gov/documents/2026/04/23/2026-07959/joint-employer-status-under-the-fair-labor-standards-act-family-and-medical-leave-act-and-migrant",
    "n": 263,
    "d": "WHD-2026-0067",
-   "r": 0
+   "r": 0,
+   "f": {
+    "date": "2026-12-29",
+    "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26468/joint-employer-status-under-the-fair-labor-standards-act-family-and-medical-leave-act-and-migrant"
+   }
   },
   {
    "t": "Endangered and Threatened Wildlife and Plants; Designation of Critical Habitat for 22 Species in the Commonwealth of the Northern Mariana Islands and the Territory of Guam",
@@ -1187,19 +1191,6 @@
    "n": 6661,
    "d": "USCIS-2025-0205",
    "r": 0
-  },
-  {
-   "t": "Perfluoroalkyl and Polyfluoroalkyl Substances (PFAS) Data Reporting and Recordkeeping Under the Toxic Substances Control Act (TSCA); Revision to Regulation",
-   "a": "Environmental Protection Agency",
-   "c": "2025-12-29",
-   "u": "https://www.federalregister.gov/documents/2025/11/13/2025-19882/perfluoroalkyl-and-polyfluoroalkyl-substances-pfas-data-reporting-and-recordkeeping-under-the-toxic",
-   "n": 9186,
-   "d": "EPA-HQ-OPPT-2020-0549",
-   "r": 0,
-   "f": {
-    "date": "2026-04-13",
-    "url": "https://www.federalregister.gov/documents/2026/04/13/2026-07062/modification-to-the-start-of-the-submission-period-for-perfluoroalkyl-and-polyfluoroalkyl-substances"
-   }
   }
  ]
 }

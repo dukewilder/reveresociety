@@ -1,20 +1,7 @@
 {
- "updated": "2026-12-29T18:16+00:00",
- "count": 196,
+ "updated": "2026-12-30T02:59+00:00",
+ "count": 202,
  "rules": [
-  {
-   "t": "Notification of Availability and Request for Comment: Revision to the Voluntary Standard for Non-Full-Size Baby Cribs and Play Yards",
-   "a": "Consumer Product Safety Commission",
-   "c": "2026-12-29",
-   "s": 0,
-   "u": "https://www.federalregister.gov/documents/2026/12/15/2026-25485/notification-of-availability-and-request-for-comment-revision-to-the-voluntary-standard-for",
-   "k": "https://www.regulations.gov/commenton/CPSC-2024-0034-0003",
-   "x": "The U.S. Consumer Product Safety Commission (Commission or CPSC) has two mandatory rules that incorporate by reference applicable provisions of ASTM F406-24, Standard Consumer Safety Specification for Non-Full-Size Baby Cribs/Play Yards. These mandatory rules are: (1) Safety Standard for Non-Full-Size Baby Cribs, and…",
-   "n": 8,
-   "p": "2026-12-15",
-   "d": "CPSC-2024-0034",
-   "r": 1
-  },
   {
    "t": "Clarification of Certain Mariner Training Requirements",
    "a": "Coast Guard",
@@ -1012,6 +999,17 @@
    "x": "The Postal Service is proposing to amend Mailing Standards of the United States Postal Service, Domestic Mail Manual (DMM[supreg]) to require mailers to provide a manifest of active USPS Returns service labels upon generation.",
    "n": 0,
    "p": "2026-12-15"
+  },
+  {
+   "t": "Wireless Telecommunications Bureau Refreshes the Record on Potential NHPA Reforms Following the Enactment of Bipartisan Infrastructure Legislation",
+   "a": "Federal Communications Commission",
+   "c": "2027-01-14",
+   "s": 0,
+   "u": "https://www.federalregister.gov/documents/2026/12/29/2026-26492/wireless-telecommunications-bureau-refreshes-the-record-on-potential-nhpa-reforms-following-the",
+   "k": "",
+   "x": "In this document, the Commission refreshes the record of WT Docket No. 25-217 to seek comment on whether and how the Bipartisan American Affordability and Jobs Act of 2026 (BAAJA) informs the outcome of the Federal Communications Commission's (Commission's) Further Notice of Proposed Rulemaking (FNPRM) and ongoing…",
+   "n": null,
+   "p": "2026-12-29"
   },
   {
    "t": "Air Plan Approval; Kentucky; 2008 8-Hour Ozone NAAQS Second Maintenance Plan for the Kentucky Portion of the Cincinnati-Hamilton Area",
@@ -2201,6 +2199,32 @@
    "r": 1
   },
   {
+   "t": "Transparency in Property Broker Transactions; Correction",
+   "a": "Federal Motor Carrier Safety Administration",
+   "c": "2027-02-08",
+   "s": 0,
+   "u": "https://www.federalregister.gov/documents/2026/12/29/2026-26467/transparency-in-property-broker-transactions-correction",
+   "k": "",
+   "x": "In a supplemental notice of proposed rulemaking (SNPRM) published in the Federal Register on December 10, 2026, FMCSA presented revised proposals focusing on improving transparency in the chain-of- custody of each brokered load and more efficient regulation of parties under FMCSA jurisdiction who perform broker…",
+   "n": null,
+   "p": "2026-12-29",
+   "d": "FMCSA-2023-0257",
+   "r": 0
+  },
+  {
+   "t": "Airworthiness Directives; Airbus SAS Airplanes",
+   "a": "Federal Aviation Administration",
+   "c": "2027-02-12",
+   "s": 0,
+   "u": "https://www.federalregister.gov/documents/2026/12/29/2026-26394/airworthiness-directives-airbus-sas-airplanes",
+   "k": "",
+   "x": "The FAA proposes to supersede Airworthiness Directive (AD) 2025-07-05, which applies to certain Airbus SAS Model A350-941 and - 1041 airplanes. AD 2025-07-05 requires an inspection of the affected parts (forward (FWD) cargo door surrounding (CDS) piano hinges 2 and 3), and applicable corrective actions. Since the FAA…",
+   "n": null,
+   "p": "2026-12-29",
+   "d": "FAA-2026-15300",
+   "r": 0
+  },
+  {
    "t": "Off-Channel Communications Safe Harbor for Investment Advisers, Broker-Dealers, Security-Based Swap Dealers, Major Security-Based Swap Participants, Municipal Advisors, and Nationally Recognized Statistical Rating Organizations; Investment Adviser Recordkeeping Rule",
    "a": "Securities and Exchange Commission",
    "c": "2027-02-12",
@@ -2460,6 +2484,41 @@
    "r": 1
   },
   {
+   "t": "Numbering Policies for Modern Communications",
+   "a": "Federal Communications Commission",
+   "c": "2027-03-01",
+   "s": 0,
+   "u": "https://www.federalregister.gov/documents/2026/12/29/2026-26474/numbering-policies-for-modern-communications",
+   "k": "",
+   "x": "In this document, the Federal Communications Commission (Commission) proposes rules regarding direct access to numbers by providers of interconnected Voice over internet Protocol (VoIP) services. Protecting national security interests is a top priority for the Commission. These proposals aim to strengthen our direct…",
+   "n": null,
+   "p": "2026-12-29"
+  },
+  {
+   "t": "Promoting the Integrity and Security of Telecommunications Certification Bodies, Measurement Facilities, and the Equipment Authorization Program",
+   "a": "Federal Communications Commission",
+   "c": "2027-03-01",
+   "s": 0,
+   "u": "https://www.federalregister.gov/documents/2026/12/29/2026-26475/promoting-the-integrity-and-security-of-telecommunications-certification-bodies-measurement",
+   "k": "",
+   "x": "The Federal Communications Commission (Commission or FCC) seeks comment on measures to strengthen its equipment authorization program. The proposals would require Legal Entity Identifiers (LEIs) for Test Labs, Telecommunications Certification Bodies, and laboratory accreditation bodies. They would also broaden…",
+   "n": null,
+   "p": "2026-12-29"
+  },
+  {
+   "t": "Securing the United States Bulk-Power System",
+   "a": "Energy Department",
+   "c": "2027-03-01",
+   "s": 0,
+   "u": "https://www.federalregister.gov/documents/2026/12/29/2026-26453/securing-the-united-states-bulk-power-system",
+   "k": "",
+   "x": "Pursuant to the Executive order of August 26, 2026, Declaring a National Emergency to Secure the United States Bulk-Power System, the U.S. Department of Energy (DOE or the Department) proposes procedures to identify and review certain transactions involving foreign-produced bulk-power system electric equipment,…",
+   "n": null,
+   "p": "2026-12-29",
+   "d": "DOE-HQ-2026-1123",
+   "r": 0
+  },
+  {
    "t": "Infant Formula Nutrient Requirements",
    "a": "Food and Drug Administration",
    "c": "2027-03-02",
@@ -2471,6 +2530,17 @@
    "p": "2026-11-02",
    "d": "FDA-2026-N-10832",
    "r": 1
+  },
+  {
+   "t": "Assistance to States for the Education of Children With Disabilities",
+   "a": "Education Department",
+   "c": "2027-03-15",
+   "s": 0,
+   "u": "https://www.federalregister.gov/documents/2026/12/29/2026-26490/assistance-to-states-for-the-education-of-children-with-disabilities",
+   "k": "",
+   "x": "The Secretary of Education proposes to rescind the significant disproportionality regulations in a portion of title 34 of the Code of Federal Regulations (CFR). The Department proposes to rescind these regulations to remove the federal methodological mandate and related requirements adopted in 2016, reduce…",
+   "n": null,
+   "p": "2026-12-29"
   },
   {
    "t": "Request for Information Related to Recordkeeping for Tax Return and Operational Report Requirements",
