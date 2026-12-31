@@ -1,7 +1,16 @@
 {
- "updated": "2026-12-30T17:57+00:00",
+ "updated": "2026-12-31T03:03+00:00",
  "days": 365,
  "rules": [
+  {
+   "t": "Clarification of Certain Mariner Training Requirements",
+   "a": "Coast Guard",
+   "c": "2026-12-30",
+   "u": "https://www.federalregister.gov/documents/2026/10/01/2026-20087/clarification-of-certain-mariner-training-requirements",
+   "n": 16,
+   "d": "USCG-2025-0392",
+   "r": 1
+  },
   {
    "t": "Oil and Gas and Sulfur Operations in the Outer Continental Shelf-Documents Incorporated by Reference",
    "a": "Safety and Environmental Enforcement Bureau",
