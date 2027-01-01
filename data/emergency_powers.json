@@ -1,6 +1,6 @@
 {
  "since_days": 365,
- "checked": "2026-12-31",
+ "checked": "2027-01-01",
  "powers": {
   "E.O. 12170": {
    "acts": [
@@ -238,7 +238,7 @@
     "Immigration and Nationality Act, sec. 212(f)"
    ],
    "effect": "Freezes the U.S. property of those it names and bars Americans from dealing with them, and keeps them out of the country, over repression in Venezuela.",
-   "cites": 2,
+   "cites": 1,
    "term": "Executive Order 13692",
    "votes": []
   },
@@ -360,7 +360,7 @@
     "Immigration and Nationality Act, secs. 212(f) and 215(a)"
    ],
    "effect": "Freezes the U.S. property of those it names and bars Americans from dealing with them, and keeps them out of the country, for trafficking illicit drugs.",
-   "cites": 17,
+   "cites": 16,
    "term": "Executive Order 14059",
    "votes": []
   },
@@ -423,7 +423,7 @@
     "10 U.S.C. 2808 and other emergency authorities named in the order"
    ],
    "effect": "Directs agencies to use emergency powers to speed energy projects, including emergency permits, faster environmental reviews, and military construction authority.",
-   "cites": 30,
+   "cites": 29,
    "term": "Executive Order 14156",
    "votes": [
     {

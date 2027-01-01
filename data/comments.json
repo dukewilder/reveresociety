@@ -1,98 +1,7 @@
 {
- "updated": "2026-12-31T18:05+00:00",
- "count": 201,
+ "updated": "2027-01-01T03:12+00:00",
+ "count": 196,
  "rules": [
-  {
-   "t": "Airworthiness Directives; Airbus Helicopters",
-   "a": "Federal Aviation Administration",
-   "c": "2026-12-31",
-   "s": 0,
-   "u": "https://www.federalregister.gov/documents/2026/11/16/2026-23212/airworthiness-directives-airbus-helicopters",
-   "k": "https://www.regulations.gov/commenton/FAA-2026-13814-0001",
-   "x": "The FAA proposes to supersede Airworthiness Directive (AD) 2025-24-01, which applies to all Airbus Helicopters Model EC 155 B and EC 155 B1 helicopters. AD 2025-24-01 requires replacement of the jettisonable windows and seals on the sliding doors and fixed panels on the left-hand (LH) and right-hand (RH) sides and the…",
-   "n": 5,
-   "p": "2026-11-16",
-   "d": "FAA-2026-13814",
-   "r": 1
-  },
-  {
-   "t": "Airworthiness Directives; Airbus Helicopters Deutschland GmbH (AHD) Helicopters",
-   "a": "Federal Aviation Administration",
-   "c": "2026-12-31",
-   "s": 0,
-   "u": "https://www.federalregister.gov/documents/2026/11/16/2026-23213/airworthiness-directives-airbus-helicopters-deutschland-gmbh-ahd-helicopters",
-   "k": "https://www.regulations.gov/commenton/FAA-2026-13816-0001",
-   "x": "The FAA proposes to adopt a new airworthiness directive (AD) for all Airbus Helicopters Deutschland GmbH (AHD) Model MBB-BK 117 C-1 and MBB-BK 117 C-2 helicopters with a certain air conditioning system installed in accordance with FAA Supplemental Type Certificate (STC) No. SR00601DE. This proposed AD was prompted by…",
-   "n": 3,
-   "p": "2026-11-16",
-   "d": "FAA-2026-13816",
-   "r": 1
-  },
-  {
-   "t": "Airworthiness Directives; Dassault Aviation Airplanes",
-   "a": "Federal Aviation Administration",
-   "c": "2026-12-31",
-   "s": 0,
-   "u": "https://www.federalregister.gov/documents/2026/11/16/2026-23229/airworthiness-directives-dassault-aviation-airplanes",
-   "k": "https://www.regulations.gov/commenton/FAA-2026-13815-0001",
-   "x": "The FAA proposes to adopt a new airworthiness directive (AD) for certain Dassault Aviation Model FALCON 6X airplanes. This proposed AD was prompted by a determination that new or more restrictive airworthiness limitations are necessary. This proposed AD would require revising the existing maintenance or inspection…",
-   "n": 3,
-   "p": "2026-11-16",
-   "d": "FAA-2026-13815",
-   "r": 1
-  },
-  {
-   "t": "Coastal Zone Management Act Regulations Governing the Review of State Coastal Zone Management Programs and National Estuarine Research Reserves and Governing the Federal Consistency Requirement",
-   "a": "National Oceanic and Atmospheric Administration",
-   "c": "2026-12-31",
-   "s": 0,
-   "u": "https://www.federalregister.gov/documents/2026/12/01/2026-24348/coastal-zone-management-act-regulations-governing-the-review-of-state-coastal-zone-management",
-   "k": "https://www.regulations.gov/commenton/NOAA-NOS-2026-1718-0001",
-   "x": "NOAA proposes to amend its regulations governing its review of state coastal zone management programs and National Estuarine Research Reserves and its regulations governing the Federal consistency requirement of the Coastal Zone Management Act. Regarding review, the proposed amendments would remove certain regulatory…",
-   "n": 6322,
-   "p": "2026-12-01",
-   "d": "NOAA-NOS-2026-1718",
-   "r": 1
-  },
-  {
-   "t": "Horse Protection",
-   "a": "Animal and Plant Health Inspection Service",
-   "c": "2026-12-31",
-   "s": 0,
-   "u": "https://www.federalregister.gov/documents/2026/12/07/2026-24771/horse-protection",
-   "k": "https://www.regulations.gov/commenton/APHIS-2026-0067-0182",
-   "x": "We are extending the comment period for a proposed rule to revise the regulations promulgated under the Horse Protection Act (the November 2026 proposed rule). On May 8, 2024, the Animal and Plant Health Inspection Service (APHIS) of the United States Department of Agriculture published in the Federal Register a final…",
-   "n": 0,
-   "p": "2026-12-07",
-   "d": "APHIS-2026-0067",
-   "r": 1
-  },
-  {
-   "t": "Safety Zone; Charleston Captain of the Port Zone, Charleston, SC",
-   "a": "Coast Guard",
-   "c": "2026-12-31",
-   "s": 0,
-   "u": "https://www.federalregister.gov/documents/2026/12/01/2026-24354/safety-zone-charleston-captain-of-the-port-zone-charleston-sc",
-   "k": "https://www.regulations.gov/commenton/USCG-2026-1261-0001",
-   "x": "The Coast Guard is proposing to establish a safety zone during certain conditions for certain navigable waters of the Cooper and Wando River and Charleston Harbor. The safety zone is needed to protect personnel, vessels, and the marine environment from potential hazards during all dead ship movement maneuvers in the…",
-   "n": 2,
-   "p": "2026-12-01",
-   "d": "USCG-2026-1261",
-   "r": 1
-  },
-  {
-   "t": "Safety Zone; Red Bull Wings Cup World Final, Miami Beach, Miami, FL",
-   "a": "Coast Guard",
-   "c": "2026-12-31",
-   "s": 0,
-   "u": "https://www.federalregister.gov/documents/2026/12/16/2026-25564/safety-zone-red-bull-wings-cup-world-final-miami-beach-miami-fl",
-   "k": "https://www.regulations.gov/commenton/USCG-2026-1469-0001",
-   "x": "The Coast Guard is proposing to establish a temporary safety zone for certain navigable waters offshore from Miami Beach. The safety zone is needed to protect personnel, vessels, and the marine environment from potential hazards created by the Red Bull Wings Cup World Final. This proposed rulemaking would prohibit…",
-   "n": 2,
-   "p": "2026-12-16",
-   "d": "USCG-2026-1469",
-   "r": 1
-  },
   {
    "t": "Air Plan Approval; District of Columbia; Enhanced Vehicle Emission Inspection and Maintenance (I/M) Program Revision and Basic I/M Program Certification for Moderate Nonattainment Areas Under the 2015 Ozone NAAQS; Extension of Comment Period; Correction",
    "a": "Environmental Protection Agency",
@@ -1698,6 +1607,28 @@
    "r": 1
   },
   {
+   "t": "Numbering Policies for Modern Communications",
+   "a": "Federal Communications Commission",
+   "c": "2027-01-28",
+   "s": 0,
+   "u": "https://www.federalregister.gov/documents/2026/12/29/2026-26474/numbering-policies-for-modern-communications",
+   "k": "",
+   "x": "In this document, the Federal Communications Commission (Commission) proposes rules regarding direct access to numbers by providers of interconnected Voice over internet Protocol (VoIP) services. Protecting national security interests is a top priority for the Commission. These proposals aim to strengthen our direct…",
+   "n": 0,
+   "p": "2026-12-29"
+  },
+  {
+   "t": "Promoting the Integrity and Security of Telecommunications Certification Bodies, Measurement Facilities, and the Equipment Authorization Program",
+   "a": "Federal Communications Commission",
+   "c": "2027-01-28",
+   "s": 0,
+   "u": "https://www.federalregister.gov/documents/2026/12/29/2026-26475/promoting-the-integrity-and-security-of-telecommunications-certification-bodies-measurement",
+   "k": "",
+   "x": "The Federal Communications Commission (Commission or FCC) seeks comment on measures to strengthen its equipment authorization program. The proposals would require Legal Entity Identifiers (LEIs) for Test Labs, Telecommunications Certification Bodies, and laboratory accreditation bodies. They would also broaden…",
+   "n": 0,
+   "p": "2026-12-29"
+  },
+  {
    "t": "Airworthiness Directives; The Boeing Company Airplanes",
    "a": "Federal Aviation Administration",
    "c": "2027-01-29",
@@ -2471,26 +2402,17 @@
    "r": 1
   },
   {
-   "t": "Numbering Policies for Modern Communications",
-   "a": "Federal Communications Commission",
+   "t": "Limitation on Deduction for Business Interest Expense",
+   "a": "Internal Revenue Service",
    "c": "2027-03-01",
    "s": 0,
-   "u": "https://www.federalregister.gov/documents/2026/12/29/2026-26474/numbering-policies-for-modern-communications",
-   "k": "",
-   "x": "In this document, the Federal Communications Commission (Commission) proposes rules regarding direct access to numbers by providers of interconnected Voice over internet Protocol (VoIP) services. Protecting national security interests is a top priority for the Commission. These proposals aim to strengthen our direct…",
+   "u": "https://www.federalregister.gov/documents/2026/12/31/2026-26614/limitation-on-deduction-for-business-interest-expense",
+   "k": "https://www.regulations.gov/commenton/IRS-2026-1519-0001",
+   "x": "This notice of proposed rulemaking provides proposed rules addressing the limitation on the deduction for business interest expense to reflect recent legislative changes. This document also withdraws a portion of a notice of proposed rulemaking published in the Proposed Rules section of the Federal Register on…",
    "n": 0,
-   "p": "2026-12-29"
-  },
-  {
-   "t": "Promoting the Integrity and Security of Telecommunications Certification Bodies, Measurement Facilities, and the Equipment Authorization Program",
-   "a": "Federal Communications Commission",
-   "c": "2027-03-01",
-   "s": 0,
-   "u": "https://www.federalregister.gov/documents/2026/12/29/2026-26475/promoting-the-integrity-and-security-of-telecommunications-certification-bodies-measurement",
-   "k": "",
-   "x": "The Federal Communications Commission (Commission or FCC) seeks comment on measures to strengthen its equipment authorization program. The proposals would require Legal Entity Identifiers (LEIs) for Test Labs, Telecommunications Certification Bodies, and laboratory accreditation bodies. They would also broaden…",
-   "n": 0,
-   "p": "2026-12-29"
+   "p": "2026-12-31",
+   "d": "IRS-2026-1519",
+   "r": 1
   },
   {
    "t": "Securing the United States Bulk-Power System",
@@ -2503,6 +2425,19 @@
    "n": 7,
    "p": "2026-12-29",
    "d": "DOE-HQ-2026-1123",
+   "r": 1
+  },
+  {
+   "t": "Source of Gross Income From Sales of Certain Inventory Property for Purposes of the Foreign Tax Credit Limitation",
+   "a": "Internal Revenue Service",
+   "c": "2027-03-01",
+   "s": 0,
+   "u": "https://www.federalregister.gov/documents/2026/12/30/2026-26556/source-of-gross-income-from-sales-of-certain-inventory-property-for-purposes-of-the-foreign-tax",
+   "k": "https://www.regulations.gov/commenton/IRS-2026-1487-0001",
+   "x": "This document contains proposed regulations regarding the source of gross income from the sale or exchange of certain inventory property attributable to a foreign office or fixed place of business for purposes of the foreign tax credit limitation. The proposed regulations would affect taxpayers that claim the foreign…",
+   "n": 2,
+   "p": "2026-12-30",
+   "d": "IRS-2026-1487",
    "r": 1
   },
   {
