@@ -1,17 +1,17 @@
 {
  "sources": {
   "Insurance Panda": {
-   "read": "2027-01-01",
+   "read": "2027-01-02",
    "rows": 51,
    "failing_since": null
   },
   "CarInsurance.com": {
-   "read": "2027-01-01",
+   "read": "2027-01-02",
    "rows": 51,
    "failing_since": null
   },
   "StartBusinessByState": {
-   "read": "2027-01-01",
+   "read": "2027-01-02",
    "rows": 51,
    "failing_since": null
   }
@@ -73,5 +73,5 @@
   "WY": "Employers in statutorily enumerated “extrahazardous” industries — which include most service and construction trades"
  },
  "alerts": [],
- "run": "2027-01-01"
+ "run": "2027-01-02"
 }
